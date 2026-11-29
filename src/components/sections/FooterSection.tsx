@@ -1,3 +1,4 @@
+import { LanguageSwitcher } from "@/components/navigation/LanguageSwitcher"
 import { HapticLink } from "@/components/ui/HapticLink"
 import { LandingContainer } from "@/components/ui/LandingContainer"
 import { localizeHref, type AppLocale } from "@/lib/i18n"
@@ -106,6 +107,8 @@ export const FooterSection: React.FC<FooterSectionProps> = ({ locale, footer, cu
                         </div>
 
                         <div className="flex flex-col gap-4 md:flex-row md:items-center">
+                            <LanguageSwitcher locale={locale} />
+                            <div className="hidden h-4 w-px bg-white/10 md:block" />
                             <p className="text-tertiary text-xs">
                                 © {currentYear} {footer.company_name}
                             </p>

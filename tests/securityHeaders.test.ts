@@ -65,6 +65,24 @@ test("proxy keeps locale redirects and secures Payload admin pages", () => {
     assert.ok(adminResponse.headers.has("content-security-policy"))
 })
 
+test("proxy redirects unprefixed paths to the visitor's preferred locale", () => {
+    const redirect = (headers: Record<string, string>, path = "/pricing") => proxy(new NextRequest(`https://code0.example${path}`, { headers })).headers
+
+    assert.equal(redirect({ "accept-language": "de-DE,de;q=0.9,en;q=0.8" }).get("location"), "https://code0.example/de/pricing")
+    assert.equal(redirect({ "accept-language": "en-US,en;q=0.9" }).get("location"), "https://code0.example/en/pricing")
+    assert.equal(redirect({ "accept-language": "fr-FR", "cf-ipcountry": "AT" }, "/").get("location"), "https://code0.example/de")
+    assert.equal(redirect({ "accept-language": "de-DE", cookie: "NEXT_LOCALE=en" }).get("location"), "https://code0.example/en/pricing")
+
+    const headers = redirect({ "accept-language": "de" })
+    assert.equal(headers.get("cache-control"), "private, no-store")
+    assert.match(headers.get("vary") ?? "", /accept-language/)
+})
+
+test("proxy forwards the path locale for <html lang> and ignores spoofed values", () => {
+    const response = proxy(new NextRequest("https://code0.example/de/pricing", { headers: { "x-app-locale": "en" } }))
+    assert.equal(response.headers.get("x-middleware-request-x-app-locale"), "de")
+})
+
 test("proxy redirects legacy GraphQL license paths to short ids", () => {
     const response = proxy(new NextRequest("https://code0.example/en/licenses/customer/gid%3A%2F%2Fcrater%2FCustomer%2F35/license/gid%3A%2F%2Fcrater%2FSubscription%2F9/edit?tab=payment"))
 
