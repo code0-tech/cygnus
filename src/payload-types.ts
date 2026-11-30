@@ -218,6 +218,7 @@ export interface Page {
         | 'main'
         | 'jobs'
         | 'blog'
+        | 'blog-details'
         | 'features'
         | 'about-us'
         | 'legal-notice'
@@ -752,6 +753,17 @@ export interface Page {
             id?: string | null;
             blockName?: string | null;
             blockType: 'blog';
+          }
+        | {
+            heading: string;
+            subheading?: string | null;
+            ctaLink: {
+              label: string;
+              url: string;
+            };
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'blogCta';
           }
         | {
             sectionHeading?: string | null;
@@ -2009,6 +2021,20 @@ export interface PagesSelect<T extends boolean = true> {
               noPostsLabel?: T;
               loadMoreLabel?: T;
               loadingLabel?: T;
+              id?: T;
+              blockName?: T;
+            };
+        blogCta?:
+          | T
+          | {
+              heading?: T;
+              subheading?: T;
+              ctaLink?:
+                | T
+                | {
+                    label?: T;
+                    url?: T;
+                  };
               id?: T;
               blockName?: T;
             };

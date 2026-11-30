@@ -1,4 +1,5 @@
 import { BrandSection } from "@/components/sections/BrandSection"
+import { BlogCtaSection } from "@/components/sections/BlogCtaSection"
 import { BlogPreviewSection } from "@/components/sections/BlogPreviewSection"
 import { BorderSection } from "@/components/sections/BorderSection"
 import { CardRowSection } from "@/components/sections/CardRowSection"
@@ -62,6 +63,7 @@ const pageBlockRenderers: Partial<Record<PageBlock["blockType"], BlockRenderer>>
     hero: (block) => <HeroSection content={block as Extract<PageBlock, { blockType: "hero" }>} />,
     bento: (block) => <BentoSection content={block as Extract<PageBlock, { blockType: "bento" }>} />,
     blogPreview: (block, options) => <BlogPreviewSection content={block as Extract<PageBlock, { blockType: "blogPreview" }>} locale={options.locale} />,
+    blogCta: (block, options) => <BlogCtaSection content={block as Extract<PageBlock, { blockType: "blogCta" }>} locale={options.locale ?? "en"} />,
     border: (block) => <BorderSection content={block as Extract<PageBlock, { blockType: "border" }>} />,
     brand: (block) => <BrandSection content={block as Extract<PageBlock, { blockType: "brand" }>} />,
     offsetCards: (block) => <OffsetCardsSection content={block as Extract<PageBlock, { blockType: "offsetCards" }>} />,

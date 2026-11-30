@@ -71,7 +71,7 @@ export const enum_pages_blocks_small_pricing_custom_button_variant = pgEnum('enu
 export const enum_pages_blocks_compare_application_apps_features_status = pgEnum('enum_pages_blocks_compare_application_apps_features_status', ['included', 'partial', 'unavailable'])
 export const enum_pages_blocks_compare_application_buttons_variant = pgEnum('enum_pages_blocks_compare_application_buttons_variant', ['none', 'normal', 'outlined', 'filled'])
 export const enum_pages_blocks_compare_application_section_layout = pgEnum('enum_pages_blocks_compare_application_section_layout', ['center', 'left'])
-export const enum_pages_slug = pgEnum('enum_pages_slug', ['main', 'jobs', 'blog', 'features', 'about-us', 'legal-notice', 'privacy', 'terms', 'contact', 'actions', 'action-details', 'community-edition', 'enterprise-edition', 'pricing', 'subscription'])
+export const enum_pages_slug = pgEnum('enum_pages_slug', ['main', 'jobs', 'blog', 'blog-details', 'features', 'about-us', 'legal-notice', 'privacy', 'terms', 'contact', 'actions', 'action-details', 'community-edition', 'enterprise-edition', 'pricing', 'subscription'])
 export const enum_actions_tags = pgEnum('enum_actions_tags', ['AI', 'Analytics', 'Communication', 'Cybersecurity', 'Data & Storage', 'Developer Tools', 'Development', 'Finance & Accounting', 'HITL', 'Marketing', 'Miscellaneous', 'Productivity', 'Sales', 'Utility'])
 export const enum_jobs_category = pgEnum('enum_jobs_category', ['engineering', 'marketing', 'design', 'product', 'sales', 'operations'])
 export const enum_jobs_type = pgEnum('enum_jobs_type', ['full-time', 'part-time', 'contract', 'internship', 'working-student', 'freelance'])
@@ -617,6 +617,27 @@ export const pages_blocks_blog = pgTable('pages_blocks_blog', {
       columns: [columns['_parentID']],
       foreignColumns: [pages.id],
       name: 'pages_blocks_blog_parent_id_fk'
+    }).onDelete('cascade'),
+]
+)
+
+
+export const pages_blocks_blog_cta = pgTable('pages_blocks_blog_cta', {
+  _order: integer('_order').notNull(),
+  _parentID: integer('_parent_id').notNull(),
+  _path: text('_path').notNull(),
+  _locale: enum__locales('_locale').notNull(),
+  id: varchar('id').primaryKey(),
+  heading: varchar('heading').notNull(),
+  subheading: varchar('subheading'),
+  ctaLink_label: varchar('cta_link_label').notNull(),
+  ctaLink_url: varchar('cta_link_url').notNull(),
+  blockName: varchar('block_name'),
+}, (columns) => [
+    index('pages_blocks_blog_cta_order_idx').on(columns._order), index('pages_blocks_blog_cta_parent_id_idx').on(columns._parentID), index('pages_blocks_blog_cta_path_idx').on(columns._path), index('pages_blocks_blog_cta_locale_idx').on(columns._locale), foreignKey({
+      columns: [columns['_parentID']],
+      foreignColumns: [pages.id],
+      name: 'pages_blocks_blog_cta_parent_id_fk'
     }).onDelete('cascade'),
 ]
 )
@@ -3132,6 +3153,14 @@ export const relations_pages_blocks_blog = relations(pages_blocks_blog, ({ one }
     relationName: '_blocks_blog',
     }),
       }))
+export const relations_pages_blocks_blog_cta = relations(pages_blocks_blog_cta, ({ one }) => ({
+  _parentID: one(pages, {
+    
+    fields: [pages_blocks_blog_cta._parentID],
+    references: [pages.id],
+    relationName: '_blocks_blogCta',
+    }),
+      }))
 export const relations_pages_blocks_blog_preview = relations(pages_blocks_blog_preview, ({ one }) => ({
   _parentID: one(pages, {
     
@@ -3642,6 +3671,9 @@ export const relations_pages = relations(pages, ({ many }) => ({
     }),
     _blocks_blog: many(pages_blocks_blog, {
             relationName: '_blocks_blog',
+    }),
+    _blocks_blogCta: many(pages_blocks_blog_cta, {
+            relationName: '_blocks_blogCta',
     }),
     _blocks_blogPreview: many(pages_blocks_blog_preview, {
             relationName: '_blocks_blogPreview',
@@ -4407,6 +4439,7 @@ type DatabaseSchema = {
   pages_blocks_cta_image: typeof pages_blocks_cta_image
   pages_blocks_jobs: typeof pages_blocks_jobs
   pages_blocks_blog: typeof pages_blocks_blog
+  pages_blocks_blog_cta: typeof pages_blocks_blog_cta
   pages_blocks_blog_preview: typeof pages_blocks_blog_preview
   pages_blocks_border: typeof pages_blocks_border
   pages_blocks_action_hero_texts: typeof pages_blocks_action_hero_texts
@@ -4530,6 +4563,7 @@ type DatabaseSchema = {
   relations_pages_blocks_cta_image: typeof relations_pages_blocks_cta_image
   relations_pages_blocks_jobs: typeof relations_pages_blocks_jobs
   relations_pages_blocks_blog: typeof relations_pages_blocks_blog
+  relations_pages_blocks_blog_cta: typeof relations_pages_blocks_blog_cta
   relations_pages_blocks_blog_preview: typeof relations_pages_blocks_blog_preview
   relations_pages_blocks_border: typeof relations_pages_blocks_border
   relations_pages_blocks_action_hero_texts: typeof relations_pages_blocks_action_hero_texts
