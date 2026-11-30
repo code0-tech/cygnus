@@ -8,7 +8,7 @@ export const FaqBlock: Block = {
         plural: "FAQ Blocks",
     },
     fields: [
-        sectionFields(),
+        sectionFields({ includeLayout: false }),
         {
             name: "items",
             label: "FAQ Items",
