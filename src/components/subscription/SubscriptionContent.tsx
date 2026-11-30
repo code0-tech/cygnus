@@ -23,6 +23,9 @@ export function SubscriptionContent({ activeImageKey, content }: SubscriptionCon
         custom: content.plan.custom,
         selfHosted: content.deployment.selfHosted,
         cloud: content.deployment.cloud,
+        monthly: { title: content.paymentPeriod.monthlyText, image: content.paymentPeriod.monthlyImage },
+        quarterly: { title: content.paymentPeriod.quarterlyText, image: content.paymentPeriod.quarterlyImage },
+        yearly: { title: content.paymentPeriod.yearlyText, image: content.paymentPeriod.yearlyImage },
     }
     const activeOption = options[activeImageKey]
     const media = activeOption.image && typeof activeOption.image === "object" ? (activeOption.image as Media) : null

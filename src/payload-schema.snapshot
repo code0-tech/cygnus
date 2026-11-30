@@ -2375,6 +2375,15 @@ export const subscription_config = pgTable('subscription_config', {
       onDelete: 'set null'
   }),
   paymentPeriod_color: enum_subscription_config_payment_period_color('payment_period_color').notNull().default("brand"),
+  paymentPeriod_monthlyImage: integer('payment_period_monthly_image_id').references(() => media.id, {
+      onDelete: 'set null'
+  }),
+  paymentPeriod_quarterlyImage: integer('payment_period_quarterly_image_id').references(() => media.id, {
+      onDelete: 'set null'
+  }),
+  paymentPeriod_yearlyImage: integer('payment_period_yearly_image_id').references(() => media.id, {
+      onDelete: 'set null'
+  }),
   plan_color: enum_subscription_config_plan_color('plan_color').notNull().default("lime"),
   plan_pro_image: integer('plan_pro_image_id').references(() => media.id, {
       onDelete: 'set null'
@@ -2388,7 +2397,7 @@ export const subscription_config = pgTable('subscription_config', {
   updatedAt: timestamp('updated_at', {mode: 'string',withTimezone: true,precision: 3}),
   createdAt: timestamp('created_at', {mode: 'string',withTimezone: true,precision: 3}),
 }, (columns) => [
-    index('subscription_config_deployment_self_hosted_deployment_se_idx').on(columns.deployment_selfHosted_image), index('subscription_config_deployment_cloud_deployment_cloud_im_idx').on(columns.deployment_cloud_image), index('subscription_config_customer_type_b2b_customer_type_b2b__idx').on(columns.customerType_b2b_image), index('subscription_config_customer_type_b2c_customer_type_b2c__idx').on(columns.customerType_b2c_image), index('subscription_config_plan_pro_plan_pro_image_idx').on(columns.plan_pro_image), index('subscription_config_plan_max_plan_max_image_idx').on(columns.plan_max_image), index('subscription_config_plan_custom_plan_custom_image_idx').on(columns.plan_custom_image),
+    index('subscription_config_deployment_self_hosted_deployment_se_idx').on(columns.deployment_selfHosted_image), index('subscription_config_deployment_cloud_deployment_cloud_im_idx').on(columns.deployment_cloud_image), index('subscription_config_customer_type_b2b_customer_type_b2b__idx').on(columns.customerType_b2b_image), index('subscription_config_customer_type_b2c_customer_type_b2c__idx').on(columns.customerType_b2c_image), index('subscription_config_payment_period_payment_period_monthl_idx').on(columns.paymentPeriod_monthlyImage), index('subscription_config_payment_period_payment_period_quarte_idx').on(columns.paymentPeriod_quarterlyImage), index('subscription_config_payment_period_payment_period_yearly_idx').on(columns.paymentPeriod_yearlyImage), index('subscription_config_plan_pro_plan_pro_image_idx').on(columns.plan_pro_image), index('subscription_config_plan_max_plan_max_image_idx').on(columns.plan_max_image), index('subscription_config_plan_custom_plan_custom_image_idx').on(columns.plan_custom_image),
 ]
 )
 
@@ -4178,6 +4187,24 @@ export const relations_subscription_config = relations(subscription_config, ({ o
     fields: [subscription_config.customerType_b2c_image],
     references: [media.id],
     relationName: 'customerType_b2c_image',
+    }),
+    paymentPeriod_monthlyImage: one(media, {
+    
+    fields: [subscription_config.paymentPeriod_monthlyImage],
+    references: [media.id],
+    relationName: 'paymentPeriod_monthlyImage',
+    }),
+    paymentPeriod_quarterlyImage: one(media, {
+    
+    fields: [subscription_config.paymentPeriod_quarterlyImage],
+    references: [media.id],
+    relationName: 'paymentPeriod_quarterlyImage',
+    }),
+    paymentPeriod_yearlyImage: one(media, {
+    
+    fields: [subscription_config.paymentPeriod_yearlyImage],
+    references: [media.id],
+    relationName: 'paymentPeriod_yearlyImage',
     }),
     plan_pro_features: many(subscription_config_plan_pro_features, {
             relationName: 'plan_pro_features',

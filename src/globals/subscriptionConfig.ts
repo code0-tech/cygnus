@@ -27,9 +27,9 @@ const colorField = {
     defaultValue: "aqua",
 } as const
 
-const optionImageField = (): Field => ({
-    name: "image",
-    label: "Image",
+const optionImageField = (name = "image", label = "Image"): Field => ({
+    name,
+    label,
     type: "upload",
     relationTo: "media",
     required: false,
@@ -215,6 +215,9 @@ export const SubscriptionCollection: GlobalConfig = {
                                 localizedText("quarterlyPeriodSuffix", "per quarter", "pro Quartal"),
                                 localizedText("yearlyPeriodSuffix", "per year", "pro Jahr"),
                                 { ...colorField, label: "Selected color", defaultValue: "brand", admin: { description: "Highlight color of the selected option in this step." } },
+                                optionImageField("monthlyImage", "Monthly image"),
+                                optionImageField("quarterlyImage", "Quarterly image"),
+                                optionImageField("yearlyImage", "Yearly image"),
                             ],
                         },
                     ],

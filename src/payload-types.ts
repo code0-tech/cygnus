@@ -3033,6 +3033,9 @@ export interface SubscriptionConfig {
      * Highlight color of the selected option in this step.
      */
     color: 'brand' | 'pink' | 'yellow' | 'aqua' | 'blue' | 'lime' | 'magenta';
+    monthlyImage?: (number | null) | Media;
+    quarterlyImage?: (number | null) | Media;
+    yearlyImage?: (number | null) | Media;
   };
   plan: {
     title: string;
@@ -3902,6 +3905,9 @@ export interface SubscriptionConfigSelect<T extends boolean = true> {
         quarterlyPeriodSuffix?: T;
         yearlyPeriodSuffix?: T;
         color?: T;
+        monthlyImage?: T;
+        quarterlyImage?: T;
+        yearlyImage?: T;
       };
   plan?:
     | T
