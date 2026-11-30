@@ -227,6 +227,7 @@ import * as migration_20261125_213000_blog_playground_hero from './20261125_2130
 import * as migration_20261130_120000_subscription_payment_period_images from './20261130_120000_subscription_payment_period_images';
 import * as migration_20261130_130000_blog_cta_block from './20261130_130000_blog_cta_block';
 import * as migration_20261130_190000_remove_faq_section_layout from './20261130_190000_remove_faq_section_layout';
+import * as migration_20261130_193000_remove_list_feature_section_layout from './20261130_193000_remove_list_feature_section_layout';
 
 export const migrations = [
   {
@@ -1368,5 +1369,10 @@ export const migrations = [
     up: migration_20261130_190000_remove_faq_section_layout.up,
     down: migration_20261130_190000_remove_faq_section_layout.down,
     name: '20261130_190000_remove_faq_section_layout',
+  },
+  {
+    up: migration_20261130_193000_remove_list_feature_section_layout.up,
+    down: migration_20261130_193000_remove_list_feature_section_layout.down,
+    name: '20261130_193000_remove_list_feature_section_layout',
   },
 ];

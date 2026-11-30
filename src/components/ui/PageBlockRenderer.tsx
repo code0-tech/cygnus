@@ -10,6 +10,7 @@ import { BentoSection } from "@/components/sections/BentoSection"
 import { HeroSection } from "@/components/sections/HeroSection"
 import { InstallSection } from "@/components/sections/InstallSection"
 import { ListFeatureSection } from "@/components/sections/ListFeatureSection"
+import { getIcon } from "@/components/ui/IconRenderer"
 import { OffsetCardsSection } from "@/components/sections/OffsetCardsSection"
 import { RoadmapSection } from "@/components/sections/RoadmapSection"
 import { ScrollCardSection } from "@/components/sections/ScrollCardSection"
@@ -82,7 +83,10 @@ const pageBlockRenderers: Partial<Record<PageBlock["blockType"], BlockRenderer>>
     standaloneCard: (block) => <StandaloneCardSection content={block as Extract<PageBlock, { blockType: "standaloneCard" }>} />,
     video: (block) => <VideoSection content={block as Extract<PageBlock, { blockType: "video" }>} />,
     widehero: (block) => <WideHeroSection content={block as Extract<PageBlock, { blockType: "widehero" }>} />,
-    listFeature: (block) => <ListFeatureSection content={block as Extract<PageBlock, { blockType: "listFeature" }>} />,
+    listFeature: (block) => {
+        const content = block as Extract<PageBlock, { blockType: "listFeature" }>
+        return <ListFeatureSection content={content} icons={content.features?.map((feature) => getIcon(feature.icon, 16)) ?? []} />
+    },
     stats: (block) => <StatsSection content={block as Extract<PageBlock, { blockType: "stats" }>} />,
     flowExample: (block) => <FlowExampleSection content={block as Extract<PageBlock, { blockType: "flowExample" }>} />,
     actionHero: (block, options) =>

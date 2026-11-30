@@ -9,12 +9,14 @@ export const ListFeatureSection: Block = {
         plural: "List Features",
     },
     fields: [
-        sectionFields(),
+        sectionFields({ includeLayout: false }),
         {
             name: "features",
             label: "Features",
             type: "array",
             required: false,
+            minRows: 2,
+            maxRows: 4,
             fields: [
                 iconField({
                     name: "icon",
