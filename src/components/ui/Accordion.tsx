@@ -1,7 +1,8 @@
 import { cn } from "@/lib/utils"
-import { IconChevronDown } from "@tabler/icons-react"
+import { Card } from "@code0-tech/pictor"
+import { IconMinus, IconPlus } from "@tabler/icons-react"
 import { m as motion } from "motion/react"
-import React, { useLayoutEffect, useRef, useState } from "react"
+import React, { useId, useLayoutEffect, useRef, useState } from "react"
 
 interface FAQItemProps {
     index: number
@@ -10,22 +11,18 @@ interface FAQItemProps {
     isOpen: boolean
     onToggle: (index: number) => void
     className?: string
-    questionClassname?: string
-    answerClassname?: string
 }
 
-const AccordionItemComponent = ({ index, question, answer, isOpen, onToggle, className, questionClassname }: FAQItemProps) => {
+const AccordionItemComponent = ({ index, question, answer, isOpen, onToggle, className }: FAQItemProps) => {
     const contentRef = useRef<HTMLDivElement>(null)
     const [contentHeight, setContentHeight] = useState(0)
+    const answerId = useId()
 
     useLayoutEffect(() => {
         const element = contentRef.current
         if (!element) return
 
-        const measure = () => {
-            setContentHeight(element.scrollHeight)
-        }
-
+        const measure = () => setContentHeight(element.scrollHeight)
         measure()
 
         const resizeObserver = new ResizeObserver(measure)
@@ -34,46 +31,39 @@ const AccordionItemComponent = ({ index, question, answer, isOpen, onToggle, cla
         return () => resizeObserver.disconnect()
     }, [answer, question])
 
+    const ToggleIcon = isOpen ? IconMinus : IconPlus
+
     return (
-        <div className={cn("group relative z-10 w-full min-w-0 max-w-full overflow-hidden rounded-3xl bg-light shadow-[inset_0_1px_1px_#bfbfbf1a]", className)}>
-            <button
-                type="button"
-                onClick={() => onToggle(index)}
-                aria-expanded={isOpen}
-                className={cn("relative z-10 flex w-full min-w-0 cursor-pointer items-center justify-between gap-5 px-5 py-4 pr-4 text-left transition-colors hover:bg-white/2", questionClassname)}
-            >
-                <div className={cn("min-w-0 flex-1 text-sm font-medium text-secondary sm:text-base lg:text-lg warp-anywhere transition-colors", isOpen && "text-white")}>{question}</div>
-                <div className={cn("flex h-10 w-10 shrink-0 items-center justify-center text-tertiary transition-transform", isOpen && "rotate-180")}>
-                    <IconChevronDown className="h-5 w-5" />
-                </div>
-            </button>
-            <motion.div
-                initial={false}
-                animate={{
-                    height: isOpen ? contentHeight : 0,
-                    opacity: isOpen ? 1 : 0,
-                }}
-                transition={{
-                    height: {
-                        duration: 0.32,
-                        ease: [0.22, 1, 0.36, 1],
-                    },
-                    opacity: {
-                        duration: isOpen ? 0.2 : 0.14,
-                        delay: isOpen ? 0.06 : 0,
-                        ease: "easeOut",
-                    },
-                }}
-                aria-hidden={!isOpen}
-                className="overflow-hidden"
-            >
-                <motion.div ref={contentRef} initial={false} animate={{ y: isOpen ? 0 : -2 }} transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }} className="min-h-0">
-                    <div className="relative z-10 px-5 pb-5 pt-1">
-                        <div className="min-w-0 max-w-full text-sm leading-7 text-secondary sm:text-base warp-anywhere">{answer}</div>
+        <Card color="secondary" className={cn("w-full min-w-0 max-w-full overflow-hidden p-0!", className)}>
+            {/* The hover tint wraps question and answer, so an open item highlights as a whole. */}
+            <div className="transition-colors hover:bg-white/2">
+                <button
+                    type="button"
+                    onClick={() => onToggle(index)}
+                    aria-expanded={isOpen}
+                    aria-controls={answerId}
+                    className="flex w-full min-w-0 cursor-pointer items-center justify-between gap-4 px-5 py-4 text-left"
+                >
+                    <span className="min-w-0 flex-1 text-base font-medium text-white warp-anywhere">{question}</span>
+                    <ToggleIcon aria-hidden="true" className="size-4 shrink-0 text-tertiary" />
+                </button>
+                <motion.div
+                    id={answerId}
+                    initial={false}
+                    animate={{ height: isOpen ? contentHeight : 0, opacity: isOpen ? 1 : 0 }}
+                    transition={{
+                        height: { duration: 0.32, ease: [0.22, 1, 0.36, 1] },
+                        opacity: { duration: isOpen ? 0.2 : 0.14, delay: isOpen ? 0.06 : 0, ease: "easeOut" },
+                    }}
+                    aria-hidden={!isOpen}
+                    className="overflow-hidden"
+                >
+                    <div ref={contentRef} className="px-5 pb-5">
+                        <div className="min-w-0 max-w-2xl text-base leading-7 text-secondary warp-anywhere">{answer}</div>
                     </div>
                 </motion.div>
-            </motion.div>
-        </div>
+            </div>
+        </Card>
     )
 }
 
