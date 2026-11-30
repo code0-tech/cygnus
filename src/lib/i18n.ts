@@ -18,6 +18,68 @@ export function getLocaleFromPath(pathname: string): AppLocale {
     return normalizeLocale(segment ?? null)
 }
 
+// Stores an explicit language choice made through the language switcher.
+export const LOCALE_COOKIE_NAME = "NEXT_LOCALE"
+export const LOCALE_COOKIE_MAX_AGE_SECONDS = 60 * 60 * 24 * 365
+
+export function getPathLocale(pathname: string): AppLocale | null {
+    const [segment] = pathname.split("/").filter(Boolean)
+    return segment && isSupportedLocale(segment) ? segment : null
+}
+
+/** Returns the best supported locale for an `Accept-Language` header, honouring quality values. */
+export function matchAcceptLanguage(header?: string | null): AppLocale | null {
+    if (!header) return null
+
+    const ranges = header
+        .split(",")
+        .map((part, index) => {
+            const [tag = "", ...params] = part.trim().split(";")
+            const qParam = params.map((param) => param.trim()).find((param) => param.startsWith("q="))
+            const quality = qParam ? Number.parseFloat(qParam.slice(2)) : 1
+            return { tag: tag.trim().toLowerCase(), quality: Number.isFinite(quality) ? quality : 0, index }
+        })
+        .filter((range) => range.tag && range.quality > 0)
+        .sort((a, b) => b.quality - a.quality || a.index - b.index)
+
+    for (const { tag } of ranges) {
+        if (tag === "*") return null
+        const language = tag.split("-", 1)[0] ?? ""
+        if (isSupportedLocale(language)) return language
+    }
+
+    return null
+}
+
+const GERMAN_SPEAKING_COUNTRIES = new Set(["DE", "AT", "CH", "LI", "LU"])
+
+/** Maps an ISO 3166-1 alpha-2 country code (e.g. from a CDN geo header) to a locale. */
+export function localeFromCountry(country?: string | null): AppLocale | null {
+    if (!country) return null
+    return GERMAN_SPEAKING_COUNTRIES.has(country.trim().toUpperCase()) ? "de" : null
+}
+
+interface LocaleDetectionInput {
+    cookieLocale?: string | null
+    acceptLanguage?: string | null
+    country?: string | null
+}
+
+/** Explicit choice (cookie) wins, then browser languages, then visitor country, then the default locale. */
+export function detectLocale({ cookieLocale, acceptLanguage, country }: LocaleDetectionInput): AppLocale {
+    if (cookieLocale && isSupportedLocale(cookieLocale)) return cookieLocale
+    return matchAcceptLanguage(acceptLanguage) ?? localeFromCountry(country) ?? DEFAULT_LOCALE
+}
+
+/** Rewrites the locale prefix of a localized pathname, e.g. `/en/pricing` → `/de/pricing`. */
+export function switchLocalePath(pathname: string, locale: AppLocale): string {
+    const currentLocale = getPathLocale(pathname)
+    if (!currentLocale) return localizeHref(pathname || "/", locale)
+
+    const rest = pathname.replace(/^\/+/, "").slice(currentLocale.length)
+    return `/${locale}${rest}`
+}
+
 // Top-level paths that live outside the localized `[locale]` routes; src/proxy.ts leaves the same paths alone.
 const UNLOCALIZED_ROOT_SEGMENTS = new Set(["_next", "admin", "api"])
 

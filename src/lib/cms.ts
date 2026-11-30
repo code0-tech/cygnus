@@ -26,6 +26,7 @@ export type CardRowLayoutBlock = Extract<PageLayoutBlock, { blockType: "cardRow"
 export type JobsLayoutBlock = Extract<PageLayoutBlock, { blockType: "jobs" }>
 export type ContactLayoutBlock = Extract<PageLayoutBlock, { blockType: "contact" }>
 export type BlogLayoutBlock = Extract<PageLayoutBlock, { blockType: "blog" }>
+export type BlogCtaLayoutBlock = Extract<PageLayoutBlock, { blockType: "blogCta" }>
 export type BlogPreviewLayoutBlock = Extract<PageLayoutBlock, { blockType: "blogPreview" }>
 export type BorderLayoutBlock = Extract<PageLayoutBlock, { blockType: "border" }>
 export type RoadmapLayoutBlock = Extract<PageLayoutBlock, { blockType: "roadmap" }>

@@ -218,6 +218,7 @@ export interface Page {
         | 'main'
         | 'jobs'
         | 'blog'
+        | 'blog-details'
         | 'features'
         | 'about-us'
         | 'legal-notice'
@@ -752,6 +753,17 @@ export interface Page {
             id?: string | null;
             blockName?: string | null;
             blockType: 'blog';
+          }
+        | {
+            heading: string;
+            subheading?: string | null;
+            ctaLink: {
+              label: string;
+              url: string;
+            };
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'blogCta';
           }
         | {
             sectionHeading?: string | null;
@@ -2012,6 +2024,20 @@ export interface PagesSelect<T extends boolean = true> {
               id?: T;
               blockName?: T;
             };
+        blogCta?:
+          | T
+          | {
+              heading?: T;
+              subheading?: T;
+              ctaLink?:
+                | T
+                | {
+                    label?: T;
+                    url?: T;
+                  };
+              id?: T;
+              blockName?: T;
+            };
         blogPreview?:
           | T
           | {
@@ -3033,6 +3059,9 @@ export interface SubscriptionConfig {
      * Highlight color of the selected option in this step.
      */
     color: 'brand' | 'pink' | 'yellow' | 'aqua' | 'blue' | 'lime' | 'magenta';
+    monthlyImage?: (number | null) | Media;
+    quarterlyImage?: (number | null) | Media;
+    yearlyImage?: (number | null) | Media;
   };
   plan: {
     title: string;
@@ -3902,6 +3931,9 @@ export interface SubscriptionConfigSelect<T extends boolean = true> {
         quarterlyPeriodSuffix?: T;
         yearlyPeriodSuffix?: T;
         color?: T;
+        monthlyImage?: T;
+        quarterlyImage?: T;
+        yearlyImage?: T;
       };
   plan?:
     | T

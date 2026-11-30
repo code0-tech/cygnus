@@ -1,6 +1,6 @@
 "use client"
 
-import { PAYMENT_PERIOD_OPTIONS, type SubscriptionSelection, type SubscriptionSelectionAction } from "@/lib/subscription/types"
+import { PAYMENT_PERIOD_OPTIONS, type PaymentPeriod, type SubscriptionSelection, type SubscriptionSelectionAction } from "@/lib/subscription/types"
 import { SubscriptionOptionCard, SubscriptionOptionGroup, type SubscriptionOptionPrice } from "@/components/subscription/SubscriptionOptionCard"
 import { SubscriptionPlanCard, SubscriptionPlanUsageSlider, type SubscriptionPlanStat } from "@/components/subscription/SubscriptionPlanCard"
 import { FormattedText, hasHighlightedText } from "@/components/ui/FormattedText"
@@ -28,13 +28,14 @@ import { usePathname, useSearchParams } from "next/navigation"
 import { useEffect, useRef, useState } from "react"
 import { LinkButton } from "../ui/LinkButton"
 
-export type SubscriptionOptionImageKey = "b2b" | "b2c" | "pro" | "max" | "custom" | "selfHosted" | "cloud"
+export type SubscriptionOptionImageKey = "b2b" | "b2c" | "pro" | "max" | "custom" | "selfHosted" | "cloud" | PaymentPeriod
 
-// Step order matches the rendered [data-subscription-step] sections; the payment period step has no own image and keeps the deployment image.
+// Step order matches the rendered [data-subscription-step] sections.
 function getStepImageKey(stepIndex: number, selection: SubscriptionSelection): SubscriptionOptionImageKey {
     if (stepIndex === 0) return selection.customerType
     if (stepIndex === 1) return selection.plan
-    return selection.deployment === "self_hosted" ? "selfHosted" : "cloud"
+    if (stepIndex === 2) return selection.deployment === "self_hosted" ? "selfHosted" : "cloud"
+    return selection.paymentPeriod
 }
 
 function SubscriptionOptionCategoryLabel({ label, description }: { label: string; description?: string | null }) {
@@ -345,7 +346,7 @@ export function SubscriptionConfigurator({ locale, content, onActiveImageChangeA
                                     accent={content.paymentPeriod.color}
                                     badge={savings > 0 ? `${content.paymentPeriod.savingsLabel} ${formatMinorCurrency(savings, "EUR", locale)}` : undefined}
                                     active={selection.paymentPeriod === period}
-                                    onClick={() => dispatch({ type: "paymentPeriodChanged", value: period })}
+                                    onClick={() => selectOption({ type: "paymentPeriodChanged", value: period }, period)}
                                 />
                             )
                         })}

@@ -1,4 +1,5 @@
 import { BrandSection } from "@/components/sections/BrandSection"
+import { BlogCtaSection } from "@/components/sections/BlogCtaSection"
 import { BlogPreviewSection } from "@/components/sections/BlogPreviewSection"
 import { BorderSection } from "@/components/sections/BorderSection"
 import { CardRowSection } from "@/components/sections/CardRowSection"
@@ -31,8 +32,11 @@ import { PricingSection } from "../sections/PricingSection"
 import { SmallPricingSection } from "../sections/SmallPricingSection"
 import { ContactSection } from "../sections/ContactSection"
 import { CompareApplicationSection } from "../sections/CompareApplicationSection"
-import type { ActionItem, PaginatedActionsResult, SubscriptionConfigData, SubscriptionConfiguratorBlockData } from "@/lib/cms"
+import { getGlobal, type ActionItem, type PaginatedActionsResult, type SubscriptionConfigData, type SubscriptionConfiguratorBlockData } from "@/lib/cms"
+import { DEFAULT_LOCALE } from "@/lib/i18n"
+import { getCraterCheckoutPackages } from "@/lib/subscription/checkoutPackages.server"
 import type { SubscriptionPriceCatalog } from "@/lib/subscription/prices"
+import { getCraterSubscriptionPrices } from "@/lib/subscription/prices.server"
 import type { CheckoutPackages } from "@/lib/subscription/usagePackages"
 
 type PageBlock = NonNullable<Page["layout"]>[number]
@@ -47,21 +51,23 @@ interface PageBlocksRendererProps {
     action?: ActionItem
     actionModuleJson?: unknown
     actionReferences?: ActionItem[]
+}
+
+interface SubscriptionBlockData {
     subscriptionConfig?: SubscriptionConfigData | null
     subscriptionPrices?: SubscriptionPriceCatalog | null
     checkoutPackages?: CheckoutPackages | null
 }
 
-type PageBlockRenderOptions = Pick<
-    PageBlocksRendererProps,
-    "actions" | "paginatedActions" | "cardRowChildren" | "ctaFloating" | "locale" | "action" | "actionModuleJson" | "actionReferences" | "subscriptionConfig" | "subscriptionPrices" | "checkoutPackages"
->
+type PageBlockRenderOptions = Pick<PageBlocksRendererProps, "actions" | "paginatedActions" | "cardRowChildren" | "ctaFloating" | "locale" | "action" | "actionModuleJson" | "actionReferences"> &
+    SubscriptionBlockData
 type BlockRenderer = (block: PageBlock, options: PageBlockRenderOptions) => ReactNode
 
 const pageBlockRenderers: Partial<Record<PageBlock["blockType"], BlockRenderer>> = {
     hero: (block) => <HeroSection content={block as Extract<PageBlock, { blockType: "hero" }>} />,
     bento: (block) => <BentoSection content={block as Extract<PageBlock, { blockType: "bento" }>} />,
     blogPreview: (block, options) => <BlogPreviewSection content={block as Extract<PageBlock, { blockType: "blogPreview" }>} locale={options.locale} />,
+    blogCta: (block, options) => <BlogCtaSection content={block as Extract<PageBlock, { blockType: "blogCta" }>} locale={options.locale ?? "en"} />,
     border: (block) => <BorderSection content={block as Extract<PageBlock, { blockType: "border" }>} />,
     brand: (block) => <BrandSection content={block as Extract<PageBlock, { blockType: "brand" }>} />,
     offsetCards: (block) => <OffsetCardsSection content={block as Extract<PageBlock, { blockType: "offsetCards" }>} />,
@@ -186,20 +192,18 @@ function renderPageBlock(block: PageBlock, options: PageBlockRenderOptions) {
     return renderer ? renderer(block, options) : null
 }
 
-export function PageBlocks({
-    blocks,
-    actions,
-    paginatedActions,
-    cardRowChildren,
-    ctaFloating = false,
-    locale,
-    action,
-    actionModuleJson,
-    actionReferences,
-    subscriptionConfig,
-    subscriptionPrices,
-    checkoutPackages,
-}: PageBlocksRendererProps) {
+// Blocks that price subscriptions need the subscription config and the Crater catalogue, so any page can place them.
+const SUBSCRIPTION_BLOCK_TYPES = new Set<PageBlock["blockType"]>(["subscriptionConfigurator", "pricing", "smallPricing"])
+
+async function loadSubscriptionBlockData(blocks: PageBlock[] | null | undefined, locale: AppLocale): Promise<SubscriptionBlockData> {
+    if (!blocks?.some((block) => SUBSCRIPTION_BLOCK_TYPES.has(block.blockType))) return {}
+
+    const [subscriptionConfig, subscriptionPrices, checkoutPackages] = await Promise.all([getGlobal("subscriptionConfig", locale), getCraterSubscriptionPrices(), getCraterCheckoutPackages()])
+    return { subscriptionConfig, subscriptionPrices, checkoutPackages }
+}
+
+export async function PageBlocks({ blocks, actions, paginatedActions, cardRowChildren, ctaFloating = false, locale, action, actionModuleJson, actionReferences }: PageBlocksRendererProps) {
+    const { subscriptionConfig, subscriptionPrices, checkoutPackages } = await loadSubscriptionBlockData(blocks, locale ?? DEFAULT_LOCALE)
     const renderableBlocks =
         blocks?.flatMap((block) => {
             const element = renderPageBlock(block, { actions, paginatedActions, cardRowChildren, ctaFloating, locale, action, actionModuleJson, actionReferences, subscriptionConfig, subscriptionPrices, checkoutPackages })

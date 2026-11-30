@@ -5,6 +5,7 @@ import { ActionReferencesBlock } from "@/blocks/ActionReferencesBlock"
 import { ActionListBlock } from "@/blocks/ActionListBlock"
 import { SwipeCardBlock } from "@/blocks/SwipeCardBlock"
 import { BlogBlock } from "../blocks/BlogBlock"
+import { BlogCtaBlock } from "../blocks/BlogCtaBlock"
 import { BlogPreviewBlock } from "../blocks/BlogPreviewBlock"
 import { BorderBlock } from "../blocks/BorderBlock"
 import { BrandBlock } from "../blocks/BrandBlock"
@@ -37,6 +38,7 @@ const RESERVED_PAGE_SLUGS = [
     "main",
     "jobs",
     "blog",
+    "blog-details",
     "features",
     "about-us",
     "legal-notice",
@@ -169,6 +171,7 @@ export const Pages: CollectionConfig = {
                 CTAImageBlock,
                 JobsBlock,
                 BlogBlock,
+                BlogCtaBlock,
                 BlogPreviewBlock,
                 BorderBlock,
                 ActionHeroBlock,
