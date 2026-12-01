@@ -1,5 +1,10 @@
-export function hasHighlightedText(text?: string | null) {
+function hasHighlightedText(text?: string | null) {
     return Boolean(text && /\*\*.*?\*\*/.test(text))
+}
+
+// Headings with a **highlighted** part show it in full white and the rest in white at 50% opacity; plain headings stay full white.
+export function getHeadingColorClassName(text?: string | null) {
+    return hasHighlightedText(text) ? "text-white/50" : "text-white"
 }
 
 export function FormattedText({ text }: { text: string }) {

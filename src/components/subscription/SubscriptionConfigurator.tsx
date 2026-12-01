@@ -3,7 +3,7 @@
 import { PAYMENT_PERIOD_OPTIONS, type PaymentPeriod, type SubscriptionSelection, type SubscriptionSelectionAction } from "@/lib/subscription/types"
 import { SubscriptionOptionCard, SubscriptionOptionGroup, type SubscriptionOptionPrice } from "@/components/subscription/SubscriptionOptionCard"
 import { SubscriptionPlanCard, SubscriptionPlanUsageSlider, type SubscriptionPlanStat } from "@/components/subscription/SubscriptionPlanCard"
-import { FormattedText, hasHighlightedText } from "@/components/ui/FormattedText"
+import { FormattedText, getHeadingColorClassName } from "@/components/ui/FormattedText"
 import { HapticButtonLink } from "@/components/ui/HapticButtonLink"
 import type { SubscriptionConfiguratorContent } from "@/lib/cms"
 import { localizeHref, type AppLocale } from "@/lib/i18n"
@@ -41,7 +41,7 @@ function getStepImageKey(stepIndex: number, selection: SubscriptionSelection): S
 function SubscriptionOptionCategoryLabel({ label, description }: { label: string; description?: string | null }) {
     return (
         <div>
-            <p className={cn("text-2xl font-semibold", hasHighlightedText(label) ? "text-secondary" : "text-white")}>
+            <p className={cn("text-2xl font-semibold", getHeadingColorClassName(label))}>
                 <FormattedText text={label} />
             </p>
             {description && <p className="mt-2 text-base text-tertiary">{description}</p>}

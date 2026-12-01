@@ -1,7 +1,7 @@
 "use client"
 
 import { StaggerContainer, StaggerItem } from "@/components/animations/Stagger"
-import { FormattedText, hasHighlightedText } from "@/components/ui/FormattedText"
+import { FormattedText, getHeadingColorClassName } from "@/components/ui/FormattedText"
 import { Section } from "@/components/ui/Section"
 import { SectionLinkButton } from "@/components/ui/SectionLinkButton"
 import type { ListFeatureLayoutBlock } from "@/lib/cms"
@@ -45,7 +45,7 @@ export function ListFeatureSection({ content, icons = [] }: ListFeatureSectionPr
                 <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
                     <div className="flex min-w-0 flex-col gap-4">
                         {heading && (
-                            <h2 className={cn("text-4xl font-semibold leading-tight lg:text-5xl", hasHighlightedText(heading) ? "text-secondary" : "text-white")}>
+                            <h2 className={cn("text-4xl font-semibold leading-tight lg:text-5xl", getHeadingColorClassName(heading))}>
                                 <FormattedText text={heading} />
                             </h2>
                         )}

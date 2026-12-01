@@ -3,7 +3,7 @@
 import type { PaymentPeriod } from "@/lib/subscription/types"
 import { HapticButtonLink } from "@/components/ui/HapticButtonLink"
 import { Section } from "@/components/ui/Section"
-import { FormattedText, hasHighlightedText } from "@/components/ui/FormattedText"
+import { FormattedText, getHeadingColorClassName } from "@/components/ui/FormattedText"
 import { StableBadge } from "@/components/ui/StableBadge"
 import { SegmentedControl, SegmentedControlItem } from "@code0-tech/pictor"
 import type { PricingLayoutBlock, SubscriptionConfigData } from "@/lib/cms"
@@ -111,7 +111,7 @@ export function PricingSection({ content, locale, subscriptionConfig, subscripti
         >
             <div className="flex w-full flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
                 <div className="max-w-2xl text-left">
-                    <h2 className={cn("text-3xl font-semibold leading-tight md:text-4xl", hasHighlightedText(content.sectionHeading) ? "text-secondary" : "text-white")}>
+                    <h2 className={cn("text-3xl font-semibold leading-tight md:text-4xl", getHeadingColorClassName(content.sectionHeading))}>
                         {content.sectionHeading && <FormattedText text={content.sectionHeading} />}
                     </h2>
                 </div>
