@@ -1,6 +1,6 @@
-import { gradientFields } from "@/fields/gradientFields"
 import { linkField } from "@/fields/linkField"
 import { playgroundMediaFields } from "@/fields/playgroundMediaFields"
+import { sectionFields } from "@/fields/sectionFields"
 import type { Block } from "payload"
 
 export const ScrollCardBlock: Block = {
@@ -10,6 +10,7 @@ export const ScrollCardBlock: Block = {
         plural: "Scroll Cards Blocks",
     },
     fields: [
+        sectionFields({ includeLayout: false }),
         {
             name: "items",
             label: "Items",
@@ -33,40 +34,7 @@ export const ScrollCardBlock: Block = {
                     label: "Show Image Border",
                     type: "checkbox",
                     defaultValue: true,
-                    admin: {
-                        condition: (_, siblingData) => siblingData?.sectionLayout !== "imageFullscreen",
-                    },
                 },
-                {
-                    name: "sectionLayout",
-                    label: "Section Layout",
-                    type: "select",
-                    required: true,
-                    defaultValue: "imageRight",
-                    options: [
-                        {
-                            label: "Image right",
-                            value: "imageRight",
-                        },
-                        {
-                            label: "Image left",
-                            value: "imageLeft",
-                        },
-                        {
-                            label: "Image fullscreen",
-                            value: "imageFullscreen",
-                        },
-                        {
-                            label: "Image right fullscreen",
-                            value: "imageRightFullscreen",
-                        },
-                        {
-                            label: "Image left fullscreen",
-                            value: "imageLeftFullscreen",
-                        },
-                    ],
-                },
-                ...gradientFields(),
                 {
                     name: "bulletPoints",
                     label: "Bullet Points",
@@ -76,6 +44,20 @@ export const ScrollCardBlock: Block = {
                     localized: true,
                 },
                 ...playgroundMediaFields(),
+                {
+                    name: "imageFit",
+                    label: "Image Fit",
+                    type: "select",
+                    required: true,
+                    defaultValue: "cover",
+                    options: [
+                        { label: "Fill the area (crops the image)", value: "cover" },
+                        { label: "Fit inside the area (keeps the aspect ratio)", value: "contain" },
+                    ],
+                    admin: {
+                        condition: (_, siblingData) => siblingData?.mediaType !== "playground",
+                    },
+                },
                 linkField(),
             ],
         },
