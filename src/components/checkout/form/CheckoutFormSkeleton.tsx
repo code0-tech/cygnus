@@ -116,7 +116,7 @@ export function CheckoutFormSkeleton({ billingAddress, collectTaxId, content, cu
                             {isBusinessCustomer && (
                                 <div className="mt-6 flex flex-wrap items-center justify-between gap-x-4 gap-y-1 border-t border-white/5 pt-4 text-sm">
                                     <span className="min-w-0 text-secondary">{content.sendOfferPrompt}</span>
-                                    <span className="shrink-0 font-medium text-brand">{content.sendOfferLabel}</span>
+                                    <span className="shrink-0 font-semibold text-brand">{content.sendOfferLabel}</span>
                                 </div>
                             )}
                         </div>

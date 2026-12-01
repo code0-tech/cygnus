@@ -124,7 +124,7 @@ export function LicenseGeneralTab({
     const pendingPeriodNote = pendingPeriod
         ? splitTemplate(pendingPeriodDate ? content.billing.currentPeriodEndPendingDescription : content.billing.pendingChangeNote).map((part, index) =>
               part === "{selection}" || part === "{date}" ? (
-                  <span key={index} className="font-medium text-white">
+                  <span key={index} className="font-semibold text-white">
                       {part === "{selection}" ? periodLabelFor(pendingPeriod) : pendingPeriodDate ? dateFormatter.format(pendingPeriodDate) : ""}
                   </span>
               ) : (
@@ -253,7 +253,7 @@ export function LicenseGeneralTab({
                                 currentPeriodEndDate ? (
                                     <>
                                         {currentPeriodEndTextBeforeDate}
-                                        <span className="font-medium text-white">{dateFormatter.format(currentPeriodEndDate)}</span>
+                                        <span className="font-semibold text-white">{dateFormatter.format(currentPeriodEndDate)}</span>
                                         {currentPeriodEndTextAfterDate}
                                     </>
                                 ) : (

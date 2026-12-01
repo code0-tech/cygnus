@@ -267,7 +267,7 @@ export function TableOfContents({ headings }: TableOfContentsProps) {
                                     aria-expanded={isOpen}
                                     aria-controls="mobile-toc-panel"
                                 >
-                                    <span className="flex items-center gap-2 text-sm font-medium">
+                                    <span className="flex items-center gap-2 text-sm">
                                         <IconAlignLeft size={16} />
                                         Content
                                     </span>

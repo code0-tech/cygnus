@@ -76,7 +76,7 @@ const NavigationSubMenu: React.FC<NavigationSubMenuProps> = ({ embedded = false,
                                         target={link.newTab ? "_blank" : undefined}
                                         rel={link.newTab ? "noreferrer" : undefined}
                                         onClick={() => onSelect?.(link)}
-                                        className="group flex min-w-0 items-center justify-between gap-3 rounded-lg p-1 pl-2 text-sm font-medium text-white transition-colors hover:bg-light hover:text-white"
+                                        className="group flex min-w-0 items-center justify-between gap-3 rounded-lg p-1 pl-2 text-sm text-white transition-colors hover:bg-light hover:text-white"
                                     >
                                         <span className="min-w-0 truncate">{link.title}</span>
                                         {link.newTab && <IconArrowUpRight aria-hidden="true" className="shrink-0 opacity-60" size={15} />}

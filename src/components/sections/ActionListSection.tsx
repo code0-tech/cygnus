@@ -219,7 +219,7 @@ export function ActionListSection({ initialResult, locale, content }: { initialR
                 <div className="flex min-w-0 flex-col gap-5">
                     <div className="flex flex-wrap items-end justify-between gap-3">
                         <div className="flex flex-col gap-1">
-                            <h2 className="text-3xl font-bold tracking-tight text-white">{selectedCategoryLabel}</h2>
+                            <h2 className="text-3xl font-extrabold tracking-tight text-white">{selectedCategoryLabel}</h2>
                             <p className={cn("text-sm tabular-nums text-tertiary", isLoading && "animate-pulse")}>
                                 <span className="font-semibold text-white">{totalDocs}</span> Actions
                             </p>
@@ -283,7 +283,7 @@ function CategoryButton({ active, label, onClick }: { active: boolean; label: st
             type="button"
             onClick={onClick}
             className={cn(
-                "shrink-0 rounded-full px-4 py-2 text-left text-sm font-medium whitespace-nowrap transition-colors",
+                "shrink-0 rounded-full px-4 py-2 text-left text-sm whitespace-nowrap transition-colors",
                 active ? "bg-light text-white shadow-[inset_0_1px_1px_#bfbfbf1a]" : "text-tertiary hover:bg-white/4 hover:text-white"
             )}
         >

@@ -483,7 +483,7 @@ export function CheckoutPaymentFields({
                                         type="button"
                                         disabled={isConfirming}
                                         onClick={restartCheckout}
-                                        className="cursor-pointer font-medium text-white underline underline-offset-2 disabled:cursor-not-allowed disabled:opacity-60"
+                                        className="cursor-pointer text-white underline underline-offset-2 disabled:cursor-not-allowed disabled:opacity-60"
                                     >
                                         {errors.checkoutRestart}
                                     </button>

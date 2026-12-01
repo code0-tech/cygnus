@@ -118,7 +118,7 @@ function CheckoutPageLayout({ errors, form, legalFooter, locale, summaryProps }:
                         </span>
                         <span className="min-w-0 flex-1">
                             <span className="block truncate text-xs text-tertiary">{backTargetLabel}</span>
-                            <span className="block truncate text-sm font-medium text-white">
+                            <span className="block truncate text-sm font-semibold text-white">
                                 {pricing?.planTitle}
                                 {periodLabel && <span className="font-normal text-secondary"> · {periodLabel}</span>}
                             </span>
@@ -174,7 +174,7 @@ function CheckoutPageLayout({ errors, form, legalFooter, locale, summaryProps }:
                         ref={continueButtonRef}
                         type="button"
                         onClick={showForm}
-                        className="fixed inset-x-4 bottom-[calc(1rem+env(safe-area-inset-bottom))] z-40 inline-flex h-12 cursor-pointer items-center justify-center gap-2 rounded-xl bg-white px-6 text-sm font-medium text-primary outline-none transition-colors hover:bg-white/90 focus-visible:ring-2 focus-visible:ring-white/40 lg:hidden"
+                        className="fixed inset-x-4 bottom-[calc(1rem+env(safe-area-inset-bottom))] z-40 inline-flex h-12 cursor-pointer items-center justify-center gap-2 rounded-xl bg-white px-6 text-sm text-primary outline-none transition-colors hover:bg-white/90 focus-visible:ring-2 focus-visible:ring-white/40 lg:hidden"
                     >
                         {form.continueLabel}
                         <IconArrowRight aria-hidden="true" size={17} />

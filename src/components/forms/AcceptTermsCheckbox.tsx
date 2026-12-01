@@ -41,11 +41,11 @@ export function AcceptTermsCheckbox({ locale = DEFAULT_LOCALE, ...props }: Accep
             label={
                 <>
                     {labels.labelStart}{" "}
-                    <Link href={localizeHref("/terms", locale)} target="_blank" rel="noopener noreferrer" onClick={() => trigger("medium")} className="font-medium text-white hover:text-brand transition-all">
+                    <Link href={localizeHref("/terms", locale)} target="_blank" rel="noopener noreferrer" onClick={() => trigger("medium")} className="text-white hover:text-brand transition-all">
                         {labels.termsLabel}
                     </Link>{" "}
                     {labels.labelJoin}{" "}
-                    <Link href={localizeHref("/privacy", locale)} target="_blank" rel="noopener noreferrer" onClick={() => trigger("medium")} className="font-medium text-white hover:text-brand transition-all">
+                    <Link href={localizeHref("/privacy", locale)} target="_blank" rel="noopener noreferrer" onClick={() => trigger("medium")} className="text-white hover:text-brand transition-all">
                         {labels.privacyLabel}
                     </Link>
                     .

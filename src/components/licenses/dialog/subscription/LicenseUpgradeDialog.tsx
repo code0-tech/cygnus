@@ -52,7 +52,7 @@ function PlanBadge({ config, muted, plan }: { config: SubscriptionConfigData["pl
         <BorderBeam active={!muted} colorVariant={PLAN_BEAM_COLOR_VARIANT[plan]} duration={5} size="sm" strength={1} style={{ display: "inline-block" }} theme="dark">
             {/* The square is fixed and sized for the longest plan name, so every badge reads at the same scale. */}
             <Card bg={"transparent"} h="1.75rem" display="flex" align="center" justify="center" style={{ flexShrink: 0, minWidth: "2rem", padding: "0 1rem" }}>
-                <Text hierarchy={muted ? "tertiary" : "primary"} className="uppercase" style={{ fontSize: "0.75rem", fontWeight: 700, lineHeight: 1, letterSpacing: "0.02em" }}>
+                <Text hierarchy={muted ? "tertiary" : "primary"} className="uppercase" style={{ fontSize: "0.75rem", fontWeight: 600, lineHeight: 1, letterSpacing: "0.02em" }}>
                     {config.title}
                 </Text>
             </Card>

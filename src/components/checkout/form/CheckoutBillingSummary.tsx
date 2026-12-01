@@ -32,7 +32,7 @@ export function CheckoutBillingSummary({ billingAddress, taxId, changeLabel, dis
                 type="button"
                 disabled={disabled}
                 onClick={onChange}
-                className="-mr-2 inline-block shrink-0 cursor-pointer rounded-[5px] px-2 py-1 text-[11px] font-medium text-brand transition-[background-color,color,box-shadow] duration-150 ease-in-out hover:bg-white/6 disabled:cursor-not-allowed disabled:opacity-60 disabled:hover:bg-transparent"
+                className="-mr-2 inline-block shrink-0 cursor-pointer rounded-[5px] px-2 py-1 text-[11px] text-brand transition-[background-color,color,box-shadow] duration-150 ease-in-out hover:bg-white/6 disabled:cursor-not-allowed disabled:opacity-60 disabled:hover:bg-transparent"
             >
                 {changeLabel}
             </button>

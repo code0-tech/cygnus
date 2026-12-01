@@ -32,7 +32,7 @@ export function FlowExampleSection({ content }: FlowExampleSectionProps) {
             staggerChildren={0.08}
         >
             {content.contentHeading && (
-                <StaggerItem as="h2" y={14} duration={0.38} className="text-3xl font-semibold leading-tight tracking-tight text-white md:text-4xl">
+                <StaggerItem as="h2" y={14} duration={0.38} className="text-3xl font-extrabold leading-tight tracking-tight text-white md:text-4xl">
                     {content.contentHeading}
                 </StaggerItem>
             )}

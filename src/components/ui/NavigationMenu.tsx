@@ -39,7 +39,7 @@ function NavigationMenuTrigger({ className, children, showIcon = true, ...props 
         <NavigationMenuPrimitive.Trigger
             data-slot="navigation-menu-trigger"
             className={cn(
-                "group/navigation-menu-trigger inline-flex h-9 w-max items-center justify-center rounded-xl px-4 py-1 text-sm font-medium text-white outline-none transition-colors hover:bg-light focus:bg-light disabled:pointer-events-none disabled:opacity-50 data-popup-open:bg-white/10 data-open:bg-white/10",
+                "group/navigation-menu-trigger inline-flex h-9 w-max items-center justify-center rounded-xl px-4 py-1 text-sm text-white outline-none transition-colors hover:bg-light focus:bg-light disabled:pointer-events-none disabled:opacity-50 data-popup-open:bg-white/10 data-open:bg-white/10",
                 "group",
                 className
             )}

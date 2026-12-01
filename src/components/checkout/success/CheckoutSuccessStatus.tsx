@@ -250,7 +250,7 @@ function CheckoutSuccessStatusView({
                         </div>
                     ) : null}
                     {heading && (
-                        <motion.h1 variants={reveal} className="text-3xl font-semibold text-white">
+                        <motion.h1 variants={reveal} className="text-3xl font-extrabold text-white">
                             {heading}
                         </motion.h1>
                     )}

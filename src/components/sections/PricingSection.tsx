@@ -111,7 +111,7 @@ export function PricingSection({ content, locale, subscriptionConfig, subscripti
         >
             <div className="flex w-full flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
                 <div className="max-w-2xl text-left">
-                    <h2 className={cn("text-3xl font-semibold leading-tight md:text-4xl", getHeadingColorClassName(content.sectionHeading))}>
+                    <h2 className={cn("text-3xl font-extrabold leading-tight md:text-4xl", getHeadingColorClassName(content.sectionHeading))}>
                         {content.sectionHeading && <FormattedText text={content.sectionHeading} />}
                     </h2>
                 </div>

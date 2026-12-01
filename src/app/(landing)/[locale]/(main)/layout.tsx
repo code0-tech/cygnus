@@ -35,7 +35,7 @@ export default async function LocaleLayout({ children, params }: LocaleLayoutPro
             <div className="relative bg-primary overflow-x-clip">
                 <a
                     href="#main-content"
-                    className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-100 focus:rounded-xl focus:bg-white focus:px-4 focus:py-2 focus:text-sm focus:font-medium focus:text-primary"
+                    className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-100 focus:rounded-xl focus:bg-white focus:px-4 focus:py-2 focus:text-sm focus:text-primary"
                 >
                     {SKIP_LINK_LABELS[locale]}
                 </a>

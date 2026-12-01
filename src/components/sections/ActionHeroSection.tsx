@@ -66,11 +66,11 @@ export function ActionHeroSection({ action, locale, content }: { action: ActionI
                                 )}
                             </StaggerItem>
                         )}
-                        <StaggerItem as="h1" className="text-balance text-3xl font-bold text-white lg:text-4xl">
+                        <StaggerItem as="h1" className="text-balance text-3xl font-extrabold text-white lg:text-4xl">
                             {heading}
                         </StaggerItem>
                         {description && (
-                            <StaggerItem as="p" className="max-w-2xl whitespace-pre-line text-base font-medium text-secondary lg:text-xl">
+                            <StaggerItem as="p" className="max-w-2xl whitespace-pre-line text-base text-secondary lg:text-xl">
                                 {description}
                             </StaggerItem>
                         )}

@@ -30,7 +30,7 @@ export function BlogCtaSection({ content, locale }: BlogCtaSectionProps) {
                     </div>
 
                     <div className={"z-20 flex max-w-2xl flex-col items-center text-center md:items-start md:text-left"}>
-                        <p className={"max-w-xl text-3xl font-semibold leading-tight text-white"}>{content.heading}</p>
+                        <p className={"max-w-xl text-3xl font-extrabold leading-tight text-white"}>{content.heading}</p>
                         {content.subheading && <p className={"mb-4 max-w-xl text-base leading-7 text-secondary"}>{content.subheading}</p>}
                         <HapticButtonLink href={localizeHref(content.ctaLink.url, locale)} variant="normal" className={"h-11 rounded-xl px-8! bg-white/90! text-primary! hover:bg-white!"}>
                             {content.ctaLink.label}

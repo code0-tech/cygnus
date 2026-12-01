@@ -7,7 +7,7 @@ import { headers } from "next/headers"
 import { ReactNode } from "react"
 import "./globals.css"
 
-const inter = Inter({ style: "normal", weight: "400", subsets: ["latin"] })
+const inter = Inter({ style: "normal", weight: ["400", "600", "800"], subsets: ["latin"] })
 
 export const metadata: Metadata = createMetadata()
 

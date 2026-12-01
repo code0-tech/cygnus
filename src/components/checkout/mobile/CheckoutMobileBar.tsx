@@ -45,7 +45,7 @@ export function CheckoutMobileBar({ buttonRef, continueLabel, hidden, includingT
                     ref={buttonRef}
                     type="button"
                     onClick={onContinue}
-                    className="inline-flex h-12 shrink-0 cursor-pointer items-center justify-center gap-2 rounded-xl bg-white px-5 text-sm font-medium text-primary outline-none transition-colors hover:bg-white/90 focus-visible:ring-2 focus-visible:ring-white/40"
+                    className="inline-flex h-12 shrink-0 cursor-pointer items-center justify-center gap-2 rounded-xl bg-white px-5 text-sm text-primary outline-none transition-colors hover:bg-white/90 focus-visible:ring-2 focus-visible:ring-white/40"
                 >
                     {continueLabel}
                     <IconArrowRight aria-hidden="true" size={17} />

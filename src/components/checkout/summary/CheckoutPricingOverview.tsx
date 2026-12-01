@@ -138,7 +138,7 @@ function CheckoutPreviewPricingOverview({
                 <div className="mt-4 grid grid-cols-2 gap-2">
                     {usageTiles.map((tile) => (
                         <div key={tile.label} className="min-w-0 rounded-xl bg-white/5 px-4 py-3">
-                            <p className="truncate text-xs font-medium text-tertiary">{tile.label}</p>
+                            <p className="truncate text-xs text-tertiary">{tile.label}</p>
                             <p className="mt-0.5 text-lg font-semibold tabular-nums text-white">{formatCompactNumber(tile.value)}</p>
                         </div>
                     ))}
@@ -147,7 +147,7 @@ function CheckoutPreviewPricingOverview({
 
             <div className="-mx-4 mt-4 flex items-start justify-between gap-4 border-t border-white/5 px-4 pt-4 text-sm">
                 <div className="min-w-0">
-                    <p className="font-medium text-white">{lineItemLabel}</p>
+                    <p className="font-semibold text-white">{lineItemLabel}</p>
                     <p className="mt-0.5 text-xs text-tertiary">
                         {dateFormatter.format(periodStart)} — {dateFormatter.format(periodEnd)}
                     </p>
@@ -210,7 +210,7 @@ function CheckoutPreviewPricingOverview({
             </div>
 
             <div className="-mx-4 mt-4 flex items-baseline justify-between gap-4 border-t border-white/5 px-4 pt-4 text-sm">
-                <span className="font-medium text-white">{content.pricing.totalDueTodayLabel}</span>
+                <span className="font-semibold text-white">{content.pricing.totalDueTodayLabel}</span>
 
                 <div className="flex items-baseline gap-2">
                     <NumberFlow
@@ -253,7 +253,7 @@ function CheckoutConfirmedPricingOverview({ confirmedPricing, content, locale, s
                 <div className="mt-4 grid grid-cols-2 gap-2">
                     {usageTiles.map((tile) => (
                         <div key={tile.label} className="min-w-0 rounded-xl bg-white/5 px-4 py-3">
-                            <p className="truncate text-xs font-medium text-tertiary">{tile.label}</p>
+                            <p className="truncate text-xs text-tertiary">{tile.label}</p>
                             <p className="mt-0.5 text-lg font-semibold tabular-nums text-white">{formatCompactNumber(tile.value)}</p>
                         </div>
                     ))}
@@ -262,7 +262,7 @@ function CheckoutConfirmedPricingOverview({ confirmedPricing, content, locale, s
 
             <div className="-mx-4 mt-4 flex items-start justify-between gap-4 border-t border-white/5 px-4 pt-4 text-sm">
                 <div className="min-w-0">
-                    <p className="font-medium text-white">{lineItemLabel}</p>
+                    <p className="font-semibold text-white">{lineItemLabel}</p>
                     {paymentPeriod && (
                         <p className="mt-0.5 text-xs text-tertiary">
                             {dateFormatter.format(periodStart)} — {dateFormatter.format(periodEnd)}
@@ -280,7 +280,7 @@ function CheckoutConfirmedPricingOverview({ confirmedPricing, content, locale, s
             </div>
 
             <div className="-mx-4 mt-4 flex items-baseline justify-between gap-4 border-t border-white/5 px-4 pt-4 text-sm">
-                <span className="font-medium text-white">{content.pricing.totalLabel}</span>
+                <span className="font-semibold text-white">{content.pricing.totalLabel}</span>
 
                 <div className="flex items-baseline gap-2">
                     <NumberFlow
