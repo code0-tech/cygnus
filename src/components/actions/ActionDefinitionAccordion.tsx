@@ -56,7 +56,7 @@ export function ActionDefinitionAccordion({
                     <input id={toggleId} type="checkbox" aria-controls={regionId} className="show-all-toggle peer sr-only" />
                     <label
                         htmlFor={toggleId}
-                        className="flex cursor-pointer items-center justify-center gap-2 border-t border-white/5 px-5 py-3.5 text-sm font-medium text-secondary transition-colors select-none hover:bg-white/2 hover:text-white peer-focus-visible:bg-white/4 peer-focus-visible:text-white"
+                        className="flex cursor-pointer items-center justify-center gap-2 border-t border-white/5 px-5 py-3.5 text-sm text-secondary transition-colors select-none hover:bg-white/2 hover:text-white peer-focus-visible:bg-white/4 peer-focus-visible:text-white"
                     >
                         <span className="group-has-[.show-all-toggle:checked]/list:hidden">{showAllLabel}</span>
                         <span className="hidden group-has-[.show-all-toggle:checked]/list:inline">{showLessLabel}</span>
@@ -80,7 +80,7 @@ function DefinitionRow({ item, name, entriesLabel, className }: { item: ActionDe
                     {item.displayIcon ? <ActionIcon icon={item.displayIcon} size={20} /> : <IconBolt size={20} />}
                 </div>
                 <div className="flex min-w-0 flex-1 flex-col">
-                    <span className="truncate font-medium text-white">{item.name || item.identifier}</span>
+                    <span className="truncate font-semibold text-white">{item.name || item.identifier}</span>
                     <code className="truncate font-mono text-xs text-tertiary">{item.identifier}</code>
                 </div>
                 <IconChevronDown size={16} className="shrink-0 text-tertiary transition-transform duration-300 group-open:rotate-180" />
@@ -100,11 +100,11 @@ function DefinitionRow({ item, name, entriesLabel, className }: { item: ActionDe
                 )}
                 {entries.length > 0 && (
                     <div className="flex flex-col gap-2">
-                        <span className="text-xs font-medium tracking-wide text-tertiary uppercase">{entriesLabel}</span>
+                        <span className="text-xs tracking-wide text-tertiary uppercase">{entriesLabel}</span>
                         <ul className="flex flex-col gap-1.5">
                             {entries.map((entry) => (
                                 <li key={entry.id} className="text-sm leading-5">
-                                    <span className="font-medium text-white">{entry.name || entry.identifier}</span>
+                                    <span className="font-semibold text-white">{entry.name || entry.identifier}</span>
                                     {entry.description && <span className="text-secondary"> — {entry.description}</span>}
                                 </li>
                             ))}

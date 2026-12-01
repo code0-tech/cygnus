@@ -87,7 +87,7 @@ export function SmallPricingSection({ content, locale, subscriptionConfig, subsc
                                             <NumberFlow value={pricingPackage.price} locales={locale === "de" ? "de-DE" : "en-US"} format={{ style: "currency", currency: "EUR", trailingZeroDisplay: "stripIfInteger" }} className="text-3xl font-semibold text-white" />
                                         ) : <><span className="text-sm text-secondary">{copy?.customPricePrefix ?? ""}</span><NumberFlow value={copy?.customPriceFrom ?? 0} locales={locale === "de" ? "de-DE" : "en-US"} format={{ style: "currency", currency: "EUR", minimumFractionDigits: 2 }} className="text-3xl font-semibold text-white" /></>}
                                         <span className="text-sm text-tertiary">{periodSuffix}</span>
-                                        {discount > 0 && <span className="text-xs font-medium text-brand">{copy?.discountPrefix ?? ""}{formatDiscountBadge(discount, locale)}</span>}
+                                        {discount > 0 && <span className="text-xs text-brand">{copy?.discountPrefix ?? ""}{formatDiscountBadge(discount, locale)}</span>}
                                     </div>
                                     {quantities && <p className="mt-4 text-sm text-secondary">{formatQuantity(quantities.workflowExecutions)} {copy?.workflowUnitLabel ?? ""} {copy?.usageSeparator ?? ""} {formatQuantity(quantities.aiTokens)} {copy?.aiTokensUnitLabel ?? ""}</p>}
                                     {pricingPackage.key === "custom" && <p className="mt-4 text-sm text-secondary">{copy?.customUsageText ?? ""}</p>}

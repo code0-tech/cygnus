@@ -47,11 +47,11 @@ export function HeroSection({ content }: HeroSectionProps) {
                     <div aria-hidden="true" className="pointer-events-none absolute inset-0 z-10 bg-[linear-gradient(180deg,rgba(5,8,18,0.68)_0%,rgba(5,8,18,0.4)_34%,transparent_68%)]" />
                     <StaggerContainer className="relative z-20 flex flex-col items-center justify-center gap-10 p-8 lg:p-16">
                         <div className="flex w-full max-w-6xl flex-col items-center gap-4">
-                            <StaggerItem as="h1" className="relative z-10 text-balance text-3xl font-bold text-white lg:text-5xl text-center">
+                            <StaggerItem as="h1" className="relative z-10 text-balance text-3xl font-extrabold text-white lg:text-5xl text-center">
                                 {content.heading}
                             </StaggerItem>
 
-                            <StaggerItem as="p" className="relative z-10 max-w-2xl text-base font-medium text-pretty text-white lg:text-xl text-center">
+                            <StaggerItem as="p" className="relative z-10 max-w-2xl text-base text-pretty text-white lg:text-xl text-center">
                                 {texts.map((text, index) => (
                                     <React.Fragment key={`${text}-${index}`}>
                                         {text}
@@ -136,11 +136,11 @@ export function HeroSection({ content }: HeroSectionProps) {
                             </StaggerItem>
                         )}
 
-                        <StaggerItem as="h1" className="relative z-10 font-bold text-3xl lg:text-4xl text-white text-balance">
+                        <StaggerItem as="h1" className="relative z-10 font-extrabold text-3xl lg:text-4xl text-white text-balance">
                             {content.heading}
                         </StaggerItem>
 
-                        <StaggerItem as="p" className="relative z-10 font-medium text-white text-base lg:text-xl text-pretty">
+                        <StaggerItem as="p" className="relative z-10 text-white text-base lg:text-xl text-pretty">
                             {texts.length > 0 &&
                                 texts.map((text, index) => (
                                     <React.Fragment key={`${text}-${index}`}>

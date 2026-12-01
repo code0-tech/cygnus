@@ -53,7 +53,7 @@ export function CheckoutGuestForm({ emailLabel, emailPlaceholder, errorMessage, 
                 onChange={(event) => setEmail(event.currentTarget.value)}
                 className="w-full!"
             />
-            <Button type="submit" variant="normal" disabled={!validEmail || isSubmitting} className="h-11! w-full! font-medium! text-base!">
+            <Button type="submit" variant="normal" disabled={!validEmail || isSubmitting} className="h-11! w-full! font-normal! text-base!">
                 {isSubmitting ? <ButtonLoader label={submitLabel} /> : submitLabel}
             </Button>
             {error && (

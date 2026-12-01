@@ -41,7 +41,7 @@ function getStepImageKey(stepIndex: number, selection: SubscriptionSelection): S
 function SubscriptionOptionCategoryLabel({ label, description }: { label: string; description?: string | null }) {
     return (
         <div>
-            <p className={cn("text-2xl font-semibold", getHeadingColorClassName(label))}>
+            <p className={cn("text-2xl font-extrabold", getHeadingColorClassName(label))}>
                 <FormattedText text={label} />
             </p>
             {description && <p className="mt-2 text-base text-tertiary">{description}</p>}
@@ -300,7 +300,7 @@ export function SubscriptionConfigurator({ locale, content, onActiveImageChangeA
                         {selection.plan === "custom" && (
                             <div className="flex w-full items-center justify-end gap-4">
                                 <div className="flex flex-wrap items-start justify-end gap-2">
-                                    <p className="text-sm font-medium text-tertiary">{content.contactSales.prompt}</p>
+                                    <p className="text-sm text-tertiary">{content.contactSales.prompt}</p>
                                     <LinkButton href={content.contactSales.href} target="_blank" rel="noopener noreferrer" className="border-b-0 py-0 text-sm text-secondary" showArrow={false}>
                                         {content.contactSales.label}
                                     </LinkButton>

@@ -135,7 +135,7 @@ export function JobApplicationForm({ jobSlug, content, locale }: JobApplicationF
 
     return (
         <div className="min-w-0 space-y-4 rounded-3xl bg-light p-4 shadow-[inset_0_1px_1px_#bfbfbf1a]">
-            <h1 className="text-2xl font-semibold text-white mb-4">{labels.applicationHeading}</h1>
+            <h1 className="text-2xl font-extrabold text-white mb-4">{labels.applicationHeading}</h1>
             <TextInput
                 maxLength={100}
                 placeholder={labels.applicationNamePlaceholder}

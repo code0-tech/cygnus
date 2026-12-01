@@ -20,7 +20,7 @@ type NavigationDesktopProps = {
     logo?: NavigationLogoData
 }
 
-const NAV_ITEM_CLASS_NAME = "relative z-50 flex cursor-pointer items-center gap-2 rounded-xl px-2 py-1 font-medium xl:px-4"
+const NAV_ITEM_CLASS_NAME = "relative z-50 flex cursor-pointer items-center gap-2 rounded-xl px-2 py-1 xl:px-4"
 const NAV_TRIGGER_CLASS_NAME = cn(
     NAV_ITEM_CLASS_NAME,
     "h-auto pr-1 bg-transparent text-base text-white hover:bg-transparent focus:bg-transparent data-popup-open:bg-transparent data-open:bg-transparent"

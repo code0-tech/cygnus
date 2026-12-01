@@ -43,7 +43,7 @@ export function StatusPage({ code, locale = "en", reference, reset }: StatusPage
             <div className="relative m-auto box-border w-full max-w-[30rem] shrink-0 px-6 py-8">
                 <div
                     className={[
-                        "relative inline-block text-[clamp(4.5rem,13vw,8rem)] leading-none font-semibold tracking-[-0.06em]",
+                        "relative inline-block text-[clamp(4.5rem,13vw,8rem)] leading-none font-extrabold tracking-[-0.06em]",
                         "before:pointer-events-none before:absolute before:top-0 before:left-0 before:animate-[error-code-tear-strong_4s_steps(1,end)_infinite] before:select-none before:content-[attr(data-code)]",
                         "after:pointer-events-none after:absolute after:top-0 after:left-0 after:animate-[error-code-tear-soft_4s_steps(1,end)_infinite] after:select-none after:content-[attr(data-code)]",
                         "motion-reduce:before:hidden motion-reduce:after:hidden",
@@ -54,7 +54,7 @@ export function StatusPage({ code, locale = "en", reference, reset }: StatusPage
                 >
                     {code}
                 </div>
-                <h1 id="status-title" className="my-6 text-[2rem] leading-[1.3] font-semibold tracking-[-0.03em]">
+                <h1 id="status-title" className="my-6 text-[2rem] leading-[1.3] font-extrabold tracking-[-0.03em]">
                     <span className="sr-only">{code}: </span>
                     {title} <span className="text-tertiary">{subtitle}</span>
                 </h1>

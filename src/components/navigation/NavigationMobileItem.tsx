@@ -64,7 +64,7 @@ export function NavigationMobileItem({ item, isOpen, onToggle, onNavigate }: Nav
                     aria-controls={submenuId}
                     type="button"
                     className={cn(
-                        "group/navigation-menu-trigger inline-flex h-auto w-full items-center justify-between rounded-xl px-4 py-2 text-left text-base font-medium text-secondary outline-none transition-colors hover:bg-light hover:text-white focus:bg-light focus:text-white disabled:pointer-events-none disabled:opacity-50 data-popup-open:bg-light data-open:bg-light",
+                        "group/navigation-menu-trigger inline-flex h-auto w-full items-center justify-between rounded-xl px-4 py-2 text-left text-base text-secondary outline-none transition-colors hover:bg-light hover:text-white focus:bg-light focus:text-white disabled:pointer-events-none disabled:opacity-50 data-popup-open:bg-light data-open:bg-light",
                         isOpen && "bg-light text-white"
                     )}
                     onClick={onToggle}
@@ -76,7 +76,7 @@ export function NavigationMobileItem({ item, isOpen, onToggle, onNavigate }: Nav
                 <Link
                     href={item.href ?? "#"}
                     className={cn(
-                        "group/navigation-menu-trigger inline-flex h-auto w-full items-center justify-between rounded-xl px-4 py-2 text-left text-base font-medium text-secondary outline-none transition-colors hover:bg-light hover:text-white focus:bg-light focus:text-white disabled:pointer-events-none disabled:opacity-50 data-popup-open:bg-light data-open:bg-light",
+                        "group/navigation-menu-trigger inline-flex h-auto w-full items-center justify-between rounded-xl px-4 py-2 text-left text-base text-secondary outline-none transition-colors hover:bg-light hover:text-white focus:bg-light focus:text-white disabled:pointer-events-none disabled:opacity-50 data-popup-open:bg-light data-open:bg-light",
                         !hasRoute && "pointer-events-none opacity-60"
                     )}
                     onClick={onNavigate}

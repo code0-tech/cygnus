@@ -20,7 +20,7 @@ function getImage(image: number | Media | null | undefined) {
 function StandaloneCardContent({ content, centered = false }: { content: StandaloneCardLayoutBlock; centered?: boolean }) {
     return (
         <StaggerContainer className={cn("flex flex-col gap-6", centered ? "items-center text-center" : "text-left")} delayChildren={0.04} staggerChildren={0.08}>
-            <StaggerItem as="h2" y={14} duration={0.38} className={cn("text-3xl font-semibold text-white md:text-5xl", centered ? "max-w-4xl" : "max-w-xl")}>
+            <StaggerItem as="h2" y={14} duration={0.38} className={cn("text-3xl font-extrabold text-white md:text-5xl", centered ? "max-w-4xl" : "max-w-xl")}>
                 {content.title}
             </StaggerItem>
 

@@ -48,8 +48,8 @@ export function CheckoutSummary({ checkoutPackages, content, errors, nextSteps, 
         <div className="flex-[1.34]">
             {/* Compact on phones so the plan and its price are visible without scrolling. */}
             <div className="mb-4 lg:mb-6">
-                <p className="text-sm font-medium tracking-wide text-brand">{content.eyebrow}</p>
-                <h2 className="mt-2 text-2xl leading-tight font-semibold text-white sm:text-3xl lg:text-4xl">{content.heading.replaceAll("{plan}", pricing.planTitle)}</h2>
+                <p className="text-sm tracking-wide text-brand">{content.eyebrow}</p>
+                <h2 className="mt-2 text-2xl leading-tight font-extrabold text-white sm:text-3xl lg:text-4xl">{content.heading.replaceAll("{plan}", pricing.planTitle)}</h2>
                 <p className="mt-3 text-sm leading-6 text-secondary max-lg:hidden">{content.description}</p>
             </div>
 
@@ -114,7 +114,7 @@ export function CheckoutSummary({ checkoutPackages, content, errors, nextSteps, 
                             <li key={step.title} className="flex items-start gap-3 text-sm leading-5">
                                 <IconCircleCheck aria-hidden="true" size={20} className="shrink-0 text-brand" />
                                 <span className="text-secondary">
-                                    <span className="font-medium text-white">{step.title}</span> {step.description}
+                                    <span className="font-semibold text-white">{step.title}</span> {step.description}
                                 </span>
                             </li>
                         ))}
@@ -384,7 +384,7 @@ export function CheckoutDiscount({
                 <button
                     type="button"
                     disabled={disabled}
-                    className="shrink-0 text-sm font-medium text-secondary underline underline-offset-4 transition-colors hover:text-brand disabled:cursor-not-allowed disabled:opacity-60 disabled:hover:text-secondary max-lg:min-h-11"
+                    className="shrink-0 text-sm text-secondary underline underline-offset-4 transition-colors hover:text-brand disabled:cursor-not-allowed disabled:opacity-60 disabled:hover:text-secondary max-lg:min-h-11"
                 >
                     {promptLabel}
                 </button>

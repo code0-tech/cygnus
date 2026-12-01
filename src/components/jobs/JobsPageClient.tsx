@@ -62,7 +62,7 @@ export function JobsPageClient({ jobs, locale, content }: JobsPageClientProps) {
 
     return (
         <div className="mx-auto flex w-full max-w-5xl flex-col gap-8">
-            <h1 className="text-4xl font-semibold text-white">{labels.heading}</h1>
+            <h1 className="text-4xl font-extrabold text-white">{labels.heading}</h1>
 
             <nav aria-label={labels.allCategoriesLabel} className="-mx-4 flex gap-1 overflow-x-auto px-4 [scrollbar-width:none] md:mx-0 md:px-0">
                 {categories.map((category) => (
@@ -71,7 +71,7 @@ export function JobsPageClient({ jobs, locale, content }: JobsPageClientProps) {
                         type="button"
                         onClick={() => setSelectedCategory(category)}
                         className={cn(
-                            "shrink-0 rounded-full px-4 py-2 text-sm font-medium whitespace-nowrap capitalize transition-colors",
+                            "shrink-0 rounded-full px-4 py-2 text-sm whitespace-nowrap capitalize transition-colors",
                             selectedCategory === category ? cn(HOUSE_SURFACE, "text-white") : "text-tertiary hover:bg-white/4 hover:text-white"
                         )}
                     >

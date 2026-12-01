@@ -44,7 +44,7 @@ const AccordionItemComponent = ({ index, question, answer, isOpen, onToggle, cla
                     aria-controls={answerId}
                     className="flex w-full min-w-0 cursor-pointer items-center justify-between gap-4 px-5 py-4 text-left"
                 >
-                    <span className="min-w-0 flex-1 text-base font-medium text-white warp-anywhere">{question}</span>
+                    <span className="min-w-0 flex-1 text-base font-semibold text-white warp-anywhere">{question}</span>
                     <ToggleIcon aria-hidden="true" className="size-4 shrink-0 text-tertiary" />
                 </button>
                 <motion.div

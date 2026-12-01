@@ -20,7 +20,7 @@ export function ContactSection({ locale, content }: ContactSectionProps) {
     return (
         <div className="mx-auto grid w-full max-w-5xl gap-8 lg:grid-cols-2">
             <section className="min-w-0">
-                <h1 className="text-4xl font-semibold text-white">{pageHeading}</h1>
+                <h1 className="text-4xl font-extrabold text-white">{pageHeading}</h1>
                 <p className="mt-4 text-secondary">{pageDescription}</p>
             </section>
 

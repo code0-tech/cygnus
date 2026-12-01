@@ -126,7 +126,7 @@ export async function BlogPost({ slug, locale }: BlogPostProps) {
             </div>
 
             <header className="text-center">
-                <h1 className="text-4xl font-semibold mb-3">{post.title}</h1>
+                <h1 className="text-4xl font-extrabold mb-3">{post.title}</h1>
                 {post.shortDescription ? <p className="text-balance text-lg text-secondary mb-4">{post.shortDescription}</p> : null}
             </header>
 
@@ -160,7 +160,7 @@ export async function BlogPost({ slug, locale }: BlogPostProps) {
                                 <div className="flex size-10 shrink-0 items-center justify-center rounded-full bg-white/10 text-xs font-semibold text-secondary">{getInitials(author.name)}</div>
                             )}
                             <div className="min-w-0 text-left">
-                                <p className="font-medium text-secondary">{author.name}</p>
+                                <p className="font-semibold text-secondary">{author.name}</p>
                                 <p className="text-xs text-tertiary">{author.role}</p>
                                 <p className="text-xs text-tertiary">{publishedDate}</p>
                             </div>

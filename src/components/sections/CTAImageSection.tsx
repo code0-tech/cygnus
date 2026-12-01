@@ -50,12 +50,12 @@ export function CTAImageSection({ content }: CTAImageSectionProps) {
 
                 <StaggerContainer className={cn("relative z-20 flex min-h-0 flex-col items-center justify-between gap-8 lg:flex-row", showCard ? "rounded-3xl p-8 lg:p-16" : "p-0")}>
                     <div className={cn("flex w-full flex-col gap-4 text-center lg:text-start", showCard ? "lg:w-2/5" : "lg:w-[42%]")}>
-                        <StaggerItem as="h2" className="relative z-10 text-balance text-3xl font-bold text-white lg:text-4xl">
+                        <StaggerItem as="h2" className="relative z-10 text-balance text-3xl font-extrabold text-white lg:text-4xl">
                             {content.title}
                         </StaggerItem>
 
                         {texts.length > 0 && (
-                            <StaggerItem as="p" className="relative z-10 text-pretty text-base font-medium text-white lg:text-xl">
+                            <StaggerItem as="p" className="relative z-10 text-pretty text-base text-white lg:text-xl">
                                 {texts.map((text, index) => (
                                     <Fragment key={`${text}-${index}`}>
                                         {text}

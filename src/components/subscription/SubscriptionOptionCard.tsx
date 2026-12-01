@@ -68,7 +68,7 @@ export function SubscriptionOptionCard({ title, description, active, onClick, di
                 )}
             </div>
             {badge && (
-                <span style={{ background: mixAccent(accentColor, 15), color: accentColor }} className="inline-flex shrink-0 items-center whitespace-nowrap rounded-full px-2 py-0.5 text-xs font-medium">
+                <span style={{ background: mixAccent(accentColor, 15), color: accentColor }} className="inline-flex shrink-0 items-center whitespace-nowrap rounded-full px-2 py-0.5 text-xs">
                     {badge}
                 </span>
             )}

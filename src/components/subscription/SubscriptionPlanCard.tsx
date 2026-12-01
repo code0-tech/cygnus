@@ -72,7 +72,7 @@ export function SubscriptionPlanCard({ title, description, active, onClick, acce
                     </div>
                     {capacity && (
                         <div className="shrink-0 text-right">
-                            <p style={accentTextStyle} className="text-2xl font-bold leading-none tabular-nums sm:text-3xl">
+                            <p style={accentTextStyle} className="text-2xl font-semibold leading-none tabular-nums sm:text-3xl">
                                 {capacity.value}
                             </p>
                             <p className="mt-1 text-xs text-secondary">{capacity.label}</p>
@@ -86,7 +86,7 @@ export function SubscriptionPlanCard({ title, description, active, onClick, acce
                     <div className="mt-4 grid gap-2 sm:grid-cols-2">
                         {stats.map((stat) => (
                             <div key={stat.label} style={{ background: mixAccent(accentColor, 8) }} className="rounded-xl px-4 py-3">
-                                <p style={accentTextStyle} className="text-xs font-medium">
+                                <p style={accentTextStyle} className="text-xs">
                                     {stat.label}
                                 </p>
                                 <p className="mt-0.5 text-lg font-semibold tabular-nums text-white">{stat.value}</p>

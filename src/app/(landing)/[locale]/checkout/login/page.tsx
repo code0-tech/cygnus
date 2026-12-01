@@ -79,7 +79,7 @@ export default async function CheckoutLoginPage({ params, searchParams }: Checko
 
                         <div className="relative mt-10 grid gap-8 md:grid-cols-2 md:gap-0">
                             <section className="flex flex-col items-center md:px-10">
-                                <h1 className="text-balance text-2xl font-semibold text-white sm:text-3xl">{content.login.heading}</h1>
+                                <h1 className="text-balance text-2xl font-extrabold text-white sm:text-3xl">{content.login.heading}</h1>
                                 <p className="mt-3 max-w-sm flex-1 text-sm leading-6 text-secondary">{content.login.description}</p>
                                 <div className="mt-7 w-full">
                                     <HapticButtonLink href={loginHref} reloadDocument variant="filled" className="h-11! w-full! bg-white/90! font-semibold! text-primary! hover:bg-white!">
@@ -91,7 +91,7 @@ export default async function CheckoutLoginPage({ params, searchParams }: Checko
                             <div aria-hidden="true" className="h-px bg-white/10 md:absolute md:inset-y-0 md:left-1/2 md:h-auto md:w-px" />
 
                             <section className="flex flex-col items-center md:px-10">
-                                <h2 className="text-balance text-2xl font-semibold text-white sm:text-3xl">{content.login.guestHeading}</h2>
+                                <h2 className="text-balance text-2xl font-extrabold text-white sm:text-3xl">{content.login.guestHeading}</h2>
                                 <p className="mt-3 max-w-sm flex-1 text-sm leading-6 text-secondary">{content.login.guestDescription}</p>
                                 <div className="mt-7 w-full">
                                     <CheckoutGuestForm

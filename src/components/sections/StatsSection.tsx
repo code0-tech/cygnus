@@ -69,7 +69,7 @@ export function StatsSection({ content }: StatsSectionProps) {
                         key={item.id ?? index}
                     >
                         <StatNumber number={item.number} animate={item.enableNumberFlow !== false} suffix={item.suffix} />
-                        <p className="text-lg font-medium text-secondary">{item.description}</p>
+                        <p className="text-lg text-secondary">{item.description}</p>
                     </StaggerItem>
                 ))}
             </StaggerContainer>

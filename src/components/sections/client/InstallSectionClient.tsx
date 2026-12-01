@@ -37,7 +37,7 @@ export function InstallSectionClient({ heading, subheading, label, code, highlig
                             <span className="size-2.5 rounded-full bg-white/10" />
                             <span className="size-2.5 rounded-full bg-white/10" />
                         </div>
-                        <span className="min-w-0 flex-1 truncate text-center text-xs font-medium text-tertiary">{label}</span>
+                        <span className="min-w-0 flex-1 truncate text-center text-xs text-tertiary">{label}</span>
                         <CopyButton text={code} />
                     </div>
                     <div className="mx-2 mb-2 rounded-2xl bg-primary/70">
