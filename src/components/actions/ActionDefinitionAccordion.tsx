@@ -1,11 +1,17 @@
 import { ActionIcon } from "@/components/actions/ActionIcon"
 import type { ExtractedFlowType, ExtractedFunctionDefinition } from "@/lib/actionExtraction"
 import { cn } from "@/lib/utils"
-import { IconBolt, IconChevronDown } from "@tabler/icons-react"
+import { IconBolt, IconChevronDown, IconMinus, IconPlus } from "@tabler/icons-react"
 
 type ActionDefinition = ExtractedFlowType | ExtractedFunctionDefinition
 
 const HOUSE_INNER = "bg-white/5 shadow-[inset_0_1px_1px_#bfbfbf1a]"
+
+/** Same look as Pictor's secondary Card used by the FAQ accordion; Pictor's Card itself is client-only, this list renders on the server. The rows share one card, separated by dividers. */
+const CARD = "overflow-hidden rounded-2xl bg-[#191825] shadow-[inset_0_1px_1px_#bfbfbf1a]"
+
+/** Pictor's tertiary Card, for the icon inside a row. */
+const ICON_CARD = "rounded-xl bg-[#201e2c] shadow-[inset_0_1px_1px_#bfbfbf1a]"
 
 /**
  * Native <details> accordion, so it renders on the server. `name` makes the group exclusive (one open at a time);
@@ -39,11 +45,11 @@ export function ActionDefinitionAccordion({
     const hiddenItems = items.slice(INITIAL_VISIBLE_COUNT)
     const toggleId = `${name}-show-all`
     const regionId = `${name}-more`
-    const renderRow = (item: ActionDefinition) => <DefinitionRow key={item.id} item={item} name={name} entriesLabel={entriesLabel} className="border-t border-white/5 first:border-t-0" />
+    const renderRow = (item: ActionDefinition) => <DefinitionRow key={item.id} item={item} name={name} entriesLabel={entriesLabel} />
 
     return (
-        <div className="group/list flex flex-col overflow-hidden rounded-3xl bg-light shadow-[inset_0_1px_1px_#bfbfbf1a]">
-            {visibleItems.map(renderRow)}
+        <div className={cn("group/list flex flex-col", CARD)}>
+            <div className="flex flex-col divide-y divide-white/5">{visibleItems.map(renderRow)}</div>
             {hiddenItems.length > 0 && (
                 <>
                     {/* group-has-[.show-all-toggle:checked]/list = "show all" is active (classes must stay literal for Tailwind) */}
@@ -51,7 +57,9 @@ export function ActionDefinitionAccordion({
                         id={regionId}
                         className="invisible grid grid-rows-[0fr] transition-[grid-template-rows,visibility] duration-500 ease-out group-has-[.show-all-toggle:checked]/list:visible group-has-[.show-all-toggle:checked]/list:grid-rows-[1fr]"
                     >
-                        <div className="min-h-0 overflow-hidden">{hiddenItems.map((item) => <DefinitionRow key={item.id} item={item} name={name} entriesLabel={entriesLabel} className="border-t border-white/5" />)}</div>
+                        <div className="min-h-0 overflow-hidden">
+                            <div className="flex flex-col divide-y divide-white/5 border-t border-white/5">{hiddenItems.map(renderRow)}</div>
+                        </div>
                     </div>
                     <input id={toggleId} type="checkbox" aria-controls={regionId} className="show-all-toggle peer sr-only" />
                     <label
@@ -69,25 +77,27 @@ export function ActionDefinitionAccordion({
     )
 }
 
-function DefinitionRow({ item, name, entriesLabel, className }: { item: ActionDefinition; name: string; entriesLabel: string; className?: string }) {
+function DefinitionRow({ item, name, entriesLabel }: { item: ActionDefinition; name: string; entriesLabel: string }) {
     const description = item.description || item.displayMessage
     const entries = item.kind === "flowType" ? item.settings : item.parameters
 
     return (
-        <details name={name} className={cn("group", DETAILS_ANIMATION, className)}>
-            <summary className="flex cursor-pointer list-none items-center gap-4 px-5 py-4 transition-colors hover:bg-white/2 [&::-webkit-details-marker]:hidden">
-                <div className={cn("flex size-10 shrink-0 items-center justify-center rounded-xl text-secondary", HOUSE_INNER)}>
+        // Like the FAQ accordion, the hover tint covers question and answer, so an open row highlights as a whole.
+        <details name={name} className={cn("group", DETAILS_ANIMATION, "transition-colors hover:bg-white/2")}>
+            <summary className="flex cursor-pointer list-none items-center gap-4 px-5 py-4 [&::-webkit-details-marker]:hidden">
+                <div className={cn("flex size-10 shrink-0 items-center justify-center text-white", ICON_CARD)}>
                     {item.displayIcon ? <ActionIcon icon={item.displayIcon} size={20} /> : <IconBolt size={20} />}
                 </div>
                 <div className="flex min-w-0 flex-1 flex-col">
-                    <span className="truncate font-semibold text-white">{item.name || item.identifier}</span>
+                    <span className="truncate text-base font-semibold text-white">{item.name || item.identifier}</span>
                     <code className="truncate font-mono text-xs text-tertiary">{item.identifier}</code>
                 </div>
-                <IconChevronDown size={16} className="shrink-0 text-tertiary transition-transform duration-300 group-open:rotate-180" />
+                <IconPlus aria-hidden="true" className="size-4 shrink-0 text-tertiary group-open:hidden" />
+                <IconMinus aria-hidden="true" className="hidden size-4 shrink-0 text-tertiary group-open:block" />
             </summary>
 
             <div className="flex flex-col gap-4 px-5 pb-5 pl-19">
-                {description && <p className="text-sm leading-6 text-secondary">{description}</p>}
+                {description && <p className="text-base leading-7 text-secondary">{description}</p>}
                 {(item.signature || entries.length > 0) && (
                     <div className="flex flex-wrap items-center gap-2">
                         {item.signature && <code className={cn("rounded-lg px-2 py-1 font-mono text-xs text-secondary", HOUSE_INNER)}>{item.signature}</code>}
