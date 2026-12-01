@@ -85,7 +85,7 @@ const pageBlockRenderers: Partial<Record<PageBlock["blockType"], BlockRenderer>>
     widehero: (block) => <WideHeroSection content={block as Extract<PageBlock, { blockType: "widehero" }>} />,
     listFeature: (block) => {
         const content = block as Extract<PageBlock, { blockType: "listFeature" }>
-        return <ListFeatureSection content={content} icons={content.features?.map((feature) => getIcon(feature.icon, 16)) ?? []} />
+        return <ListFeatureSection content={content} icons={content.features?.map((feature, index) => getIcon(feature.icon, 16, feature.id ?? index)) ?? []} />
     },
     stats: (block) => <StatsSection content={block as Extract<PageBlock, { blockType: "stats" }>} />,
     flowExample: (block) => <FlowExampleSection content={block as Extract<PageBlock, { blockType: "flowExample" }>} />,
