@@ -14,7 +14,7 @@ interface StaggerContainerProps {
 interface StaggerItemProps {
     children: ReactNode
     className?: string
-    as?: "div" | "h1" | "h2" | "p" | "ul"
+    as?: "div" | "h1" | "h2" | "h3" | "p" | "ul"
     y?: number
     duration?: number
     style?: CSSProperties
