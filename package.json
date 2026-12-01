@@ -111,7 +111,7 @@
         "uuid": "14.0.3",
         "nodemailer": "10.6.1",
         "lodash": "4.18.1",
-        "dompurify": "3.4.18",
+        "dompurify": "3.5.0",
         "undici": "8.13.1",
         "yaml": "2.9.1",
         "happy-dom": "$happy-dom",
