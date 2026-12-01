@@ -69,13 +69,15 @@ export function ListFeatureSection({ content, icons = [] }: ListFeatureSectionPr
                         <Col key={feature.id ?? `${feature.title}-${index}`} xs={12} md={columnSpan.md} lg={columnSpan.lg}>
                             <StaggerItem y={14} duration={0.38} className="h-full">
                                 <Card color="secondary" className="flex h-full flex-col gap-6 p-8!">
-                                    <div className="flex size-10 items-center justify-center rounded-xl border border-white/5 bg-white/5 text-white">{feature.renderedIcon}</div>
+                                    <Card color="tertiary" className="flex size-10 shrink-0 items-center justify-center rounded-xl! p-0! text-white">
+                                        {feature.renderedIcon}
+                                    </Card>
                                     <div className="flex flex-col gap-3">
-                                        <Text size="lg" hierarchy="primary" className="font-semibold leading-snug">
+                                        <Text size="lg" hierarchy="primary" className="font-semibold! leading-snug">
                                             {feature.title}
                                         </Text>
                                         {feature.description && (
-                                            <Text size="md" hierarchy="secondary" className="leading-7">
+                                            <Text size="md" hierarchy="tertiary" className="leading-7">
                                                 {feature.description}
                                             </Text>
                                         )}
