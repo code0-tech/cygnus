@@ -67,7 +67,6 @@ export function LicenseDialog({ closeLabel, description, onClose, onValueChange,
                 <DialogOverlay className="backdrop-blur-sm" />
                 <DialogContent
                     autoFocus
-                    showCloseButton={false}
                     className="h-[calc(100dvh-1rem)]! w-[calc(100vw-1rem)]! max-w-none! overflow-visible! border border-white/5 p-0.5! outline-none! sm:h-[75dvh]! sm:w-[75vw]! sm:max-w-250!"
                 >
                     <DialogTitle className="sr-only">{title}</DialogTitle>
