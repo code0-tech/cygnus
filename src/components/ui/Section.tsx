@@ -1,4 +1,4 @@
-import { SectionLinkButton } from "@/components/ui/SectionLinkButton"
+import { LinkButton } from "@/components/ui/LinkButton"
 import { SectionMotion, type SectionAnimation } from "@/components/ui/SectionMotion"
 import { FormattedText, getHeadingColorClassName } from "@/components/ui/FormattedText"
 import { cn } from "@/lib/utils"
@@ -66,7 +66,7 @@ export function Section({
             )}
             {showLink && (
                 <div className="section-stagger-item">
-                    <SectionLinkButton label={linkButton?.label} url={linkUrl!} />
+                    <LinkButton href={linkUrl!}>{linkButton?.label}</LinkButton>
                 </div>
             )}
             {headerAction && isCenter && <div className="section-stagger-item">{headerAction}</div>}

@@ -2,7 +2,7 @@
 
 import { StaggerContainer, StaggerItem } from "@/components/animations/Stagger"
 import { Section } from "@/components/ui/Section"
-import { SectionLinkButton } from "@/components/ui/SectionLinkButton"
+import { LinkButton } from "@/components/ui/LinkButton"
 import type { ListFeatureLayoutBlock } from "@/lib/cms"
 import { Card, Col, Row, Text, type ColBreakPointRange } from "@code0-tech/pictor"
 import type { ReactNode } from "react"
@@ -41,7 +41,7 @@ export function ListFeatureSection({ content, icons = [] }: ListFeatureSectionPr
             description={content.sectionDescription?.trim()}
             funnelType="left"
             showLinkButton={false}
-            headerAction={linkUrl && linkLabel ? <div className="md:pb-2"><SectionLinkButton label={linkLabel} url={linkUrl} /></div> : undefined}
+            headerAction={linkUrl && linkLabel ? <div className="md:pb-2"><LinkButton href={linkUrl}>{linkLabel}</LinkButton></div> : undefined}
             animation={{ preset: "none" }}
             className="gap-12"
         >
