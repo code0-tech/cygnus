@@ -1053,7 +1053,10 @@ export interface Page {
             image?: (number | null) | Media;
             showImageBorder?: boolean | null;
             mask?: ('top' | 'right' | 'bottom' | 'left')[] | null;
-            shineColors?: {
+            /**
+             * Gradient colors of the image frame. Defaults to #6ee7a0, #3b5bdb and #5b3fd6 when left empty.
+             */
+            colors?: {
               color1?: string | null;
               color2?: string | null;
               color3?: string | null;
@@ -2343,7 +2346,7 @@ export interface PagesSelect<T extends boolean = true> {
               image?: T;
               showImageBorder?: T;
               mask?: T;
-              shineColors?:
+              colors?:
                 | T
                 | {
                     color1?: T;
