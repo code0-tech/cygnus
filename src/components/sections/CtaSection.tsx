@@ -1,11 +1,11 @@
 import { StaggerContainer, StaggerItem } from "@/components/animations/Stagger"
-import { InteractiveGridPattern } from "@/components/ui/InteractiveGridPattern"
+import { PICTOR_SECONDARY_SURFACE } from "@/components/ui/Frame"
 import { HapticButtonLink } from "@/components/ui/HapticButtonLink"
+import { InteractiveGridPattern } from "@/components/ui/InteractiveGridPattern"
 import { LogoTile } from "@/components/ui/LogoTile"
 import { Section } from "@/components/ui/Section"
 import type { CtaLayoutBlock } from "@/lib/cms"
 import { cn } from "@/lib/utils"
-import { Card } from "../ui/Card"
 import { FloatingCtaDock } from "./client/FloatingCtaDock"
 
 interface CtaSectionProps {
@@ -13,38 +13,56 @@ interface CtaSectionProps {
     floatingCta?: boolean
 }
 
+type GlowColor = NonNullable<CtaLayoutBlock["glowColors"]>[number]
+
+const DEFAULT_GLOW_COLORS: GlowColor[] = ["pink"]
+
+function toCssColor(glowColor: GlowColor) {
+    return glowColor === "neutral" ? "white" : `var(--bg-${glowColor})`
+}
+
+/** One color fills the glow; several blend into a gradient from left to right. */
+function getGlowBackground(glowColors: GlowColor[] | null | undefined) {
+    const colors = (glowColors?.length ? glowColors : DEFAULT_GLOW_COLORS).map(toCssColor)
+    return colors.length === 1 ? colors[0] : `linear-gradient(90deg, ${colors.join(", ")})`
+}
+
+// Fades the glow out from the center so the colors stay a soft light behind the content.
+const GLOW_MASK = "radial-gradient(circle at center, black, transparent 70%)"
+
 export function CtaSection({ content, floatingCta = false }: CtaSectionProps) {
     if (!content) return null
 
+    const glowBackground = getGlowBackground(content.glowColors)
     // Floating over page content the button needs a fully opaque background to stay readable.
     const floatingCtaClassName = "bg-white! hover:scale-105"
 
     return (
         <Section showFunnel={false} animation={{ preset: floatingCta ? "none" : "fade-in" }}>
-            <Card size={"lg"} className="p-0 w-full rounded-3xl">
-                <StaggerContainer
-                    className="relative flex w-full flex-col items-center justify-center gap-4 overflow-hidden rounded-3xl px-6 py-12 sm:px-10"
-                    delayChildren={0.06}
-                    staggerChildren={0.12}
-                    disabled={floatingCta}
-                >
-                    <InteractiveGridPattern className="mask-[radial-gradient(600px_circle_at_center,white,transparent)] rounded-3xl" width={40} height={40} squares={[35, 15]} />
+            <div className={cn(PICTOR_SECONDARY_SURFACE, "relative w-full overflow-hidden rounded-3xl")}>
+                <InteractiveGridPattern className="rounded-3xl mask-[radial-gradient(600px_circle_at_center,white,transparent)]" width={40} height={40} squares={[35, 15]} />
 
-                    <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_top,rgba(255,255,255,0.1),transparent_36%),radial-gradient(circle_at_center,rgba(248,114,226,0.16),transparent_62%)]" />
+                <div
+                    aria-hidden="true"
+                    className="pointer-events-none absolute inset-0 opacity-[0.32]"
+                    style={{ background: glowBackground, maskImage: GLOW_MASK, WebkitMaskImage: GLOW_MASK }}
+                />
+                <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_top,rgb(255_255_255/0.1),transparent_36%)]" />
 
-                    <StaggerItem y={18} duration={0.42} className="relative z-20">
+                <StaggerContainer className="relative z-20 flex w-full flex-col items-center justify-center gap-4 px-6 py-12 text-center sm:px-10" delayChildren={0.06} staggerChildren={0.12} disabled={floatingCta}>
+                    <StaggerItem>
                         <LogoTile />
                     </StaggerItem>
 
-                    <StaggerItem as="h2" y={18} duration={0.42} className="z-20 text-center text-2xl font-extrabold text-white sm:text-4xl">
+                    <StaggerItem as="h2" className="text-balance text-4xl font-extrabold text-white">
                         {content.heading}
                     </StaggerItem>
 
-                    <StaggerItem as="p" y={18} duration={0.42} className="z-20 w-4/5 text-center text-secondary sm:w-2/3 sm:text-lg lg:w-1/2">
+                    <StaggerItem as="p" className="max-w-2xl text-pretty text-lg text-secondary">
                         {content.subheading}
                     </StaggerItem>
 
-                    <StaggerItem y={18} duration={0.42}>
+                    <StaggerItem className="mt-2">
                         <FloatingCtaDock floating={floatingCta}>
                             <HapticButtonLink
                                 href={content.ctaLink.url}
@@ -60,7 +78,7 @@ export function CtaSection({ content, floatingCta = false }: CtaSectionProps) {
                         </FloatingCtaDock>
                     </StaggerItem>
                 </StaggerContainer>
-            </Card>
+            </div>
         </Section>
     )
 }

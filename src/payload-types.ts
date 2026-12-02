@@ -695,6 +695,10 @@ export interface Page {
               label: string;
               url: string;
             };
+            /**
+             * Colors of the soft glow behind the CTA content. Several colors blend into a gradient from left to right.
+             */
+            glowColors?: ('pink' | 'brand' | 'aqua' | 'blue' | 'magenta' | 'lime' | 'yellow' | 'neutral')[] | null;
             id?: string | null;
             blockName?: string | null;
             blockType: 'cta';
@@ -1962,6 +1966,7 @@ export interface PagesSelect<T extends boolean = true> {
                     label?: T;
                     url?: T;
                   };
+              glowColors?: T;
               id?: T;
               blockName?: T;
             };

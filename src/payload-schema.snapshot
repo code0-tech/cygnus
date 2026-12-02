@@ -21,6 +21,7 @@ export const enum_pages_blocks_offset_cards_section_layout = pgEnum('enum_pages_
 export const enum_pages_blocks_offset_cards_card_placement = pgEnum('enum_pages_blocks_offset_cards_card_placement', ['alternate', 'right', 'left'])
 export const enum_pages_blocks_install_language = pgEnum('enum_pages_blocks_install_language', ['bsl', 'sdbl', 'abap', 'actionscript-3', 'ada', 'angular-html', 'angular-ts', 'apache', 'apex', 'apl', 'applescript', 'ara', 'asciidoc', 'razor', 'asm', 'astro', 'ahk', 'ahk2', 'awk', 'ballerina', 'bat', 'beancount', 'berry', 'bibtex', 'bicep', 'bird2', 'blade', 'c', 'csharp', 'cpp', 'c3', 'cadence', 'cairo', 'chapel', 'clarity', 'clojure', 'soy', 'cmake', 'cobol', 'codeowners', 'codeql', 'coffee', 'common-lisp', 'crystal', 'css', 'csv', 'cue', 'cypher', 'd', 'dart', 'dax', 'desktop', 'diff', 'docker', 'dotenv', 'dream-maker', 'edge', 'elixir', 'elm', 'emacs-lisp', 'erb', 'erlang', 'fsharp', 'fennel', 'fish', 'fluent', 'fortran-fixed-form', 'fortran-free-form', 'gdresource', 'gdscript', 'gdshader', 'genie', 'po', 'gherkin', 'git-commit', 'git-rebase', 'gleam', 'glimmer-js', 'glimmer-ts', 'glsl', 'gn', 'smalltalk', 'gnuplot', 'go', 'graphql', 'groovy', 'hack', 'handlebars', 'hcl', 'haskell', 'haxe', 'hjson', 'hlsl', 'html', 'html-derivative', 'http', 'hurl', 'hxml', 'hy', 'imba', 'ini', 'java', 'javascript', 'jinja', 'jison', 'json', 'jsonl', 'jsonc', 'json5', 'jsonnet', 'jssm', 'jsx', 'julia', 'just', 'kdl', 'kotlin', 'kusto', 'latex', 'lean', 'less', 'liquid', 'llvm', 'log', 'logo', 'lua', 'luau', 'make', 'markdown', 'marko', 'matlab', 'mdc', 'mdx', 'mermaid', 'mipsasm', 'mojo', 'moonbit', 'move', 'narrat', 'nextflow', 'nextflow-groovy', 'nginx', 'nim', 'nix', 'nsis', 'nushell', 'objective-c', 'objective-cpp', 'ocaml', 'odin', 'openscad', 'org', 'pascal', 'perl', 'php', 'pkl', 'plsql', 'polar', 'postcss', 'powerquery', 'powershell', 'prisma', 'prolog', 'proto', 'pug', 'puppet', 'purescript', 'python', 'qml', 'qmldir', 'qss', 'r', 'racket', 'raku', 'rbs', 'regexp', 'rel', 'rst', 'riscv', 'coq', 'ron', 'rosmsg', 'ruby', 'haml', 'rust', 'sas', 'sass', 'scala', 'scheme', 'scss', 'shaderlab', 'shellscript', 'shellsession', 'smithy', 'solidity', 'sparql', 'splunk', 'sql', 'ssh-config', 'stata', 'stylus', 'surrealql', 'svelte', 'swift', 'systemd', 'system-verilog', 'talonscript', 'tasl', 'tcl', 'templ', 'terraform', 'tex', 'toml', 'tsv', 'tsx', 'turtle', 'twig', 'typescript', 'ts-tags', 'typespec', 'typst', 'v', 'vala', 'verilog', 'vhdl', 'viml', 'vb', 'vue', 'vue-html', 'vue-vine', 'vyper', 'wasm', 'wit', 'wenyan', 'wgsl', 'wikitext', 'reg', 'wolfram', 'xml', 'xsl', 'yaml', 'zenscript', 'zig'])
 export const enum_pages_blocks_swipe_cards_cards_media_type = pgEnum('enum_pages_blocks_swipe_cards_cards_media_type', ['image', 'playground'])
+export const enum_pages_blocks_cta_glow_colors = pgEnum('enum_pages_blocks_cta_glow_colors', ['pink', 'brand', 'aqua', 'blue', 'magenta', 'lime', 'yellow', 'neutral'])
 export const enum_pages_blocks_cta_image_buttons_variant = pgEnum('enum_pages_blocks_cta_image_buttons_variant', ['none', 'normal', 'outlined', 'filled'])
 export const enum_pages_blocks_cta_image_image_mask = pgEnum('enum_pages_blocks_cta_image_image_mask', ['top', 'right', 'bottom', 'left'])
 export const enum_pages_blocks_cta_image_media_type = pgEnum('enum_pages_blocks_cta_image_media_type', ['image', 'playground'])
@@ -464,6 +465,22 @@ export const pages_blocks_faq = pgTable('pages_blocks_faq', {
       columns: [columns['_parentID']],
       foreignColumns: [pages.id],
       name: 'pages_blocks_faq_parent_id_fk'
+    }).onDelete('cascade'),
+]
+)
+
+
+export const pages_blocks_cta_glow_colors = pgTable('pages_blocks_cta_glow_colors', {
+  order: integer('order').notNull(),
+  parent: varchar('parent_id').notNull(),
+  value: enum_pages_blocks_cta_glow_colors('value'),
+  locale: enum__locales('locale').notNull(),
+  id: serial('id').primaryKey(),
+}, (columns) => [
+    index('pages_blocks_cta_glow_colors_order_idx').on(columns.order), index('pages_blocks_cta_glow_colors_parent_idx').on(columns.parent), index('pages_blocks_cta_glow_colors_locale_idx').on(columns.locale), foreignKey({
+      columns: [columns['parent']],
+      foreignColumns: [pages_blocks_cta.id],
+      name: 'pages_blocks_cta_glow_colors_parent_fk'
     }).onDelete('cascade'),
 ]
 )
@@ -3076,12 +3093,23 @@ export const relations_pages_blocks_faq = relations(pages_blocks_faq, ({ one, ma
             relationName: 'items',
     }),
       }))
-export const relations_pages_blocks_cta = relations(pages_blocks_cta, ({ one }) => ({
+export const relations_pages_blocks_cta_glow_colors = relations(pages_blocks_cta_glow_colors, ({ one }) => ({
+  parent: one(pages_blocks_cta, {
+    
+    fields: [pages_blocks_cta_glow_colors.parent],
+    references: [pages_blocks_cta.id],
+    relationName: 'glowColors',
+    }),
+      }))
+export const relations_pages_blocks_cta = relations(pages_blocks_cta, ({ one, many }) => ({
   _parentID: one(pages, {
     
     fields: [pages_blocks_cta._parentID],
     references: [pages.id],
     relationName: '_blocks_cta',
+    }),
+    glowColors: many(pages_blocks_cta_glow_colors, {
+            relationName: 'glowColors',
     }),
       }))
 export const relations_pages_blocks_cta_image_texts = relations(pages_blocks_cta_image_texts, ({ one }) => ({
@@ -4341,6 +4369,7 @@ type DatabaseSchema = {
   enum_pages_blocks_offset_cards_card_placement: typeof enum_pages_blocks_offset_cards_card_placement
   enum_pages_blocks_install_language: typeof enum_pages_blocks_install_language
   enum_pages_blocks_swipe_cards_cards_media_type: typeof enum_pages_blocks_swipe_cards_cards_media_type
+  enum_pages_blocks_cta_glow_colors: typeof enum_pages_blocks_cta_glow_colors
   enum_pages_blocks_cta_image_buttons_variant: typeof enum_pages_blocks_cta_image_buttons_variant
   enum_pages_blocks_cta_image_image_mask: typeof enum_pages_blocks_cta_image_image_mask
   enum_pages_blocks_cta_image_media_type: typeof enum_pages_blocks_cta_image_media_type
@@ -4422,6 +4451,7 @@ type DatabaseSchema = {
   pages_blocks_brand: typeof pages_blocks_brand
   pages_blocks_faq_items: typeof pages_blocks_faq_items
   pages_blocks_faq: typeof pages_blocks_faq
+  pages_blocks_cta_glow_colors: typeof pages_blocks_cta_glow_colors
   pages_blocks_cta: typeof pages_blocks_cta
   pages_blocks_cta_image_texts: typeof pages_blocks_cta_image_texts
   pages_blocks_cta_image_buttons: typeof pages_blocks_cta_image_buttons
@@ -4546,6 +4576,7 @@ type DatabaseSchema = {
   relations_pages_blocks_brand: typeof relations_pages_blocks_brand
   relations_pages_blocks_faq_items: typeof relations_pages_blocks_faq_items
   relations_pages_blocks_faq: typeof relations_pages_blocks_faq
+  relations_pages_blocks_cta_glow_colors: typeof relations_pages_blocks_cta_glow_colors
   relations_pages_blocks_cta: typeof relations_pages_blocks_cta
   relations_pages_blocks_cta_image_texts: typeof relations_pages_blocks_cta_image_texts
   relations_pages_blocks_cta_image_buttons: typeof relations_pages_blocks_cta_image_buttons
