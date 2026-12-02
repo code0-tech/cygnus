@@ -1357,6 +1357,29 @@ export interface Page {
             blockName?: string | null;
             blockType: 'compareApplication';
           }
+        | {
+            sectionHeading?: string | null;
+            sectionDescription?: string | null;
+            sectionLinkButton?: {
+              label?: string | null;
+              url?: string | null;
+            };
+            items: {
+              title: string;
+              description?: string | null;
+              mediaType: 'image' | 'playground';
+              image?: (number | null) | Media;
+              playgroundUrl?: string | null;
+              link?: {
+                label?: string | null;
+                url?: string | null;
+              };
+              id?: string | null;
+            }[];
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'useCase';
+          }
       )[]
     | null;
   meta?: {
@@ -2691,6 +2714,36 @@ export interface PagesSelect<T extends boolean = true> {
                     label?: T;
                     url?: T;
                     variant?: T;
+                    id?: T;
+                  };
+              id?: T;
+              blockName?: T;
+            };
+        useCase?:
+          | T
+          | {
+              sectionHeading?: T;
+              sectionDescription?: T;
+              sectionLinkButton?:
+                | T
+                | {
+                    label?: T;
+                    url?: T;
+                  };
+              items?:
+                | T
+                | {
+                    title?: T;
+                    description?: T;
+                    mediaType?: T;
+                    image?: T;
+                    playgroundUrl?: T;
+                    link?:
+                      | T
+                      | {
+                          label?: T;
+                          url?: T;
+                        };
                     id?: T;
                   };
               id?: T;
