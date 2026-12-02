@@ -25,6 +25,7 @@ export const enum_pages_blocks_cta_glow_colors = pgEnum('enum_pages_blocks_cta_g
 export const enum_pages_blocks_cta_image_buttons_variant = pgEnum('enum_pages_blocks_cta_image_buttons_variant', ['none', 'normal', 'outlined', 'filled'])
 export const enum_pages_blocks_cta_image_image_mask = pgEnum('enum_pages_blocks_cta_image_image_mask', ['top', 'right', 'bottom', 'left'])
 export const enum_pages_blocks_cta_image_media_type = pgEnum('enum_pages_blocks_cta_image_media_type', ['image', 'playground'])
+export const enum_pages_blocks_blog_cta_glow_colors = pgEnum('enum_pages_blocks_blog_cta_glow_colors', ['pink', 'brand', 'aqua', 'blue', 'magenta', 'lime', 'yellow', 'neutral'])
 export const enum_pages_blocks_blog_preview_section_layout = pgEnum('enum_pages_blocks_blog_preview_section_layout', ['imageCenter', 'imageLeft', 'imageRight'])
 export const enum_pages_blocks_action_hero_buttons_variant = pgEnum('enum_pages_blocks_action_hero_buttons_variant', ['none', 'normal', 'outlined', 'filled'])
 export const enum_pages_blocks_action_functions_section_layout = pgEnum('enum_pages_blocks_action_functions_section_layout', ['center', 'left'])
@@ -629,6 +630,22 @@ export const pages_blocks_blog = pgTable('pages_blocks_blog', {
       columns: [columns['_parentID']],
       foreignColumns: [pages.id],
       name: 'pages_blocks_blog_parent_id_fk'
+    }).onDelete('cascade'),
+]
+)
+
+
+export const pages_blocks_blog_cta_glow_colors = pgTable('pages_blocks_blog_cta_glow_colors', {
+  order: integer('order').notNull(),
+  parent: varchar('parent_id').notNull(),
+  value: enum_pages_blocks_blog_cta_glow_colors('value'),
+  locale: enum__locales('locale').notNull(),
+  id: serial('id').primaryKey(),
+}, (columns) => [
+    index('pages_blocks_blog_cta_glow_colors_order_idx').on(columns.order), index('pages_blocks_blog_cta_glow_colors_parent_idx').on(columns.parent), index('pages_blocks_blog_cta_glow_colors_locale_idx').on(columns.locale), foreignKey({
+      columns: [columns['parent']],
+      foreignColumns: [pages_blocks_blog_cta.id],
+      name: 'pages_blocks_blog_cta_glow_colors_parent_fk'
     }).onDelete('cascade'),
 ]
 )
@@ -3175,12 +3192,23 @@ export const relations_pages_blocks_blog = relations(pages_blocks_blog, ({ one }
     relationName: '_blocks_blog',
     }),
       }))
-export const relations_pages_blocks_blog_cta = relations(pages_blocks_blog_cta, ({ one }) => ({
+export const relations_pages_blocks_blog_cta_glow_colors = relations(pages_blocks_blog_cta_glow_colors, ({ one }) => ({
+  parent: one(pages_blocks_blog_cta, {
+    
+    fields: [pages_blocks_blog_cta_glow_colors.parent],
+    references: [pages_blocks_blog_cta.id],
+    relationName: 'glowColors',
+    }),
+      }))
+export const relations_pages_blocks_blog_cta = relations(pages_blocks_blog_cta, ({ one, many }) => ({
   _parentID: one(pages, {
     
     fields: [pages_blocks_blog_cta._parentID],
     references: [pages.id],
     relationName: '_blocks_blogCta',
+    }),
+    glowColors: many(pages_blocks_blog_cta_glow_colors, {
+            relationName: 'glowColors',
     }),
       }))
 export const relations_pages_blocks_blog_preview = relations(pages_blocks_blog_preview, ({ one }) => ({
@@ -4373,6 +4401,7 @@ type DatabaseSchema = {
   enum_pages_blocks_cta_image_buttons_variant: typeof enum_pages_blocks_cta_image_buttons_variant
   enum_pages_blocks_cta_image_image_mask: typeof enum_pages_blocks_cta_image_image_mask
   enum_pages_blocks_cta_image_media_type: typeof enum_pages_blocks_cta_image_media_type
+  enum_pages_blocks_blog_cta_glow_colors: typeof enum_pages_blocks_blog_cta_glow_colors
   enum_pages_blocks_blog_preview_section_layout: typeof enum_pages_blocks_blog_preview_section_layout
   enum_pages_blocks_action_hero_buttons_variant: typeof enum_pages_blocks_action_hero_buttons_variant
   enum_pages_blocks_action_functions_section_layout: typeof enum_pages_blocks_action_functions_section_layout
@@ -4459,6 +4488,7 @@ type DatabaseSchema = {
   pages_blocks_cta_image: typeof pages_blocks_cta_image
   pages_blocks_jobs: typeof pages_blocks_jobs
   pages_blocks_blog: typeof pages_blocks_blog
+  pages_blocks_blog_cta_glow_colors: typeof pages_blocks_blog_cta_glow_colors
   pages_blocks_blog_cta: typeof pages_blocks_blog_cta
   pages_blocks_blog_preview: typeof pages_blocks_blog_preview
   pages_blocks_border: typeof pages_blocks_border
@@ -4584,6 +4614,7 @@ type DatabaseSchema = {
   relations_pages_blocks_cta_image: typeof relations_pages_blocks_cta_image
   relations_pages_blocks_jobs: typeof relations_pages_blocks_jobs
   relations_pages_blocks_blog: typeof relations_pages_blocks_blog
+  relations_pages_blocks_blog_cta_glow_colors: typeof relations_pages_blocks_blog_cta_glow_colors
   relations_pages_blocks_blog_cta: typeof relations_pages_blocks_blog_cta
   relations_pages_blocks_blog_preview: typeof relations_pages_blocks_blog_preview
   relations_pages_blocks_border: typeof relations_pages_blocks_border

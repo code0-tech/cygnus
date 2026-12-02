@@ -5,6 +5,7 @@ import { InteractiveGridPattern } from "@/components/ui/InteractiveGridPattern"
 import { LogoTile } from "@/components/ui/LogoTile"
 import { Section } from "@/components/ui/Section"
 import type { CtaLayoutBlock } from "@/lib/cms"
+import { getGlowBackground } from "@/lib/glow"
 import { cn } from "@/lib/utils"
 import { FloatingCtaDock } from "./client/FloatingCtaDock"
 
@@ -13,27 +14,13 @@ interface CtaSectionProps {
     floatingCta?: boolean
 }
 
-type GlowColor = NonNullable<CtaLayoutBlock["glowColors"]>[number]
-
-const DEFAULT_GLOW_COLORS: GlowColor[] = ["pink"]
-
-function toCssColor(glowColor: GlowColor) {
-    return glowColor === "neutral" ? "white" : `var(--bg-${glowColor})`
-}
-
-/** One color fills the glow; several blend into a gradient from left to right. */
-function getGlowBackground(glowColors: GlowColor[] | null | undefined) {
-    const colors = (glowColors?.length ? glowColors : DEFAULT_GLOW_COLORS).map(toCssColor)
-    return colors.length === 1 ? colors[0] : `linear-gradient(90deg, ${colors.join(", ")})`
-}
-
 // Fades the glow out from the center so the colors stay a soft light behind the content.
 const GLOW_MASK = "radial-gradient(circle at center, black, transparent 70%)"
 
 export function CtaSection({ content, floatingCta = false }: CtaSectionProps) {
     if (!content) return null
 
-    const glowBackground = getGlowBackground(content.glowColors)
+    const glowBackground = getGlowBackground(content.glowColors, ["pink"])
     // Floating over page content the button needs a fully opaque background to stay readable.
     const floatingCtaClassName = "bg-white! hover:scale-105"
 
