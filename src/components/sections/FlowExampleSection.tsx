@@ -1,9 +1,11 @@
+"use client"
+
 import { StaggerContainer, StaggerItem } from "@/components/animations/Stagger"
-import { Card } from "@/components/ui/Card"
 import { PlaygroundFrame } from "@/components/ui/PlaygroundFrame"
 import { Section } from "@/components/ui/Section"
 import type { FlowExampleLayoutBlock } from "@/lib/cms"
 import { cn } from "@/lib/utils"
+import { Card } from "@code0-tech/pictor"
 
 interface FlowExampleSectionProps {
     content?: FlowExampleLayoutBlock | null
@@ -15,7 +17,7 @@ export function FlowExampleSection({ content }: FlowExampleSectionProps) {
     const isFlowRight = content.flowLayout === "right"
     const showBorder = Boolean(content.showBorder)
     const flow = (
-        <div className={cn("relative m-2 min-h-72 min-w-0 overflow-hidden rounded-2xl border border-white/10 bg-light/50 lg:min-h-96", isFlowRight && "lg:order-2")}>
+        <div className={cn("relative m-2 min-h-72 min-w-0 overflow-hidden rounded-xl border border-white/10 bg-white/2 lg:min-h-96", isFlowRight && "lg:order-2")}>
             <PlaygroundFrame url={content.playgroundUrl} title={`${content.contentHeading || content.sectionHeading || "Flow example"} playground`} />
         </div>
     )
@@ -60,7 +62,7 @@ export function FlowExampleSection({ content }: FlowExampleSectionProps) {
         >
             <div className="mx-auto w-full">
                 {showBorder ? (
-                    <Card size="lg" variant="light" className="p-2!">
+                    <Card color="secondary" className="p-2!">
                         {example}
                     </Card>
                 ) : (
