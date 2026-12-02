@@ -1,11 +1,10 @@
 import { StaggerContainer, StaggerItem } from "@/components/animations/Stagger"
-import { FRAME_CLASSNAME } from "@/components/ui/Frame"
+import { PictorCard } from "@/components/ui/PictorCard"
 import { LinkButton } from "@/components/ui/LinkButton"
 import { PlaygroundFrame } from "@/components/ui/PlaygroundFrame"
 import { Section } from "@/components/ui/Section"
 import type { CardRowLayoutBlock } from "@/lib/cms"
 import { getMediaObject, getMediaUrl } from "@/lib/media"
-import { cn } from "@/lib/utils"
 import type { Media } from "@/payload-types"
 import Image from "next/image"
 import { Children, type ReactNode } from "react"
@@ -37,13 +36,13 @@ export function CardRowSection({ content, children }: CardRowSectionProps) {
 
                     return (
                         <StaggerItem key={card.id ?? `${card.title}-${index}`} y={14} duration={0.48} className="h-full">
-                            <div className={cn(FRAME_CLASSNAME, "group relative flex h-full flex-col overflow-hidden p-2")}>
+                            <PictorCard className="group relative flex! h-full flex-col overflow-hidden p-2!">
                                 {isPlayground ? (
-                                    <div className="relative aspect-[243.476/160] overflow-hidden rounded-2xl bg-primary/40">
+                                    <div className="relative aspect-[243.476/160] overflow-hidden rounded-xl bg-primary/40">
                                         <PlaygroundFrame url={card.playgroundUrl} title={`${card.title} playground`} />
                                     </div>
                                 ) : imageUrl ? (
-                                    <div className="relative aspect-[243.476/160] overflow-hidden rounded-2xl bg-primary/40">
+                                    <div className="relative aspect-[243.476/160] overflow-hidden rounded-xl bg-primary/40">
                                         <Image src={imageUrl} alt={mediaImage?.alt ?? card.title ?? ""} fill sizes="(min-width: 1024px) 33vw, 100vw" className="object-cover" />
                                     </div>
                                 ) : (
@@ -59,7 +58,7 @@ export function CardRowSection({ content, children }: CardRowSectionProps) {
                                         </LinkButton>
                                     )}
                                 </div>
-                            </div>
+                            </PictorCard>
                         </StaggerItem>
                     )
                 })}

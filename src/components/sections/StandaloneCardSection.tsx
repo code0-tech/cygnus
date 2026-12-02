@@ -1,6 +1,5 @@
 import { StaggerContainer, StaggerItem } from "@/components/animations/Stagger"
 import { BulletList } from "@/components/ui/BulletList"
-import { PICTOR_SECONDARY_SURFACE } from "@/components/ui/Frame"
 import { LinkButton } from "@/components/ui/LinkButton"
 import { PlaygroundFrame } from "@/components/ui/PlaygroundFrame"
 import { Section } from "@/components/ui/Section"
@@ -9,6 +8,7 @@ import { getMediaObject, getMediaUrl } from "@/lib/media"
 import { cn } from "@/lib/utils"
 import type { Media } from "@/payload-types"
 import Image from "next/image"
+import { PictorCard } from "@/components/ui/PictorCard"
 
 interface StandaloneCardSectionProps {
     content?: StandaloneCardLayoutBlock | null
@@ -51,12 +51,7 @@ export function StandaloneCardSection({ content }: StandaloneCardSectionProps) {
     return (
         <Section showFunnel={false} animation={{ preset: "none" }}>
             {/* Pictor secondary card like the ScrollCards: text left, media always right; on small screens the media moves below the text. */}
-            <div
-                className={cn(
-                    PICTOR_SECONDARY_SURFACE,
-                    "relative grid h-[min(85svh,918px)] w-full gap-3 overflow-x-hidden overflow-y-auto rounded-2xl p-3 md:h-[min(85dvh,918px)] md:grid-cols-2 md:overflow-hidden"
-                )}
-            >
+            <PictorCard className="grid! h-[min(85svh,918px)] w-full gap-3 overflow-x-hidden overflow-y-auto p-3! md:h-[min(85dvh,918px)] md:grid-cols-2 md:overflow-hidden">
                 <div className="flex flex-col justify-center p-5 sm:p-8 md:p-12">
                     <StandaloneCardContent content={content} />
                 </div>
@@ -81,7 +76,7 @@ export function StandaloneCardSection({ content }: StandaloneCardSectionProps) {
                         )}
                     </div>
                 )}
-            </div>
+            </PictorCard>
         </Section>
     )
 }

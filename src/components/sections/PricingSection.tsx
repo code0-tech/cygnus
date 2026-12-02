@@ -5,7 +5,7 @@ import { HapticButtonLink } from "@/components/ui/HapticButtonLink"
 import { Section } from "@/components/ui/Section"
 import { StableBadge } from "@/components/ui/StableBadge"
 import { PopularBadge } from "@/components/subscription/PopularBadge"
-import { Frame } from "@/components/ui/Frame"
+import { PictorCard } from "@/components/ui/PictorCard"
 import { SegmentedControl, SegmentedControlItem } from "@code0-tech/pictor"
 import type { PricingLayoutBlock, SubscriptionConfigData } from "@/lib/cms"
 import { type AppLocale, getIntlLocale } from "@/lib/i18n"
@@ -107,7 +107,7 @@ export function PricingSection({ content, locale, subscriptionConfig, subscripti
 
     return (
         <Section heading={content.sectionHeading} funnelType="left" headerAction={periodControl} animation={{ preset: "none" }} className="overflow-visible!">
-            <Frame className="w-full overflow-x-auto">
+            <PictorCard className="w-full overflow-x-auto p-0!">
                 <table className="w-full min-w-[850px] border-collapse text-left">
                     <thead>
                         <tr className="border-b border-white/10">
@@ -151,7 +151,7 @@ export function PricingSection({ content, locale, subscriptionConfig, subscripti
                         </Fragment>)}
                     </tbody>
                 </table>
-            </Frame>
+            </PictorCard>
         </Section>
     )
 }

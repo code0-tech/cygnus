@@ -1,6 +1,6 @@
 import { StaggerContainer, StaggerItem } from "@/components/animations/Stagger"
 import { HeroButtons, HeroTexts } from "@/components/ui/HeroContent"
-import { FRAME_CLASSNAME, PICTOR_SECONDARY_SURFACE } from "@/components/ui/Frame"
+import { OptionalPictorCard } from "@/components/ui/PictorCard"
 import { ImageMasks } from "@/components/ui/ImageMask"
 import { PlaygroundFrame } from "@/components/ui/PlaygroundFrame"
 import { Section } from "@/components/ui/Section"
@@ -27,12 +27,7 @@ export function CTAImageSection({ content }: CTAImageSectionProps) {
 
     return (
         <Section showFunnel={false} animation={{ preset: "none" }}>
-            <div
-                className={cn(
-                    "relative isolate",
-                    showCard && cn(PICTOR_SECONDARY_SURFACE, "overflow-hidden rounded-3xl")
-                )}
-            >
+            <OptionalPictorCard card={showCard} className={cn("relative isolate", showCard && "overflow-hidden rounded-3xl! p-0!")}>
                 {showCard && (
                     <div
                         aria-hidden="true"
@@ -52,7 +47,7 @@ export function CTAImageSection({ content }: CTAImageSectionProps) {
                     </div>
 
                     <div className={cn("h-auto w-full", showCard ? "lg:w-4/5 lg:-mr-56" : "lg:w-[58%]")}>
-                        <div className={cn(showImageBorder && cn(FRAME_CLASSNAME, "p-2"), showImageBorder && showCard && "lg:rounded-r-none")}>
+                        <OptionalPictorCard card={showImageBorder} className={cn(showImageBorder && "p-2!", showImageBorder && showCard && "lg:rounded-r-none!")}>
                             <div className={cn("relative overflow-hidden", showCard ? "rounded-2xl lg:rounded-l-2xl lg:rounded-r-none" : "rounded-2xl")}>
                                 {isPlayground ? (
                                     <div className="relative aspect-video w-full">
@@ -69,12 +64,12 @@ export function CTAImageSection({ content }: CTAImageSectionProps) {
                                     />
                                 )}
                                 {/* Fade into whatever surrounds the media: the frame surface when framed, the page otherwise. */}
-                                <ImageMasks sides={content.imageMask} className={cn(showImageBorder && "from-light")} />
+                                <ImageMasks sides={content.imageMask} className={cn(showImageBorder && "from-[#191825]")} />
                             </div>
-                        </div>
+                        </OptionalPictorCard>
                     </div>
                 </StaggerContainer>
-            </div>
+            </OptionalPictorCard>
         </Section>
     )
 }

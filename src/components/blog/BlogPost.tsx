@@ -1,7 +1,6 @@
 import { getBlogPostBySlug } from "@/lib/cms"
 import { formatLongDate } from "@/lib/formatters"
 import { getMediaUrl } from "@/lib/media"
-import { cn } from "@/lib/utils"
 import { customLexicalHTMLConverters } from "@/lib/richText/customHTMLConverters"
 import type { AppLocale } from "@/lib/i18n"
 import type { Blog, Media, TeamMember } from "@/payload-types"
@@ -12,10 +11,10 @@ import { notFound } from "next/navigation"
 import { MarkdownContent } from "./MarkdownContent"
 import { TableOfContents, type TocHeading } from "./TableOfContents"
 import { LinkButton } from "../ui/LinkButton"
-import { PICTOR_SECONDARY_SURFACE } from "../ui/Frame"
 import { ImagePlaceholder } from "../ui/ImagePlaceholder"
 import { PersonAvatar } from "../ui/PersonAvatar"
 import { PlaygroundFrame } from "../ui/PlaygroundFrame"
+import { PictorCard } from "@/components/ui/PictorCard"
 
 interface BlogPostProps {
     slug: string
@@ -120,7 +119,7 @@ export async function BlogPost({ slug, locale }: BlogPostProps) {
             </header>
 
             {/* Pictor secondary card around the hero media, framed like the media in the scroll cards. */}
-            <div className={cn(PICTOR_SECONDARY_SURFACE, "rounded-2xl p-3")}>
+            <PictorCard className="p-3!">
                 {post.heroMediaType === "playground" && post.heroPlaygroundUrl ? (
                     <div className="relative aspect-video w-full overflow-hidden rounded-xl border border-white/10 bg-white/2">
                         <PlaygroundFrame url={post.heroPlaygroundUrl} title={`${post.title} playground`} />
@@ -132,7 +131,7 @@ export async function BlogPost({ slug, locale }: BlogPostProps) {
                 ) : (
                     <ImagePlaceholder className="aspect-video w-full rounded-xl" />
                 )}
-            </div>
+            </PictorCard>
 
             <div className="grid grid-cols-1 gap-12 lg:grid-cols-4">
                 <aside className="space-y-6">

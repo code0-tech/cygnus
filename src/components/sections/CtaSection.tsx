@@ -1,5 +1,4 @@
 import { StaggerContainer, StaggerItem } from "@/components/animations/Stagger"
-import { PICTOR_SECONDARY_SURFACE } from "@/components/ui/Frame"
 import { HapticButtonLink } from "@/components/ui/HapticButtonLink"
 import { InteractiveGridPattern } from "@/components/ui/InteractiveGridPattern"
 import { LogoTile } from "@/components/ui/LogoTile"
@@ -8,6 +7,7 @@ import type { CtaLayoutBlock } from "@/lib/cms"
 import { getGlowBackground } from "@/lib/glow"
 import { cn } from "@/lib/utils"
 import { FloatingCtaDock } from "./client/FloatingCtaDock"
+import { PictorCard } from "@/components/ui/PictorCard"
 
 interface CtaSectionProps {
     content?: CtaLayoutBlock | null
@@ -26,7 +26,7 @@ export function CtaSection({ content, floatingCta = false }: CtaSectionProps) {
 
     return (
         <Section showFunnel={false} animation={{ preset: floatingCta ? "none" : "fade-in" }}>
-            <div className={cn(PICTOR_SECONDARY_SURFACE, "relative w-full overflow-hidden rounded-3xl")}>
+            <PictorCard className="w-full overflow-hidden rounded-3xl! p-0!">
                 <InteractiveGridPattern className="rounded-3xl mask-[radial-gradient(600px_circle_at_center,white,transparent)]" width={40} height={40} squares={[35, 15]} />
 
                 <div
@@ -65,7 +65,7 @@ export function CtaSection({ content, floatingCta = false }: CtaSectionProps) {
                         </FloatingCtaDock>
                     </StaggerItem>
                 </StaggerContainer>
-            </div>
+            </PictorCard>
         </Section>
     )
 }

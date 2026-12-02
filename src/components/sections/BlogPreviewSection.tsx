@@ -3,7 +3,7 @@ import { Section } from "@/components/ui/Section"
 import { getBlogPostBySlug, type BlogPreviewLayoutBlock } from "@/lib/cms"
 import { formatLongDate } from "@/lib/formatters"
 import type { AppLocale } from "@/lib/i18n"
-import { Frame } from "@/components/ui/Frame"
+import { PictorCard } from "@/components/ui/PictorCard"
 import { getMediaObject, getMediaUrl } from "@/lib/media"
 import { cn } from "@/lib/utils"
 import type { Media } from "@/payload-types"
@@ -22,7 +22,7 @@ interface BlogPreviewSectionProps {
 function PreviewFrame({ children, showBorder }: { children: ReactNode; showBorder: boolean }) {
     if (!showBorder) return children
 
-    return <Frame className="p-2">{children}</Frame>
+    return <PictorCard className="p-2!">{children}</PictorCard>
 }
 
 export async function BlogPreviewSection({ content, locale = "en" }: BlogPreviewSectionProps) {
@@ -56,7 +56,7 @@ export async function BlogPreviewSection({ content, locale = "en" }: BlogPreview
                 <Link href={postHref} className="group block rounded-3xl focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white/60">
                     <PreviewFrame showBorder={showBorder}>
                         <article className={cn("relative z-10 overflow-hidden", isImageCenter ? "flex flex-col" : "grid min-h-96 lg:grid-cols-2")}>
-                            <div className={cn("relative overflow-hidden rounded-2xl bg-primary/40", !showBorder && "border border-white/10", isImageCenter ? "aspect-video" : "min-h-64 lg:min-h-96", isImageRight && "lg:order-2")}>
+                            <div className={cn("relative overflow-hidden rounded-xl bg-primary/40", !showBorder && "border border-white/10", isImageCenter ? "aspect-video" : "min-h-64 lg:min-h-96", isImageRight && "lg:order-2")}>
                                 {post.heroMediaType === "playground" && post.heroPlaygroundUrl ? (
                                     <PlaygroundThumbnail title={post.title} url={post.heroPlaygroundUrl} className="h-full w-full rounded-none" />
                                 ) : heroImageUrl ? (

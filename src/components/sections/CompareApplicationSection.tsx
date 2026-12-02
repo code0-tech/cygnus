@@ -1,4 +1,4 @@
-import { Frame } from "@/components/ui/Frame"
+import { PictorCard } from "@/components/ui/PictorCard"
 import { HapticButtonLink } from "@/components/ui/HapticButtonLink"
 import { Section } from "@/components/ui/Section"
 import type { CompareApplicationLayoutBlock } from "@/lib/cms"
@@ -45,7 +45,7 @@ export function CompareApplicationSection({ content }: CompareApplicationSection
 
     return (
         <Section heading={content.sectionHeading} funnelType={content.sectionLayout ?? "center"} animation={{ preset: "none" }}>
-            <Frame className="relative w-full overflow-hidden">
+            <PictorCard className="relative w-full overflow-hidden p-0!">
                 <div className="overflow-x-auto rounded-[inherit]">
                     <div className="relative min-w-225">
                         {highlightedAppIndex >= 0 && (
@@ -155,7 +155,7 @@ export function CompareApplicationSection({ content }: CompareApplicationSection
                         {content.footnote && <p className="relative z-10 px-4 py-3 text-xs text-tertiary">{content.footnote}</p>}
                     </div>
                 </div>
-            </Frame>
+            </PictorCard>
         </Section>
     )
 }

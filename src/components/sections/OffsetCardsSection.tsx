@@ -1,6 +1,6 @@
 import { StaggerContainer, StaggerItem } from "@/components/animations/Stagger"
 import { BulletList } from "@/components/ui/BulletList"
-import { FRAME_CLASSNAME } from "@/components/ui/Frame"
+import { OptionalPictorCard } from "@/components/ui/PictorCard"
 import { ImageMasks } from "@/components/ui/ImageMask"
 import { LinkButton } from "@/components/ui/LinkButton"
 import { PlaygroundFrame } from "@/components/ui/PlaygroundFrame"
@@ -60,17 +60,17 @@ export function OffsetCardsSection({ content }: OffsetCardsSectionProps) {
                                     </StaggerItem>
                                 )}
                             </StaggerContainer>
-                            <div className={cn("w-full lg:w-2/3", hasFrame && cn(FRAME_CLASSNAME, "p-2"))}>
-                                <div className={cn("relative aspect-video w-full overflow-hidden", hasFrame ? "rounded-2xl bg-primary/40" : "rounded-3xl")}>
+                            <OptionalPictorCard card={hasFrame} className={cn("w-full lg:w-2/3", hasFrame && "p-2!")}>
+                                <div className={cn("relative aspect-video w-full overflow-hidden", hasFrame ? "rounded-xl bg-primary/40" : "rounded-2xl")}>
                                     {isPlayground ? (
                                         <PlaygroundFrame url={item.playgroundUrl} title={`${item.title} playground`} />
                                     ) : (
                                         imageUrl && <Image src={imageUrl} alt={image?.alt ?? item.title} fill sizes="(min-width: 768px) 66vw, 100vw" className="object-fill" />
                                     )}
                                     {/* Fade into whatever surrounds the media: the card surface when framed, the page otherwise. */}
-                                    <ImageMasks sides={item.mask} className={cn(hasFrame && "from-light")} />
+                                    <ImageMasks sides={item.mask} className={cn(hasFrame && "from-[#191825]")} />
                                 </div>
-                            </div>
+                            </OptionalPictorCard>
                             <StaggerContainer className="w-full px-2 pb-2 text-left lg:hidden" delayChildren={0.06} staggerChildren={0.08}>
                                 <StaggerItem as="p" className="text-xl font-semibold tracking-tight text-white">
                                     {item.title}

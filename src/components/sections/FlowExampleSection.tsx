@@ -1,11 +1,9 @@
-"use client"
-
 import { StaggerContainer, StaggerItem } from "@/components/animations/Stagger"
+import { PictorCard } from "@/components/ui/PictorCard"
 import { PlaygroundFrame } from "@/components/ui/PlaygroundFrame"
 import { Section } from "@/components/ui/Section"
 import type { FlowExampleLayoutBlock } from "@/lib/cms"
 import { cn } from "@/lib/utils"
-import { Card } from "@code0-tech/pictor"
 
 interface FlowExampleSectionProps {
     content?: FlowExampleLayoutBlock | null
@@ -62,9 +60,9 @@ export function FlowExampleSection({ content }: FlowExampleSectionProps) {
         >
             <div className="mx-auto w-full">
                 {showBorder ? (
-                    <Card color="secondary" className="p-2!">
+                    <PictorCard className="p-2!">
                         {example}
-                    </Card>
+                    </PictorCard>
                 ) : (
                     example
                 )}

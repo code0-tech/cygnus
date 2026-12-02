@@ -1,15 +1,13 @@
-"use client"
-
 import { StaggerContainer, StaggerItem } from "@/components/animations/Stagger"
 import { BulletList } from "@/components/ui/BulletList"
 import { LinkButton } from "@/components/ui/LinkButton"
+import { PictorCard } from "@/components/ui/PictorCard"
 import { PlaygroundFrame } from "@/components/ui/PlaygroundFrame"
 import { Section } from "@/components/ui/Section"
 import type { ScrollCardsLayoutBlock } from "@/lib/cms"
 import { getMediaObject, getMediaUrl } from "@/lib/media"
 import { cn } from "@/lib/utils"
 import type { Media } from "@/payload-types"
-import { Card } from "@code0-tech/pictor"
 import Image from "next/image"
 import { ScrollCardPinning } from "./client/ScrollCardPinning"
 
@@ -71,7 +69,7 @@ export function ScrollCardSection({ content }: ScrollCardSectionProps) {
                         >
                             {/* The text sits left and the media always right; on small screens the media moves below the text.
                                 Pictor's .card sets display: block, so the grid needs !important to apply. */}
-                            <Card color="secondary" className="grid! h-full w-full gap-3 overflow-x-hidden overflow-y-auto p-3! md:grid-cols-2 md:overflow-hidden">
+                            <PictorCard className="grid! h-full w-full gap-3 overflow-x-hidden overflow-y-auto p-3! md:grid-cols-2 md:overflow-hidden">
                                 <div className="flex flex-col justify-center p-5 sm:p-8 md:p-12">
                                     <ScrollCardContent item={item} />
                                 </div>
@@ -96,7 +94,7 @@ export function ScrollCardSection({ content }: ScrollCardSectionProps) {
                                         )}
                                     </div>
                                 )}
-                            </Card>
+                            </PictorCard>
                         </article>
                     )
                 })}

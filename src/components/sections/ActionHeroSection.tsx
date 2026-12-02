@@ -2,11 +2,11 @@ import { ActionHub } from "@/components/actions/ActionHub"
 import { StaggerContainer, StaggerItem } from "@/components/animations/Stagger"
 import { Section } from "@/components/ui/Section"
 import { HeroBadge, HeroButtons } from "@/components/ui/HeroContent"
-import { cn } from "@/lib/utils"
 import { getActions, type ActionItem } from "@/lib/cms"
 import type { AppLocale } from "@/lib/i18n"
-import { PICTOR_SECONDARY_SURFACE, SurfaceHighlight } from "@/components/ui/Frame"
+import { SurfaceHighlight } from "@/components/ui/SurfaceHighlight"
 import Grainient from "@/components/ui/Granient"
+import { PictorCard } from "@/components/ui/PictorCard"
 
 type ActionHeroContent = {
     badge?: string | null
@@ -61,7 +61,7 @@ export async function ActionHeroSection({ action, locale, content }: { action: A
 
     return (
         <Section showFunnel={false} className="w-full">
-            <div className={cn(PICTOR_SECONDARY_SURFACE, "relative overflow-hidden rounded-3xl min-h-[min(58svh,620px)] lg:h-[min(62dvh,680px)]")}>
+            <PictorCard className="min-h-[min(58svh,620px)] overflow-hidden rounded-3xl! p-0! lg:h-[min(62dvh,680px)]">
                 <Grainient {...grainientColors} />
                 <SurfaceHighlight />
                 <div aria-hidden="true" className="pointer-events-none absolute inset-0 z-1 bg-[linear-gradient(90deg,rgba(5,8,18,0.64)_0%,rgba(5,8,18,0.4)_42%,rgba(5,8,18,0.16)_100%)]" />
@@ -87,7 +87,7 @@ export async function ActionHeroSection({ action, locale, content }: { action: A
                         </div>
                     </StaggerItem>
                 </StaggerContainer>
-            </div>
+            </PictorCard>
         </Section>
     )
 }

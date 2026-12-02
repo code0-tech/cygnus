@@ -4,7 +4,8 @@ import type { HeroLayoutBlock } from "@/lib/cms"
 import { getMediaObject, getMediaUrl } from "@/lib/media"
 import { cn } from "@/lib/utils"
 import Image from "next/image"
-import { FRAME_CLASSNAME, PICTOR_SECONDARY_SURFACE, SurfaceHighlight } from "../ui/Frame"
+import { SurfaceHighlight } from "../ui/SurfaceHighlight"
+import { PictorCard } from "../ui/PictorCard"
 import Grainient from "../ui/Granient"
 import { HeroBadge, HeroButtons, HeroTexts } from "../ui/HeroContent"
 import { ProductHuntBadge } from "./client/ProductHuntBadge"
@@ -31,13 +32,7 @@ export function HeroSection({ content }: HeroSectionProps) {
     if (centered) {
         return (
             <Section showFunnel={false}>
-                <div
-                    className={cn(
-                        PICTOR_SECONDARY_SURFACE,
-                        "relative isolate overflow-hidden rounded-3xl",
-                        hasHeroImage ? "h-[min(85svh,918px)] md:h-[min(85dvh,918px)]" : "h-fit"
-                    )}
-                >
+                <PictorCard className={cn("isolate overflow-hidden rounded-3xl! p-0!", hasHeroImage ? "h-[min(85svh,918px)] md:h-[min(85dvh,918px)]" : "h-fit")}>
                     <Grainient {...grainientColors} />
                     <SurfaceHighlight />
                     <div aria-hidden="true" className="pointer-events-none absolute inset-0 z-10 bg-[linear-gradient(180deg,rgba(5,8,18,0.68)_0%,rgba(5,8,18,0.4)_34%,transparent_68%)]" />
@@ -56,11 +51,11 @@ export function HeroSection({ content }: HeroSectionProps) {
 
                         {hasHeroImage && (
                             <div className="w-full max-w-6xl">
-                                <div
-                                    className={cn(FRAME_CLASSNAME, "p-2")}
+                                <PictorCard
+                                    className="p-2!"
                                     style={content.imageBackground?.trim() ? { backgroundColor: content.imageBackground.trim() } : undefined}
                                 >
-                                    <div className="relative overflow-hidden rounded-2xl">
+                                    <div className="relative overflow-hidden rounded-xl">
                                         <Image
                                             src={resolvedImageSrc}
                                             alt={resolvedImageAlt}
@@ -69,27 +64,21 @@ export function HeroSection({ content }: HeroSectionProps) {
                                             priority
                                             fetchPriority="high"
                                             sizes="(min-width: 1024px) 72rem, 100vw"
-                                            className="block rounded-2xl"
+                                            className="block rounded-xl"
                                         />
                                     </div>
-                                </div>
+                                </PictorCard>
                             </div>
                         )}
                     </StaggerContainer>
-                </div>
+                </PictorCard>
             </Section>
         )
     }
 
     return (
         <Section showFunnel={false}>
-            <div
-                className={cn(
-                    PICTOR_SECONDARY_SURFACE,
-                        "relative isolate overflow-hidden rounded-3xl",
-                    hasHeroImage ? "h-[min(85svh,918px)] md:h-[min(85dvh,918px)]" : "h-fit"
-                )}
-            >
+            <PictorCard className={cn("isolate overflow-hidden rounded-3xl! p-0!", hasHeroImage ? "h-[min(85svh,918px)] md:h-[min(85dvh,918px)]" : "h-fit")}>
                 <ProductHuntBadge />
 
                 <Grainient />
@@ -113,11 +102,11 @@ export function HeroSection({ content }: HeroSectionProps) {
                     </div>
                     {hasHeroImage && (
                         <div className="h-auto w-full lg:w-4/5 lg:-mr-56">
-                            <div
-                                className={cn(FRAME_CLASSNAME, "p-2 lg:rounded-r-none")}
+                            <PictorCard
+                                className="p-2! lg:rounded-r-none!"
                                 style={content.imageBackground?.trim() ? { backgroundColor: content.imageBackground.trim() } : undefined}
                             >
-                                <div className="relative overflow-hidden rounded-2xl lg:rounded-l-2xl lg:rounded-r-none">
+                                <div className="relative overflow-hidden rounded-xl lg:rounded-l-xl lg:rounded-r-none">
                                     <Image
                                         src={resolvedImageSrc}
                                         alt={resolvedImageAlt}
@@ -126,14 +115,14 @@ export function HeroSection({ content }: HeroSectionProps) {
                                         priority
                                         fetchPriority="high"
                                         sizes="(min-width: 1024px) 60vw, 100vw"
-                                        className="block rounded-2xl lg:rounded-l-2xl lg:rounded-r-none"
+                                        className="block rounded-xl lg:rounded-l-xl lg:rounded-r-none"
                                     />
                                 </div>
-                            </div>
+                            </PictorCard>
                         </div>
                     )}
                 </StaggerContainer>
-            </div>
+            </PictorCard>
         </Section>
     )
 }

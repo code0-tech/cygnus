@@ -1,11 +1,10 @@
-import { PICTOR_SECONDARY_SURFACE } from "@/components/ui/Frame"
 import { HapticButtonLink } from "@/components/ui/HapticButtonLink"
 import { InteractiveGridPattern } from "@/components/ui/InteractiveGridPattern"
 import { LogoTile } from "@/components/ui/LogoTile"
 import type { BlogCtaLayoutBlock } from "@/lib/cms"
 import { getGlowBackground } from "@/lib/glow"
 import { localizeHref, type AppLocale } from "@/lib/i18n"
-import { cn } from "@/lib/utils"
+import { PictorCard } from "@/components/ui/PictorCard"
 
 interface BlogCtaSectionProps {
     content: BlogCtaLayoutBlock
@@ -16,7 +15,7 @@ export function BlogCtaSection({ content, locale }: BlogCtaSectionProps) {
     const glowBackground = getGlowBackground(content.glowColors, ["magenta"])
 
     return (
-        <div className={cn(PICTOR_SECONDARY_SURFACE, "relative w-full overflow-hidden rounded-3xl")}>
+        <PictorCard className="w-full overflow-hidden rounded-3xl! p-0!">
             <InteractiveGridPattern className="rounded-3xl opacity-60 mask-[radial-gradient(600px_circle_at_center,white,transparent)]" width={40} height={40} squares={[35, 15]} />
 
             {/* The glow sits behind the logo: above the text on small screens, to its left from md. */}
@@ -42,6 +41,6 @@ export function BlogCtaSection({ content, locale }: BlogCtaSectionProps) {
                     </HapticButtonLink>
                 </div>
             </div>
-        </div>
+        </PictorCard>
     )
 }

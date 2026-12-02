@@ -1,9 +1,7 @@
-"use client"
-
 import { Section } from "@/components/ui/Section"
 import type { RoadmapLayoutBlock } from "@/lib/cms"
 import { cn } from "@/lib/utils"
-import { Card } from "@code0-tech/pictor"
+import { PictorCard } from "../ui/PictorCard"
 import { StableBadge } from "../ui/StableBadge"
 
 interface RoadmapSectionProps {
@@ -33,8 +31,7 @@ export function RoadmapSection({ content }: RoadmapSectionProps) {
                             <div aria-hidden="true" className="absolute left-3 top-6 h-3 w-3 -translate-x-1/2 rounded-full border border-brand/70 bg-brand md:left-1/2" />
                             <div className={cn("grid grid-cols-1 md:grid-cols-2 md:gap-12", index % 2 === 0 && "md:[&>*:first-child]:order-2 md:[&>*:last-child]:order-1")}>
                                 <div aria-hidden="true" className="hidden md:block" />
-                                <Card
-                                    color="secondary"
+                                <PictorCard
                                     className={cn("relative ml-8 md:ml-0 z-10 cursor-default isolate p-4! md:w-[90%]", index % 2 === 0 ? "md:mr-0 md:ml-auto" : "md:ml-0 md:mr-auto")}
                                 >
                                     <StableBadge color="info" className="text-sm px-3 py-1">
@@ -42,7 +39,7 @@ export function RoadmapSection({ content }: RoadmapSectionProps) {
                                     </StableBadge>
                                     <h3 className="mt-4 text-xl font-semibold tracking-tight text-white md:text-2xl">{item.title}</h3>
                                     <p className="my-2 text-sm text-secondary">{item.description}</p>
-                                </Card>
+                                </PictorCard>
                             </div>
                         </div>
                     ))}

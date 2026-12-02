@@ -5,6 +5,7 @@ import { FirstBlogCard } from "@/components/cards/FirstBlogCard"
 import type { BlogPostItem } from "@/lib/cms"
 import { Alert, Button } from "@code0-tech/pictor"
 import { useRef, useState, useTransition } from "react"
+import { PictorCard } from "@/components/ui/PictorCard"
 
 interface BlogPageClientProps {
     heading: string
@@ -20,9 +21,9 @@ interface BlogPageClientProps {
 
 function BlogCardSkeleton() {
     return (
-        <div aria-hidden="true" className="h-full animate-pulse rounded-3xl bg-light p-2 shadow-[inset_0_1px_1px_#bfbfbf1a]">
+        <PictorCard aria-hidden="true" className="h-full animate-pulse p-2!">
             <div className="relative z-10 flex h-full flex-row items-stretch gap-4 md:flex-col">
-                <div className="aspect-video w-40 shrink-0 rounded-2xl bg-primary/40 md:w-full" />
+                <div className="aspect-video w-40 shrink-0 rounded-xl bg-primary/40 md:w-full" />
                 <div className="min-w-0 flex-1 px-1 pb-1 md:flex md:flex-col md:justify-between">
                     <div>
                         <div className="h-6 w-full rounded-full bg-white/10" />
@@ -33,7 +34,7 @@ function BlogCardSkeleton() {
                     <div className="mb-2 mt-4 h-4 w-3/4 rounded-full bg-white/10" />
                 </div>
             </div>
-        </div>
+        </PictorCard>
     )
 }
 

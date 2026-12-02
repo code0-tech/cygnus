@@ -1,7 +1,5 @@
-"use client"
-
 import { PopularBadge } from "@/components/subscription/PopularBadge"
-import { Frame } from "@/components/ui/Frame"
+import { PictorCard } from "@/components/ui/PictorCard"
 import { HapticButtonLink } from "@/components/ui/HapticButtonLink"
 import { Section } from "@/components/ui/Section"
 import type { SmallPricingLayoutBlock, SubscriptionConfigData } from "@/lib/cms"
@@ -49,7 +47,7 @@ export function SmallPricingSection({ content, locale, subscriptionConfig, subsc
             funnelType={content.sectionLayout ?? "center"}
             animation={{ preset: "none" }}
         >
-            <Frame className="relative mx-auto w-full max-w-6xl overflow-hidden p-2">
+            <PictorCard className="relative mx-auto w-full max-w-6xl overflow-hidden p-2!">
                 <div className="grid grid-cols-1 gap-0 md:grid-cols-2 xl:grid-cols-4">
                     {pricingPackages.map((pricingPackage) => {
                         const highlighted = pricingPackage.key === "max"
@@ -85,7 +83,7 @@ export function SmallPricingSection({ content, locale, subscriptionConfig, subsc
                         </div>
                     </div>
                 </div>
-            </Frame>
+            </PictorCard>
         </Section>
     )
 }
