@@ -1,5 +1,6 @@
 import { StaggerContainer, StaggerItem } from "@/components/animations/Stagger"
 import { BulletList } from "@/components/ui/BulletList"
+import { PICTOR_SECONDARY_SURFACE } from "@/components/ui/Frame"
 import { LinkButton } from "@/components/ui/LinkButton"
 import { PlaygroundFrame } from "@/components/ui/PlaygroundFrame"
 import { Section } from "@/components/ui/Section"
@@ -8,21 +9,20 @@ import { getMediaObject, getMediaUrl } from "@/lib/media"
 import { cn } from "@/lib/utils"
 import type { Media } from "@/payload-types"
 import Image from "next/image"
-import { Card } from "../ui/Card"
 
 interface StandaloneCardSectionProps {
     content?: StandaloneCardLayoutBlock | null
 }
 
-function StandaloneCardContent({ content, centered = false }: { content: StandaloneCardLayoutBlock; centered?: boolean }) {
+function StandaloneCardContent({ content }: { content: StandaloneCardLayoutBlock }) {
     return (
-        <StaggerContainer className={cn("flex flex-col gap-6", centered ? "items-center text-center" : "text-left")} delayChildren={0.04} staggerChildren={0.08}>
-            <StaggerItem as="h2" className={cn("text-3xl font-extrabold text-white md:text-5xl", centered ? "max-w-4xl" : "max-w-xl")}>
+        <StaggerContainer className="flex flex-col gap-4 text-left" delayChildren={0.04} staggerChildren={0.08}>
+            <StaggerItem as="h2" className="max-w-xl text-2xl font-semibold leading-tight text-white md:text-3xl">
                 {content.title}
             </StaggerItem>
 
             {content.description && (
-                <StaggerItem as="p" className={cn("text-base leading-7 text-secondary", centered ? "max-w-2xl" : "max-w-xl")}>
+                <StaggerItem as="p" className="max-w-xl text-base leading-7 text-secondary">
                     {content.description}
                 </StaggerItem>
             )}
@@ -30,7 +30,7 @@ function StandaloneCardContent({ content, centered = false }: { content: Standal
             <BulletList points={content.bulletPoints} />
 
             {content.link?.label && content.link?.url && (
-                <StaggerItem>
+                <StaggerItem className="mt-2">
                     <LinkButton href={content.link.url}>{content.link.label}</LinkButton>
                 </StaggerItem>
             )}
@@ -44,71 +44,44 @@ export function StandaloneCardSection({ content }: StandaloneCardSectionProps) {
     const image = getMediaObject<Media>(content.image)
     const imageUrl = getMediaUrl(image?.url)
     const isPlayground = content.mediaType === "playground"
-    const media = isPlayground ? (
-        <PlaygroundFrame url={content.playgroundUrl} title={`${content.title} playground`} />
-    ) : (
-        imageUrl && <Image src={imageUrl} alt={image?.alt ?? content.title} fill sizes="(min-width: 768px) 50vw, 100vw" className="object-contain object-center" />
-    )
-    const isImageLeft = content.sectionLayout === "imageLeft"
-    const isFullscreen = content.sectionLayout === "imageFullscreen"
-    const isSideFullscreen = content.sectionLayout === "imageRightFullscreen" || content.sectionLayout === "imageLeftFullscreen"
-    const isSideFullscreenLeft = content.sectionLayout === "imageLeftFullscreen"
-    const isSideFullscreenRight = content.sectionLayout === "imageRightFullscreen"
-
     const showImageBorder = content.showImageBorder ?? true
+    // Rendering at intrinsic size needs the stored dimensions; without them the image falls back to filling the area.
+    const fitsImage = !isPlayground && content.imageFit === "contain" && Boolean(imageUrl && image?.width && image?.height)
 
     return (
         <Section showFunnel={false} animation={{ preset: "none" }}>
-            <Card
-                size="lg"
-                gradientDirection={content.gradientDirection}
-                radialGradient={content.gradient}
+            {/* Pictor secondary card like the ScrollCards: text left, media always right; on small screens the media moves below the text. */}
+            <div
                 className={cn(
-                    "relative h-[min(85svh,918px)] w-full shrink-0 overflow-x-hidden overflow-y-auto bg-primary md:h-[min(85dvh,918px)] md:overflow-hidden",
-                    isFullscreen ? "p-0" : isSideFullscreen ? "grid p-0 md:grid-cols-2" : "grid gap-6 p-6 sm:gap-8 sm:p-8 md:gap-12 md:p-12 md:grid-cols-[0.95fr_1.05fr]"
+                    PICTOR_SECONDARY_SURFACE,
+                    "relative grid h-[min(85svh,918px)] w-full gap-3 overflow-x-hidden overflow-y-auto rounded-2xl p-3 md:h-[min(85dvh,918px)] md:grid-cols-2 md:overflow-hidden"
                 )}
             >
-                {isFullscreen ? (
-                    <div className={cn("relative z-10 h-full w-full overflow-hidden rounded-3xl", showImageBorder && "border border-white/10")}>
-                        {isPlayground ? media : imageUrl && <Image src={imageUrl} alt={image?.alt ?? content.title} fill sizes="100vw" className="object-cover object-center" />}
+                <div className="flex flex-col justify-center p-5 sm:p-8 md:p-12">
+                    <StandaloneCardContent content={content} />
+                </div>
 
-                        {!isPlayground && (
-                            <div className="absolute inset-0 z-20 flex items-center justify-center">
-                                <div className="mx-auto max-w-4xl px-6">
-                                    <StandaloneCardContent content={content} centered />
-                                </div>
-                            </div>
+                {fitsImage ? (
+                    // "Fit" keeps the aspect ratio: the image grows until it touches the width or the height of the area,
+                    // so no empty frame shows around it. cqw/cqh refer to the size of this container.
+                    <div className="relative flex min-h-64 w-full min-w-0 items-center justify-center [container-type:size] md:h-full md:min-h-0">
+                        <div
+                            className={cn("relative overflow-hidden rounded-xl", showImageBorder && "border border-white/10")}
+                            style={{ aspectRatio: `${image?.width} / ${image?.height}`, width: `min(100cqw, 100cqh * ${image?.width} / ${image?.height})` }}
+                        >
+                            <Image src={imageUrl} alt={image?.alt ?? content.title} fill sizes="(min-width: 768px) 50vw, 100vw" className="object-cover object-center" />
+                        </div>
+                    </div>
+                ) : (
+                    <div className={cn("relative min-h-64 w-full overflow-hidden rounded-xl bg-white/2 md:h-full", showImageBorder && "border border-white/10")}>
+                        {isPlayground ? (
+                            <PlaygroundFrame url={content.playgroundUrl} title={`${content.title} playground`} />
+                        ) : (
+                            imageUrl && <Image src={imageUrl} alt={image?.alt ?? content.title} fill sizes="(min-width: 768px) 50vw, 100vw" className="object-cover object-center" />
                         )}
                     </div>
-                ) : isSideFullscreen ? (
-                    <>
-                        <div className={cn("relative z-10 flex flex-col justify-center gap-6 p-6 sm:p-8 md:h-full md:gap-8 md:p-12", isSideFullscreenLeft && "md:order-2")}>
-                            <StandaloneCardContent content={content} />
-                        </div>
-
-                        <div
-                            className={cn(
-                                "relative z-10 min-h-64 w-full overflow-hidden mt-px md:h-full",
-                                showImageBorder && "border-white/10",
-                                isSideFullscreenLeft && "md:order-1 border-r",
-                                isSideFullscreenRight && "border-l"
-                            )}
-                        >
-                            {isPlayground ? media : imageUrl && <Image src={imageUrl} alt={image?.alt ?? content.title} fill sizes="(min-width: 768px) 50vw, 100vw" className="object-cover object-center" />}
-                        </div>
-                    </>
-                ) : (
-                    <>
-                        <div className={cn("relative z-10 flex h-full flex-col justify-center gap-8 rounded-3xl", isImageLeft && "md:order-2")}>
-                            <StandaloneCardContent content={content} />
-                        </div>
-
-                        <div className={cn("relative z-10 aspect-video w-full self-center overflow-hidden rounded-2xl", showImageBorder && "border border-white/10", isImageLeft && "md:order-1")}>
-                            {media}
-                        </div>
-                    </>
                 )}
-            </Card>
+            </div>
         </Section>
     )
 }

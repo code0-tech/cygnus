@@ -35,10 +35,8 @@ export const enum_pages_blocks_card_row_section_layout = pgEnum('enum_pages_bloc
 export const enum_pages_blocks_roadmap_section_layout = pgEnum('enum_pages_blocks_roadmap_section_layout', ['center', 'left'])
 export const enum_pages_blocks_scroll_cards_items_media_type = pgEnum('enum_pages_blocks_scroll_cards_items_media_type', ['image', 'playground'])
 export const enum_pages_blocks_scroll_cards_items_image_fit = pgEnum('enum_pages_blocks_scroll_cards_items_image_fit', ['cover', 'contain'])
-export const enum_pages_blocks_standalone_card_section_layout = pgEnum('enum_pages_blocks_standalone_card_section_layout', ['imageRight', 'imageLeft', 'imageFullscreen', 'imageRightFullscreen', 'imageLeftFullscreen'])
-export const enum_pages_blocks_standalone_card_gradient = pgEnum('enum_pages_blocks_standalone_card_gradient', ['blue', 'yellow', 'pink', 'aqua', 'brand', 'lime', 'magenta', 'neutral'])
-export const enum_pages_blocks_standalone_card_gradient_direction = pgEnum('enum_pages_blocks_standalone_card_gradient_direction', ['topLeft', 'topRight', 'bottomLeft', 'bottomRight'])
 export const enum_pages_blocks_standalone_card_media_type = pgEnum('enum_pages_blocks_standalone_card_media_type', ['image', 'playground'])
+export const enum_pages_blocks_standalone_card_image_fit = pgEnum('enum_pages_blocks_standalone_card_image_fit', ['cover', 'contain'])
 export const enum_pages_blocks_video_source_type = pgEnum('enum_pages_blocks_video_source_type', ['url', 'media'])
 export const enum_pages_blocks_widehero_mask = pgEnum('enum_pages_blocks_widehero_mask', ['top', 'right', 'bottom', 'left'])
 export const enum_pages_blocks_widehero_buttons_variant = pgEnum('enum_pages_blocks_widehero_buttons_variant', ['none', 'normal', 'outlined', 'filled'])
@@ -1016,14 +1014,12 @@ export const pages_blocks_standalone_card = pgTable('pages_blocks_standalone_car
   title: varchar('title').notNull(),
   description: varchar('description'),
   showImageBorder: boolean('show_image_border').default(true),
-  sectionLayout: enum_pages_blocks_standalone_card_section_layout('section_layout').notNull().default("imageRight"),
-  gradient: enum_pages_blocks_standalone_card_gradient('gradient').default("blue"),
-  gradientDirection: enum_pages_blocks_standalone_card_gradient_direction('gradient_direction').default("topLeft"),
   mediaType: enum_pages_blocks_standalone_card_media_type('media_type').notNull().default("image"),
   image: integer('image_id').references(() => media.id, {
       onDelete: 'set null'
   }),
   playgroundUrl: varchar('playground_url'),
+  imageFit: enum_pages_blocks_standalone_card_image_fit('image_fit').default("cover"),
   link_label: varchar('link_label'),
   link_url: varchar('link_url'),
   blockName: varchar('block_name'),
@@ -4343,10 +4339,8 @@ type DatabaseSchema = {
   enum_pages_blocks_roadmap_section_layout: typeof enum_pages_blocks_roadmap_section_layout
   enum_pages_blocks_scroll_cards_items_media_type: typeof enum_pages_blocks_scroll_cards_items_media_type
   enum_pages_blocks_scroll_cards_items_image_fit: typeof enum_pages_blocks_scroll_cards_items_image_fit
-  enum_pages_blocks_standalone_card_section_layout: typeof enum_pages_blocks_standalone_card_section_layout
-  enum_pages_blocks_standalone_card_gradient: typeof enum_pages_blocks_standalone_card_gradient
-  enum_pages_blocks_standalone_card_gradient_direction: typeof enum_pages_blocks_standalone_card_gradient_direction
   enum_pages_blocks_standalone_card_media_type: typeof enum_pages_blocks_standalone_card_media_type
+  enum_pages_blocks_standalone_card_image_fit: typeof enum_pages_blocks_standalone_card_image_fit
   enum_pages_blocks_video_source_type: typeof enum_pages_blocks_video_source_type
   enum_pages_blocks_widehero_mask: typeof enum_pages_blocks_widehero_mask
   enum_pages_blocks_widehero_buttons_variant: typeof enum_pages_blocks_widehero_buttons_variant

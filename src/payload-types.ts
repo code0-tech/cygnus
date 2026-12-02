@@ -935,14 +935,11 @@ export interface Page {
             title: string;
             description?: string | null;
             showImageBorder?: boolean | null;
-            sectionLayout:
-              'imageRight' | 'imageLeft' | 'imageFullscreen' | 'imageRightFullscreen' | 'imageLeftFullscreen';
-            gradient?: ('blue' | 'yellow' | 'pink' | 'aqua' | 'brand' | 'lime' | 'magenta' | 'neutral') | null;
-            gradientDirection?: ('topLeft' | 'topRight' | 'bottomLeft' | 'bottomRight') | null;
             bulletPoints?: string[] | null;
             mediaType: 'image' | 'playground';
             image?: (number | null) | Media;
             playgroundUrl?: string | null;
+            imageFit?: ('cover' | 'contain') | null;
             link?: {
               label?: string | null;
               url?: string | null;
@@ -2100,13 +2097,11 @@ export interface PagesSelect<T extends boolean = true> {
               title?: T;
               description?: T;
               showImageBorder?: T;
-              sectionLayout?: T;
-              gradient?: T;
-              gradientDirection?: T;
               bulletPoints?: T;
               mediaType?: T;
               image?: T;
               playgroundUrl?: T;
+              imageFit?: T;
               link?:
                 | T
                 | {

@@ -233,6 +233,8 @@ import * as migration_20261202_180000_remove_action_unused_labels from './202612
 import * as migration_20261202_200000_cta_glow_colors from './20261202_200000_cta_glow_colors';
 import * as migration_20261202_210000_blog_cta_glow_colors from './20261202_210000_blog_cta_glow_colors';
 import * as migration_20261202_220000_remove_bento_block from './20261202_220000_remove_bento_block';
+import * as migration_20261202_230000_standalone_card_remove_gradient from './20261202_230000_standalone_card_remove_gradient';
+import * as migration_20261202_233000_standalone_card_image_fit from './20261202_233000_standalone_card_image_fit';
 
 export const migrations = [
   {
@@ -1404,5 +1406,15 @@ export const migrations = [
     up: migration_20261202_220000_remove_bento_block.up,
     down: migration_20261202_220000_remove_bento_block.down,
     name: '20261202_220000_remove_bento_block',
+  },
+  {
+    up: migration_20261202_230000_standalone_card_remove_gradient.up,
+    down: migration_20261202_230000_standalone_card_remove_gradient.down,
+    name: '20261202_230000_standalone_card_remove_gradient',
+  },
+  {
+    up: migration_20261202_233000_standalone_card_image_fit.up,
+    down: migration_20261202_233000_standalone_card_image_fit.down,
+    name: '20261202_233000_standalone_card_image_fit',
   },
 ];
