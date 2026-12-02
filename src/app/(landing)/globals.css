@@ -188,16 +188,16 @@
             transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
-    [data-in-view="true"] > .section-funnel > .section-stagger-item {
+    [data-in-view="true"] .section-funnel > .section-stagger-item {
         opacity: 1;
         transform: translateY(0);
     }
 
-    [data-in-view="true"] > .section-funnel > .section-stagger-item:nth-child(2) {
+    [data-in-view="true"] .section-funnel > .section-stagger-item:nth-child(2) {
         transition-delay: 0.1s;
     }
 
-    [data-in-view="true"] > .section-funnel > .section-stagger-item:nth-child(3) {
+    [data-in-view="true"] .section-funnel > .section-stagger-item:nth-child(3) {
         transition-delay: 0.2s;
     }
 }

@@ -3,7 +3,6 @@
 import type { PaymentPeriod } from "@/lib/subscription/types"
 import { HapticButtonLink } from "@/components/ui/HapticButtonLink"
 import { Section } from "@/components/ui/Section"
-import { FormattedText, getHeadingColorClassName } from "@/components/ui/FormattedText"
 import { StableBadge } from "@/components/ui/StableBadge"
 import { PopularBadge } from "@/components/subscription/PopularBadge"
 import { Frame } from "@/components/ui/Frame"
@@ -79,44 +78,35 @@ export function PricingSection({ content, locale, subscriptionConfig, subscripti
 
     const comparisonCategories = content.comparisonCategories ?? []
 
-    return (
-        <Section
-            showFunnel={false}
-            animation={{ preset: "none" }}
-            className="overflow-visible!"
+    const periodControl = (
+        <SegmentedControl
+            type="single"
+            color="secondary"
+            aria-label={paymentPeriod.label}
+            value={selectedPeriod}
+            onValueChange={(value) => {
+                const option = periodOptions.find((option) => option.value === value)
+                if (option) setSelectedPeriod(option.value)
+            }}
+            className="grid! w-full max-w-full shrink-0 grid-cols-3! md:w-auto [&>span]:min-w-0"
         >
-            <div className="flex w-full flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
-                <div className="max-w-2xl text-left">
-                    <h2 className={cn("text-3xl font-extrabold leading-tight md:text-4xl", getHeadingColorClassName(content.sectionHeading))}>
-                        {content.sectionHeading && <FormattedText text={content.sectionHeading} />}
-                    </h2>
-                </div>
-                <SegmentedControl
-                    type="single"
-                    color="secondary"
-                    aria-label={paymentPeriod.label}
-                    value={selectedPeriod}
-                    onValueChange={(value) => {
-                        const option = periodOptions.find((option) => option.value === value)
-                        if (option) setSelectedPeriod(option.value)
-                    }}
-                    className="grid! w-full max-w-full shrink-0 grid-cols-3! sm:w-auto [&>span]:min-w-0"
-                >
-                    {periodOptions.map((option) => (
-                        <SegmentedControlItem key={option.value} value={option.value} className="w-full! min-w-0! px-3! py-2! text-xs! sm:min-w-40! sm:text-sm!">
-                            <span className="flex min-w-0 items-center justify-center gap-2">
-                                <span className="truncate">{option.label}</span>
-                                {option.badge && (
-                                    <StableBadge color="info" border className="shrink-0">
-                                        {option.badge}
-                                    </StableBadge>
-                                )}
-                            </span>
-                        </SegmentedControlItem>
-                    ))}
-                </SegmentedControl>
-            </div>
+            {periodOptions.map((option) => (
+                <SegmentedControlItem key={option.value} value={option.value} className="w-full! min-w-0! px-3! py-2! text-xs! sm:min-w-40! sm:text-sm!">
+                    <span className="flex min-w-0 items-center justify-center gap-2">
+                        <span className="truncate">{option.label}</span>
+                        {option.badge && (
+                            <StableBadge color="info" border className="shrink-0">
+                                {option.badge}
+                            </StableBadge>
+                        )}
+                    </span>
+                </SegmentedControlItem>
+            ))}
+        </SegmentedControl>
+    )
 
+    return (
+        <Section heading={content.sectionHeading} funnelType="left" headerAction={periodControl} animation={{ preset: "none" }} className="overflow-visible!">
             <Frame className="w-full overflow-x-auto">
                 <table className="w-full min-w-[850px] border-collapse text-left">
                     <thead>

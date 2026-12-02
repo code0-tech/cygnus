@@ -11,11 +11,18 @@ interface SectionLink {
 
 interface SectionProps {
     children: ReactNode
-    funnelType?: "center" | "left"
+    /**
+     * center: heading block centered above the content.
+     * left: heading block left-aligned above the content.
+     * split: heading block as a left column, content as a right column from lg.
+     */
+    funnelType?: "center" | "left" | "split"
     className?: string
     heading?: string | null
     description?: string | null
     linkButton?: SectionLink | null
+    /** Element shown to the right of a left-aligned heading block, e.g. a link or a toggle. */
+    headerAction?: ReactNode
     showFunnel?: boolean
     showLinkButton?: boolean
     fullHeight?: boolean
@@ -27,6 +34,7 @@ export function Section({
     heading,
     description,
     linkButton,
+    headerAction,
     children,
     className,
     funnelType = "center",
@@ -36,30 +44,57 @@ export function Section({
     animation,
     headingLevel = 2,
 }: SectionProps) {
-    const rawLinkUrl = linkButton?.url?.trim()
-    const shouldShowFunnel = showFunnel && Boolean(heading || description || (showLinkButton && rawLinkUrl && linkButton?.label))
-    const headingTag = `h${headingLevel}` as const
-    const headingClassName = cn("section-stagger-item text-4xl font-extrabold", getHeadingColorClassName(heading))
-    const funnelClassName = funnelType === "center" ? "section-funnel flex flex-col gap-4 items-center justify-center text-center" : "section-funnel flex flex-col gap-4 text-left"
-    const descriptionClassName = cn("section-stagger-item relative z-10 max-w-[90vw] text-lg text-secondary lg:w-1/2", funnelType === "center" && "text-center")
+    const linkUrl = linkButton?.url?.trim()
+    const showLink = showLinkButton && Boolean(linkUrl && linkButton?.label)
+    const shouldShowFunnel = showFunnel && Boolean(heading || description || showLink || headerAction)
+    const isCenter = funnelType === "center"
+    const hasHeaderAction = Boolean(headerAction) && !isCenter
+
+    const funnel = (
+        <div className={cn("section-funnel flex min-w-0 flex-col gap-4", isCenter ? "items-center justify-center text-center" : "items-start text-left")}>
+            {heading && createElement(`h${headingLevel}`, { className: cn("section-stagger-item text-4xl font-extrabold", getHeadingColorClassName(heading)) }, <FormattedText text={heading} />)}
+            {description && (
+                <p
+                    className={cn(
+                        "section-stagger-item relative z-10 text-lg text-secondary",
+                        isCenter && "max-w-[90vw] text-center lg:w-1/2",
+                        funnelType === "left" && (hasHeaderAction ? "max-w-2xl" : "max-w-[90vw] lg:w-1/2")
+                    )}
+                >
+                    <FormattedText text={description} />
+                </p>
+            )}
+            {showLink && (
+                <div className="section-stagger-item">
+                    <SectionLinkButton label={linkButton?.label} url={linkUrl!} />
+                </div>
+            )}
+            {headerAction && isCenter && <div className="section-stagger-item">{headerAction}</div>}
+        </div>
+    )
+
+    if (funnelType === "split") {
+        return (
+            <SectionMotion animation={animation} className={className} fullHeight={fullHeight}>
+                <div className="grid w-full min-w-0 gap-10 lg:grid-cols-5 lg:gap-16">
+                    {shouldShowFunnel && <div className="min-w-0 lg:col-span-2">{funnel}</div>}
+                    <div className={cn("min-w-0", shouldShowFunnel ? "lg:col-span-3" : "lg:col-span-5")}>{children}</div>
+                </div>
+            </SectionMotion>
+        )
+    }
 
     return (
         <SectionMotion animation={animation} className={className} fullHeight={fullHeight}>
-            {shouldShowFunnel && (
-                <div className={funnelClassName}>
-                    {createElement(headingTag, { className: headingClassName }, heading ? <FormattedText text={heading} /> : null)}
-                    {description && (
-                        <p className={descriptionClassName}>
-                            <FormattedText text={description} />
-                        </p>
-                    )}
-                    {showLinkButton && rawLinkUrl && (
-                        <div className="section-stagger-item">
-                            <SectionLinkButton label={linkButton?.label} url={rawLinkUrl} />
-                        </div>
-                    )}
-                </div>
-            )}
+            {shouldShowFunnel &&
+                (hasHeaderAction ? (
+                    <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
+                        {funnel}
+                        <div className="shrink-0">{headerAction}</div>
+                    </div>
+                ) : (
+                    funnel
+                ))}
             {children}
         </SectionMotion>
     )
