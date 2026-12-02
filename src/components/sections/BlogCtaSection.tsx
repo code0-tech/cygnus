@@ -1,9 +1,9 @@
 import { Card } from "@/components/ui/Card"
 import { HapticButtonLink } from "@/components/ui/HapticButtonLink"
 import { InteractiveGridPattern } from "@/components/ui/InteractiveGridPattern"
+import { LogoTile } from "@/components/ui/LogoTile"
 import type { BlogCtaLayoutBlock } from "@/lib/cms"
 import { localizeHref, type AppLocale } from "@/lib/i18n"
-import Image from "next/image"
 
 interface BlogCtaSectionProps {
     content: BlogCtaLayoutBlock
@@ -22,17 +22,12 @@ export function BlogCtaSection({ content, locale }: BlogCtaSectionProps) {
                 />
 
                 <div className={"relative z-20 flex w-full max-w-4xl flex-col items-center gap-8 text-center md:flex-row md:items-center md:text-left"}>
-                    <div className={"relative flex size-32 shrink-0 items-center justify-center rounded-3xl border border-white/10 bg-light md:size-40"}>
-                        <div className={"relative isolate flex items-center justify-center rounded-3xl ring ring-white/10 px-4 py-4"}>
-                            <div aria-hidden="true" className="pointer-events-none absolute inset-0 rounded-[1.25rem] bg-linear-to-br from-primary via-primary to-slate-900" />
-                            <Image src={"/code0_logo_white.png"} width={"120"} height={"120"} alt={"Code0 Logo"} className={"z-20"} />
-                        </div>
-                    </div>
+                    <LogoTile className="md:size-40" />
 
                     <div className={"z-20 flex max-w-2xl flex-col items-center text-center md:items-start md:text-left"}>
                         <p className={"max-w-xl text-3xl font-extrabold leading-tight text-white"}>{content.heading}</p>
                         {content.subheading && <p className={"mb-4 max-w-xl text-base leading-7 text-secondary"}>{content.subheading}</p>}
-                        <HapticButtonLink href={localizeHref(content.ctaLink.url, locale)} variant="normal" className={"h-11 rounded-xl px-8! bg-white/90! text-primary! hover:bg-white!"}>
+                        <HapticButtonLink href={localizeHref(content.ctaLink.url, locale)} variant="white" className="h-10 px-8!">
                             {content.ctaLink.label}
                         </HapticButtonLink>
                     </div>

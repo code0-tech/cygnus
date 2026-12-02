@@ -5,10 +5,13 @@ import { HapticButtonLink } from "@/components/ui/HapticButtonLink"
 import { Section } from "@/components/ui/Section"
 import { FormattedText, getHeadingColorClassName } from "@/components/ui/FormattedText"
 import { StableBadge } from "@/components/ui/StableBadge"
+import { PopularBadge } from "@/components/subscription/PopularBadge"
+import { Frame } from "@/components/ui/Frame"
 import { SegmentedControl, SegmentedControlItem } from "@code0-tech/pictor"
 import type { PricingLayoutBlock, SubscriptionConfigData } from "@/lib/cms"
-import type { AppLocale } from "@/lib/i18n"
-import { formatDiscountBadge, resolveCheckoutPricing } from "@/lib/subscription/calculator"
+import { type AppLocale, getIntlLocale } from "@/lib/i18n"
+import { formatDiscountBadge } from "@/lib/subscription/calculator"
+import { createSectionPricing, getDiscountRate } from "@/lib/subscription/sectionPricing"
 import type { SubscriptionPriceCatalog } from "@/lib/subscription/prices"
 import { cn } from "@/lib/utils"
 import NumberFlow from "@number-flow/react"
@@ -27,68 +30,41 @@ export function PricingSection({ content, locale, subscriptionConfig, subscripti
     if (!content || !subscriptionConfig || !subscriptionPrices) return null
     const paymentPeriod = subscriptionConfig.paymentPeriod
 
-    const getPricingForPeriod = (plan: "pro" | "max", period: PaymentPeriod) =>
-        resolveCheckoutPricing({
-            aiTokensParam: null,
-            customerTypeParam: content.pricingCustomerType ?? "b2c",
-            fallbackPeriodSuffix: subscriptionConfig.paymentPeriod.monthlyPeriodSuffix,
-            paymentPeriodParam: period,
-            planParam: plan,
-            subscriptionConfig,
-            subscriptionPrices,
-            workflowExecutionsParam: null,
-        })
-
-    const getPeriodDiscount = (period: PaymentPeriod) => {
-        const { pricing } = getPricingForPeriod("pro", period)
-
-        if (pricing.totalBeforeDiscount <= 0) return 0
-
-        return Math.max(0, (pricing.totalBeforeDiscount - pricing.totalPrice) / pricing.totalBeforeDiscount)
+    const { getPricing, getPeriodDiscount, getPeriodSuffix } = createSectionPricing({
+        subscriptionConfig,
+        subscriptionPrices,
+        customerType: content.pricingCustomerType ?? "b2c",
+    })
+    const getPeriodBadge = (period: PaymentPeriod) => {
+        const discount = getPeriodDiscount(period)
+        return discount > 0 ? `-${formatDiscountBadge(discount, locale)}` : null
     }
 
     const periodOptions = [
-        {
-            value: "monthly",
-            label: subscriptionConfig.paymentPeriod.monthlyText,
-            badge: getPeriodDiscount("monthly") > 0 ? `-${formatDiscountBadge(getPeriodDiscount("monthly"), locale)}` : null,
-        },
-        {
-            value: "quarterly",
-            label: subscriptionConfig.paymentPeriod.quarterlyText,
-            badge: getPeriodDiscount("quarterly") > 0 ? `-${formatDiscountBadge(getPeriodDiscount("quarterly"), locale)}` : null,
-        },
-        {
-            value: "yearly",
-            label: subscriptionConfig.paymentPeriod.yearlyText,
-            badge: getPeriodDiscount("yearly") > 0 ? `-${formatDiscountBadge(getPeriodDiscount("yearly"), locale)}` : null,
-        },
+        { value: "monthly", label: paymentPeriod.monthlyText, badge: getPeriodBadge("monthly") },
+        { value: "quarterly", label: paymentPeriod.quarterlyText, badge: getPeriodBadge("quarterly") },
+        { value: "yearly", label: paymentPeriod.yearlyText, badge: getPeriodBadge("yearly") },
     ] as const
 
-    const periodSuffix = {
-        monthly: paymentPeriod.monthlyPeriodSuffix,
-        quarterly: paymentPeriod.quarterlyPeriodSuffix,
-        yearly: paymentPeriod.yearlyPeriodSuffix,
-    }[selectedPeriod]
-
-    const proPricing = getPricingForPeriod("pro", selectedPeriod)
-    const maxPricing = getPricingForPeriod("max", selectedPeriod)
+    const periodSuffix = getPeriodSuffix(selectedPeriod)
+    const proPricing = getPricing("pro", selectedPeriod)
+    const maxPricing = getPricing("max", selectedPeriod)
 
     const pricingPackages = [
         {
             key: "pro",
             title: subscriptionConfig.plan.pro.title,
             description: subscriptionConfig.plan.pro.description,
-            price: proPricing.pricing.totalPrice,
-            pricing: proPricing.pricing,
+            price: proPricing.totalPrice,
+            pricing: proPricing,
             content: content.pro,
         },
         {
             key: "max",
             title: subscriptionConfig.plan.max.title,
             description: subscriptionConfig.plan.max.description,
-            price: maxPricing.pricing.totalPrice,
-            pricing: maxPricing.pricing,
+            price: maxPricing.totalPrice,
+            pricing: maxPricing,
             content: content.max,
         },
         {
@@ -141,30 +117,29 @@ export function PricingSection({ content, locale, subscriptionConfig, subscripti
                 </SegmentedControl>
             </div>
 
-            <div className="w-full overflow-x-auto rounded-3xl bg-light shadow-[inset_0_1px_1px_#bfbfbf1a]">
+            <Frame className="w-full overflow-x-auto">
                 <table className="w-full min-w-[850px] border-collapse text-left">
                     <thead>
                         <tr className="border-b border-white/10">
                             <th scope="col" className="w-[32%] px-6 py-6 align-bottom text-lg font-semibold text-white">{content.comparisonHeading}{content.comparisonIntro && <p className="mt-1 text-sm font-normal text-secondary">{content.comparisonIntro}</p>}</th>
                             {pricingPackages.map((pricingPackage) => {
                                 const highlighted = pricingPackage.key === "max"
-                                const regularPrice = pricingPackage.pricing?.totalBeforeDiscount ?? null
-                                const discount = regularPrice && pricingPackage.price !== null && pricingPackage.price < regularPrice ? (regularPrice - pricingPackage.price) / regularPrice : 0
+                                const discount = pricingPackage.pricing ? getDiscountRate(pricingPackage.pricing) : 0
                                 return (
                                     <th key={pricingPackage.key} scope="col" className={cn("w-[22.6%] px-5 py-6 align-top", highlighted && "bg-white/[0.06]")}>
                                         <div className="flex min-h-7 items-center justify-between gap-2">
                                             <span className="text-lg font-semibold text-white">{pricingPackage.title}</span>
-                                            {highlighted && <StableBadge border className="border! border-brand/20! bg-brand/5! px-2 py-0.5 text-xs text-brand!">{content.popularLabel}</StableBadge>}
+                                            {highlighted && <PopularBadge label={content.popularLabel} />}
                                         </div>
                                         {pricingPackage.price !== null ? <>
                                             <div className="mt-3 flex items-baseline gap-2 whitespace-nowrap">
-                                                <NumberFlow value={pricingPackage.price} locales={locale === "de" ? "de-DE" : "en-US"} format={{ style: "currency", currency: "EUR", trailingZeroDisplay: "stripIfInteger" }} className="text-3xl font-semibold text-white" />
+                                                <NumberFlow value={pricingPackage.price} locales={getIntlLocale(locale)} format={{ style: "currency", currency: "EUR", trailingZeroDisplay: "stripIfInteger" }} className="text-3xl font-semibold text-white" />
                                                 <span className="text-xs font-normal text-tertiary">{periodSuffix}</span>
                                             </div>
                                             {discount > 0 && <p className="mt-1 text-xs text-brand">{content.discountPrefix}{formatDiscountBadge(discount, locale)}</p>}
-                                        </> : <p className="mt-3 flex items-baseline gap-2 text-3xl font-semibold text-white"><span className="text-sm font-normal">{content.customPricePrefix}</span><NumberFlow value={content.customPriceFrom ?? 0} locales={locale === "de" ? "de-DE" : "en-US"} format={{ style: "currency", currency: "EUR", minimumFractionDigits: 2 }} /><span className="text-xs font-normal text-tertiary">{periodSuffix}</span></p>}
+                                        </> : <p className="mt-3 flex items-baseline gap-2 text-3xl font-semibold text-white"><span className="text-sm font-normal">{content.customPricePrefix}</span><NumberFlow value={content.customPriceFrom ?? 0} locales={getIntlLocale(locale)} format={{ style: "currency", currency: "EUR", minimumFractionDigits: 2 }} /><span className="text-xs font-normal text-tertiary">{periodSuffix}</span></p>}
                                         {pricingPackage.description && <p className="mt-1 text-sm font-normal text-secondary">{pricingPackage.description}</p>}
-                                        {pricingPackage.content?.button?.label?.trim() && pricingPackage.content.button.url?.trim() && <HapticButtonLink href={pricingPackage.content.button.url.trim()} variant={pricingPackage.content.button.variant ?? "normal"} className={cn("mt-4 w-full whitespace-nowrap", highlighted && "bg-white! text-primary! hover:bg-white/90!")}>{pricingPackage.content.button.label.trim()}</HapticButtonLink>}
+                                        {pricingPackage.content?.button?.label?.trim() && pricingPackage.content.button.url?.trim() && <HapticButtonLink href={pricingPackage.content.button.url.trim()} variant={highlighted ? "white" : (pricingPackage.content.button.variant ?? "normal")} className="mt-4 w-full whitespace-nowrap">{pricingPackage.content.button.label.trim()}</HapticButtonLink>}
                                     </th>
                                 )
                             })}
@@ -186,7 +161,7 @@ export function PricingSection({ content, locale, subscriptionConfig, subscripti
                         </Fragment>)}
                     </tbody>
                 </table>
-            </div>
+            </Frame>
         </Section>
     )
 }

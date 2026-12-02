@@ -1,3 +1,4 @@
+import { getIntlLocale } from "@/lib/i18n"
 import type { LicenseUsageMetric } from "@/lib/licenses/types"
 
 // The ES2017 target rules out bigint literals.
@@ -20,9 +21,9 @@ export function getUsagePercent(metric: LicenseUsageMetric): number | null {
 }
 
 export function formatUsageAmount(value: string, locale: string) {
-    return new Intl.NumberFormat(locale === "de" ? "de-DE" : "en-US").format(BigInt(value))
+    return new Intl.NumberFormat(getIntlLocale(locale)).format(BigInt(value))
 }
 
 export function formatUsagePercent(percent: number, locale: string) {
-    return new Intl.NumberFormat(locale === "de" ? "de-DE" : "en-US", { maximumFractionDigits: 1, style: "percent" }).format(percent / 100)
+    return new Intl.NumberFormat(getIntlLocale(locale), { maximumFractionDigits: 1, style: "percent" }).format(percent / 100)
 }

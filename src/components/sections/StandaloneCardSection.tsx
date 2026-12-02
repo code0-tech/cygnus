@@ -1,9 +1,10 @@
 import { StaggerContainer, StaggerItem } from "@/components/animations/Stagger"
+import { BulletList } from "@/components/ui/BulletList"
 import { LinkButton } from "@/components/ui/LinkButton"
 import { PlaygroundFrame } from "@/components/ui/PlaygroundFrame"
 import { Section } from "@/components/ui/Section"
 import type { StandaloneCardLayoutBlock } from "@/lib/cms"
-import { getMediaUrl } from "@/lib/media"
+import { getMediaObject, getMediaUrl } from "@/lib/media"
 import { cn } from "@/lib/utils"
 import type { Media } from "@/payload-types"
 import Image from "next/image"
@@ -13,36 +14,23 @@ interface StandaloneCardSectionProps {
     content?: StandaloneCardLayoutBlock | null
 }
 
-function getImage(image: number | Media | null | undefined) {
-    return typeof image === "object" ? image : null
-}
-
 function StandaloneCardContent({ content, centered = false }: { content: StandaloneCardLayoutBlock; centered?: boolean }) {
     return (
         <StaggerContainer className={cn("flex flex-col gap-6", centered ? "items-center text-center" : "text-left")} delayChildren={0.04} staggerChildren={0.08}>
-            <StaggerItem as="h2" y={14} duration={0.38} className={cn("text-3xl font-extrabold text-white md:text-5xl", centered ? "max-w-4xl" : "max-w-xl")}>
+            <StaggerItem as="h2" className={cn("text-3xl font-extrabold text-white md:text-5xl", centered ? "max-w-4xl" : "max-w-xl")}>
                 {content.title}
             </StaggerItem>
 
             {content.description && (
-                <StaggerItem as="p" y={14} duration={0.38} className={cn("text-base leading-7 text-secondary md:text-lg", centered ? "max-w-2xl" : "max-w-xl")}>
+                <StaggerItem as="p" className={cn("text-base leading-7 text-secondary md:text-lg", centered ? "max-w-2xl" : "max-w-xl")}>
                     {content.description}
                 </StaggerItem>
             )}
 
-            {content.bulletPoints && content.bulletPoints.length > 0 && (
-                <StaggerItem as="ul" y={14} duration={0.38} className="grid gap-2 text-sm text-secondary md:text-base">
-                    {content.bulletPoints.map((point, pointIndex) => (
-                        <li key={`${content.id ?? content.title}-point-${pointIndex}`} className="flex items-start gap-3">
-                            <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-brand" />
-                            <span>{point}</span>
-                        </li>
-                    ))}
-                </StaggerItem>
-            )}
+            <BulletList points={content.bulletPoints} />
 
             {content.link?.label && content.link?.url && (
-                <StaggerItem y={14} duration={0.38}>
+                <StaggerItem>
                     <LinkButton href={content.link.url}>{content.link.label}</LinkButton>
                 </StaggerItem>
             )}
@@ -53,7 +41,7 @@ function StandaloneCardContent({ content, centered = false }: { content: Standal
 export function StandaloneCardSection({ content }: StandaloneCardSectionProps) {
     if (!content || !content.title) return null
 
-    const image = getImage(content.image)
+    const image = getMediaObject<Media>(content.image)
     const imageUrl = getMediaUrl(image?.url)
     const isPlayground = content.mediaType === "playground"
     const media = isPlayground ? (

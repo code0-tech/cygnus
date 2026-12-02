@@ -1,11 +1,12 @@
 "use client"
 
 import { StaggerContainer, StaggerItem } from "@/components/animations/Stagger"
+import { BulletList } from "@/components/ui/BulletList"
 import { LinkButton } from "@/components/ui/LinkButton"
 import { PlaygroundFrame } from "@/components/ui/PlaygroundFrame"
 import { Section } from "@/components/ui/Section"
 import type { ScrollCardsLayoutBlock } from "@/lib/cms"
-import { getMediaUrl } from "@/lib/media"
+import { getMediaObject, getMediaUrl } from "@/lib/media"
 import { cn } from "@/lib/utils"
 import type { Media } from "@/payload-types"
 import { Card } from "@code0-tech/pictor"
@@ -18,38 +19,23 @@ interface ScrollCardSectionProps {
 
 type ScrollCardItem = NonNullable<ScrollCardsLayoutBlock["items"]>[number]
 
-function getImage(image: number | Media | null | undefined) {
-    return typeof image === "object" ? image : null
-}
-
 function ScrollCardContent({ item }: { item: ScrollCardItem }) {
-    const bulletPoints = item.bulletPoints?.filter(Boolean) ?? []
-
     return (
         <StaggerContainer className="flex flex-col gap-4 text-left" delayChildren={0.04} staggerChildren={0.08}>
-            <StaggerItem as="h3" y={14} duration={0.38} className="max-w-xl text-2xl font-semibold leading-tight text-white md:text-3xl">
+            <StaggerItem as="h3" className="max-w-xl text-2xl font-semibold leading-tight text-white md:text-3xl">
                 {item.title}
             </StaggerItem>
 
             {item.description && (
-                <StaggerItem as="p" y={14} duration={0.38} className="max-w-xl text-base leading-7 text-secondary">
+                <StaggerItem as="p" className="max-w-xl text-base leading-7 text-secondary">
                     {item.description}
                 </StaggerItem>
             )}
 
-            {bulletPoints.length > 0 && (
-                <StaggerItem as="ul" y={14} duration={0.38} className="grid gap-2 text-sm text-secondary md:text-base">
-                    {bulletPoints.map((point, pointIndex) => (
-                        <li key={`${item.id ?? item.title}-point-${pointIndex}`} className="flex items-start gap-3">
-                            <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-brand" />
-                            <span>{point}</span>
-                        </li>
-                    ))}
-                </StaggerItem>
-            )}
+            <BulletList points={item.bulletPoints} />
 
             {item.link?.label && item.link?.url && (
-                <StaggerItem y={14} duration={0.38} className="mt-2">
+                <StaggerItem className="mt-2">
                     <LinkButton href={item.link.url}>{item.link.label}</LinkButton>
                 </StaggerItem>
             )}
@@ -65,7 +51,7 @@ export function ScrollCardSection({ content }: ScrollCardSectionProps) {
         <Section heading={content?.sectionHeading} description={content?.sectionDescription} linkButton={content?.sectionLinkButton} funnelType="left" animation={{ preset: "none" }} className="gap-12">
             <ScrollCardPinning itemCount={items.length}>
                 {items.map((item, index) => {
-                    const image = getImage(item.image)
+                    const image = getMediaObject<Media>(item.image)
                     const imageUrl = getMediaUrl(image?.url)
                     const isPlayground = item.mediaType === "playground"
                     const showImageBorder = item.showImageBorder ?? true

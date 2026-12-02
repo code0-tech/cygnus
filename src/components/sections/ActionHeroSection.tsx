@@ -1,14 +1,10 @@
 import { ActionIcon } from "@/components/actions/ActionIcon"
 import { StaggerContainer, StaggerItem } from "@/components/animations/Stagger"
 import { Section } from "@/components/ui/Section"
-import { HapticButtonLink } from "@/components/ui/HapticButtonLink"
-import { cn } from "@/lib/utils"
+import { HeroBadge, HeroButtons } from "@/components/ui/HeroContent"
 import type { ActionItem } from "@/lib/cms"
 import type { AppLocale } from "@/lib/i18n"
-import { IconArrowRight } from "@tabler/icons-react"
 import Image from "next/image"
-import Link from "next/link"
-import { StableBadge } from "@/components/ui/StableBadge"
 import Grainient from "@/components/ui/Granient"
 
 type ActionHeroContent = {
@@ -33,7 +29,6 @@ const ACTION_GRAINIENT_DEFAULTS = {
 } as const
 
 export function ActionHeroSection({ action, locale, content }: { action: ActionItem; locale: AppLocale; content?: ActionHeroContent | null }) {
-    const buttons = content?.buttons?.filter((button) => Boolean(button.label && button.url)) ?? []
     const configuredHeading = content?.heading?.trim()
     const heading = configuredHeading ? configuredHeading.replaceAll("{}", action.title) : action.title
     const description = content?.texts?.flatMap((text) => (text.text?.trim() ? [text.text.trim()] : [])).join("\n") || action.description
@@ -50,22 +45,7 @@ export function ActionHeroSection({ action, locale, content }: { action: ActionI
                 <div aria-hidden="true" className="pointer-events-none absolute inset-0 z-1 bg-[linear-gradient(90deg,rgba(5,8,18,0.64)_0%,rgba(5,8,18,0.4)_42%,rgba(5,8,18,0.16)_100%)]" />
                 <StaggerContainer className="relative z-10 flex h-full flex-col items-center justify-between gap-8 p-8 lg:flex-row lg:p-16">
                     <div className="flex w-full flex-col gap-4 text-left lg:w-1/2">
-                        {content?.badge && (
-                            <StaggerItem>
-                                {content.badge_link ? (
-                                    <Link href={content.badge_link}>
-                                        <StableBadge color="info" className="group text-xs">
-                                            {content.badge}
-                                            <IconArrowRight size={14} className="transition-transform group-hover:translate-x-1" />
-                                        </StableBadge>
-                                    </Link>
-                                ) : (
-                                    <StableBadge color="info" className="text-xs">
-                                        {content.badge}
-                                    </StableBadge>
-                                )}
-                            </StaggerItem>
-                        )}
+                        <HeroBadge badge={content?.badge} link={content?.badge_link} />
                         <StaggerItem as="h1" className="text-balance text-3xl font-extrabold text-white lg:text-4xl">
                             {heading}
                         </StaggerItem>
@@ -74,20 +54,7 @@ export function ActionHeroSection({ action, locale, content }: { action: ActionI
                                 {description}
                             </StaggerItem>
                         )}
-                        {buttons.length > 0 && (
-                            <StaggerItem className="mt-4 flex flex-col gap-2 sm:gap-4">
-                                {buttons.map((button, index) => (
-                                    <HapticButtonLink
-                                        key={`${button.label}-${index}`}
-                                        href={button.url!}
-                                        variant={button.variant ?? "normal"}
-                                        className={cn(button.variant === "filled" && "bg-white/80! text-primary! hover:bg-white!")}
-                                    >
-                                        {button.label}
-                                    </HapticButtonLink>
-                                ))}
-                            </StaggerItem>
-                        )}
+                        <HeroButtons buttons={content?.buttons} />
                     </div>
                     <StaggerItem className="flex w-full items-center justify-center gap-0 lg:w-1/2">
                         <div className="flex size-28 shrink-0 items-center justify-center rounded-3xl border border-white/25 bg-white p-4 shadow-[0_0_0_4px_rgba(255,255,255,0.045),0_12px_32px_rgba(0,0,0,0.18)] sm:size-32">

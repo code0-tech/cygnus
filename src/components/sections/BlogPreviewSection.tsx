@@ -3,7 +3,8 @@ import { Section } from "@/components/ui/Section"
 import { getBlogPostBySlug, type BlogPreviewLayoutBlock } from "@/lib/cms"
 import { formatLongDate } from "@/lib/formatters"
 import type { AppLocale } from "@/lib/i18n"
-import { getMediaUrl } from "@/lib/media"
+import { Frame } from "@/components/ui/Frame"
+import { getMediaObject, getMediaUrl } from "@/lib/media"
 import { cn } from "@/lib/utils"
 import type { Media } from "@/payload-types"
 import Image from "next/image"
@@ -21,7 +22,7 @@ interface BlogPreviewSectionProps {
 function PreviewFrame({ children, showBorder }: { children: ReactNode; showBorder: boolean }) {
     if (!showBorder) return children
 
-    return <div className="rounded-3xl bg-light p-2 shadow-[inset_0_1px_1px_#bfbfbf1a]">{children}</div>
+    return <Frame className="p-2">{children}</Frame>
 }
 
 export async function BlogPreviewSection({ content, locale = "en" }: BlogPreviewSectionProps) {
@@ -31,7 +32,7 @@ export async function BlogPreviewSection({ content, locale = "en" }: BlogPreview
 
     const post = typeof referencedPost.heroImage === "number" ? ((await getBlogPostBySlug(referencedPost.slug, locale)) ?? referencedPost) : referencedPost
 
-    const heroImage = post.heroImage && typeof post.heroImage === "object" ? (post.heroImage as Media) : null
+    const heroImage = getMediaObject<Media>(post.heroImage)
     const heroImageUrl = getMediaUrl(heroImage?.url)
     const authorName = post.author && typeof post.author === "object" ? post.author.name : null
     const publishedDate = formatLongDate(new Date(post.createdAt), locale)
@@ -72,14 +73,14 @@ export async function BlogPreviewSection({ content, locale = "en" }: BlogPreview
                             </div>
 
                             <StaggerContainer className={cn("flex flex-col justify-center", contentSpacingClassName, isImageRight && "lg:order-1")} delayChildren={0.06} staggerChildren={0.08}>
-                                <StaggerItem as="p" y={14} duration={0.38} className="mb-3 text-xs text-tertiary">
+                                <StaggerItem as="p" className="mb-3 text-xs text-tertiary">
                                     {[authorName, publishedDate].filter(Boolean).join(" \u00b7 ")}
                                 </StaggerItem>
-                                <StaggerItem as="h2" y={14} duration={0.38} className="max-w-3xl text-3xl font-semibold leading-tight tracking-tight text-white transition-colors duration-300 group-hover:text-brand md:text-4xl">
+                                <StaggerItem as="h2" className="max-w-3xl text-3xl font-semibold leading-tight tracking-tight text-white transition-colors duration-300 group-hover:text-brand md:text-4xl">
                                     {post.title}
                                 </StaggerItem>
                                 {post.shortDescription && (
-                                    <StaggerItem as="p" y={14} duration={0.38} className="mt-4 max-w-2xl text-base leading-7 text-secondary md:text-lg">
+                                    <StaggerItem as="p" className="mt-4 max-w-2xl text-base leading-7 text-secondary md:text-lg">
                                         {post.shortDescription}
                                     </StaggerItem>
                                 )}

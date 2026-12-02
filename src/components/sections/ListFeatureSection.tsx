@@ -67,7 +67,7 @@ export function ListFeatureSection({ content, icons = [] }: ListFeatureSectionPr
                 <Row className="gap-y-4">
                     {features.map((feature, index) => (
                         <Col key={feature.id ?? `${feature.title}-${index}`} xs={12} md={columnSpan.md} lg={columnSpan.lg}>
-                            <StaggerItem y={14} duration={0.38} className="h-full">
+                            <StaggerItem className="h-full">
                                 <Card color="secondary" className="flex! h-full flex-col gap-6 p-8!">
                                     <Card color="tertiary" className="flex! size-10 shrink-0 items-center justify-center rounded-xl! p-0! text-white">
                                         {feature.renderedIcon}

@@ -1,31 +1,22 @@
 import { StaggerContainer, StaggerItem } from "@/components/animations/Stagger"
-import { HapticButtonLink } from "@/components/ui/HapticButtonLink"
+import { HeroButtons, HeroTexts } from "@/components/ui/HeroContent"
+import { ImageMasks } from "@/components/ui/ImageMask"
 import { PlaygroundFrame } from "@/components/ui/PlaygroundFrame"
 import { Section } from "@/components/ui/Section"
 import type { CTAImageLayoutBlock } from "@/lib/cms"
-import { getMediaUrl } from "@/lib/media"
+import { getMediaObject, getMediaUrl } from "@/lib/media"
 import { cn } from "@/lib/utils"
 import type { Media } from "@/payload-types"
 import Image from "next/image"
-import { Fragment } from "react"
 
 interface CTAImageSectionProps {
     content?: CTAImageLayoutBlock | null
 }
 
-const IMAGE_MASK_CLASSES = {
-    top: "inset-x-0 top-0 h-1/3 bg-linear-to-b from-primary to-transparent",
-    right: "inset-y-0 right-0 w-1/3 bg-linear-to-l from-primary to-transparent",
-    bottom: "inset-x-0 bottom-0 h-1/3 bg-linear-to-t from-primary to-transparent",
-    left: "inset-y-0 left-0 w-1/3 bg-linear-to-r from-primary to-transparent",
-} as const
-
 export function CTAImageSection({ content }: CTAImageSectionProps) {
     if (!content?.title) return null
 
-    const texts = content.texts?.flatMap((item) => (item.text ? [item.text] : [])) ?? []
-    const buttons = content.buttons?.filter((button) => Boolean(button.label && button.url)) ?? []
-    const image = content.image && typeof content.image === "object" ? (content.image as Media) : null
+    const image = getMediaObject<Media>(content.image)
     const imageUrl = getMediaUrl(image?.url) || "/code0_software.png"
     const imageWidth = image?.width || 900
     const imageHeight = image?.height || 620
@@ -54,31 +45,9 @@ export function CTAImageSection({ content }: CTAImageSectionProps) {
                             {content.title}
                         </StaggerItem>
 
-                        {texts.length > 0 && (
-                            <StaggerItem as="p" className="relative z-10 text-pretty text-base text-white lg:text-xl">
-                                {texts.map((text, index) => (
-                                    <Fragment key={`${text}-${index}`}>
-                                        {text}
-                                        {index < texts.length - 1 && <br />}
-                                    </Fragment>
-                                ))}
-                            </StaggerItem>
-                        )}
+                        <HeroTexts texts={content.texts} className="relative z-10 text-pretty text-base text-white lg:text-xl" />
 
-                        {buttons.length > 0 && (
-                            <StaggerItem className="mt-4 flex flex-col gap-2 sm:gap-4">
-                                {buttons.map((button, index) => (
-                                    <HapticButtonLink
-                                        href={button.url}
-                                        key={`${button.label}-${button.id ?? index}`}
-                                        variant={button.variant ?? "normal"}
-                                        className={cn(button.variant === "filled" && "bg-white/80! text-primary! hover:bg-white!")}
-                                    >
-                                        {button.label}
-                                    </HapticButtonLink>
-                                ))}
-                            </StaggerItem>
-                        )}
+                        <HeroButtons buttons={content.buttons} />
                     </div>
 
                     <div className={cn("h-auto w-full", showCard ? "lg:w-4/5 lg:-mr-56" : "lg:w-[58%]")}>
@@ -98,9 +67,7 @@ export function CTAImageSection({ content }: CTAImageSectionProps) {
                                         className={cn("block h-auto w-full", showCard ? "rounded-2xl lg:rounded-l-2xl lg:rounded-r-none" : "rounded-2xl")}
                                     />
                                 )}
-                                {content.imageMask?.map((side) => (
-                                    <div key={side} aria-hidden="true" className={cn("pointer-events-none absolute z-10", IMAGE_MASK_CLASSES[side])} />
-                                ))}
+                                <ImageMasks sides={content.imageMask} />
                             </div>
                         </div>
                     </div>

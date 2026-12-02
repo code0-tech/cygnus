@@ -8,7 +8,7 @@ import { CheckoutPricingOverview } from "@/components/checkout/summary/CheckoutP
 import { CheckoutConfetti } from "@/components/checkout/success/CheckoutConfetti"
 import { clearCheckoutContactDraft } from "@/lib/checkout/checkoutDraft"
 import type { CheckoutData, SubscriptionConfigData } from "@/lib/cms"
-import type { AppLocale } from "@/lib/i18n"
+import { type AppLocale, getIntlLocale } from "@/lib/i18n"
 import { downloadLicenseFile } from "@/lib/licenses/client"
 import type { SubscriptionPlan } from "@/lib/subscription/types"
 import type { CheckoutPackages } from "@/lib/subscription/usagePackages"
@@ -220,7 +220,7 @@ function CheckoutSuccessStatusView({
     const plan: SubscriptionPlan = planKey === "pro" || planKey === "max" ? planKey : "custom"
     const includedQuantities = plan === "custom" ? null : planQuantities?.[plan]
     const currencyDivisor = confirmedPricing
-        ? 10 ** (new Intl.NumberFormat(locale === "de" ? "de-DE" : "en-US", { style: "currency", currency: confirmedPricing.currency.toUpperCase() }).resolvedOptions().maximumFractionDigits ?? 2)
+        ? 10 ** (new Intl.NumberFormat(getIntlLocale(locale), { style: "currency", currency: confirmedPricing.currency.toUpperCase() }).resolvedOptions().maximumFractionDigits ?? 2)
         : 100
 
     return (
