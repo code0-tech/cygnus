@@ -14,6 +14,7 @@ import { TableOfContents, type TocHeading } from "./TableOfContents"
 import { LinkButton } from "../ui/LinkButton"
 import { PICTOR_SECONDARY_SURFACE } from "../ui/Frame"
 import { ImagePlaceholder } from "../ui/ImagePlaceholder"
+import { PersonAvatar } from "../ui/PersonAvatar"
 import { PlaygroundFrame } from "../ui/PlaygroundFrame"
 
 interface BlogPostProps {
@@ -44,18 +45,6 @@ const extractText = (node?: LexicalNode): string => {
     let text = ""
     for (const child of node.children) text += extractText(child)
     return text
-}
-
-const getInitials = (name: string) => {
-    let initials = ""
-
-    for (const part of name.split(" ")) {
-        if (!part) continue
-        initials += part.charAt(0)
-        if (initials.length === 2) break
-    }
-
-    return initials.toUpperCase()
 }
 
 const getTocHeadings = (content: Blog["content"]): TocHeading[] => {
@@ -106,7 +95,6 @@ export async function BlogPost({ slug, locale }: BlogPostProps) {
     const author = typeof post.author === "number" ? null : (post.author as TeamMember)
     const authorImage = author?.image && typeof author.image !== "number" ? author.image : undefined
     const heroImageUrl = getMediaUrl(heroImage?.url)
-    const authorImageUrl = getMediaUrl(authorImage?.url)
     const publishedDate = formatLongDate(new Date(post.createdAt), locale)
 
     const headings = getTocHeadings(post.content)
@@ -150,11 +138,7 @@ export async function BlogPost({ slug, locale }: BlogPostProps) {
                 <aside className="space-y-6">
                     {author ? (
                         <div className="flex gap-3 text-sm text-tertiary">
-                            {authorImageUrl ? (
-                                <Image src={authorImageUrl} alt={authorImage?.alt ?? author.name} width={40} height={40} className="size-10 shrink-0 rounded-full object-cover" />
-                            ) : (
-                                <div className="flex size-10 shrink-0 items-center justify-center rounded-full bg-white/10 text-xs font-semibold text-secondary">{getInitials(author.name)}</div>
-                            )}
+                            <PersonAvatar name={author.name} image={authorImage} size={32} />
                             <div className="min-w-0 text-left">
                                 <p className="font-semibold text-secondary">{author.name}</p>
                                 <p className="text-xs text-tertiary">{author.role}</p>
