@@ -56,7 +56,7 @@ export async function BlogPreviewSection({ content, locale = "en" }: BlogPreview
                 <Link href={postHref} className="group block rounded-3xl focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white/60">
                     <PreviewFrame showBorder={showBorder}>
                         <article className={cn("relative z-10 overflow-hidden", isImageCenter ? "flex flex-col" : "grid min-h-96 lg:grid-cols-2")}>
-                            <div className={cn("relative overflow-hidden rounded-2xl bg-primary/40", !showBorder && "border border-white/5", isImageCenter ? "aspect-video" : "min-h-64 lg:min-h-96", isImageRight && "lg:order-2")}>
+                            <div className={cn("relative overflow-hidden rounded-2xl bg-primary/40", !showBorder && "border border-white/10", isImageCenter ? "aspect-video" : "min-h-64 lg:min-h-96", isImageRight && "lg:order-2")}>
                                 {post.heroMediaType === "playground" && post.heroPlaygroundUrl ? (
                                     <PlaygroundThumbnail title={post.title} url={post.heroPlaygroundUrl} className="h-full w-full rounded-none" />
                                 ) : heroImageUrl ? (

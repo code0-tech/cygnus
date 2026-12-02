@@ -36,7 +36,7 @@ export function CtaSection({ content, floatingCta = false }: CtaSectionProps) {
                         <LogoTile />
                     </StaggerItem>
 
-                    <StaggerItem as="p" y={18} duration={0.42} className="z-20 text-center text-2xl font-extrabold text-white sm:text-4xl">
+                    <StaggerItem as="h2" y={18} duration={0.42} className="z-20 text-center text-2xl font-extrabold text-white sm:text-4xl">
                         {content.heading}
                     </StaggerItem>
 

@@ -25,7 +25,7 @@ export function BlogCtaSection({ content, locale }: BlogCtaSectionProps) {
                     <LogoTile className="md:size-40" />
 
                     <div className={"z-20 flex max-w-2xl flex-col items-center text-center md:items-start md:text-left"}>
-                        <p className={"max-w-xl text-3xl font-extrabold leading-tight text-white"}>{content.heading}</p>
+                        <h2 className="max-w-xl text-3xl font-extrabold leading-tight text-white">{content.heading}</h2>
                         {content.subheading && <p className={"mb-4 max-w-xl text-base leading-7 text-secondary"}>{content.subheading}</p>}
                         <HapticButtonLink href={localizeHref(content.ctaLink.url, locale)} variant="white" className="h-10 px-8!">
                             {content.ctaLink.label}

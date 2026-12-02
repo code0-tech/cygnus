@@ -29,7 +29,7 @@ export function CTAImageSection({ content }: CTAImageSectionProps) {
             <div
                 className={cn(
                     "relative isolate",
-                    showCard && "overflow-hidden rounded-4xl border border-white/5 bg-[linear-gradient(160deg,rgba(255,255,255,0.08),rgba(255,255,255,0.02)_28%,rgba(8,10,20,0.92)_100%)]"
+                    showCard && "overflow-hidden rounded-3xl border border-white/5 bg-[linear-gradient(160deg,rgba(255,255,255,0.08),rgba(255,255,255,0.02)_28%,rgba(8,10,20,0.92)_100%)]"
                 )}
             >
                 {showCard && (
@@ -51,7 +51,7 @@ export function CTAImageSection({ content }: CTAImageSectionProps) {
                     </div>
 
                     <div className={cn("h-auto w-full", showCard ? "lg:w-4/5 lg:-mr-56" : "lg:w-[58%]")}>
-                        <div className={cn(showCard ? "rounded-[1.3rem] bg-light p-1 lg:rounded-l-[1.3rem] lg:rounded-r-none" : "rounded-2xl", showImageBorder && "border border-white/20")}>
+                        <div className={cn(showCard ? "rounded-[1.3rem] bg-light p-1 lg:rounded-l-[1.3rem] lg:rounded-r-none" : "rounded-2xl", showImageBorder && "border border-white/10")}>
                             <div className={cn("relative overflow-hidden", showCard ? "rounded-2xl lg:rounded-l-2xl lg:rounded-r-none" : "rounded-2xl")}>
                                 {isPlayground ? (
                                     <div className="relative aspect-video w-full">

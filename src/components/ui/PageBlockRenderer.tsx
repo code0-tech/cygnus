@@ -204,6 +204,9 @@ async function loadSubscriptionBlockData(blocks: PageBlock[] | null | undefined,
     return { subscriptionConfig, subscriptionPrices, checkoutPackages }
 }
 
+// Blocks that belong to the section above them, such as a logo strip under the hero, sit closer to it.
+const TIGHT_SPACING_BLOCK_TYPES = new Set<PageBlock["blockType"]>(["brand"])
+
 export async function PageBlocks({ blocks, actions, paginatedActions, cardRowChildren, ctaFloating = false, locale, action, actionModuleJson, actionReferences }: PageBlocksRendererProps) {
     const { subscriptionConfig, subscriptionPrices, checkoutPackages } = await loadSubscriptionBlockData(blocks, locale ?? DEFAULT_LOCALE)
     const renderableBlocks =
@@ -216,7 +219,7 @@ export async function PageBlocks({ blocks, actions, paginatedActions, cardRowChi
         <>
             {renderableBlocks.map(({ block, element }, index) => (
                 <React.Fragment key={block.id ?? index}>
-                    {index > 0 && <div className="h-32" aria-hidden="true" />}
+                    {index > 0 && <div className={TIGHT_SPACING_BLOCK_TYPES.has(block.blockType) ? "h-16" : "h-32"} aria-hidden="true" />}
                     {element}
                 </React.Fragment>
             ))}

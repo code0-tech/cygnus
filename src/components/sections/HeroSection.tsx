@@ -32,7 +32,7 @@ export function HeroSection({ content }: HeroSectionProps) {
             <Section showFunnel={false}>
                 <div
                     className={cn(
-                        "relative isolate overflow-hidden rounded-4xl border border-white/5 bg-[linear-gradient(160deg,rgba(255,255,255,0.08),rgba(255,255,255,0.02)_28%,rgba(8,10,20,0.92)_100%)]",
+                        "relative isolate overflow-hidden rounded-3xl border border-white/5 bg-[linear-gradient(160deg,rgba(255,255,255,0.08),rgba(255,255,255,0.02)_28%,rgba(8,10,20,0.92)_100%)]",
                         hasHeroImage ? "h-[min(85svh,918px)] md:h-[min(85dvh,918px)]" : "h-fit"
                     )}
                 >
@@ -54,7 +54,7 @@ export function HeroSection({ content }: HeroSectionProps) {
                         {hasHeroImage && (
                             <div className="w-full max-w-6xl">
                                 <div
-                                    className="rounded-[1.3rem] border border-white/20 bg-light p-1"
+                                    className="rounded-[1.3rem] border border-white/10 bg-light p-1"
                                     style={content.imageBackground?.trim() ? { backgroundColor: content.imageBackground.trim() } : undefined}
                                 >
                                     <div className="relative overflow-hidden rounded-2xl">
@@ -82,7 +82,7 @@ export function HeroSection({ content }: HeroSectionProps) {
         <Section showFunnel={false}>
             <div
                 className={cn(
-                    "relative isolate overflow-hidden rounded-4xl border border-white/5 bg-[linear-gradient(160deg,rgba(255,255,255,0.08),rgba(255,255,255,0.02)_28%,rgba(8,10,20,0.92)_100%)]",
+                    "relative isolate overflow-hidden rounded-3xl border border-white/5 bg-[linear-gradient(160deg,rgba(255,255,255,0.08),rgba(255,255,255,0.02)_28%,rgba(8,10,20,0.92)_100%)]",
                     hasHeroImage ? "h-[min(85svh,918px)] md:h-[min(85dvh,918px)]" : "h-fit"
                 )}
             >
@@ -109,7 +109,7 @@ export function HeroSection({ content }: HeroSectionProps) {
                     {hasHeroImage && (
                         <div className="h-auto w-full lg:w-4/5 lg:-mr-56">
                             <div
-                                className="rounded-[1.3rem] border border-white/20 bg-light p-1 lg:rounded-l-[1.3rem] lg:rounded-r-none"
+                                className="rounded-[1.3rem] border border-white/10 bg-light p-1 lg:rounded-l-[1.3rem] lg:rounded-r-none"
                                 style={content.imageBackground?.trim() ? { backgroundColor: content.imageBackground.trim() } : undefined}
                             >
                                 <div className="relative overflow-hidden rounded-2xl lg:rounded-l-2xl lg:rounded-r-none">

@@ -26,9 +26,9 @@ export function BrandSection({ content }: BrandSectionProps) {
     const shouldLoopDesktop = logoItems.length > 4
 
     return (
-        <Section showFunnel={false} animation={{ preset: "none" }} className="-mt-32">
+        <Section showFunnel={false} animation={{ preset: "none" }}>
             <StaggerContainer
-                className="flex w-full flex-col items-center justify-center gap-8 pt-16 lg:flex-row"
+                className="flex w-full flex-col items-center justify-center gap-8 lg:flex-row"
                 delayChildren={0.06}
                 staggerChildren={0.08}
             >

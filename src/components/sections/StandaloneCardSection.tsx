@@ -89,7 +89,7 @@ export function StandaloneCardSection({ content }: StandaloneCardSectionProps) {
                         <div
                             className={cn(
                                 "relative z-10 min-h-64 w-full overflow-hidden mt-px md:h-full",
-                                showImageBorder && "border-white/5",
+                                showImageBorder && "border-white/10",
                                 isSideFullscreenLeft && "md:order-1 border-r",
                                 isSideFullscreenRight && "border-l"
                             )}
