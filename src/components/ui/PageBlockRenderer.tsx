@@ -33,6 +33,7 @@ import { PricingSection } from "../sections/PricingSection"
 import { SmallPricingSection } from "../sections/SmallPricingSection"
 import { ContactSection } from "../sections/ContactSection"
 import { CompareApplicationSection } from "../sections/CompareApplicationSection"
+import { UseCaseSection } from "../sections/UseCaseSection"
 import { getGlobal, type ActionItem, type PaginatedActionsResult, type SubscriptionConfigData, type SubscriptionConfiguratorBlockData } from "@/lib/cms"
 import { DEFAULT_LOCALE } from "@/lib/i18n"
 import { getCraterCheckoutPackages } from "@/lib/subscription/checkoutPackages.server"
@@ -189,6 +190,7 @@ const pageBlockRenderers: Partial<Record<PageBlock["blockType"], BlockRenderer>>
     },
     contact: (block, options) => <ContactSection content={block as Extract<PageBlock, { blockType: "contact" }>} locale={options.locale ?? "en"} />,
     compareApplication: (block) => <CompareApplicationSection content={block as Extract<PageBlock, { blockType: "compareApplication" }>} />,
+    useCase: (block) => <UseCaseSection content={block as Extract<PageBlock, { blockType: "useCase" }>} />,
 }
 
 function renderPageBlock(block: PageBlock, options: PageBlockRenderOptions) {

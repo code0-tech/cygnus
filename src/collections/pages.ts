@@ -33,6 +33,7 @@ import { SubscriptionConfiguratorBlock } from "@/blocks/SubscriptionConfigurator
 import { PricingBlock } from "@/blocks/PricingBlock"
 import { SmallPricingBlock } from "@/blocks/SmallPricingBlock"
 import { CompareApplicationBlock } from "@/blocks/CompareApplicationBlock"
+import { UseCaseBlock } from "@/blocks/UseCaseBlock"
 
 const RESERVED_PAGE_SLUGS = [
     "main",
@@ -194,6 +195,7 @@ export const Pages: CollectionConfig = {
                 PricingBlock,
                 SmallPricingBlock,
                 CompareApplicationBlock,
+                UseCaseBlock,
             ],
             required: false,
             localized: true,
