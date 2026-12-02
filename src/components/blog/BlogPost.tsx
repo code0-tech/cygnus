@@ -12,7 +12,7 @@ import { notFound } from "next/navigation"
 import { MarkdownContent } from "./MarkdownContent"
 import { TableOfContents, type TocHeading } from "./TableOfContents"
 import { LinkButton } from "../ui/LinkButton"
-import { Card } from "../ui/Card"
+import { ImagePlaceholder } from "../ui/ImagePlaceholder"
 import { PlaygroundFrame } from "../ui/PlaygroundFrame"
 
 interface BlogPostProps {
@@ -101,7 +101,7 @@ export async function BlogPost({ slug, locale }: BlogPostProps) {
     const post = await getBlogPostBySlug(slug, locale)
     if (!post) notFound()
 
-    const heroImage = post.heroImage as Media
+    const heroImage = post.heroImage && typeof post.heroImage === "object" ? (post.heroImage as Media) : null
     const author = typeof post.author === "number" ? null : (post.author as TeamMember)
     const authorImage = author?.image && typeof author.image !== "number" ? author.image : undefined
     const heroImageUrl = getMediaUrl(heroImage?.url)
@@ -130,25 +130,20 @@ export async function BlogPost({ slug, locale }: BlogPostProps) {
                 {post.shortDescription ? <p className="text-balance text-lg text-secondary mb-4">{post.shortDescription}</p> : null}
             </header>
 
-            {post.heroMediaType === "playground" && post.heroPlaygroundUrl ? (
-                <Card size="lg" className="p-2">
-                    <div className="relative aspect-video w-full overflow-hidden rounded-2xl border border-white/5">
+            {/* Same frame as the blog cards on the overview page. */}
+            <div className="rounded-3xl bg-light p-2 shadow-[inset_0_1px_1px_#bfbfbf1a]">
+                {post.heroMediaType === "playground" && post.heroPlaygroundUrl ? (
+                    <div className="relative aspect-video w-full overflow-hidden rounded-2xl bg-primary/40">
                         <PlaygroundFrame url={post.heroPlaygroundUrl} title={`${post.title} playground`} />
                     </div>
-                </Card>
-            ) : heroImageUrl ? (
-                <Card size="lg" className="p-2">
-                    <div className="relative aspect-video w-full overflow-hidden rounded-2xl border border-white/5">
-                        <Image src={heroImageUrl} alt={heroImage.alt ?? post.title} fill priority sizes="(min-width: 1024px) 75vw, 100vw" className="object-cover" />
+                ) : heroImageUrl ? (
+                    <div className="relative aspect-video w-full overflow-hidden rounded-2xl bg-primary/40">
+                        <Image src={heroImageUrl} alt={heroImage?.alt ?? post.title} fill priority sizes="(min-width: 1024px) 75vw, 100vw" className="object-cover" />
                     </div>
-                </Card>
-            ) : (
-                <Card size="lg" className="p-2">
-                    <div className="aspect-video w-full rounded-2xl border border-white/5 bg-white/10 flex items-center justify-center text-tertiary text-sm">
-                        {locale === "de" ? "Kein Hero-Bild vorhanden" : "No hero image available"}
-                    </div>
-                </Card>
-            )}
+                ) : (
+                    <ImagePlaceholder className="aspect-video w-full" />
+                )}
+            </div>
 
             <div className="grid grid-cols-1 gap-12 lg:grid-cols-4">
                 <aside className="space-y-6">
