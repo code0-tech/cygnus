@@ -65,9 +65,12 @@ export const WideHeroBlock: Block = {
             ],
         },
         {
-            name: "shineColors",
-            label: "Shine Colors",
+            name: "colors",
+            label: "Colors",
             type: "group",
+            admin: {
+                description: "Gradient colors of the image frame. Defaults to #6ee7a0, #3b5bdb and #5b3fd6 when left empty.",
+            },
             fields: [
                 colorField({
                     name: "color1",

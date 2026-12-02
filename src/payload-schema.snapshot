@@ -1159,9 +1159,9 @@ export const pages_blocks_widehero = pgTable('pages_blocks_widehero', {
       onDelete: 'set null'
   }),
   showImageBorder: boolean('show_image_border').default(true),
-  shineColors_color1: varchar('shine_colors_color1'),
-  shineColors_color2: varchar('shine_colors_color2'),
-  shineColors_color3: varchar('shine_colors_color3'),
+  colors_color1: varchar('colors_color1'),
+  colors_color2: varchar('colors_color2'),
+  colors_color3: varchar('colors_color3'),
   blockName: varchar('block_name'),
 }, (columns) => [
     index('pages_blocks_widehero_order_idx').on(columns._order), index('pages_blocks_widehero_parent_id_idx').on(columns._parentID), index('pages_blocks_widehero_path_idx').on(columns._path), index('pages_blocks_widehero_locale_idx').on(columns._locale), index('pages_blocks_widehero_image_idx').on(columns.image), foreignKey({
