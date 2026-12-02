@@ -1,11 +1,10 @@
-import { ActionIcon } from "@/components/actions/ActionIcon"
+import { ActionHub } from "@/components/actions/ActionHub"
 import { StaggerContainer, StaggerItem } from "@/components/animations/Stagger"
 import { Section } from "@/components/ui/Section"
 import { HeroBadge, HeroButtons } from "@/components/ui/HeroContent"
 import { cn } from "@/lib/utils"
-import type { ActionItem } from "@/lib/cms"
+import { getActions, type ActionItem } from "@/lib/cms"
 import type { AppLocale } from "@/lib/i18n"
-import Image from "next/image"
 import { PICTOR_SECONDARY_SURFACE, SurfaceHighlight } from "@/components/ui/Frame"
 import Grainient from "@/components/ui/Granient"
 
@@ -30,7 +29,25 @@ const ACTION_GRAINIENT_DEFAULTS = {
     backgroundColor: "#13102d",
 } as const
 
-export function ActionHeroSection({ action, locale, content }: { action: ActionItem; locale: AppLocale; content?: ActionHeroContent | null }) {
+const HUB_SATELLITE_COUNT = 5
+
+/** Icons for the hub around Code0: related actions first, then other actions; never the action itself or a repeated icon. */
+async function getHubSatelliteIcons(action: ActionItem, locale: AppLocale) {
+    const related = (action.references ?? []).filter((reference): reference is ActionItem => typeof reference === "object")
+    const candidates = [...related, ...(await getActions(locale))]
+    const icons = new Set<string>()
+
+    for (const candidate of candidates) {
+        const icon = candidate.icon?.trim()
+        if (!icon || candidate.id === action.id || icon === action.icon) continue
+        icons.add(icon)
+        if (icons.size === HUB_SATELLITE_COUNT) break
+    }
+
+    return [...icons]
+}
+
+export async function ActionHeroSection({ action, locale, content }: { action: ActionItem; locale: AppLocale; content?: ActionHeroContent | null }) {
     const configuredHeading = content?.heading?.trim()
     const heading = configuredHeading ? configuredHeading.replaceAll("{}", action.title) : action.title
     const description = content?.texts?.flatMap((text) => (text.text?.trim() ? [text.text.trim()] : [])).join("\n") || action.description
@@ -40,9 +57,11 @@ export function ActionHeroSection({ action, locale, content }: { action: ActionI
         color3: content?.grainientColors?.color3?.trim() || ACTION_GRAINIENT_DEFAULTS.color3,
         backgroundColor: content?.grainientColors?.backgroundColor?.trim() || ACTION_GRAINIENT_DEFAULTS.backgroundColor,
     }
+    const satelliteIcons = await getHubSatelliteIcons(action, locale)
+
     return (
         <Section showFunnel={false} className="w-full">
-            <div className={cn(PICTOR_SECONDARY_SURFACE, "relative overflow-hidden rounded-3xl h-[min(58svh,620px)] md:h-[min(62dvh,680px)]")}>
+            <div className={cn(PICTOR_SECONDARY_SURFACE, "relative overflow-hidden rounded-3xl min-h-[min(58svh,620px)] lg:h-[min(62dvh,680px)]")}>
                 <Grainient {...grainientColors} />
                 <SurfaceHighlight />
                 <div aria-hidden="true" className="pointer-events-none absolute inset-0 z-1 bg-[linear-gradient(90deg,rgba(5,8,18,0.64)_0%,rgba(5,8,18,0.4)_42%,rgba(5,8,18,0.16)_100%)]" />
@@ -59,22 +78,12 @@ export function ActionHeroSection({ action, locale, content }: { action: ActionI
                         )}
                         <HeroButtons buttons={content?.buttons} />
                     </div>
-                    <StaggerItem className="flex w-full items-center justify-center gap-0 lg:w-1/2">
-                        <div className="flex size-28 shrink-0 items-center justify-center rounded-3xl border border-white/25 bg-white p-4 shadow-[0_0_0_4px_rgba(255,255,255,0.045),0_12px_32px_rgba(0,0,0,0.18)] sm:size-32">
-                            <Image src="/code0_logo_white.png" alt="Code0" width={80} height={80} className="size-full object-contain invert" />
-                        </div>
-                        <div className="flex w-10 flex-col gap-3 sm:w-16">
-                            {[0, 0.22, 0.44].map((delay) => (
-                                <div key={delay} className="relative h-0.5 overflow-hidden bg-white/25">
-                                    <div
-                                        className="absolute inset-y-0 w-2/5 bg-white shadow-[0_0_8px_rgba(255,255,255,0.9)] motion-reduce:hidden"
-                                        style={{ animation: "action-hero-pulse 1.8s linear infinite", animationDelay: `${delay}s`, willChange: "left, opacity" }}
-                                    />
-                                </div>
-                            ))}
-                        </div>
-                        <div className="flex size-28 shrink-0 items-center justify-center rounded-3xl border border-white/20 bg-primary text-white shadow-[0_0_0_4px_rgba(255,255,255,0.035),0_12px_32px_rgba(0,0,0,0.22)] sm:size-32">
-                            <ActionIcon icon={action.icon} size={64} />
+                    {/* The hub is drawn at 352px and scaled down below lg so it fits next to or under the text. */}
+                    <StaggerItem className="flex w-full items-center justify-center lg:w-1/2">
+                        <div className="relative size-66 sm:size-80 lg:size-88">
+                            <div className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 scale-75 sm:scale-[0.91] lg:scale-100">
+                                <ActionHub icon={action.icon} color1={grainientColors.color1} color2={grainientColors.color2} satelliteIcons={satelliteIcons} />
+                            </div>
                         </div>
                     </StaggerItem>
                 </StaggerContainer>
