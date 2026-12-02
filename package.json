@@ -68,7 +68,7 @@
         "sharp": "^0.35.5",
         "shiki": "^4.6.0",
         "sonner": "^2.0.8",
-        "stripe": "^22.6.2",
+        "stripe": "^23.2.0",
         "tailwind-merge": "^3.7.1",
         "web-haptics": "^0.0.6"
     },
