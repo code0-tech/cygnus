@@ -80,7 +80,7 @@ export async function BlogPreviewSection({ content, locale = "en" }: BlogPreview
                                     {post.title}
                                 </StaggerItem>
                                 {post.shortDescription && (
-                                    <StaggerItem as="p" className="mt-4 max-w-2xl text-base leading-7 text-secondary md:text-lg">
+                                    <StaggerItem as="p" className="mt-4 max-w-2xl text-base leading-7 text-secondary">
                                         {post.shortDescription}
                                     </StaggerItem>
                                 )}

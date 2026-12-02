@@ -45,7 +45,7 @@ export function CTAImageSection({ content }: CTAImageSectionProps) {
                             {content.title}
                         </StaggerItem>
 
-                        <HeroTexts texts={content.texts} className="relative z-10 text-pretty text-base text-white lg:text-xl" />
+                        <HeroTexts texts={content.texts} className="relative z-10 text-pretty text-base text-secondary lg:text-xl" />
 
                         <HeroButtons buttons={content.buttons} />
                     </div>

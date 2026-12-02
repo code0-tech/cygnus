@@ -50,7 +50,7 @@ export function OffsetCardsSection({ content }: OffsetCardsSectionProps) {
                                 <StaggerItem as="p" className="text-xl font-semibold text-white lg:text-3xl">
                                     {item.title}
                                 </StaggerItem>
-                                <StaggerItem as="p" className="mt-3 max-w-xl text-sm leading-7 text-secondary lg:text-base">
+                                <StaggerItem as="p" className="mt-3 max-w-xl text-base leading-7 text-secondary">
                                     {item.description}
                                 </StaggerItem>
                                 <BulletList points={item.bulletPoints} className="mt-5" />
@@ -75,7 +75,7 @@ export function OffsetCardsSection({ content }: OffsetCardsSectionProps) {
                                 <StaggerItem as="p" className="text-xl font-semibold tracking-tight text-white">
                                     {item.title}
                                 </StaggerItem>
-                                <StaggerItem as="p" className="mt-3 text-sm leading-7 text-secondary">
+                                <StaggerItem as="p" className="mt-3 text-base leading-7 text-secondary">
                                     {item.description}
                                 </StaggerItem>
                                 <BulletList points={item.bulletPoints} className="mt-5 md:text-sm" />

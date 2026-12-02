@@ -22,7 +22,7 @@ function StandaloneCardContent({ content, centered = false }: { content: Standal
             </StaggerItem>
 
             {content.description && (
-                <StaggerItem as="p" className={cn("text-base leading-7 text-secondary md:text-lg", centered ? "max-w-2xl" : "max-w-xl")}>
+                <StaggerItem as="p" className={cn("text-base leading-7 text-secondary", centered ? "max-w-2xl" : "max-w-xl")}>
                     {content.description}
                 </StaggerItem>
             )}

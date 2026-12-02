@@ -46,7 +46,7 @@ export function HeroSection({ content }: HeroSectionProps) {
                                 {content.heading}
                             </StaggerItem>
 
-                            <HeroTexts texts={content.texts} className="relative z-10 max-w-2xl text-base text-pretty text-white lg:text-xl text-center" />
+                            <HeroTexts texts={content.texts} className="relative z-10 max-w-2xl text-base text-pretty text-secondary lg:text-xl text-center" />
 
                             <HeroButtons buttons={content.buttons} className="w-full items-center sm:w-auto sm:flex-row sm:flex-wrap" />
                         </div>
@@ -102,7 +102,7 @@ export function HeroSection({ content }: HeroSectionProps) {
                             {content.heading}
                         </StaggerItem>
 
-                        <HeroTexts texts={content.texts} className="relative z-10 text-white text-base lg:text-xl text-pretty" />
+                        <HeroTexts texts={content.texts} className="relative z-10 text-secondary text-base lg:text-xl text-pretty" />
 
                         <HeroButtons buttons={content.buttons} />
                     </div>

@@ -37,7 +37,7 @@ export function FlowExampleSection({ content }: FlowExampleSectionProps) {
                 </StaggerItem>
             )}
             {content.contentDescription && (
-                <StaggerItem as="p" className="mt-4 max-w-2xl text-base leading-7 text-secondary md:text-lg">
+                <StaggerItem as="p" className="mt-4 max-w-2xl text-base leading-7 text-secondary">
                     {content.contentDescription}
                 </StaggerItem>
             )}
