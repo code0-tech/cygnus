@@ -229,6 +229,8 @@ import * as migration_20261130_130000_blog_cta_block from './20261130_130000_blo
 import * as migration_20261130_190000_remove_faq_section_layout from './20261130_190000_remove_faq_section_layout';
 import * as migration_20261130_193000_remove_list_feature_section_layout from './20261130_193000_remove_list_feature_section_layout';
 import * as migration_20261201_220000_scroll_cards_section_fields from './20261201_220000_scroll_cards_section_fields';
+import * as migration_20261202_080000_use_case_block from './20261202_080000_use_case_block';
+import * as migration_20261202_120000_wide_hero_colors from './20261202_120000_wide_hero_colors';
 import * as migration_20261202_180000_remove_action_unused_labels from './20261202_180000_remove_action_unused_labels';
 import * as migration_20261202_200000_cta_glow_colors from './20261202_200000_cta_glow_colors';
 import * as migration_20261202_210000_blog_cta_glow_colors from './20261202_210000_blog_cta_glow_colors';
@@ -1386,6 +1388,16 @@ export const migrations = [
     up: migration_20261201_220000_scroll_cards_section_fields.up,
     down: migration_20261201_220000_scroll_cards_section_fields.down,
     name: '20261201_220000_scroll_cards_section_fields',
+  },
+  {
+    up: migration_20261202_080000_use_case_block.up,
+    down: migration_20261202_080000_use_case_block.down,
+    name: '20261202_080000_use_case_block',
+  },
+  {
+    up: migration_20261202_120000_wide_hero_colors.up,
+    down: migration_20261202_120000_wide_hero_colors.down,
+    name: '20261202_120000_wide_hero_colors',
   },
   {
     up: migration_20261202_180000_remove_action_unused_labels.up,

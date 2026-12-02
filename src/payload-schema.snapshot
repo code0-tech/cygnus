@@ -65,6 +65,7 @@ export const enum_pages_blocks_small_pricing_custom_button_variant = pgEnum('enu
 export const enum_pages_blocks_compare_application_apps_features_status = pgEnum('enum_pages_blocks_compare_application_apps_features_status', ['included', 'partial', 'unavailable'])
 export const enum_pages_blocks_compare_application_buttons_variant = pgEnum('enum_pages_blocks_compare_application_buttons_variant', ['none', 'normal', 'outlined', 'filled'])
 export const enum_pages_blocks_compare_application_section_layout = pgEnum('enum_pages_blocks_compare_application_section_layout', ['center', 'left'])
+export const enum_pages_blocks_use_case_items_media_type = pgEnum('enum_pages_blocks_use_case_items_media_type', ['image', 'playground'])
 export const enum_pages_slug = pgEnum('enum_pages_slug', ['main', 'jobs', 'blog', 'blog-details', 'features', 'about-us', 'legal-notice', 'privacy', 'terms', 'contact', 'actions', 'action-details', 'community-edition', 'enterprise-edition', 'pricing', 'subscription'])
 export const enum_actions_tags = pgEnum('enum_actions_tags', ['AI', 'Analytics', 'Communication', 'Cybersecurity', 'Data & Storage', 'Developer Tools', 'Development', 'Finance & Accounting', 'HITL', 'Marketing', 'Miscellaneous', 'Productivity', 'Sales', 'Utility'])
 export const enum_jobs_category = pgEnum('enum_jobs_category', ['engineering', 'marketing', 'design', 'product', 'sales', 'operations'])
@@ -1130,9 +1131,9 @@ export const pages_blocks_widehero = pgTable('pages_blocks_widehero', {
       onDelete: 'set null'
   }),
   showImageBorder: boolean('show_image_border').default(true),
-  shineColors_color1: varchar('shine_colors_color1'),
-  shineColors_color2: varchar('shine_colors_color2'),
-  shineColors_color3: varchar('shine_colors_color3'),
+  colors_color1: varchar('colors_color1'),
+  colors_color2: varchar('colors_color2'),
+  colors_color3: varchar('colors_color3'),
   blockName: varchar('block_name'),
 }, (columns) => [
     index('pages_blocks_widehero_order_idx').on(columns._order), index('pages_blocks_widehero_parent_id_idx').on(columns._parentID), index('pages_blocks_widehero_path_idx').on(columns._path), index('pages_blocks_widehero_locale_idx').on(columns._locale), index('pages_blocks_widehero_image_idx').on(columns.image), foreignKey({
@@ -1582,6 +1583,51 @@ export const pages_blocks_compare_application = pgTable('pages_blocks_compare_ap
       columns: [columns['_parentID']],
       foreignColumns: [pages.id],
       name: 'pages_blocks_compare_application_parent_id_fk'
+    }).onDelete('cascade'),
+]
+)
+
+
+export const pages_blocks_use_case_items = pgTable('pages_blocks_use_case_items', {
+  _order: integer('_order').notNull(),
+  _parentID: varchar('_parent_id').notNull(),
+  _locale: enum__locales('_locale').notNull(),
+  id: varchar('id').primaryKey(),
+  title: varchar('title').notNull(),
+  description: varchar('description'),
+  mediaType: enum_pages_blocks_use_case_items_media_type('media_type').notNull().default("image"),
+  image: integer('image_id').references(() => media.id, {
+      onDelete: 'set null'
+  }),
+  playgroundUrl: varchar('playground_url'),
+  link_label: varchar('link_label'),
+  link_url: varchar('link_url'),
+}, (columns) => [
+    index('pages_blocks_use_case_items_order_idx').on(columns._order), index('pages_blocks_use_case_items_parent_id_idx').on(columns._parentID), index('pages_blocks_use_case_items_locale_idx').on(columns._locale), index('pages_blocks_use_case_items_image_idx').on(columns.image), foreignKey({
+      columns: [columns['_parentID']],
+      foreignColumns: [pages_blocks_use_case.id],
+      name: 'pages_blocks_use_case_items_parent_id_fk'
+    }).onDelete('cascade'),
+]
+)
+
+
+export const pages_blocks_use_case = pgTable('pages_blocks_use_case', {
+  _order: integer('_order').notNull(),
+  _parentID: integer('_parent_id').notNull(),
+  _path: text('_path').notNull(),
+  _locale: enum__locales('_locale').notNull(),
+  id: varchar('id').primaryKey(),
+  sectionHeading: varchar('section_heading'),
+  sectionDescription: varchar('section_description'),
+  sectionLinkButton_label: varchar('section_link_button_label'),
+  sectionLinkButton_url: varchar('section_link_button_url'),
+  blockName: varchar('block_name'),
+}, (columns) => [
+    index('pages_blocks_use_case_order_idx').on(columns._order), index('pages_blocks_use_case_parent_id_idx').on(columns._parentID), index('pages_blocks_use_case_path_idx').on(columns._path), index('pages_blocks_use_case_locale_idx').on(columns._locale), foreignKey({
+      columns: [columns['_parentID']],
+      foreignColumns: [pages.id],
+      name: 'pages_blocks_use_case_parent_id_fk'
     }).onDelete('cascade'),
 ]
 )
@@ -3597,6 +3643,31 @@ export const relations_pages_blocks_compare_application = relations(pages_blocks
             relationName: 'buttons',
     }),
       }))
+export const relations_pages_blocks_use_case_items = relations(pages_blocks_use_case_items, ({ one }) => ({
+  _parentID: one(pages_blocks_use_case, {
+    
+    fields: [pages_blocks_use_case_items._parentID],
+    references: [pages_blocks_use_case.id],
+    relationName: 'items',
+    }),
+    image: one(media, {
+    
+    fields: [pages_blocks_use_case_items.image],
+    references: [media.id],
+    relationName: 'image',
+    }),
+      }))
+export const relations_pages_blocks_use_case = relations(pages_blocks_use_case, ({ one, many }) => ({
+  _parentID: one(pages, {
+    
+    fields: [pages_blocks_use_case._parentID],
+    references: [pages.id],
+    relationName: '_blocks_useCase',
+    }),
+    items: many(pages_blocks_use_case_items, {
+            relationName: 'items',
+    }),
+      }))
 export const relations_pages_locales = relations(pages_locales, ({ one }) => ({
   _parentID: one(pages, {
     
@@ -3718,6 +3789,9 @@ export const relations_pages = relations(pages, ({ many }) => ({
     }),
     _blocks_compareApplication: many(pages_blocks_compare_application, {
             relationName: '_blocks_compareApplication',
+    }),
+    _blocks_useCase: many(pages_blocks_use_case, {
+            relationName: '_blocks_useCase',
     }),
     _locales: many(pages_locales, {
             relationName: '_locales',
@@ -4369,6 +4443,7 @@ type DatabaseSchema = {
   enum_pages_blocks_compare_application_apps_features_status: typeof enum_pages_blocks_compare_application_apps_features_status
   enum_pages_blocks_compare_application_buttons_variant: typeof enum_pages_blocks_compare_application_buttons_variant
   enum_pages_blocks_compare_application_section_layout: typeof enum_pages_blocks_compare_application_section_layout
+  enum_pages_blocks_use_case_items_media_type: typeof enum_pages_blocks_use_case_items_media_type
   enum_pages_slug: typeof enum_pages_slug
   enum_actions_tags: typeof enum_actions_tags
   enum_jobs_category: typeof enum_jobs_category
@@ -4456,6 +4531,8 @@ type DatabaseSchema = {
   pages_blocks_compare_application_apps: typeof pages_blocks_compare_application_apps
   pages_blocks_compare_application_buttons: typeof pages_blocks_compare_application_buttons
   pages_blocks_compare_application: typeof pages_blocks_compare_application
+  pages_blocks_use_case_items: typeof pages_blocks_use_case_items
+  pages_blocks_use_case: typeof pages_blocks_use_case
   pages: typeof pages
   pages_locales: typeof pages_locales
   pages_texts: typeof pages_texts
@@ -4581,6 +4658,8 @@ type DatabaseSchema = {
   relations_pages_blocks_compare_application_apps: typeof relations_pages_blocks_compare_application_apps
   relations_pages_blocks_compare_application_buttons: typeof relations_pages_blocks_compare_application_buttons
   relations_pages_blocks_compare_application: typeof relations_pages_blocks_compare_application
+  relations_pages_blocks_use_case_items: typeof relations_pages_blocks_use_case_items
+  relations_pages_blocks_use_case: typeof relations_pages_blocks_use_case
   relations_pages_locales: typeof relations_pages_locales
   relations_pages_texts: typeof relations_pages_texts
   relations_pages: typeof relations_pages
