@@ -4,6 +4,7 @@ import type { HeroLayoutBlock } from "@/lib/cms"
 import { getMediaObject, getMediaUrl } from "@/lib/media"
 import { cn } from "@/lib/utils"
 import Image from "next/image"
+import { FRAME_CLASSNAME, PICTOR_SECONDARY_SURFACE, SurfaceHighlight } from "../ui/Frame"
 import Grainient from "../ui/Granient"
 import { HeroBadge, HeroButtons, HeroTexts } from "../ui/HeroContent"
 import { ProductHuntBadge } from "./client/ProductHuntBadge"
@@ -32,11 +33,13 @@ export function HeroSection({ content }: HeroSectionProps) {
             <Section showFunnel={false}>
                 <div
                     className={cn(
-                        "relative isolate overflow-hidden rounded-3xl border border-white/5 bg-[linear-gradient(160deg,rgba(255,255,255,0.08),rgba(255,255,255,0.02)_28%,rgba(8,10,20,0.92)_100%)]",
+                        PICTOR_SECONDARY_SURFACE,
+                        "relative isolate overflow-hidden rounded-3xl",
                         hasHeroImage ? "h-[min(85svh,918px)] md:h-[min(85dvh,918px)]" : "h-fit"
                     )}
                 >
                     <Grainient {...grainientColors} />
+                    <SurfaceHighlight />
                     <div aria-hidden="true" className="pointer-events-none absolute inset-0 z-10 bg-[linear-gradient(180deg,rgba(5,8,18,0.68)_0%,rgba(5,8,18,0.4)_34%,transparent_68%)]" />
                     <StaggerContainer className="relative z-20 flex flex-col items-center justify-center gap-10 p-8 lg:p-16">
                         <div className="flex w-full max-w-6xl flex-col items-center gap-4">
@@ -54,7 +57,7 @@ export function HeroSection({ content }: HeroSectionProps) {
                         {hasHeroImage && (
                             <div className="w-full max-w-6xl">
                                 <div
-                                    className="rounded-[1.3rem] border border-white/10 bg-light p-1"
+                                    className={cn(FRAME_CLASSNAME, "p-2")}
                                     style={content.imageBackground?.trim() ? { backgroundColor: content.imageBackground.trim() } : undefined}
                                 >
                                     <div className="relative overflow-hidden rounded-2xl">
@@ -82,13 +85,15 @@ export function HeroSection({ content }: HeroSectionProps) {
         <Section showFunnel={false}>
             <div
                 className={cn(
-                    "relative isolate overflow-hidden rounded-3xl border border-white/5 bg-[linear-gradient(160deg,rgba(255,255,255,0.08),rgba(255,255,255,0.02)_28%,rgba(8,10,20,0.92)_100%)]",
+                    PICTOR_SECONDARY_SURFACE,
+                        "relative isolate overflow-hidden rounded-3xl",
                     hasHeroImage ? "h-[min(85svh,918px)] md:h-[min(85dvh,918px)]" : "h-fit"
                 )}
             >
                 <ProductHuntBadge />
 
                 <Grainient />
+                <SurfaceHighlight />
                 <div
                     aria-hidden="true"
                     className="pointer-events-none absolute inset-y-0 left-0 z-10 w-full bg-[radial-gradient(circle_at_18%_24%,rgba(5,8,18,0.68),transparent_40%),linear-gradient(90deg,rgba(5,8,18,0.56)_0%,rgba(5,8,18,0.28)_34%,transparent_62%)] lg:w-[56%]"
@@ -109,7 +114,7 @@ export function HeroSection({ content }: HeroSectionProps) {
                     {hasHeroImage && (
                         <div className="h-auto w-full lg:w-4/5 lg:-mr-56">
                             <div
-                                className="rounded-[1.3rem] border border-white/10 bg-light p-1 lg:rounded-l-[1.3rem] lg:rounded-r-none"
+                                className={cn(FRAME_CLASSNAME, "p-2 lg:rounded-r-none")}
                                 style={content.imageBackground?.trim() ? { backgroundColor: content.imageBackground.trim() } : undefined}
                             >
                                 <div className="relative overflow-hidden rounded-2xl lg:rounded-l-2xl lg:rounded-r-none">

@@ -2,9 +2,11 @@ import { ActionIcon } from "@/components/actions/ActionIcon"
 import { StaggerContainer, StaggerItem } from "@/components/animations/Stagger"
 import { Section } from "@/components/ui/Section"
 import { HeroBadge, HeroButtons } from "@/components/ui/HeroContent"
+import { cn } from "@/lib/utils"
 import type { ActionItem } from "@/lib/cms"
 import type { AppLocale } from "@/lib/i18n"
 import Image from "next/image"
+import { PICTOR_SECONDARY_SURFACE, SurfaceHighlight } from "@/components/ui/Frame"
 import Grainient from "@/components/ui/Granient"
 
 type ActionHeroContent = {
@@ -40,8 +42,9 @@ export function ActionHeroSection({ action, locale, content }: { action: ActionI
     }
     return (
         <Section showFunnel={false} className="w-full">
-            <div className="relative overflow-hidden rounded-3xl border border-white/5 bg-light/35 h-[min(58svh,620px)] md:h-[min(62dvh,680px)]">
+            <div className={cn(PICTOR_SECONDARY_SURFACE, "relative overflow-hidden rounded-3xl h-[min(58svh,620px)] md:h-[min(62dvh,680px)]")}>
                 <Grainient {...grainientColors} />
+                <SurfaceHighlight />
                 <div aria-hidden="true" className="pointer-events-none absolute inset-0 z-1 bg-[linear-gradient(90deg,rgba(5,8,18,0.64)_0%,rgba(5,8,18,0.4)_42%,rgba(5,8,18,0.16)_100%)]" />
                 <StaggerContainer className="relative z-10 flex h-full flex-col items-center justify-between gap-8 p-8 lg:flex-row lg:p-16">
                     <div className="flex w-full flex-col gap-4 text-left lg:w-1/2">
