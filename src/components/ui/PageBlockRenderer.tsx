@@ -101,7 +101,6 @@ const pageBlockRenderers: Partial<Record<PageBlock["blockType"], BlockRenderer>>
                 sectionLayout={content.sectionLayout}
                 sectionDescription={content.sectionDescription}
                 sectionLinkButton={content.sectionLinkButton}
-                functionDefinitionLabel={content.functionDefinitionLabel}
                 parametersLabel={content.parametersLabel}
                 showAllLabel={content.showAllLabel}
                 showLessLabel={content.showLessLabel}
@@ -118,7 +117,6 @@ const pageBlockRenderers: Partial<Record<PageBlock["blockType"], BlockRenderer>>
                 sectionLayout={content.sectionLayout}
                 sectionDescription={content.sectionDescription}
                 sectionLinkButton={content.sectionLinkButton}
-                flowTypeLabel={content.flowTypeLabel}
                 settingsLabel={content.settingsLabel}
                 showAllLabel={content.showAllLabel}
                 showLessLabel={content.showLessLabel}

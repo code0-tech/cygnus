@@ -49,7 +49,7 @@ export function OffsetCardsSection({ content }: OffsetCardsSectionProps) {
                             index={index}
                             preset={animationPreset}
                         >
-                            <StaggerContainer className="mt-4 hidden w-1/2 px-2 pb-2 text-center lg:block lg:text-left" delayChildren={0.06} staggerChildren={0.08}>
+                            <StaggerContainer className="mt-4 hidden w-1/2 px-2 pb-2 text-left lg:block" delayChildren={0.06} staggerChildren={0.08}>
                                 <StaggerItem as="p" y={14} duration={0.38} className="text-xl font-semibold text-white lg:text-3xl">
                                     {item.title}
                                 </StaggerItem>
@@ -83,14 +83,14 @@ export function OffsetCardsSection({ content }: OffsetCardsSectionProps) {
                                     ))}
                                 </div>
                             </div>
-                            <StaggerContainer className="w-full px-2 pb-2 text-left lg:hidden lg:text-center" delayChildren={0.06} staggerChildren={0.08}>
+                            <StaggerContainer className="w-full px-2 pb-2 text-left lg:hidden" delayChildren={0.06} staggerChildren={0.08}>
                                 <StaggerItem as="p" y={14} duration={0.38} className="text-xl font-semibold tracking-tight text-white">
                                     {item.title}
                                 </StaggerItem>
                                 <StaggerItem as="p" y={14} duration={0.38} className="mt-3 text-sm leading-7 text-secondary">
                                     {item.description}
                                 </StaggerItem>
-                                <StaggerItem as="ul" y={14} duration={0.38} className="mt-5 space-y-2.5 text-left text-sm text-secondary">
+                                <StaggerItem as="ul" y={14} duration={0.38} className="mt-5 space-y-2.5 text-sm text-secondary">
                                     {item.bulletPoints?.map((point, pointIndex) => (
                                         <li key={`${item.id ?? item.label}-mobile-point-${pointIndex}`} className="flex items-start gap-3">
                                             <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-brand" />

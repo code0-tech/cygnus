@@ -832,7 +832,6 @@ export interface Page {
               label?: string | null;
               url?: string | null;
             };
-            functionDefinitionLabel: string;
             parametersLabel: string;
             showAllLabel: string;
             showLessLabel: string;
@@ -848,7 +847,6 @@ export interface Page {
               label?: string | null;
               url?: string | null;
             };
-            flowTypeLabel: string;
             settingsLabel: string;
             showAllLabel: string;
             showLessLabel: string;
@@ -2100,7 +2098,6 @@ export interface PagesSelect<T extends boolean = true> {
                     label?: T;
                     url?: T;
                   };
-              functionDefinitionLabel?: T;
               parametersLabel?: T;
               showAllLabel?: T;
               showLessLabel?: T;
@@ -2119,7 +2116,6 @@ export interface PagesSelect<T extends boolean = true> {
                     label?: T;
                     url?: T;
                   };
-              flowTypeLabel?: T;
               settingsLabel?: T;
               showAllLabel?: T;
               showLessLabel?: T;

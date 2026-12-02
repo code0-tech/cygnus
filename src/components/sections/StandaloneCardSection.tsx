@@ -30,14 +30,16 @@ function StandaloneCardContent({ content, centered = false }: { content: Standal
                 </StaggerItem>
             )}
 
-            <StaggerItem as="ul" y={14} duration={0.38} className={cn("grid gap-2 text-sm text-secondary md:text-base", centered ? "" : "")}>
-                {content.bulletPoints?.map((point, pointIndex) => (
-                    <li key={`${content.id ?? content.title}-point-${pointIndex}`} className="flex items-start gap-3">
-                        <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-brand" />
-                        <span>{point}</span>
-                    </li>
-                ))}
-            </StaggerItem>
+            {content.bulletPoints && content.bulletPoints.length > 0 && (
+                <StaggerItem as="ul" y={14} duration={0.38} className="grid gap-2 text-sm text-secondary md:text-base">
+                    {content.bulletPoints.map((point, pointIndex) => (
+                        <li key={`${content.id ?? content.title}-point-${pointIndex}`} className="flex items-start gap-3">
+                            <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-brand" />
+                            <span>{point}</span>
+                        </li>
+                    ))}
+                </StaggerItem>
+            )}
 
             {content.link?.label && content.link?.url && (
                 <StaggerItem y={14} duration={0.38}>

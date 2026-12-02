@@ -47,18 +47,37 @@ export function HeroSection({ content }: HeroSectionProps) {
                     <div aria-hidden="true" className="pointer-events-none absolute inset-0 z-10 bg-[linear-gradient(180deg,rgba(5,8,18,0.68)_0%,rgba(5,8,18,0.4)_34%,transparent_68%)]" />
                     <StaggerContainer className="relative z-20 flex flex-col items-center justify-center gap-10 p-8 lg:p-16">
                         <div className="flex w-full max-w-6xl flex-col items-center gap-4">
+                            {content.badge && (
+                                <StaggerItem>
+                                    {content.badge_link ? (
+                                        <Link href={content.badge_link}>
+                                            <StableBadge className="group relative z-10 text-xs px-3 cursor-pointer" color="info">
+                                                {content.badge}
+                                                <IconArrowRight size={14} className="group-hover:translate-x-1 transition-transform" />
+                                            </StableBadge>
+                                        </Link>
+                                    ) : (
+                                        <StableBadge className="relative z-10 text-xs px-3" color="info">
+                                            {content.badge}
+                                        </StableBadge>
+                                    )}
+                                </StaggerItem>
+                            )}
+
                             <StaggerItem as="h1" className="relative z-10 text-balance text-3xl font-extrabold text-white lg:text-5xl text-center">
                                 {content.heading}
                             </StaggerItem>
 
-                            <StaggerItem as="p" className="relative z-10 max-w-2xl text-base text-pretty text-white lg:text-xl text-center">
-                                {texts.map((text, index) => (
-                                    <React.Fragment key={`${text}-${index}`}>
-                                        {text}
-                                        {index < texts.length - 1 && <br />}
-                                    </React.Fragment>
-                                ))}
-                            </StaggerItem>
+                            {texts.length > 0 && (
+                                <StaggerItem as="p" className="relative z-10 max-w-2xl text-base text-pretty text-white lg:text-xl text-center">
+                                    {texts.map((text, index) => (
+                                        <React.Fragment key={`${text}-${index}`}>
+                                            {text}
+                                            {index < texts.length - 1 && <br />}
+                                        </React.Fragment>
+                                    ))}
+                                </StaggerItem>
+                            )}
 
                             <StaggerItem className="mt-4 flex w-full flex-col items-center gap-2 sm:w-auto sm:flex-row sm:flex-wrap sm:gap-4">
                                 {buttons.map((button, index) => (
@@ -140,15 +159,16 @@ export function HeroSection({ content }: HeroSectionProps) {
                             {content.heading}
                         </StaggerItem>
 
-                        <StaggerItem as="p" className="relative z-10 text-white text-base lg:text-xl text-pretty">
-                            {texts.length > 0 &&
-                                texts.map((text, index) => (
+                        {texts.length > 0 && (
+                            <StaggerItem as="p" className="relative z-10 text-white text-base lg:text-xl text-pretty">
+                                {texts.map((text, index) => (
                                     <React.Fragment key={`${text}-${index}`}>
                                         {text}
                                         {index < texts.length - 1 && <br />}
                                     </React.Fragment>
                                 ))}
-                        </StaggerItem>
+                            </StaggerItem>
+                        )}
 
                         <StaggerItem className={"flex flex-col gap-2 sm:gap-4 mt-4"}>
                             {buttons.map((button, index) => (

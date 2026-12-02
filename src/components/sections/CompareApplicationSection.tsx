@@ -50,7 +50,7 @@ export function CompareApplicationSection({ content }: CompareApplicationSection
                                 width: `${highlightedColumnWidth}%`,
                             }}
                         />}
-                    <table className="relative z-10 w-full min-w-[900px] table-fixed border-separate border-spacing-0 text-left">
+                    <table className="relative z-10 w-full table-fixed border-separate border-spacing-0 text-left">
                         <colgroup>
                             <col className="w-[32%]" />
                             {apps.map((app) => <col key={app.id ?? app.name} />)}
