@@ -6,7 +6,7 @@ import { SubscriptionPlanCard, SubscriptionPlanUsageSlider, type SubscriptionPla
 import { FormattedText, getHeadingColorClassName } from "@/components/ui/FormattedText"
 import { HapticButtonLink } from "@/components/ui/HapticButtonLink"
 import type { SubscriptionConfiguratorContent } from "@/lib/cms"
-import { localizeHref, type AppLocale } from "@/lib/i18n"
+import { localizeHref, type AppLocale, getIntlLocale } from "@/lib/i18n"
 import {
     calculateSubscriptionQuote,
     formatQuantityMultiplier,
@@ -77,7 +77,7 @@ export function SubscriptionConfigurator({ locale, content, onActiveImageChangeA
     const workflowExecutionPackages = normalizeUsagePackages(checkoutPackages.quantitySteps[selection.customerType].workflowExecutions)
     const aiTokenPackages = normalizeUsagePackages(checkoutPackages.quantitySteps[selection.customerType].aiTokens)
     const quantityLabels = { aiTokens: content.plan.aiTokensLabel, workflowExecutions: content.plan.workflowExecutionsLabel }
-    const formatQuantity = (value: number) => new Intl.NumberFormat(locale === "de" ? "de-DE" : "en-US").format(value)
+    const formatQuantity = (value: number) => new Intl.NumberFormat(getIntlLocale(locale)).format(value)
     const formatMultiplier = (multiplier: number) => formatQuantityMultiplier(multiplier, locale)
     const formatQuantities = (quantities: { aiTokens: number; workflowExecutions: number }) =>
         `${formatQuantity(quantities.aiTokens)} ${quantityLabels.aiTokens} · ${formatQuantity(quantities.workflowExecutions)} ${quantityLabels.workflowExecutions}`
@@ -109,7 +109,7 @@ export function SubscriptionConfigurator({ locale, content, onActiveImageChangeA
     const paymentPeriodReference = quote.subtotal / 100
     const isMonthly = selection.paymentPeriod === "monthly"
     const paymentPeriodSuffix = getPaymentPeriodSuffix(selection.paymentPeriod, content.paymentPeriod) || monthlyPeriodSuffix
-    const numberLocale = locale === "de" ? "de-DE" : "en-US"
+    const numberLocale = getIntlLocale(locale)
     const currencyFormat = { style: "currency", currency: "EUR", trailingZeroDisplay: "stripIfInteger" } as const
     // NumberFlow renders into a shadow root that text-decoration does not reach, so the struck-through references are plain text.
     const formatReferencePrice = (amount: number) => new Intl.NumberFormat(numberLocale, currencyFormat).format(amount)

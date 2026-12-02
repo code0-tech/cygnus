@@ -1,7 +1,6 @@
-import { mixAccent, type SubscriptionOptionAccent, type SubscriptionOptionPrice } from "@/components/subscription/SubscriptionOptionCard"
+import { mixAccent, OptionCheck, optionSurfaceClassName, optionSurfaceStyle, type SubscriptionOptionAccent, type SubscriptionOptionPrice } from "@/components/subscription/SubscriptionOptionCard"
 import { PackageSlider } from "@/components/ui/PackageSlider"
 import { cn } from "@/lib/utils"
-import { IconCheck } from "@tabler/icons-react"
 import { useId, type ComponentProps, type CSSProperties, type ReactNode } from "react"
 
 export interface SubscriptionPlanStat {
@@ -34,32 +33,19 @@ export function SubscriptionPlanCard({ title, description, active, onClick, acce
     const titleId = useId()
     const descriptionId = useId()
     const accentColor = `var(--bg-${accent})`
-    const activeStyle: CSSProperties = { background: mixAccent(accentColor, 8), borderColor: mixAccent(accentColor, 20) }
     const accentTextStyle: CSSProperties = { color: accentColor }
 
     return (
-        <div
-            style={active ? activeStyle : undefined}
-            className={cn("relative flex items-start gap-4 rounded-xl border border-transparent px-4 py-4 transition-colors duration-200 sm:px-5", !active && "hover:bg-white/4")}
-        >
+        <div style={optionSurfaceStyle(active, accentColor)} className={cn(optionSurfaceClassName(active), "relative flex items-start gap-4 px-4 py-4 sm:px-5")}>
             <button
                 type="button"
                 aria-pressed={active}
                 aria-labelledby={titleId}
                 aria-describedby={descriptionId}
                 onClick={onClick}
-                className="absolute inset-0 cursor-pointer rounded-xl focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+                className="absolute inset-0 cursor-pointer rounded-xl focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white/60"
             />
-            <span
-                aria-hidden="true"
-                style={active ? { background: accentColor, borderColor: accentColor } : undefined}
-                className={cn(
-                    "pointer-events-none relative mt-0.5 flex size-6 shrink-0 items-center justify-center rounded-full border text-primary transition-colors duration-200",
-                    !active && "border-white/25"
-                )}
-            >
-                {active && <IconCheck size={14} stroke={3} />}
-            </span>
+            <OptionCheck active={active} accentColor={accentColor} />
             <div className="pointer-events-none relative min-w-0 flex-1">
                 <div className="flex items-start justify-between gap-4">
                     <div className="min-w-0">

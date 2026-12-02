@@ -1,5 +1,5 @@
 import { StaggerContainer, StaggerItem } from "@/components/animations/Stagger"
-import { Card } from "@/components/ui/Card"
+import { PictorCard } from "@/components/ui/PictorCard"
 import { PlaygroundFrame } from "@/components/ui/PlaygroundFrame"
 import { Section } from "@/components/ui/Section"
 import type { FlowExampleLayoutBlock } from "@/lib/cms"
@@ -15,7 +15,7 @@ export function FlowExampleSection({ content }: FlowExampleSectionProps) {
     const isFlowRight = content.flowLayout === "right"
     const showBorder = Boolean(content.showBorder)
     const flow = (
-        <div className={cn("relative m-2 min-h-72 min-w-0 overflow-hidden rounded-2xl border border-white/10 bg-light/50 lg:min-h-96", isFlowRight && "lg:order-2")}>
+        <div className={cn("relative m-2 min-h-72 min-w-0 overflow-hidden rounded-xl border border-white/10 bg-white/2 lg:min-h-96", isFlowRight && "lg:order-2")}>
             <PlaygroundFrame url={content.playgroundUrl} title={`${content.contentHeading || content.sectionHeading || "Flow example"} playground`} />
         </div>
     )
@@ -32,12 +32,12 @@ export function FlowExampleSection({ content }: FlowExampleSectionProps) {
             staggerChildren={0.08}
         >
             {content.contentHeading && (
-                <StaggerItem as="h2" y={14} duration={0.38} className="text-3xl font-extrabold leading-tight tracking-tight text-white md:text-4xl">
+                <StaggerItem as="h2" className="text-3xl font-extrabold leading-tight tracking-tight text-white md:text-4xl">
                     {content.contentHeading}
                 </StaggerItem>
             )}
             {content.contentDescription && (
-                <StaggerItem as="p" y={14} duration={0.38} className="mt-4 max-w-2xl text-base leading-7 text-secondary md:text-lg">
+                <StaggerItem as="p" className="mt-4 max-w-2xl text-base leading-7 text-secondary">
                     {content.contentDescription}
                 </StaggerItem>
             )}
@@ -60,9 +60,9 @@ export function FlowExampleSection({ content }: FlowExampleSectionProps) {
         >
             <div className="mx-auto w-full">
                 {showBorder ? (
-                    <Card size="lg" variant="light" className="p-2!">
+                    <PictorCard className="p-2!">
                         {example}
-                    </Card>
+                    </PictorCard>
                 ) : (
                     example
                 )}

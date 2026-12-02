@@ -93,3 +93,8 @@ export function localizeHref(href: string, locale: AppLocale): string {
 
     return `/${locale}${href}`
 }
+
+/** BCP 47 locale for Intl formatters and NumberFlow. */
+export function getIntlLocale(locale: string): "de-DE" | "en-US" {
+    return locale === "de" ? "de-DE" : "en-US"
+}

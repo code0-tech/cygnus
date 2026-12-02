@@ -17,16 +17,6 @@
     --color-pink: var(--bg-pink);
     --color-magenta: var(--bg-magenta);
     --color-lime: var(--bg-lime);
-    --animate-orbit: orbit calc(var(--duration) * 1s) linear infinite;
-
-    @keyframes orbit {
-        0% {
-            transform: rotate(calc(var(--angle) * 1deg)) translateY(calc(var(--radius) * 1px)) rotate(calc(var(--angle) * -1deg));
-        }
-        100% {
-            transform: rotate(calc(var(--angle) * 1deg + 360deg)) translateY(calc(var(--radius) * 1px)) rotate(calc((var(--angle) * -1deg) - 360deg));
-        }
-    }
 }
 
 :root {
@@ -111,40 +101,6 @@
     }
 }
 
-@theme {
-    --animate-cell-ripple: cell-ripple var(--cell-ripple-duration, 200ms) ease-out none 1 var(--cell-ripple-delay, 0ms);
-}
-
-@keyframes action-hero-pulse {
-    0%,
-    100% {
-        left: -60%;
-        opacity: 0;
-    }
-    15% {
-        opacity: 1;
-    }
-    85% {
-        opacity: 1;
-    }
-    100% {
-        left: 100%;
-        opacity: 0;
-    }
-}
-
-@keyframes cell-ripple {
-    0% {
-        opacity: 0.4;
-    }
-    50% {
-        opacity: 0.8;
-    }
-    100% {
-        opacity: 0.4;
-    }
-}
-
 @keyframes node-marquee-left {
     from {
         transform: translate3d(0, 0, 0);
@@ -188,16 +144,16 @@
             transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
-    [data-in-view="true"] > .section-funnel > .section-stagger-item {
+    [data-in-view="true"] .section-funnel > .section-stagger-item {
         opacity: 1;
         transform: translateY(0);
     }
 
-    [data-in-view="true"] > .section-funnel > .section-stagger-item:nth-child(2) {
+    [data-in-view="true"] .section-funnel > .section-stagger-item:nth-child(2) {
         transition-delay: 0.1s;
     }
 
-    [data-in-view="true"] > .section-funnel > .section-stagger-item:nth-child(3) {
+    [data-in-view="true"] .section-funnel > .section-stagger-item:nth-child(3) {
         transition-delay: 0.2s;
     }
 }

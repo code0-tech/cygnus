@@ -14,7 +14,6 @@ import { ContactBlock } from "../blocks/ContactBlock"
 import { CtaBlock } from "../blocks/CtaBlock"
 import { CTAImageBlock } from "../blocks/CTAImageBlock"
 import { FaqBlock } from "../blocks/FaqBlock"
-import { BentoBlock } from "../blocks/BentoBlock"
 import { HeroBlock } from "../blocks/HeroBlock"
 import { InstallBlock } from "../blocks/InstallBlock"
 import { JobsBlock } from "../blocks/JobsBlock"
@@ -162,7 +161,6 @@ export const Pages: CollectionConfig = {
             type: "blocks",
             blocks: [
                 HeroBlock,
-                BentoBlock,
                 OffsetCardsBlock,
                 InstallBlock,
                 SwipeCardBlock,

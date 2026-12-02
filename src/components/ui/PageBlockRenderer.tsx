@@ -6,7 +6,6 @@ import { CardRowSection } from "@/components/sections/CardRowSection"
 import { CTAImageSection } from "@/components/sections/CTAImageSection"
 import { CtaSection } from "@/components/sections/CtaSection"
 import { FaqSection } from "@/components/sections/FaqSection"
-import { BentoSection } from "@/components/sections/BentoSection"
 import { HeroSection } from "@/components/sections/HeroSection"
 import { InstallSection } from "@/components/sections/InstallSection"
 import { ListFeatureSection } from "@/components/sections/ListFeatureSection"
@@ -67,7 +66,6 @@ type BlockRenderer = (block: PageBlock, options: PageBlockRenderOptions) => Reac
 
 const pageBlockRenderers: Partial<Record<PageBlock["blockType"], BlockRenderer>> = {
     hero: (block) => <HeroSection content={block as Extract<PageBlock, { blockType: "hero" }>} />,
-    bento: (block) => <BentoSection content={block as Extract<PageBlock, { blockType: "bento" }>} />,
     blogPreview: (block, options) => <BlogPreviewSection content={block as Extract<PageBlock, { blockType: "blogPreview" }>} locale={options.locale} />,
     blogCta: (block, options) => <BlogCtaSection content={block as Extract<PageBlock, { blockType: "blogCta" }>} locale={options.locale ?? "en"} />,
     border: (block) => <BorderSection content={block as Extract<PageBlock, { blockType: "border" }>} />,
@@ -102,7 +100,6 @@ const pageBlockRenderers: Partial<Record<PageBlock["blockType"], BlockRenderer>>
                 sectionLayout={content.sectionLayout}
                 sectionDescription={content.sectionDescription}
                 sectionLinkButton={content.sectionLinkButton}
-                functionDefinitionLabel={content.functionDefinitionLabel}
                 parametersLabel={content.parametersLabel}
                 showAllLabel={content.showAllLabel}
                 showLessLabel={content.showLessLabel}
@@ -119,7 +116,6 @@ const pageBlockRenderers: Partial<Record<PageBlock["blockType"], BlockRenderer>>
                 sectionLayout={content.sectionLayout}
                 sectionDescription={content.sectionDescription}
                 sectionLinkButton={content.sectionLinkButton}
-                flowTypeLabel={content.flowTypeLabel}
                 settingsLabel={content.settingsLabel}
                 showAllLabel={content.showAllLabel}
                 showLessLabel={content.showLessLabel}
@@ -208,6 +204,9 @@ async function loadSubscriptionBlockData(blocks: PageBlock[] | null | undefined,
     return { subscriptionConfig, subscriptionPrices, checkoutPackages }
 }
 
+// Blocks that belong to the section above them, such as a logo strip under the hero, sit closer to it.
+const TIGHT_SPACING_BLOCK_TYPES = new Set<PageBlock["blockType"]>(["brand"])
+
 export async function PageBlocks({ blocks, actions, paginatedActions, cardRowChildren, ctaFloating = false, locale, action, actionModuleJson, actionReferences }: PageBlocksRendererProps) {
     const { subscriptionConfig, subscriptionPrices, checkoutPackages } = await loadSubscriptionBlockData(blocks, locale ?? DEFAULT_LOCALE)
     const renderableBlocks =
@@ -220,7 +219,7 @@ export async function PageBlocks({ blocks, actions, paginatedActions, cardRowChi
         <>
             {renderableBlocks.map(({ block, element }, index) => (
                 <React.Fragment key={block.id ?? index}>
-                    {index > 0 && <div className="h-32" aria-hidden="true" />}
+                    {index > 0 && <div className={TIGHT_SPACING_BLOCK_TYPES.has(block.blockType) ? "h-16" : "h-32"} aria-hidden="true" />}
                     {element}
                 </React.Fragment>
             ))}

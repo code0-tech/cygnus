@@ -66,7 +66,6 @@ export function SiteDialogContent({
                 <DialogContent
                     tabIndex={-1}
                     onOpenAutoFocus={(event) => event.preventDefault()}
-                    showCloseButton={false}
                     className={cn("h-fit! max-h-[calc(100dvh-1rem)]! w-[calc(100vw-1rem)]! max-w-xl! overflow-visible! border border-white/5 p-0.5!", className)}
                 >
                     <Card color="primary" p="0" paddingSize="md" h="auto" w="100%" className="min-h-0 min-w-0 overflow-hidden!">
@@ -100,7 +99,6 @@ export function SiteDialogContent({
             <DialogContent
                 tabIndex={-1}
                 onOpenAutoFocus={(event) => event.preventDefault()}
-                showCloseButton={false}
                 className={cn(
                     SITE_DIALOG_FRAME_CLASS_NAME,
                     fitContent &&
