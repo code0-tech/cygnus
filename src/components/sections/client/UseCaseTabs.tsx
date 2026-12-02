@@ -72,10 +72,7 @@ export function UseCaseTabs({ items }: UseCaseTabsProps) {
                                 key={item.id}
                                 color="secondary"
                                 paddingSize="lg"
-                                className={cn(
-                                    "flex! shrink-0 flex-col transition-[background-color,box-shadow] duration-300 ease-out",
-                                    !active && "bg-transparent! shadow-none! hover:bg-white/3!"
-                                )}
+                                className={cn("flex! shrink-0 flex-col transition-[background-color,box-shadow] duration-300 ease-out", !active && "bg-transparent! shadow-none! hover:bg-white/3!")}
                             >
                                 <button
                                     ref={(element) => {
@@ -102,10 +99,7 @@ export function UseCaseTabs({ items }: UseCaseTabsProps) {
                                     <div
                                         inert={!active}
                                         aria-hidden={!active}
-                                        className={cn(
-                                            "grid transition-[grid-template-rows,opacity] duration-300 ease-out",
-                                            active ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0"
-                                        )}
+                                        className={cn("grid transition-[grid-template-rows,opacity] duration-300 ease-out", active ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0")}
                                     >
                                         <div className="min-h-0 overflow-hidden">
                                             <div className="pt-4">
@@ -120,7 +114,8 @@ export function UseCaseTabs({ items }: UseCaseTabsProps) {
                 </div>
             </div>
 
-            <Card color="secondary" className="relative h-80 overflow-hidden p-0! md:h-112">
+            {/* Pictor's .card--secondary sets border: none outside Tailwind's layers, so the border needs !important to apply. */}
+            <Card color="secondary" className="relative h-80 overflow-hidden border! border-white/5! p-0! md:h-112">
                 {items.map((item, index) => {
                     const active = index === activeIndex
                     // A panel mounts the first time it is opened and then stays, so a playground keeps its state when switching back.
