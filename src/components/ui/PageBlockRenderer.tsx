@@ -6,7 +6,6 @@ import { CardRowSection } from "@/components/sections/CardRowSection"
 import { CTAImageSection } from "@/components/sections/CTAImageSection"
 import { CtaSection } from "@/components/sections/CtaSection"
 import { FaqSection } from "@/components/sections/FaqSection"
-import { BentoSection } from "@/components/sections/BentoSection"
 import { HeroSection } from "@/components/sections/HeroSection"
 import { InstallSection } from "@/components/sections/InstallSection"
 import { ListFeatureSection } from "@/components/sections/ListFeatureSection"
@@ -66,7 +65,6 @@ type BlockRenderer = (block: PageBlock, options: PageBlockRenderOptions) => Reac
 
 const pageBlockRenderers: Partial<Record<PageBlock["blockType"], BlockRenderer>> = {
     hero: (block) => <HeroSection content={block as Extract<PageBlock, { blockType: "hero" }>} />,
-    bento: (block) => <BentoSection content={block as Extract<PageBlock, { blockType: "bento" }>} />,
     blogPreview: (block, options) => <BlogPreviewSection content={block as Extract<PageBlock, { blockType: "blogPreview" }>} locale={options.locale} />,
     blogCta: (block, options) => <BlogCtaSection content={block as Extract<PageBlock, { blockType: "blogCta" }>} locale={options.locale ?? "en"} />,
     border: (block) => <BorderSection content={block as Extract<PageBlock, { blockType: "border" }>} />,

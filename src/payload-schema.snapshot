@@ -13,8 +13,6 @@ import { sql, relations } from '@payloadcms/db-postgres/drizzle'
 export const enum__locales = pgEnum('enum__locales', ['en', 'de'])
 export const enum_users_ai_provider = pgEnum('enum_users_ai_provider', ['claude', 'google', 'mistral', 'openai', 'openrouter'])
 export const enum_pages_blocks_hero_buttons_variant = pgEnum('enum_pages_blocks_hero_buttons_variant', ['none', 'normal', 'outlined', 'filled'])
-export const enum_pages_blocks_bento_section_layout = pgEnum('enum_pages_blocks_bento_section_layout', ['center', 'left'])
-export const enum_pages_blocks_bento_variant = pgEnum('enum_pages_blocks_bento_variant', ['feature', 'runtime'])
 export const enum_pages_blocks_offset_cards_cards_mask = pgEnum('enum_pages_blocks_offset_cards_cards_mask', ['top', 'right', 'bottom', 'left'])
 export const enum_pages_blocks_offset_cards_cards_media_type = pgEnum('enum_pages_blocks_offset_cards_cards_media_type', ['image', 'playground'])
 export const enum_pages_blocks_offset_cards_section_layout = pgEnum('enum_pages_blocks_offset_cards_section_layout', ['center', 'left'])
@@ -207,61 +205,6 @@ export const pages_blocks_hero = pgTable('pages_blocks_hero', {
       columns: [columns['_parentID']],
       foreignColumns: [pages.id],
       name: 'pages_blocks_hero_parent_id_fk'
-    }).onDelete('cascade'),
-]
-)
-
-
-export const pages_blocks_bento = pgTable('pages_blocks_bento', {
-  _order: integer('_order').notNull(),
-  _parentID: integer('_parent_id').notNull(),
-  _path: text('_path').notNull(),
-  _locale: enum__locales('_locale').notNull(),
-  id: varchar('id').primaryKey(),
-  sectionHeading: varchar('section_heading'),
-  sectionLayout: enum_pages_blocks_bento_section_layout('section_layout').notNull().default("center"),
-  sectionDescription: varchar('section_description'),
-  sectionLinkButton_label: varchar('section_link_button_label'),
-  sectionLinkButton_url: varchar('section_link_button_url'),
-  variant: enum_pages_blocks_bento_variant('variant').notNull().default("feature"),
-  featureContent_projects_title: varchar('feature_content_projects_title'),
-  featureContent_projects_description: varchar('feature_content_projects_description'),
-  featureContent_projects_link_label: varchar('feature_content_projects_link_label'),
-  featureContent_projects_link_url: varchar('feature_content_projects_link_url'),
-  featureContent_roleSystem_title: varchar('feature_content_role_system_title'),
-  featureContent_roleSystem_description: varchar('feature_content_role_system_description'),
-  featureContent_roleSystem_link_label: varchar('feature_content_role_system_link_label'),
-  featureContent_roleSystem_link_url: varchar('feature_content_role_system_link_url'),
-  featureContent_organizations_title: varchar('feature_content_organizations_title'),
-  featureContent_organizations_description: varchar('feature_content_organizations_description'),
-  featureContent_organizations_link_label: varchar('feature_content_organizations_link_label'),
-  featureContent_organizations_link_url: varchar('feature_content_organizations_link_url'),
-  featureContent_memberManagement_title: varchar('feature_content_member_management_title'),
-  featureContent_memberManagement_description: varchar('feature_content_member_management_description'),
-  featureContent_memberManagement_link_label: varchar('feature_content_member_management_link_label'),
-  featureContent_memberManagement_link_url: varchar('feature_content_member_management_link_url'),
-  runtimeContent_nodes_title: varchar('runtime_content_nodes_title'),
-  runtimeContent_nodes_description: varchar('runtime_content_nodes_description'),
-  runtimeContent_nodes_link_label: varchar('runtime_content_nodes_link_label'),
-  runtimeContent_nodes_link_url: varchar('runtime_content_nodes_link_url'),
-  runtimeContent_suggestionMenu_title: varchar('runtime_content_suggestion_menu_title'),
-  runtimeContent_suggestionMenu_description: varchar('runtime_content_suggestion_menu_description'),
-  runtimeContent_suggestionMenu_link_label: varchar('runtime_content_suggestion_menu_link_label'),
-  runtimeContent_suggestionMenu_link_url: varchar('runtime_content_suggestion_menu_link_url'),
-  runtimeContent_actionList_title: varchar('runtime_content_action_list_title'),
-  runtimeContent_actionList_description: varchar('runtime_content_action_list_description'),
-  runtimeContent_actionList_link_label: varchar('runtime_content_action_list_link_label'),
-  runtimeContent_actionList_link_url: varchar('runtime_content_action_list_link_url'),
-  runtimeContent_runtimeTypes_title: varchar('runtime_content_runtime_types_title'),
-  runtimeContent_runtimeTypes_description: varchar('runtime_content_runtime_types_description'),
-  runtimeContent_runtimeTypes_link_label: varchar('runtime_content_runtime_types_link_label'),
-  runtimeContent_runtimeTypes_link_url: varchar('runtime_content_runtime_types_link_url'),
-  blockName: varchar('block_name'),
-}, (columns) => [
-    index('pages_blocks_bento_order_idx').on(columns._order), index('pages_blocks_bento_parent_id_idx').on(columns._parentID), index('pages_blocks_bento_path_idx').on(columns._path), index('pages_blocks_bento_locale_idx').on(columns._locale), foreignKey({
-      columns: [columns['_parentID']],
-      foreignColumns: [pages.id],
-      name: 'pages_blocks_bento_parent_id_fk'
     }).onDelete('cascade'),
 ]
 )
@@ -2989,14 +2932,6 @@ export const relations_pages_blocks_hero = relations(pages_blocks_hero, ({ one, 
             relationName: 'buttons',
     }),
       }))
-export const relations_pages_blocks_bento = relations(pages_blocks_bento, ({ one }) => ({
-  _parentID: one(pages, {
-    
-    fields: [pages_blocks_bento._parentID],
-    references: [pages.id],
-    relationName: '_blocks_bento',
-    }),
-      }))
 export const relations_pages_blocks_offset_cards_cards_mask = relations(pages_blocks_offset_cards_cards_mask, ({ one }) => ({
   parent: one(pages_blocks_offset_cards_cards, {
     
@@ -3692,9 +3627,6 @@ export const relations_pages = relations(pages, ({ many }) => ({
   _blocks_hero: many(pages_blocks_hero, {
             relationName: '_blocks_hero',
     }),
-    _blocks_bento: many(pages_blocks_bento, {
-            relationName: '_blocks_bento',
-    }),
     _blocks_offsetCards: many(pages_blocks_offset_cards, {
             relationName: '_blocks_offsetCards',
     }),
@@ -4389,8 +4321,6 @@ type DatabaseSchema = {
   enum__locales: typeof enum__locales
   enum_users_ai_provider: typeof enum_users_ai_provider
   enum_pages_blocks_hero_buttons_variant: typeof enum_pages_blocks_hero_buttons_variant
-  enum_pages_blocks_bento_section_layout: typeof enum_pages_blocks_bento_section_layout
-  enum_pages_blocks_bento_variant: typeof enum_pages_blocks_bento_variant
   enum_pages_blocks_offset_cards_cards_mask: typeof enum_pages_blocks_offset_cards_cards_mask
   enum_pages_blocks_offset_cards_cards_media_type: typeof enum_pages_blocks_offset_cards_cards_media_type
   enum_pages_blocks_offset_cards_section_layout: typeof enum_pages_blocks_offset_cards_section_layout
@@ -4469,7 +4399,6 @@ type DatabaseSchema = {
   pages_blocks_hero_texts: typeof pages_blocks_hero_texts
   pages_blocks_hero_buttons: typeof pages_blocks_hero_buttons
   pages_blocks_hero: typeof pages_blocks_hero
-  pages_blocks_bento: typeof pages_blocks_bento
   pages_blocks_offset_cards_cards_mask: typeof pages_blocks_offset_cards_cards_mask
   pages_blocks_offset_cards_cards: typeof pages_blocks_offset_cards_cards
   pages_blocks_offset_cards: typeof pages_blocks_offset_cards
@@ -4595,7 +4524,6 @@ type DatabaseSchema = {
   relations_pages_blocks_hero_texts: typeof relations_pages_blocks_hero_texts
   relations_pages_blocks_hero_buttons: typeof relations_pages_blocks_hero_buttons
   relations_pages_blocks_hero: typeof relations_pages_blocks_hero
-  relations_pages_blocks_bento: typeof relations_pages_blocks_bento
   relations_pages_blocks_offset_cards_cards_mask: typeof relations_pages_blocks_offset_cards_cards_mask
   relations_pages_blocks_offset_cards_cards: typeof relations_pages_blocks_offset_cards_cards
   relations_pages_blocks_offset_cards: typeof relations_pages_blocks_offset_cards

@@ -17,16 +17,6 @@
     --color-pink: var(--bg-pink);
     --color-magenta: var(--bg-magenta);
     --color-lime: var(--bg-lime);
-    --animate-orbit: orbit calc(var(--duration) * 1s) linear infinite;
-
-    @keyframes orbit {
-        0% {
-            transform: rotate(calc(var(--angle) * 1deg)) translateY(calc(var(--radius) * 1px)) rotate(calc(var(--angle) * -1deg));
-        }
-        100% {
-            transform: rotate(calc(var(--angle) * 1deg + 360deg)) translateY(calc(var(--radius) * 1px)) rotate(calc((var(--angle) * -1deg) - 360deg));
-        }
-    }
 }
 
 :root {
@@ -108,22 +98,6 @@
 
     .image-placeholder {
         @apply rounded-2xl border border-white/10 bg-[linear-gradient(180deg,rgba(255,255,255,0.05),rgba(255,255,255,0.02))] flex items-center justify-center text-tertiary text-center;
-    }
-}
-
-@theme {
-    --animate-cell-ripple: cell-ripple var(--cell-ripple-duration, 200ms) ease-out none 1 var(--cell-ripple-delay, 0ms);
-}
-
-@keyframes cell-ripple {
-    0% {
-        opacity: 0.4;
-    }
-    50% {
-        opacity: 0.8;
-    }
-    100% {
-        opacity: 0.4;
     }
 }
 

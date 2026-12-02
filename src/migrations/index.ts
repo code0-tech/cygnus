@@ -232,6 +232,7 @@ import * as migration_20261201_220000_scroll_cards_section_fields from './202612
 import * as migration_20261202_180000_remove_action_unused_labels from './20261202_180000_remove_action_unused_labels';
 import * as migration_20261202_200000_cta_glow_colors from './20261202_200000_cta_glow_colors';
 import * as migration_20261202_210000_blog_cta_glow_colors from './20261202_210000_blog_cta_glow_colors';
+import * as migration_20261202_220000_remove_bento_block from './20261202_220000_remove_bento_block';
 
 export const migrations = [
   {
@@ -1398,5 +1399,10 @@ export const migrations = [
     up: migration_20261202_210000_blog_cta_glow_colors.up,
     down: migration_20261202_210000_blog_cta_glow_colors.down,
     name: '20261202_210000_blog_cta_glow_colors',
+  },
+  {
+    up: migration_20261202_220000_remove_bento_block.up,
+    down: migration_20261202_220000_remove_bento_block.down,
+    name: '20261202_220000_remove_bento_block',
   },
 ];
