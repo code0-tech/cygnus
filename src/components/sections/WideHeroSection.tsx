@@ -22,6 +22,8 @@ const IMAGE_MASK_CLASSES = {
     left: "inset-y-0 left-0 w-1/3 bg-linear-to-r from-primary to-transparent",
 } as const
 
+const DEFAULT_COLORS = ["#6ee7a0", "#3b5bdb", "#5b3fd6"]
+
 export function WideHeroSection({ content }: WideHeroSectionProps) {
     if (!content?.heading) return null
 
@@ -31,23 +33,19 @@ export function WideHeroSection({ content }: WideHeroSectionProps) {
     const imageUrl = getMediaUrl(image?.url) || "/code0_software.png"
     const imageWidth = image?.width || 1200
     const imageHeight = image?.height || 675
-    const configuredShineColors = [content.shineColors?.color1, content.shineColors?.color2, content.shineColors?.color3].flatMap((color) => {
+    const configuredColors = [content.colors?.color1, content.colors?.color2, content.colors?.color3].flatMap((color) => {
         const value = color?.trim()
         return value ? [value] : []
     })
-    const shineColors = configuredShineColors.length > 0 ? configuredShineColors : ["var(--bg-brand)", "var(--bg-pink)", "var(--bg-yellow)"]
-    const shineBackground =
-        shineColors.length === 1
-            ? shineColors[0]
-            : shineColors.length > 1
-              ? `linear-gradient(90deg, ${shineColors.map((color, index) => `${color} ${(index / (shineColors.length - 1)) * 100}%`).join(", ")})`
-              : undefined
+    const colors = configuredColors.length > 0 ? configuredColors : DEFAULT_COLORS
+    const frameBackground =
+        colors.length === 1 ? colors[0] : `linear-gradient(90deg, ${colors.map((color, index) => `${color} ${(index / (colors.length - 1)) * 100}%`).join(", ")})`
 
     return (
-        <Section showFunnel={false} animation={{ preset: "none" }} className="-mt-16 w-dvw max-w-none self-center lg:-mt-20 overflow-hidden border-b border-white/15">
-            <div className="relative isolate min-h-[calc(100svh-3rem)] w-full bg-primary lg:h-[calc(100dvh-8rem)] lg:min-h-0">
-                <div className="relative z-20 mx-auto grid min-h-[calc(100svh-3rem)] w-full max-w-348 grid-cols-1 grid-rows-[auto_auto] overflow-hidden lg:h-full lg:min-h-0 lg:grid-cols-[0.85fr_1.15fr] lg:grid-rows-1">
-                    <StaggerContainer className="flex min-w-0 flex-col items-center justify-center px-6 pb-10 pt-28 text-center sm:px-8 sm:pb-12 sm:pt-32 md:px-12 lg:items-start lg:p-12 lg:text-left xl:p-16">
+        <Section showFunnel={false} animation={{ preset: "none" }} className="-mt-16 w-dvw max-w-none self-center overflow-hidden lg:-mt-20">
+            <div className="relative isolate w-full bg-primary">
+                <StaggerContainer className="relative z-20 mx-auto flex w-full max-w-348 flex-col items-center px-6 pt-28 text-center sm:px-8 sm:pt-32 md:px-12 lg:pt-40">
+                    <div className="flex w-full max-w-3xl flex-col items-center">
                         {content.badge && (
                             <StaggerItem>
                                 {content.badge_link ? (
@@ -65,12 +63,12 @@ export function WideHeroSection({ content }: WideHeroSectionProps) {
                             </StaggerItem>
                         )}
 
-                        <StaggerItem as="h1" className="mt-4 max-w-2xl text-balance text-3xl font-extrabold leading-tight text-white sm:text-4xl lg:text-5xl">
+                        <StaggerItem as="h1" className="mt-6 text-balance text-4xl font-extrabold leading-[1.05] tracking-tight text-white sm:text-5xl lg:text-6xl">
                             {content.heading}
                         </StaggerItem>
 
                         {texts.length > 0 && (
-                            <StaggerItem as="p" className="mt-4 max-w-xl text-pretty text-base leading-7 text-white sm:text-lg lg:text-xl">
+                            <StaggerItem as="p" className="mt-6 max-w-2xl text-pretty text-base leading-7 text-white/80 sm:text-lg">
                                 {texts.map((text, index) => (
                                     <Fragment key={`${text}-${index}`}>
                                         {text}
@@ -81,44 +79,52 @@ export function WideHeroSection({ content }: WideHeroSectionProps) {
                         )}
 
                         {buttons.length > 0 && (
-                            <StaggerItem className="mt-8 flex w-full flex-col justify-center gap-2 sm:gap-4 lg:justify-start">
+                            <StaggerItem className="mt-8 flex w-full flex-col items-center justify-center gap-2 sm:w-auto sm:flex-row sm:flex-wrap sm:gap-3">
                                 {buttons.map((button, index) => (
                                     <HapticButtonLink
                                         href={button.url}
                                         key={`${button.label}-${button.id ?? index}`}
                                         variant={button.variant ?? "normal"}
-                                        className={cn("w-full", button.variant === "filled" && "bg-white/80! text-primary! hover:bg-white!")}
+                                        className={cn("w-full sm:w-auto", button.variant === "filled" && "bg-white/80! text-primary! hover:bg-white!")}
                                     >
                                         {button.label}
                                     </HapticButtonLink>
                                 ))}
                             </StaggerItem>
                         )}
-                    </StaggerContainer>
-
-                    <div className="relative flex min-h-0 items-center justify-center overflow-hidden p-6 sm:p-8 md:p-12 lg:p-12 xl:p-16">
-                        <div className={cn("relative h-fit max-h-full w-fit max-w-full overflow-hidden rounded-3xl", (content.showImageBorder ?? true) && "border border-white/5")}>
-                            <Image
-                                src={imageUrl}
-                                alt={image?.alt || content.heading}
-                                width={imageWidth}
-                                height={imageHeight}
-                                priority
-                                sizes="(min-width: 1024px) 58vw, 100vw"
-                                className="block h-auto max-h-[50svh] w-auto max-w-full object-contain lg:max-h-[calc(100dvh-8rem)]"
-                            />
-                            {content.mask?.map((side) => (
-                                <div key={side} aria-hidden="true" className={cn("pointer-events-none absolute z-10", IMAGE_MASK_CLASSES[side])} />
-                            ))}
-                        </div>
                     </div>
-                </div>
 
-                <div
-                    aria-hidden="true"
-                    className={cn("pointer-events-none absolute inset-x-0 bottom-0 z-30 h-16 translate-y-1/2 opacity-30 blur-2xl mix-blend-screen")}
-                    style={shineBackground ? { background: shineBackground } : undefined}
-                />
+                    <StaggerItem className="relative mt-16 w-full max-w-6xl lg:mt-20">
+                        <div className="relative isolate overflow-hidden rounded-t-3xl px-3 pt-3 sm:px-6 sm:pt-6 lg:rounded-t-[2.5rem] lg:px-14 lg:pt-14">
+                            {/* Gradient glow frame: strongest along the top edge, fading out towards the bottom */}
+                            <div
+                                aria-hidden="true"
+                                className="pointer-events-none absolute inset-0 -z-10 opacity-70 mask-[linear-gradient(to_bottom,black,transparent_85%)]"
+                                style={{ background: frameBackground }}
+                            />
+                            <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10 rounded-t-[inherit] border border-b-0 border-white/10" />
+
+                            <div className={cn("relative overflow-hidden rounded-t-xl bg-primary lg:rounded-t-2xl", (content.showImageBorder ?? true) && "border border-b-0 border-white/10")}>
+                                <Image
+                                    src={imageUrl}
+                                    alt={image?.alt || content.heading}
+                                    width={imageWidth}
+                                    height={imageHeight}
+                                    priority
+                                    fetchPriority="high"
+                                    sizes="(min-width: 1152px) 72rem, 100vw"
+                                    className="block h-auto w-full"
+                                />
+                                {content.mask?.map((side) => (
+                                    <div key={side} aria-hidden="true" className={cn("pointer-events-none absolute z-10", IMAGE_MASK_CLASSES[side])} />
+                                ))}
+                            </div>
+                        </div>
+
+                        {/* Fade the frame into the page background */}
+                        <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 bottom-0 z-10 h-1/3 bg-linear-to-t from-primary to-transparent" />
+                    </StaggerItem>
+                </StaggerContainer>
             </div>
         </Section>
     )

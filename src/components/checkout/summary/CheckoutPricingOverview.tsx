@@ -3,7 +3,7 @@
 import type { CheckoutStripeTaxLine } from "@/lib/checkout/client"
 import type { CheckoutData, SubscriptionConfigData } from "@/lib/cms"
 import { formatCompactNumber, formatCurrency } from "@/lib/formatters"
-import type { AppLocale } from "@/lib/i18n"
+import { type AppLocale, getIntlLocale } from "@/lib/i18n"
 import { Card } from "@code0-tech/pictor"
 import NumberFlow from "@number-flow/react"
 import { getPaymentPeriodMonths } from "@/lib/subscription/calculator"
@@ -86,7 +86,7 @@ function TaxPlaceholder({ loading }: { loading: boolean }) {
 
 function formatCountryName(countryCode: string, locale: AppLocale) {
     try {
-        return new Intl.DisplayNames([locale === "de" ? "de-DE" : "en-US"], { type: "region" }).of(countryCode.toUpperCase()) ?? countryCode
+        return new Intl.DisplayNames([getIntlLocale(locale)], { type: "region" }).of(countryCode.toUpperCase()) ?? countryCode
     } catch {
         return countryCode
     }
@@ -116,7 +116,7 @@ function CheckoutPreviewPricingOverview({
 }: CheckoutPricingOverviewBaseProps & CheckoutPricingOverviewData) {
     const formatAmount = (amount: number) => formatCurrency(amount, currency, locale)
     const dateFormatter = new Intl.DateTimeFormat(locale === "de" ? "de-DE" : "en-GB", { day: "numeric", month: "short", year: "numeric" })
-    const percentFormatter = new Intl.NumberFormat(locale === "de" ? "de-DE" : "en-US", { style: "percent", maximumFractionDigits: 2 })
+    const percentFormatter = new Intl.NumberFormat(getIntlLocale(locale), { style: "percent", maximumFractionDigits: 2 })
     const totalExcludingTax = Math.round((totalPrice - taxAmount - taxAmountInclusive) * 100) / 100
     const countryName = billingCountry ? formatCountryName(billingCountry, locale) : null
     const hasTax = taxAmount > 0 || taxAmountInclusive > 0
@@ -216,7 +216,7 @@ function CheckoutPreviewPricingOverview({
                     <NumberFlow
                         value={totalPrice}
                         className="text-lg font-semibold tabular-nums text-brand"
-                        locales={locale === "de" ? "de-DE" : "en-US"}
+                        locales={getIntlLocale(locale)}
                         format={{ style: "currency", currency: currency.toUpperCase(), minimumFractionDigits: 2, maximumFractionDigits: 2 }}
                     />
                     {hasTax && <span className="text-sm text-tertiary">{content.pricing.totalIncludingTaxSuffix}</span>}
@@ -286,7 +286,7 @@ function CheckoutConfirmedPricingOverview({ confirmedPricing, content, locale, s
                     <NumberFlow
                         value={totalPrice}
                         className="text-lg font-semibold tabular-nums text-brand"
-                        locales={locale === "de" ? "de-DE" : "en-US"}
+                        locales={getIntlLocale(locale)}
                         format={{ style: "currency", currency: currency.toUpperCase(), minimumFractionDigits: 2, maximumFractionDigits: 2 }}
                     />
                     {taxAmount > 0 && <span className="text-sm text-tertiary">{content.pricing.totalIncludingTaxSuffix}</span>}

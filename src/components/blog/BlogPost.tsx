@@ -7,13 +7,14 @@ import type { Blog, Media, TeamMember } from "@/payload-types"
 import { IconArrowLeft } from "@tabler/icons-react"
 import { convertLexicalToHTMLAsync } from "@payloadcms/richtext-lexical/html-async"
 import Image from "next/image"
-import Link from "next/link"
 import { notFound } from "next/navigation"
 import { MarkdownContent } from "./MarkdownContent"
 import { TableOfContents, type TocHeading } from "./TableOfContents"
 import { LinkButton } from "../ui/LinkButton"
-import { Card } from "../ui/Card"
+import { ImagePlaceholder } from "../ui/ImagePlaceholder"
+import { PersonAvatar } from "../ui/PersonAvatar"
 import { PlaygroundFrame } from "../ui/PlaygroundFrame"
+import { PictorCard } from "@/components/ui/PictorCard"
 
 interface BlogPostProps {
     slug: string
@@ -43,18 +44,6 @@ const extractText = (node?: LexicalNode): string => {
     let text = ""
     for (const child of node.children) text += extractText(child)
     return text
-}
-
-const getInitials = (name: string) => {
-    let initials = ""
-
-    for (const part of name.split(" ")) {
-        if (!part) continue
-        initials += part.charAt(0)
-        if (initials.length === 2) break
-    }
-
-    return initials.toUpperCase()
 }
 
 const getTocHeadings = (content: Blog["content"]): TocHeading[] => {
@@ -101,11 +90,10 @@ export async function BlogPost({ slug, locale }: BlogPostProps) {
     const post = await getBlogPostBySlug(slug, locale)
     if (!post) notFound()
 
-    const heroImage = post.heroImage as Media
+    const heroImage = post.heroImage && typeof post.heroImage === "object" ? (post.heroImage as Media) : null
     const author = typeof post.author === "number" ? null : (post.author as TeamMember)
     const authorImage = author?.image && typeof author.image !== "number" ? author.image : undefined
     const heroImageUrl = getMediaUrl(heroImage?.url)
-    const authorImageUrl = getMediaUrl(authorImage?.url)
     const publishedDate = formatLongDate(new Date(post.createdAt), locale)
 
     const headings = getTocHeadings(post.content)
@@ -130,35 +118,26 @@ export async function BlogPost({ slug, locale }: BlogPostProps) {
                 {post.shortDescription ? <p className="text-balance text-lg text-secondary mb-4">{post.shortDescription}</p> : null}
             </header>
 
-            {post.heroMediaType === "playground" && post.heroPlaygroundUrl ? (
-                <Card size="lg" className="p-2">
-                    <div className="relative aspect-video w-full overflow-hidden rounded-2xl border border-white/5">
+            {/* Pictor secondary card around the hero media, framed like the media in the scroll cards. */}
+            <PictorCard className="p-3!">
+                {post.heroMediaType === "playground" && post.heroPlaygroundUrl ? (
+                    <div className="relative aspect-video w-full overflow-hidden rounded-xl border border-white/10 bg-white/2">
                         <PlaygroundFrame url={post.heroPlaygroundUrl} title={`${post.title} playground`} />
                     </div>
-                </Card>
-            ) : heroImageUrl ? (
-                <Card size="lg" className="p-2">
-                    <div className="relative aspect-video w-full overflow-hidden rounded-2xl border border-white/5">
-                        <Image src={heroImageUrl} alt={heroImage.alt ?? post.title} fill priority sizes="(min-width: 1024px) 75vw, 100vw" className="object-cover" />
+                ) : heroImageUrl ? (
+                    <div className="relative aspect-video w-full overflow-hidden rounded-xl border border-white/10 bg-white/2">
+                        <Image src={heroImageUrl} alt={heroImage?.alt ?? post.title} fill priority sizes="(min-width: 1024px) 75vw, 100vw" className="object-cover" />
                     </div>
-                </Card>
-            ) : (
-                <Card size="lg" className="p-2">
-                    <div className="aspect-video w-full rounded-2xl border border-white/5 bg-white/10 flex items-center justify-center text-tertiary text-sm">
-                        {locale === "de" ? "Kein Hero-Bild vorhanden" : "No hero image available"}
-                    </div>
-                </Card>
-            )}
+                ) : (
+                    <ImagePlaceholder className="aspect-video w-full rounded-xl" />
+                )}
+            </PictorCard>
 
             <div className="grid grid-cols-1 gap-12 lg:grid-cols-4">
                 <aside className="space-y-6">
                     {author ? (
                         <div className="flex gap-3 text-sm text-tertiary">
-                            {authorImageUrl ? (
-                                <Image src={authorImageUrl} alt={authorImage?.alt ?? author.name} width={40} height={40} className="size-10 shrink-0 rounded-full object-cover" />
-                            ) : (
-                                <div className="flex size-10 shrink-0 items-center justify-center rounded-full bg-white/10 text-xs font-semibold text-secondary">{getInitials(author.name)}</div>
-                            )}
+                            <PersonAvatar name={author.name} image={authorImage} size={32} />
                             <div className="min-w-0 text-left">
                                 <p className="font-semibold text-secondary">{author.name}</p>
                                 <p className="text-xs text-tertiary">{author.role}</p>

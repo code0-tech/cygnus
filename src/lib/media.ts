@@ -18,3 +18,8 @@ export function getMediaUrl(url?: string | null) {
 
     return url
 }
+
+/** Returns the populated media document of an upload field, or null when it is unset or only an ID. */
+export function getMediaObject<T extends object>(value: number | T | null | undefined): T | null {
+    return value && typeof value === "object" ? value : null
+}

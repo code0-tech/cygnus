@@ -1,13 +1,13 @@
 import type { PaymentPeriod, SubscriptionCustomerType, SubscriptionDeploymentMode, SubscriptionPlan, SubscriptionSelection } from "@/lib/subscription/types"
 import type { SubscriptionConfigData } from "@/lib/cms"
-import type { AppLocale } from "@/lib/i18n"
+import { getIntlLocale, type AppLocale } from "@/lib/i18n"
 import { getSubscriptionCatalog, type SubscriptionCatalog } from "@/lib/subscription/catalog"
 import { normalizePaymentPeriod, resolveSubscriptionSelection } from "@/lib/subscription/configurator"
 import { getSubscriptionPriceAmount, type SubscriptionPriceCatalog, type SubscriptionPriceLookupKey } from "@/lib/subscription/prices"
 import type { CheckoutPackages } from "@/lib/subscription/usagePackages"
 
 export function formatDiscountBadge(discount: number, locale: AppLocale) {
-    return new Intl.NumberFormat(locale === "de" ? "de-DE" : "en-US", {
+    return new Intl.NumberFormat(getIntlLocale(locale), {
         style: "percent",
         maximumFractionDigits: 0,
     }).format(discount)
@@ -120,7 +120,7 @@ export function getQuantityMultiplier(value: number, base: number) {
 }
 
 export function formatQuantityMultiplier(multiplier: number, locale: AppLocale) {
-    return `${new Intl.NumberFormat(locale === "de" ? "de-DE" : "en-US", { maximumFractionDigits: multiplier >= 100 ? 0 : 1 }).format(multiplier)}×`
+    return `${new Intl.NumberFormat(getIntlLocale(locale), { maximumFractionDigits: multiplier >= 100 ? 0 : 1 }).format(multiplier)}×`
 }
 
 // What choosing another option changes the total of the current payment period by, in cents; negative when it is cheaper.

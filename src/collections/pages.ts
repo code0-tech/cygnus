@@ -14,7 +14,6 @@ import { ContactBlock } from "../blocks/ContactBlock"
 import { CtaBlock } from "../blocks/CtaBlock"
 import { CTAImageBlock } from "../blocks/CTAImageBlock"
 import { FaqBlock } from "../blocks/FaqBlock"
-import { BentoBlock } from "../blocks/BentoBlock"
 import { HeroBlock } from "../blocks/HeroBlock"
 import { InstallBlock } from "../blocks/InstallBlock"
 import { JobsBlock } from "../blocks/JobsBlock"
@@ -33,6 +32,7 @@ import { SubscriptionConfiguratorBlock } from "@/blocks/SubscriptionConfigurator
 import { PricingBlock } from "@/blocks/PricingBlock"
 import { SmallPricingBlock } from "@/blocks/SmallPricingBlock"
 import { CompareApplicationBlock } from "@/blocks/CompareApplicationBlock"
+import { UseCaseBlock } from "@/blocks/UseCaseBlock"
 
 const RESERVED_PAGE_SLUGS = [
     "main",
@@ -161,7 +161,6 @@ export const Pages: CollectionConfig = {
             type: "blocks",
             blocks: [
                 HeroBlock,
-                BentoBlock,
                 OffsetCardsBlock,
                 InstallBlock,
                 SwipeCardBlock,
@@ -194,6 +193,7 @@ export const Pages: CollectionConfig = {
                 PricingBlock,
                 SmallPricingBlock,
                 CompareApplicationBlock,
+                UseCaseBlock,
             ],
             required: false,
             localized: true,

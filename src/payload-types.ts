@@ -276,87 +276,6 @@ export interface Page {
         | {
             sectionHeading?: string | null;
             sectionLayout: 'center' | 'left';
-            sectionDescription?: string | null;
-            sectionLinkButton?: {
-              label?: string | null;
-              url?: string | null;
-            };
-            variant: 'feature' | 'runtime';
-            featureContent?: {
-              projects?: {
-                title?: string | null;
-                description?: string | null;
-                link?: {
-                  label?: string | null;
-                  url?: string | null;
-                };
-              };
-              roleSystem?: {
-                title?: string | null;
-                description?: string | null;
-                link?: {
-                  label?: string | null;
-                  url?: string | null;
-                };
-              };
-              organizations?: {
-                title?: string | null;
-                description?: string | null;
-                link?: {
-                  label?: string | null;
-                  url?: string | null;
-                };
-              };
-              memberManagement?: {
-                title?: string | null;
-                description?: string | null;
-                link?: {
-                  label?: string | null;
-                  url?: string | null;
-                };
-              };
-            };
-            runtimeContent?: {
-              nodes?: {
-                title?: string | null;
-                description?: string | null;
-                link?: {
-                  label?: string | null;
-                  url?: string | null;
-                };
-              };
-              suggestionMenu?: {
-                title?: string | null;
-                description?: string | null;
-                link?: {
-                  label?: string | null;
-                  url?: string | null;
-                };
-              };
-              actionList?: {
-                title?: string | null;
-                description?: string | null;
-                link?: {
-                  label?: string | null;
-                  url?: string | null;
-                };
-              };
-              runtimeTypes?: {
-                title?: string | null;
-                description?: string | null;
-                link?: {
-                  label?: string | null;
-                  url?: string | null;
-                };
-              };
-            };
-            id?: string | null;
-            blockName?: string | null;
-            blockType: 'bento';
-          }
-        | {
-            sectionHeading?: string | null;
-            sectionLayout: 'center' | 'left';
             cardPlacement: 'alternate' | 'right' | 'left';
             sectionDescription?: string | null;
             sectionLinkButton?: {
@@ -695,6 +614,10 @@ export interface Page {
               label: string;
               url: string;
             };
+            /**
+             * Colors of the soft glow behind the content. Several colors blend into a gradient from left to right.
+             */
+            glowColors?: ('pink' | 'brand' | 'aqua' | 'blue' | 'magenta' | 'lime' | 'yellow' | 'neutral')[] | null;
             id?: string | null;
             blockName?: string | null;
             blockType: 'cta';
@@ -760,6 +683,10 @@ export interface Page {
               label: string;
               url: string;
             };
+            /**
+             * Colors of the soft glow behind the content. Several colors blend into a gradient from left to right.
+             */
+            glowColors?: ('pink' | 'brand' | 'aqua' | 'blue' | 'magenta' | 'lime' | 'yellow' | 'neutral')[] | null;
             id?: string | null;
             blockName?: string | null;
             blockType: 'blogCta';
@@ -832,7 +759,6 @@ export interface Page {
               label?: string | null;
               url?: string | null;
             };
-            functionDefinitionLabel: string;
             parametersLabel: string;
             showAllLabel: string;
             showLessLabel: string;
@@ -848,7 +774,6 @@ export interface Page {
               label?: string | null;
               url?: string | null;
             };
-            flowTypeLabel: string;
             settingsLabel: string;
             showAllLabel: string;
             showLessLabel: string;
@@ -1010,14 +935,11 @@ export interface Page {
             title: string;
             description?: string | null;
             showImageBorder?: boolean | null;
-            sectionLayout:
-              'imageRight' | 'imageLeft' | 'imageFullscreen' | 'imageRightFullscreen' | 'imageLeftFullscreen';
-            gradient?: ('blue' | 'yellow' | 'pink' | 'aqua' | 'brand' | 'lime' | 'magenta' | 'neutral') | null;
-            gradientDirection?: ('topLeft' | 'topRight' | 'bottomLeft' | 'bottomRight') | null;
             bulletPoints?: string[] | null;
             mediaType: 'image' | 'playground';
             image?: (number | null) | Media;
             playgroundUrl?: string | null;
+            imageFit?: ('cover' | 'contain') | null;
             link?: {
               label?: string | null;
               url?: string | null;
@@ -1053,7 +975,10 @@ export interface Page {
             image?: (number | null) | Media;
             showImageBorder?: boolean | null;
             mask?: ('top' | 'right' | 'bottom' | 'left')[] | null;
-            shineColors?: {
+            /**
+             * Gradient colors of the image frame. Defaults to #6ee7a0, #3b5bdb and #5b3fd6 when left empty.
+             */
+            colors?: {
               color1?: string | null;
               color2?: string | null;
               color3?: string | null;
@@ -1353,6 +1278,29 @@ export interface Page {
             id?: string | null;
             blockName?: string | null;
             blockType: 'compareApplication';
+          }
+        | {
+            sectionHeading?: string | null;
+            sectionDescription?: string | null;
+            sectionLinkButton?: {
+              label?: string | null;
+              url?: string | null;
+            };
+            items: {
+              title: string;
+              description?: string | null;
+              mediaType: 'image' | 'playground';
+              image?: (number | null) | Media;
+              playgroundUrl?: string | null;
+              link?: {
+                label?: string | null;
+                url?: string | null;
+              };
+              id?: string | null;
+            }[];
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'useCase';
           }
       )[]
     | null;
@@ -1728,126 +1676,6 @@ export interface PagesSelect<T extends boolean = true> {
               id?: T;
               blockName?: T;
             };
-        bento?:
-          | T
-          | {
-              sectionHeading?: T;
-              sectionLayout?: T;
-              sectionDescription?: T;
-              sectionLinkButton?:
-                | T
-                | {
-                    label?: T;
-                    url?: T;
-                  };
-              variant?: T;
-              featureContent?:
-                | T
-                | {
-                    projects?:
-                      | T
-                      | {
-                          title?: T;
-                          description?: T;
-                          link?:
-                            | T
-                            | {
-                                label?: T;
-                                url?: T;
-                              };
-                        };
-                    roleSystem?:
-                      | T
-                      | {
-                          title?: T;
-                          description?: T;
-                          link?:
-                            | T
-                            | {
-                                label?: T;
-                                url?: T;
-                              };
-                        };
-                    organizations?:
-                      | T
-                      | {
-                          title?: T;
-                          description?: T;
-                          link?:
-                            | T
-                            | {
-                                label?: T;
-                                url?: T;
-                              };
-                        };
-                    memberManagement?:
-                      | T
-                      | {
-                          title?: T;
-                          description?: T;
-                          link?:
-                            | T
-                            | {
-                                label?: T;
-                                url?: T;
-                              };
-                        };
-                  };
-              runtimeContent?:
-                | T
-                | {
-                    nodes?:
-                      | T
-                      | {
-                          title?: T;
-                          description?: T;
-                          link?:
-                            | T
-                            | {
-                                label?: T;
-                                url?: T;
-                              };
-                        };
-                    suggestionMenu?:
-                      | T
-                      | {
-                          title?: T;
-                          description?: T;
-                          link?:
-                            | T
-                            | {
-                                label?: T;
-                                url?: T;
-                              };
-                        };
-                    actionList?:
-                      | T
-                      | {
-                          title?: T;
-                          description?: T;
-                          link?:
-                            | T
-                            | {
-                                label?: T;
-                                url?: T;
-                              };
-                        };
-                    runtimeTypes?:
-                      | T
-                      | {
-                          title?: T;
-                          description?: T;
-                          link?:
-                            | T
-                            | {
-                                label?: T;
-                                url?: T;
-                              };
-                        };
-                  };
-              id?: T;
-              blockName?: T;
-            };
         offsetCards?:
           | T
           | {
@@ -1964,6 +1792,7 @@ export interface PagesSelect<T extends boolean = true> {
                     label?: T;
                     url?: T;
                   };
+              glowColors?: T;
               id?: T;
               blockName?: T;
             };
@@ -2035,6 +1864,7 @@ export interface PagesSelect<T extends boolean = true> {
                     label?: T;
                     url?: T;
                   };
+              glowColors?: T;
               id?: T;
               blockName?: T;
             };
@@ -2100,7 +1930,6 @@ export interface PagesSelect<T extends boolean = true> {
                     label?: T;
                     url?: T;
                   };
-              functionDefinitionLabel?: T;
               parametersLabel?: T;
               showAllLabel?: T;
               showLessLabel?: T;
@@ -2119,7 +1948,6 @@ export interface PagesSelect<T extends boolean = true> {
                     label?: T;
                     url?: T;
                   };
-              flowTypeLabel?: T;
               settingsLabel?: T;
               showAllLabel?: T;
               showLessLabel?: T;
@@ -2295,13 +2123,11 @@ export interface PagesSelect<T extends boolean = true> {
               title?: T;
               description?: T;
               showImageBorder?: T;
-              sectionLayout?: T;
-              gradient?: T;
-              gradientDirection?: T;
               bulletPoints?: T;
               mediaType?: T;
               image?: T;
               playgroundUrl?: T;
+              imageFit?: T;
               link?:
                 | T
                 | {
@@ -2343,7 +2169,7 @@ export interface PagesSelect<T extends boolean = true> {
               image?: T;
               showImageBorder?: T;
               mask?: T;
-              shineColors?:
+              colors?:
                 | T
                 | {
                     color1?: T;
@@ -2688,6 +2514,36 @@ export interface PagesSelect<T extends boolean = true> {
                     label?: T;
                     url?: T;
                     variant?: T;
+                    id?: T;
+                  };
+              id?: T;
+              blockName?: T;
+            };
+        useCase?:
+          | T
+          | {
+              sectionHeading?: T;
+              sectionDescription?: T;
+              sectionLinkButton?:
+                | T
+                | {
+                    label?: T;
+                    url?: T;
+                  };
+              items?:
+                | T
+                | {
+                    title?: T;
+                    description?: T;
+                    mediaType?: T;
+                    image?: T;
+                    playgroundUrl?: T;
+                    link?:
+                      | T
+                      | {
+                          label?: T;
+                          url?: T;
+                        };
                     id?: T;
                   };
               id?: T;

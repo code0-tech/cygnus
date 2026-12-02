@@ -9,6 +9,7 @@ import { ImagePlaceholder } from "@/components/ui/ImagePlaceholder"
 import { PlaygroundThumbnail } from "@/components/blog/PlaygroundThumbnail"
 import Link from "next/link"
 import { useWebHaptics } from "web-haptics/react"
+import { PictorCard } from "@/components/ui/PictorCard"
 
 export function FirstBlogCard({ locale, post }: { locale: string; post: BlogPostItem }) {
     const { trigger } = useWebHaptics()
@@ -31,8 +32,8 @@ export function FirstBlogCard({ locale, post }: { locale: string; post: BlogPost
                     {post.shortDescription && <p className="text-base text-balance md:text-lg leading-7 text-secondary mt-4 mb-2">{post.shortDescription}</p>}
                 </div>
 
-                <div className="aspect-video w-full shrink-0 rounded-3xl bg-light p-2 shadow-[inset_0_1px_1px_#bfbfbf1a] xl:w-3/5">
-                    <Link href={postHref} onClick={() => trigger("medium")} className="relative block h-full w-full overflow-hidden rounded-2xl bg-primary/50 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white/60">
+                <PictorCard className="aspect-video w-full shrink-0 p-2! xl:w-3/5">
+                    <Link href={postHref} onClick={() => trigger("medium")} className="relative block h-full w-full overflow-hidden rounded-xl bg-primary/50 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white/60">
                         {post.heroMediaType === "playground" && post.heroPlaygroundUrl ? (
                             <PlaygroundThumbnail title={post.title} url={post.heroPlaygroundUrl} className="h-full w-full" />
                         ) : heroImageUrl ? (
@@ -48,7 +49,7 @@ export function FirstBlogCard({ locale, post }: { locale: string; post: BlogPost
                             <ImagePlaceholder className="aspect-video w-full" />
                         )}
                     </Link>
-                </div>
+                </PictorCard>
             </div>
         </div>
     )
