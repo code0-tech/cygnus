@@ -13,17 +13,17 @@ import { sql, relations } from '@payloadcms/db-postgres/drizzle'
 export const enum__locales = pgEnum('enum__locales', ['en', 'de'])
 export const enum_users_ai_provider = pgEnum('enum_users_ai_provider', ['claude', 'google', 'mistral', 'openai', 'openrouter'])
 export const enum_pages_blocks_hero_buttons_variant = pgEnum('enum_pages_blocks_hero_buttons_variant', ['none', 'normal', 'outlined', 'filled'])
-export const enum_pages_blocks_bento_section_layout = pgEnum('enum_pages_blocks_bento_section_layout', ['center', 'left'])
-export const enum_pages_blocks_bento_variant = pgEnum('enum_pages_blocks_bento_variant', ['feature', 'runtime'])
 export const enum_pages_blocks_offset_cards_cards_mask = pgEnum('enum_pages_blocks_offset_cards_cards_mask', ['top', 'right', 'bottom', 'left'])
 export const enum_pages_blocks_offset_cards_cards_media_type = pgEnum('enum_pages_blocks_offset_cards_cards_media_type', ['image', 'playground'])
 export const enum_pages_blocks_offset_cards_section_layout = pgEnum('enum_pages_blocks_offset_cards_section_layout', ['center', 'left'])
 export const enum_pages_blocks_offset_cards_card_placement = pgEnum('enum_pages_blocks_offset_cards_card_placement', ['alternate', 'right', 'left'])
 export const enum_pages_blocks_install_language = pgEnum('enum_pages_blocks_install_language', ['bsl', 'sdbl', 'abap', 'actionscript-3', 'ada', 'angular-html', 'angular-ts', 'apache', 'apex', 'apl', 'applescript', 'ara', 'asciidoc', 'razor', 'asm', 'astro', 'ahk', 'ahk2', 'awk', 'ballerina', 'bat', 'beancount', 'berry', 'bibtex', 'bicep', 'bird2', 'blade', 'c', 'csharp', 'cpp', 'c3', 'cadence', 'cairo', 'chapel', 'clarity', 'clojure', 'soy', 'cmake', 'cobol', 'codeowners', 'codeql', 'coffee', 'common-lisp', 'crystal', 'css', 'csv', 'cue', 'cypher', 'd', 'dart', 'dax', 'desktop', 'diff', 'docker', 'dotenv', 'dream-maker', 'edge', 'elixir', 'elm', 'emacs-lisp', 'erb', 'erlang', 'fsharp', 'fennel', 'fish', 'fluent', 'fortran-fixed-form', 'fortran-free-form', 'gdresource', 'gdscript', 'gdshader', 'genie', 'po', 'gherkin', 'git-commit', 'git-rebase', 'gleam', 'glimmer-js', 'glimmer-ts', 'glsl', 'gn', 'smalltalk', 'gnuplot', 'go', 'graphql', 'groovy', 'hack', 'handlebars', 'hcl', 'haskell', 'haxe', 'hjson', 'hlsl', 'html', 'html-derivative', 'http', 'hurl', 'hxml', 'hy', 'imba', 'ini', 'java', 'javascript', 'jinja', 'jison', 'json', 'jsonl', 'jsonc', 'json5', 'jsonnet', 'jssm', 'jsx', 'julia', 'just', 'kdl', 'kotlin', 'kusto', 'latex', 'lean', 'less', 'liquid', 'llvm', 'log', 'logo', 'lua', 'luau', 'make', 'markdown', 'marko', 'matlab', 'mdc', 'mdx', 'mermaid', 'mipsasm', 'mojo', 'moonbit', 'move', 'narrat', 'nextflow', 'nextflow-groovy', 'nginx', 'nim', 'nix', 'nsis', 'nushell', 'objective-c', 'objective-cpp', 'ocaml', 'odin', 'openscad', 'org', 'pascal', 'perl', 'php', 'pkl', 'plsql', 'polar', 'postcss', 'powerquery', 'powershell', 'prisma', 'prolog', 'proto', 'pug', 'puppet', 'purescript', 'python', 'qml', 'qmldir', 'qss', 'r', 'racket', 'raku', 'rbs', 'regexp', 'rel', 'rst', 'riscv', 'coq', 'ron', 'rosmsg', 'ruby', 'haml', 'rust', 'sas', 'sass', 'scala', 'scheme', 'scss', 'shaderlab', 'shellscript', 'shellsession', 'smithy', 'solidity', 'sparql', 'splunk', 'sql', 'ssh-config', 'stata', 'stylus', 'surrealql', 'svelte', 'swift', 'systemd', 'system-verilog', 'talonscript', 'tasl', 'tcl', 'templ', 'terraform', 'tex', 'toml', 'tsv', 'tsx', 'turtle', 'twig', 'typescript', 'ts-tags', 'typespec', 'typst', 'v', 'vala', 'verilog', 'vhdl', 'viml', 'vb', 'vue', 'vue-html', 'vue-vine', 'vyper', 'wasm', 'wit', 'wenyan', 'wgsl', 'wikitext', 'reg', 'wolfram', 'xml', 'xsl', 'yaml', 'zenscript', 'zig'])
 export const enum_pages_blocks_swipe_cards_cards_media_type = pgEnum('enum_pages_blocks_swipe_cards_cards_media_type', ['image', 'playground'])
+export const enum_pages_blocks_cta_glow_colors = pgEnum('enum_pages_blocks_cta_glow_colors', ['pink', 'brand', 'aqua', 'blue', 'magenta', 'lime', 'yellow', 'neutral'])
 export const enum_pages_blocks_cta_image_buttons_variant = pgEnum('enum_pages_blocks_cta_image_buttons_variant', ['none', 'normal', 'outlined', 'filled'])
 export const enum_pages_blocks_cta_image_image_mask = pgEnum('enum_pages_blocks_cta_image_image_mask', ['top', 'right', 'bottom', 'left'])
 export const enum_pages_blocks_cta_image_media_type = pgEnum('enum_pages_blocks_cta_image_media_type', ['image', 'playground'])
+export const enum_pages_blocks_blog_cta_glow_colors = pgEnum('enum_pages_blocks_blog_cta_glow_colors', ['pink', 'brand', 'aqua', 'blue', 'magenta', 'lime', 'yellow', 'neutral'])
 export const enum_pages_blocks_blog_preview_section_layout = pgEnum('enum_pages_blocks_blog_preview_section_layout', ['imageCenter', 'imageLeft', 'imageRight'])
 export const enum_pages_blocks_action_hero_buttons_variant = pgEnum('enum_pages_blocks_action_hero_buttons_variant', ['none', 'normal', 'outlined', 'filled'])
 export const enum_pages_blocks_action_functions_section_layout = pgEnum('enum_pages_blocks_action_functions_section_layout', ['center', 'left'])
@@ -35,10 +35,8 @@ export const enum_pages_blocks_card_row_section_layout = pgEnum('enum_pages_bloc
 export const enum_pages_blocks_roadmap_section_layout = pgEnum('enum_pages_blocks_roadmap_section_layout', ['center', 'left'])
 export const enum_pages_blocks_scroll_cards_items_media_type = pgEnum('enum_pages_blocks_scroll_cards_items_media_type', ['image', 'playground'])
 export const enum_pages_blocks_scroll_cards_items_image_fit = pgEnum('enum_pages_blocks_scroll_cards_items_image_fit', ['cover', 'contain'])
-export const enum_pages_blocks_standalone_card_section_layout = pgEnum('enum_pages_blocks_standalone_card_section_layout', ['imageRight', 'imageLeft', 'imageFullscreen', 'imageRightFullscreen', 'imageLeftFullscreen'])
-export const enum_pages_blocks_standalone_card_gradient = pgEnum('enum_pages_blocks_standalone_card_gradient', ['blue', 'yellow', 'pink', 'aqua', 'brand', 'lime', 'magenta', 'neutral'])
-export const enum_pages_blocks_standalone_card_gradient_direction = pgEnum('enum_pages_blocks_standalone_card_gradient_direction', ['topLeft', 'topRight', 'bottomLeft', 'bottomRight'])
 export const enum_pages_blocks_standalone_card_media_type = pgEnum('enum_pages_blocks_standalone_card_media_type', ['image', 'playground'])
+export const enum_pages_blocks_standalone_card_image_fit = pgEnum('enum_pages_blocks_standalone_card_image_fit', ['cover', 'contain'])
 export const enum_pages_blocks_video_source_type = pgEnum('enum_pages_blocks_video_source_type', ['url', 'media'])
 export const enum_pages_blocks_widehero_mask = pgEnum('enum_pages_blocks_widehero_mask', ['top', 'right', 'bottom', 'left'])
 export const enum_pages_blocks_widehero_buttons_variant = pgEnum('enum_pages_blocks_widehero_buttons_variant', ['none', 'normal', 'outlined', 'filled'])
@@ -67,6 +65,7 @@ export const enum_pages_blocks_small_pricing_custom_button_variant = pgEnum('enu
 export const enum_pages_blocks_compare_application_apps_features_status = pgEnum('enum_pages_blocks_compare_application_apps_features_status', ['included', 'partial', 'unavailable'])
 export const enum_pages_blocks_compare_application_buttons_variant = pgEnum('enum_pages_blocks_compare_application_buttons_variant', ['none', 'normal', 'outlined', 'filled'])
 export const enum_pages_blocks_compare_application_section_layout = pgEnum('enum_pages_blocks_compare_application_section_layout', ['center', 'left'])
+export const enum_pages_blocks_use_case_items_media_type = pgEnum('enum_pages_blocks_use_case_items_media_type', ['image', 'playground'])
 export const enum_pages_slug = pgEnum('enum_pages_slug', ['main', 'jobs', 'blog', 'blog-details', 'features', 'about-us', 'legal-notice', 'privacy', 'terms', 'contact', 'actions', 'action-details', 'community-edition', 'enterprise-edition', 'pricing', 'subscription'])
 export const enum_actions_tags = pgEnum('enum_actions_tags', ['AI', 'Analytics', 'Communication', 'Cybersecurity', 'Data & Storage', 'Developer Tools', 'Development', 'Finance & Accounting', 'HITL', 'Marketing', 'Miscellaneous', 'Productivity', 'Sales', 'Utility'])
 export const enum_jobs_category = pgEnum('enum_jobs_category', ['engineering', 'marketing', 'design', 'product', 'sales', 'operations'])
@@ -205,61 +204,6 @@ export const pages_blocks_hero = pgTable('pages_blocks_hero', {
       columns: [columns['_parentID']],
       foreignColumns: [pages.id],
       name: 'pages_blocks_hero_parent_id_fk'
-    }).onDelete('cascade'),
-]
-)
-
-
-export const pages_blocks_bento = pgTable('pages_blocks_bento', {
-  _order: integer('_order').notNull(),
-  _parentID: integer('_parent_id').notNull(),
-  _path: text('_path').notNull(),
-  _locale: enum__locales('_locale').notNull(),
-  id: varchar('id').primaryKey(),
-  sectionHeading: varchar('section_heading'),
-  sectionLayout: enum_pages_blocks_bento_section_layout('section_layout').notNull().default("center"),
-  sectionDescription: varchar('section_description'),
-  sectionLinkButton_label: varchar('section_link_button_label'),
-  sectionLinkButton_url: varchar('section_link_button_url'),
-  variant: enum_pages_blocks_bento_variant('variant').notNull().default("feature"),
-  featureContent_projects_title: varchar('feature_content_projects_title'),
-  featureContent_projects_description: varchar('feature_content_projects_description'),
-  featureContent_projects_link_label: varchar('feature_content_projects_link_label'),
-  featureContent_projects_link_url: varchar('feature_content_projects_link_url'),
-  featureContent_roleSystem_title: varchar('feature_content_role_system_title'),
-  featureContent_roleSystem_description: varchar('feature_content_role_system_description'),
-  featureContent_roleSystem_link_label: varchar('feature_content_role_system_link_label'),
-  featureContent_roleSystem_link_url: varchar('feature_content_role_system_link_url'),
-  featureContent_organizations_title: varchar('feature_content_organizations_title'),
-  featureContent_organizations_description: varchar('feature_content_organizations_description'),
-  featureContent_organizations_link_label: varchar('feature_content_organizations_link_label'),
-  featureContent_organizations_link_url: varchar('feature_content_organizations_link_url'),
-  featureContent_memberManagement_title: varchar('feature_content_member_management_title'),
-  featureContent_memberManagement_description: varchar('feature_content_member_management_description'),
-  featureContent_memberManagement_link_label: varchar('feature_content_member_management_link_label'),
-  featureContent_memberManagement_link_url: varchar('feature_content_member_management_link_url'),
-  runtimeContent_nodes_title: varchar('runtime_content_nodes_title'),
-  runtimeContent_nodes_description: varchar('runtime_content_nodes_description'),
-  runtimeContent_nodes_link_label: varchar('runtime_content_nodes_link_label'),
-  runtimeContent_nodes_link_url: varchar('runtime_content_nodes_link_url'),
-  runtimeContent_suggestionMenu_title: varchar('runtime_content_suggestion_menu_title'),
-  runtimeContent_suggestionMenu_description: varchar('runtime_content_suggestion_menu_description'),
-  runtimeContent_suggestionMenu_link_label: varchar('runtime_content_suggestion_menu_link_label'),
-  runtimeContent_suggestionMenu_link_url: varchar('runtime_content_suggestion_menu_link_url'),
-  runtimeContent_actionList_title: varchar('runtime_content_action_list_title'),
-  runtimeContent_actionList_description: varchar('runtime_content_action_list_description'),
-  runtimeContent_actionList_link_label: varchar('runtime_content_action_list_link_label'),
-  runtimeContent_actionList_link_url: varchar('runtime_content_action_list_link_url'),
-  runtimeContent_runtimeTypes_title: varchar('runtime_content_runtime_types_title'),
-  runtimeContent_runtimeTypes_description: varchar('runtime_content_runtime_types_description'),
-  runtimeContent_runtimeTypes_link_label: varchar('runtime_content_runtime_types_link_label'),
-  runtimeContent_runtimeTypes_link_url: varchar('runtime_content_runtime_types_link_url'),
-  blockName: varchar('block_name'),
-}, (columns) => [
-    index('pages_blocks_bento_order_idx').on(columns._order), index('pages_blocks_bento_parent_id_idx').on(columns._parentID), index('pages_blocks_bento_path_idx').on(columns._path), index('pages_blocks_bento_locale_idx').on(columns._locale), foreignKey({
-      columns: [columns['_parentID']],
-      foreignColumns: [pages.id],
-      name: 'pages_blocks_bento_parent_id_fk'
     }).onDelete('cascade'),
 ]
 )
@@ -469,6 +413,22 @@ export const pages_blocks_faq = pgTable('pages_blocks_faq', {
 )
 
 
+export const pages_blocks_cta_glow_colors = pgTable('pages_blocks_cta_glow_colors', {
+  order: integer('order').notNull(),
+  parent: varchar('parent_id').notNull(),
+  value: enum_pages_blocks_cta_glow_colors('value'),
+  locale: enum__locales('locale').notNull(),
+  id: serial('id').primaryKey(),
+}, (columns) => [
+    index('pages_blocks_cta_glow_colors_order_idx').on(columns.order), index('pages_blocks_cta_glow_colors_parent_idx').on(columns.parent), index('pages_blocks_cta_glow_colors_locale_idx').on(columns.locale), foreignKey({
+      columns: [columns['parent']],
+      foreignColumns: [pages_blocks_cta.id],
+      name: 'pages_blocks_cta_glow_colors_parent_fk'
+    }).onDelete('cascade'),
+]
+)
+
+
 export const pages_blocks_cta = pgTable('pages_blocks_cta', {
   _order: integer('_order').notNull(),
   _parentID: integer('_parent_id').notNull(),
@@ -617,6 +577,22 @@ export const pages_blocks_blog = pgTable('pages_blocks_blog', {
 )
 
 
+export const pages_blocks_blog_cta_glow_colors = pgTable('pages_blocks_blog_cta_glow_colors', {
+  order: integer('order').notNull(),
+  parent: varchar('parent_id').notNull(),
+  value: enum_pages_blocks_blog_cta_glow_colors('value'),
+  locale: enum__locales('locale').notNull(),
+  id: serial('id').primaryKey(),
+}, (columns) => [
+    index('pages_blocks_blog_cta_glow_colors_order_idx').on(columns.order), index('pages_blocks_blog_cta_glow_colors_parent_idx').on(columns.parent), index('pages_blocks_blog_cta_glow_colors_locale_idx').on(columns.locale), foreignKey({
+      columns: [columns['parent']],
+      foreignColumns: [pages_blocks_blog_cta.id],
+      name: 'pages_blocks_blog_cta_glow_colors_parent_fk'
+    }).onDelete('cascade'),
+]
+)
+
+
 export const pages_blocks_blog_cta = pgTable('pages_blocks_blog_cta', {
   _order: integer('_order').notNull(),
   _parentID: integer('_parent_id').notNull(),
@@ -750,7 +726,6 @@ export const pages_blocks_action_functions = pgTable('pages_blocks_action_functi
   sectionDescription: varchar('section_description'),
   sectionLinkButton_label: varchar('section_link_button_label'),
   sectionLinkButton_url: varchar('section_link_button_url'),
-  functionDefinitionLabel: varchar('function_definition_label').notNull().default("FunctionDefinition"),
   parametersLabel: varchar('parameters_label').notNull().default("Parameters"),
   showAllLabel: varchar('show_all_label').notNull().default("Show all"),
   showLessLabel: varchar('show_less_label').notNull().default("Show less"),
@@ -776,7 +751,6 @@ export const pages_blocks_action_events = pgTable('pages_blocks_action_events', 
   sectionDescription: varchar('section_description'),
   sectionLinkButton_label: varchar('section_link_button_label'),
   sectionLinkButton_url: varchar('section_link_button_url'),
-  flowTypeLabel: varchar('flow_type_label').notNull().default("FlowType"),
   settingsLabel: varchar('settings_label').notNull().default("Settings"),
   showAllLabel: varchar('show_all_label').notNull().default("Show all"),
   showLessLabel: varchar('show_less_label').notNull().default("Show less"),
@@ -1041,14 +1015,12 @@ export const pages_blocks_standalone_card = pgTable('pages_blocks_standalone_car
   title: varchar('title').notNull(),
   description: varchar('description'),
   showImageBorder: boolean('show_image_border').default(true),
-  sectionLayout: enum_pages_blocks_standalone_card_section_layout('section_layout').notNull().default("imageRight"),
-  gradient: enum_pages_blocks_standalone_card_gradient('gradient').default("blue"),
-  gradientDirection: enum_pages_blocks_standalone_card_gradient_direction('gradient_direction').default("topLeft"),
   mediaType: enum_pages_blocks_standalone_card_media_type('media_type').notNull().default("image"),
   image: integer('image_id').references(() => media.id, {
       onDelete: 'set null'
   }),
   playgroundUrl: varchar('playground_url'),
+  imageFit: enum_pages_blocks_standalone_card_image_fit('image_fit').default("cover"),
   link_label: varchar('link_label'),
   link_url: varchar('link_url'),
   blockName: varchar('block_name'),
@@ -1159,9 +1131,9 @@ export const pages_blocks_widehero = pgTable('pages_blocks_widehero', {
       onDelete: 'set null'
   }),
   showImageBorder: boolean('show_image_border').default(true),
-  shineColors_color1: varchar('shine_colors_color1'),
-  shineColors_color2: varchar('shine_colors_color2'),
-  shineColors_color3: varchar('shine_colors_color3'),
+  colors_color1: varchar('colors_color1'),
+  colors_color2: varchar('colors_color2'),
+  colors_color3: varchar('colors_color3'),
   blockName: varchar('block_name'),
 }, (columns) => [
     index('pages_blocks_widehero_order_idx').on(columns._order), index('pages_blocks_widehero_parent_id_idx').on(columns._parentID), index('pages_blocks_widehero_path_idx').on(columns._path), index('pages_blocks_widehero_locale_idx').on(columns._locale), index('pages_blocks_widehero_image_idx').on(columns.image), foreignKey({
@@ -1611,6 +1583,51 @@ export const pages_blocks_compare_application = pgTable('pages_blocks_compare_ap
       columns: [columns['_parentID']],
       foreignColumns: [pages.id],
       name: 'pages_blocks_compare_application_parent_id_fk'
+    }).onDelete('cascade'),
+]
+)
+
+
+export const pages_blocks_use_case_items = pgTable('pages_blocks_use_case_items', {
+  _order: integer('_order').notNull(),
+  _parentID: varchar('_parent_id').notNull(),
+  _locale: enum__locales('_locale').notNull(),
+  id: varchar('id').primaryKey(),
+  title: varchar('title').notNull(),
+  description: varchar('description'),
+  mediaType: enum_pages_blocks_use_case_items_media_type('media_type').notNull().default("image"),
+  image: integer('image_id').references(() => media.id, {
+      onDelete: 'set null'
+  }),
+  playgroundUrl: varchar('playground_url'),
+  link_label: varchar('link_label'),
+  link_url: varchar('link_url'),
+}, (columns) => [
+    index('pages_blocks_use_case_items_order_idx').on(columns._order), index('pages_blocks_use_case_items_parent_id_idx').on(columns._parentID), index('pages_blocks_use_case_items_locale_idx').on(columns._locale), index('pages_blocks_use_case_items_image_idx').on(columns.image), foreignKey({
+      columns: [columns['_parentID']],
+      foreignColumns: [pages_blocks_use_case.id],
+      name: 'pages_blocks_use_case_items_parent_id_fk'
+    }).onDelete('cascade'),
+]
+)
+
+
+export const pages_blocks_use_case = pgTable('pages_blocks_use_case', {
+  _order: integer('_order').notNull(),
+  _parentID: integer('_parent_id').notNull(),
+  _path: text('_path').notNull(),
+  _locale: enum__locales('_locale').notNull(),
+  id: varchar('id').primaryKey(),
+  sectionHeading: varchar('section_heading'),
+  sectionDescription: varchar('section_description'),
+  sectionLinkButton_label: varchar('section_link_button_label'),
+  sectionLinkButton_url: varchar('section_link_button_url'),
+  blockName: varchar('block_name'),
+}, (columns) => [
+    index('pages_blocks_use_case_order_idx').on(columns._order), index('pages_blocks_use_case_parent_id_idx').on(columns._parentID), index('pages_blocks_use_case_path_idx').on(columns._path), index('pages_blocks_use_case_locale_idx').on(columns._locale), foreignKey({
+      columns: [columns['_parentID']],
+      foreignColumns: [pages.id],
+      name: 'pages_blocks_use_case_parent_id_fk'
     }).onDelete('cascade'),
 ]
 )
@@ -2957,14 +2974,6 @@ export const relations_pages_blocks_hero = relations(pages_blocks_hero, ({ one, 
             relationName: 'buttons',
     }),
       }))
-export const relations_pages_blocks_bento = relations(pages_blocks_bento, ({ one }) => ({
-  _parentID: one(pages, {
-    
-    fields: [pages_blocks_bento._parentID],
-    references: [pages.id],
-    relationName: '_blocks_bento',
-    }),
-      }))
 export const relations_pages_blocks_offset_cards_cards_mask = relations(pages_blocks_offset_cards_cards_mask, ({ one }) => ({
   parent: one(pages_blocks_offset_cards_cards, {
     
@@ -3078,12 +3087,23 @@ export const relations_pages_blocks_faq = relations(pages_blocks_faq, ({ one, ma
             relationName: 'items',
     }),
       }))
-export const relations_pages_blocks_cta = relations(pages_blocks_cta, ({ one }) => ({
+export const relations_pages_blocks_cta_glow_colors = relations(pages_blocks_cta_glow_colors, ({ one }) => ({
+  parent: one(pages_blocks_cta, {
+    
+    fields: [pages_blocks_cta_glow_colors.parent],
+    references: [pages_blocks_cta.id],
+    relationName: 'glowColors',
+    }),
+      }))
+export const relations_pages_blocks_cta = relations(pages_blocks_cta, ({ one, many }) => ({
   _parentID: one(pages, {
     
     fields: [pages_blocks_cta._parentID],
     references: [pages.id],
     relationName: '_blocks_cta',
+    }),
+    glowColors: many(pages_blocks_cta_glow_colors, {
+            relationName: 'glowColors',
     }),
       }))
 export const relations_pages_blocks_cta_image_texts = relations(pages_blocks_cta_image_texts, ({ one }) => ({
@@ -3149,12 +3169,23 @@ export const relations_pages_blocks_blog = relations(pages_blocks_blog, ({ one }
     relationName: '_blocks_blog',
     }),
       }))
-export const relations_pages_blocks_blog_cta = relations(pages_blocks_blog_cta, ({ one }) => ({
+export const relations_pages_blocks_blog_cta_glow_colors = relations(pages_blocks_blog_cta_glow_colors, ({ one }) => ({
+  parent: one(pages_blocks_blog_cta, {
+    
+    fields: [pages_blocks_blog_cta_glow_colors.parent],
+    references: [pages_blocks_blog_cta.id],
+    relationName: 'glowColors',
+    }),
+      }))
+export const relations_pages_blocks_blog_cta = relations(pages_blocks_blog_cta, ({ one, many }) => ({
   _parentID: one(pages, {
     
     fields: [pages_blocks_blog_cta._parentID],
     references: [pages.id],
     relationName: '_blocks_blogCta',
+    }),
+    glowColors: many(pages_blocks_blog_cta_glow_colors, {
+            relationName: 'glowColors',
     }),
       }))
 export const relations_pages_blocks_blog_preview = relations(pages_blocks_blog_preview, ({ one }) => ({
@@ -3612,6 +3643,31 @@ export const relations_pages_blocks_compare_application = relations(pages_blocks
             relationName: 'buttons',
     }),
       }))
+export const relations_pages_blocks_use_case_items = relations(pages_blocks_use_case_items, ({ one }) => ({
+  _parentID: one(pages_blocks_use_case, {
+    
+    fields: [pages_blocks_use_case_items._parentID],
+    references: [pages_blocks_use_case.id],
+    relationName: 'items',
+    }),
+    image: one(media, {
+    
+    fields: [pages_blocks_use_case_items.image],
+    references: [media.id],
+    relationName: 'image',
+    }),
+      }))
+export const relations_pages_blocks_use_case = relations(pages_blocks_use_case, ({ one, many }) => ({
+  _parentID: one(pages, {
+    
+    fields: [pages_blocks_use_case._parentID],
+    references: [pages.id],
+    relationName: '_blocks_useCase',
+    }),
+    items: many(pages_blocks_use_case_items, {
+            relationName: 'items',
+    }),
+      }))
 export const relations_pages_locales = relations(pages_locales, ({ one }) => ({
   _parentID: one(pages, {
     
@@ -3637,9 +3693,6 @@ export const relations_pages_texts = relations(pages_texts, ({ one }) => ({
 export const relations_pages = relations(pages, ({ many }) => ({
   _blocks_hero: many(pages_blocks_hero, {
             relationName: '_blocks_hero',
-    }),
-    _blocks_bento: many(pages_blocks_bento, {
-            relationName: '_blocks_bento',
     }),
     _blocks_offsetCards: many(pages_blocks_offset_cards, {
             relationName: '_blocks_offsetCards',
@@ -3736,6 +3789,9 @@ export const relations_pages = relations(pages, ({ many }) => ({
     }),
     _blocks_compareApplication: many(pages_blocks_compare_application, {
             relationName: '_blocks_compareApplication',
+    }),
+    _blocks_useCase: many(pages_blocks_use_case, {
+            relationName: '_blocks_useCase',
     }),
     _locales: many(pages_locales, {
             relationName: '_locales',
@@ -4335,17 +4391,17 @@ type DatabaseSchema = {
   enum__locales: typeof enum__locales
   enum_users_ai_provider: typeof enum_users_ai_provider
   enum_pages_blocks_hero_buttons_variant: typeof enum_pages_blocks_hero_buttons_variant
-  enum_pages_blocks_bento_section_layout: typeof enum_pages_blocks_bento_section_layout
-  enum_pages_blocks_bento_variant: typeof enum_pages_blocks_bento_variant
   enum_pages_blocks_offset_cards_cards_mask: typeof enum_pages_blocks_offset_cards_cards_mask
   enum_pages_blocks_offset_cards_cards_media_type: typeof enum_pages_blocks_offset_cards_cards_media_type
   enum_pages_blocks_offset_cards_section_layout: typeof enum_pages_blocks_offset_cards_section_layout
   enum_pages_blocks_offset_cards_card_placement: typeof enum_pages_blocks_offset_cards_card_placement
   enum_pages_blocks_install_language: typeof enum_pages_blocks_install_language
   enum_pages_blocks_swipe_cards_cards_media_type: typeof enum_pages_blocks_swipe_cards_cards_media_type
+  enum_pages_blocks_cta_glow_colors: typeof enum_pages_blocks_cta_glow_colors
   enum_pages_blocks_cta_image_buttons_variant: typeof enum_pages_blocks_cta_image_buttons_variant
   enum_pages_blocks_cta_image_image_mask: typeof enum_pages_blocks_cta_image_image_mask
   enum_pages_blocks_cta_image_media_type: typeof enum_pages_blocks_cta_image_media_type
+  enum_pages_blocks_blog_cta_glow_colors: typeof enum_pages_blocks_blog_cta_glow_colors
   enum_pages_blocks_blog_preview_section_layout: typeof enum_pages_blocks_blog_preview_section_layout
   enum_pages_blocks_action_hero_buttons_variant: typeof enum_pages_blocks_action_hero_buttons_variant
   enum_pages_blocks_action_functions_section_layout: typeof enum_pages_blocks_action_functions_section_layout
@@ -4357,10 +4413,8 @@ type DatabaseSchema = {
   enum_pages_blocks_roadmap_section_layout: typeof enum_pages_blocks_roadmap_section_layout
   enum_pages_blocks_scroll_cards_items_media_type: typeof enum_pages_blocks_scroll_cards_items_media_type
   enum_pages_blocks_scroll_cards_items_image_fit: typeof enum_pages_blocks_scroll_cards_items_image_fit
-  enum_pages_blocks_standalone_card_section_layout: typeof enum_pages_blocks_standalone_card_section_layout
-  enum_pages_blocks_standalone_card_gradient: typeof enum_pages_blocks_standalone_card_gradient
-  enum_pages_blocks_standalone_card_gradient_direction: typeof enum_pages_blocks_standalone_card_gradient_direction
   enum_pages_blocks_standalone_card_media_type: typeof enum_pages_blocks_standalone_card_media_type
+  enum_pages_blocks_standalone_card_image_fit: typeof enum_pages_blocks_standalone_card_image_fit
   enum_pages_blocks_video_source_type: typeof enum_pages_blocks_video_source_type
   enum_pages_blocks_widehero_mask: typeof enum_pages_blocks_widehero_mask
   enum_pages_blocks_widehero_buttons_variant: typeof enum_pages_blocks_widehero_buttons_variant
@@ -4389,6 +4443,7 @@ type DatabaseSchema = {
   enum_pages_blocks_compare_application_apps_features_status: typeof enum_pages_blocks_compare_application_apps_features_status
   enum_pages_blocks_compare_application_buttons_variant: typeof enum_pages_blocks_compare_application_buttons_variant
   enum_pages_blocks_compare_application_section_layout: typeof enum_pages_blocks_compare_application_section_layout
+  enum_pages_blocks_use_case_items_media_type: typeof enum_pages_blocks_use_case_items_media_type
   enum_pages_slug: typeof enum_pages_slug
   enum_actions_tags: typeof enum_actions_tags
   enum_jobs_category: typeof enum_jobs_category
@@ -4413,7 +4468,6 @@ type DatabaseSchema = {
   pages_blocks_hero_texts: typeof pages_blocks_hero_texts
   pages_blocks_hero_buttons: typeof pages_blocks_hero_buttons
   pages_blocks_hero: typeof pages_blocks_hero
-  pages_blocks_bento: typeof pages_blocks_bento
   pages_blocks_offset_cards_cards_mask: typeof pages_blocks_offset_cards_cards_mask
   pages_blocks_offset_cards_cards: typeof pages_blocks_offset_cards_cards
   pages_blocks_offset_cards: typeof pages_blocks_offset_cards
@@ -4424,6 +4478,7 @@ type DatabaseSchema = {
   pages_blocks_brand: typeof pages_blocks_brand
   pages_blocks_faq_items: typeof pages_blocks_faq_items
   pages_blocks_faq: typeof pages_blocks_faq
+  pages_blocks_cta_glow_colors: typeof pages_blocks_cta_glow_colors
   pages_blocks_cta: typeof pages_blocks_cta
   pages_blocks_cta_image_texts: typeof pages_blocks_cta_image_texts
   pages_blocks_cta_image_buttons: typeof pages_blocks_cta_image_buttons
@@ -4431,6 +4486,7 @@ type DatabaseSchema = {
   pages_blocks_cta_image: typeof pages_blocks_cta_image
   pages_blocks_jobs: typeof pages_blocks_jobs
   pages_blocks_blog: typeof pages_blocks_blog
+  pages_blocks_blog_cta_glow_colors: typeof pages_blocks_blog_cta_glow_colors
   pages_blocks_blog_cta: typeof pages_blocks_blog_cta
   pages_blocks_blog_preview: typeof pages_blocks_blog_preview
   pages_blocks_border: typeof pages_blocks_border
@@ -4475,6 +4531,8 @@ type DatabaseSchema = {
   pages_blocks_compare_application_apps: typeof pages_blocks_compare_application_apps
   pages_blocks_compare_application_buttons: typeof pages_blocks_compare_application_buttons
   pages_blocks_compare_application: typeof pages_blocks_compare_application
+  pages_blocks_use_case_items: typeof pages_blocks_use_case_items
+  pages_blocks_use_case: typeof pages_blocks_use_case
   pages: typeof pages
   pages_locales: typeof pages_locales
   pages_texts: typeof pages_texts
@@ -4537,7 +4595,6 @@ type DatabaseSchema = {
   relations_pages_blocks_hero_texts: typeof relations_pages_blocks_hero_texts
   relations_pages_blocks_hero_buttons: typeof relations_pages_blocks_hero_buttons
   relations_pages_blocks_hero: typeof relations_pages_blocks_hero
-  relations_pages_blocks_bento: typeof relations_pages_blocks_bento
   relations_pages_blocks_offset_cards_cards_mask: typeof relations_pages_blocks_offset_cards_cards_mask
   relations_pages_blocks_offset_cards_cards: typeof relations_pages_blocks_offset_cards_cards
   relations_pages_blocks_offset_cards: typeof relations_pages_blocks_offset_cards
@@ -4548,6 +4605,7 @@ type DatabaseSchema = {
   relations_pages_blocks_brand: typeof relations_pages_blocks_brand
   relations_pages_blocks_faq_items: typeof relations_pages_blocks_faq_items
   relations_pages_blocks_faq: typeof relations_pages_blocks_faq
+  relations_pages_blocks_cta_glow_colors: typeof relations_pages_blocks_cta_glow_colors
   relations_pages_blocks_cta: typeof relations_pages_blocks_cta
   relations_pages_blocks_cta_image_texts: typeof relations_pages_blocks_cta_image_texts
   relations_pages_blocks_cta_image_buttons: typeof relations_pages_blocks_cta_image_buttons
@@ -4555,6 +4613,7 @@ type DatabaseSchema = {
   relations_pages_blocks_cta_image: typeof relations_pages_blocks_cta_image
   relations_pages_blocks_jobs: typeof relations_pages_blocks_jobs
   relations_pages_blocks_blog: typeof relations_pages_blocks_blog
+  relations_pages_blocks_blog_cta_glow_colors: typeof relations_pages_blocks_blog_cta_glow_colors
   relations_pages_blocks_blog_cta: typeof relations_pages_blocks_blog_cta
   relations_pages_blocks_blog_preview: typeof relations_pages_blocks_blog_preview
   relations_pages_blocks_border: typeof relations_pages_blocks_border
@@ -4599,6 +4658,8 @@ type DatabaseSchema = {
   relations_pages_blocks_compare_application_apps: typeof relations_pages_blocks_compare_application_apps
   relations_pages_blocks_compare_application_buttons: typeof relations_pages_blocks_compare_application_buttons
   relations_pages_blocks_compare_application: typeof relations_pages_blocks_compare_application
+  relations_pages_blocks_use_case_items: typeof relations_pages_blocks_use_case_items
+  relations_pages_blocks_use_case: typeof relations_pages_blocks_use_case
   relations_pages_locales: typeof relations_pages_locales
   relations_pages_texts: typeof relations_pages_texts
   relations_pages: typeof relations_pages

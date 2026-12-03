@@ -14,7 +14,6 @@ const hasDatabaseUrl = Boolean(process.env.DATABASE_URL?.trim())
 type PageLayoutBlock = NonNullable<Page["layout"]>[number]
 
 export type HeroLayoutBlock = Extract<PageLayoutBlock, { blockType: "hero" }>
-export type BentoLayoutBlock = Extract<PageLayoutBlock, { blockType: "bento" }>
 export type OffsetCardsLayoutBlock = Extract<PageLayoutBlock, { blockType: "offsetCards" }>
 export type InstallLayoutBlock = Extract<PageLayoutBlock, { blockType: "install" }>
 export type SwipeCardsLayoutBlock = Extract<PageLayoutBlock, { blockType: "swipeCards" }>
@@ -40,6 +39,7 @@ export type FlowExampleLayoutBlock = Extract<PageLayoutBlock, { blockType: "flow
 export type PricingLayoutBlock = Extract<PageLayoutBlock, { blockType: "pricing" }>
 export type SmallPricingLayoutBlock = Extract<PageLayoutBlock, { blockType: "smallPricing" }>
 export type CompareApplicationLayoutBlock = Extract<PageLayoutBlock, { blockType: "compareApplication" }>
+export type UseCaseLayoutBlock = Extract<PageLayoutBlock, { blockType: "useCase" }>
 
 export type ActionItem = Pick<Action, "id" | "identifier" | "module" | "tags" | "createdAt"> & {
     slug: string
@@ -552,6 +552,10 @@ export async function getCookieBanner(locale: AppLocale = DEFAULT_LOCALE) {
 
 export async function getJobs(locale: AppLocale = DEFAULT_LOCALE): Promise<JobItem[]> {
     return getJobsCached(locale)
+}
+
+export async function getActions(locale: AppLocale = DEFAULT_LOCALE): Promise<ActionItem[]> {
+    return getActionsCached(locale)
 }
 
 export async function getPaginatedActions(

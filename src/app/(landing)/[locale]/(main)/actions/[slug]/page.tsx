@@ -19,7 +19,8 @@ export default async function ActionDetailPage({ params }: { params: LocaleSlugP
     const references = (action.references ?? []).filter((reference): reference is Exclude<typeof reference, number> => typeof reference !== "number")
 
     return (
-        <LandingContainer className="pt-16">
+        <LandingContainer>
+            <div className="h-12 lg:h-16" aria-hidden="true" />
             <PageBlocks blocks={actionsPage?.layout} locale={locale} action={action} actionModuleJson={moduleJson} actionReferences={references as (typeof action)[]} />
         </LandingContainer>
     )

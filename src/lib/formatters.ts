@@ -1,3 +1,5 @@
+import { getIntlLocale } from "@/lib/i18n"
+
 const longDateFormatters = {
     de: new Intl.DateTimeFormat("de-DE", { dateStyle: "long" }),
     en: new Intl.DateTimeFormat("en-US", { dateStyle: "long" }),
@@ -11,14 +13,14 @@ const mediumDateFormatters = {
 const getFormatterLocale = (locale: string) => (locale === "de" ? "de" : "en")
 
 export function formatCurrency(value: number, currency: string, locale: string) {
-    return new Intl.NumberFormat(locale === "de" ? "de-DE" : "en-US", {
+    return new Intl.NumberFormat(getIntlLocale(locale), {
         style: "currency",
         currency: currency.toUpperCase(),
     }).format(value)
 }
 
 export function formatMinorCurrency(value: number, currency: string, locale: string) {
-    const formatter = new Intl.NumberFormat(locale === "de" ? "de-DE" : "en-US", {
+    const formatter = new Intl.NumberFormat(getIntlLocale(locale), {
         style: "currency",
         currency: currency.toUpperCase(),
     })

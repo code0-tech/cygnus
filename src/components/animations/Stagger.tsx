@@ -39,7 +39,7 @@ export function StaggerContainer({ children, className, delayChildren = 0, stagg
     )
 }
 
-export function StaggerItem({ children, className, as = "div", y = 12, duration = 0.3, style }: StaggerItemProps) {
+export function StaggerItem({ children, className, as = "div", y = 14, duration = 0.38, style }: StaggerItemProps) {
     const Component = motion[as]
     const variants: Variants = {
         hidden: { opacity: 0, y },

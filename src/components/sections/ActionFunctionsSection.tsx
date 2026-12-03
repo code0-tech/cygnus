@@ -8,7 +8,6 @@ interface ActionFunctionsSectionProps {
     sectionLayout?: "center" | "left" | null
     sectionDescription?: string | null
     sectionLinkButton?: { label?: string | null; url?: string | null } | null
-    functionDefinitionLabel?: string | null
     parametersLabel?: string | null
     showAllLabel?: string | null
     showLessLabel?: string | null
@@ -19,7 +18,7 @@ export function ActionFunctionsSection({ moduleJson, sectionHeading, sectionLayo
     if (!functionDefinitions.length) return null
 
     return (
-        <Section heading={sectionHeading} description={sectionDescription} funnelType={sectionLayout ?? "left"} linkButton={sectionLinkButton} className="w-full" headingLevel={2}>
+        <Section heading={sectionHeading} description={sectionDescription} funnelType={sectionLayout ?? "left"} linkButton={sectionLinkButton} className="w-full">
             <ActionDefinitionAccordion items={functionDefinitions} name="action-functions" entriesLabel={parametersLabel || "Parameters"} showAllLabel={showAllLabel || "Show all"} showLessLabel={showLessLabel || "Show less"} />
         </Section>
     )

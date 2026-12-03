@@ -3,7 +3,8 @@ import { Section } from "@/components/ui/Section"
 import { getBlogPostBySlug, type BlogPreviewLayoutBlock } from "@/lib/cms"
 import { formatLongDate } from "@/lib/formatters"
 import type { AppLocale } from "@/lib/i18n"
-import { getMediaUrl } from "@/lib/media"
+import { PictorCard } from "@/components/ui/PictorCard"
+import { getMediaObject, getMediaUrl } from "@/lib/media"
 import { cn } from "@/lib/utils"
 import type { Media } from "@/payload-types"
 import Image from "next/image"
@@ -21,7 +22,7 @@ interface BlogPreviewSectionProps {
 function PreviewFrame({ children, showBorder }: { children: ReactNode; showBorder: boolean }) {
     if (!showBorder) return children
 
-    return <div className="rounded-3xl bg-light p-2 shadow-[inset_0_1px_1px_#bfbfbf1a]">{children}</div>
+    return <PictorCard className="p-2!">{children}</PictorCard>
 }
 
 export async function BlogPreviewSection({ content, locale = "en" }: BlogPreviewSectionProps) {
@@ -31,7 +32,7 @@ export async function BlogPreviewSection({ content, locale = "en" }: BlogPreview
 
     const post = typeof referencedPost.heroImage === "number" ? ((await getBlogPostBySlug(referencedPost.slug, locale)) ?? referencedPost) : referencedPost
 
-    const heroImage = post.heroImage && typeof post.heroImage === "object" ? (post.heroImage as Media) : null
+    const heroImage = getMediaObject<Media>(post.heroImage)
     const heroImageUrl = getMediaUrl(heroImage?.url)
     const authorName = post.author && typeof post.author === "object" ? post.author.name : null
     const publishedDate = formatLongDate(new Date(post.createdAt), locale)
@@ -55,7 +56,7 @@ export async function BlogPreviewSection({ content, locale = "en" }: BlogPreview
                 <Link href={postHref} className="group block rounded-3xl focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white/60">
                     <PreviewFrame showBorder={showBorder}>
                         <article className={cn("relative z-10 overflow-hidden", isImageCenter ? "flex flex-col" : "grid min-h-96 lg:grid-cols-2")}>
-                            <div className={cn("relative overflow-hidden rounded-2xl bg-primary/40", !showBorder && "border border-white/5", isImageCenter ? "aspect-video" : "min-h-64 lg:min-h-96", isImageRight && "lg:order-2")}>
+                            <div className={cn("relative overflow-hidden rounded-xl bg-primary/40", !showBorder && "border border-white/10", isImageCenter ? "aspect-video" : "min-h-64 lg:min-h-96", isImageRight && "lg:order-2")}>
                                 {post.heroMediaType === "playground" && post.heroPlaygroundUrl ? (
                                     <PlaygroundThumbnail title={post.title} url={post.heroPlaygroundUrl} className="h-full w-full rounded-none" />
                                 ) : heroImageUrl ? (
@@ -72,14 +73,14 @@ export async function BlogPreviewSection({ content, locale = "en" }: BlogPreview
                             </div>
 
                             <StaggerContainer className={cn("flex flex-col justify-center", contentSpacingClassName, isImageRight && "lg:order-1")} delayChildren={0.06} staggerChildren={0.08}>
-                                <StaggerItem as="p" y={14} duration={0.38} className="mb-3 text-xs text-tertiary">
+                                <StaggerItem as="p" className="mb-3 text-xs text-tertiary">
                                     {[authorName, publishedDate].filter(Boolean).join(" \u00b7 ")}
                                 </StaggerItem>
-                                <StaggerItem as="h2" y={14} duration={0.38} className="max-w-3xl text-3xl font-semibold leading-tight tracking-tight text-white transition-colors duration-300 group-hover:text-brand md:text-4xl">
+                                <StaggerItem as="h2" className="max-w-3xl text-3xl font-semibold leading-tight tracking-tight text-white transition-colors duration-300 group-hover:text-brand md:text-4xl">
                                     {post.title}
                                 </StaggerItem>
                                 {post.shortDescription && (
-                                    <StaggerItem as="p" y={14} duration={0.38} className="mt-4 max-w-2xl text-base leading-7 text-secondary md:text-lg">
+                                    <StaggerItem as="p" className="mt-4 max-w-2xl text-base leading-7 text-secondary">
                                         {post.shortDescription}
                                     </StaggerItem>
                                 )}

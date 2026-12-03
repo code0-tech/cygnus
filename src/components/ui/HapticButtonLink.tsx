@@ -6,10 +6,21 @@ import Link from "next/link"
 import type { ReactNode } from "react"
 import { useWebHaptics } from "web-haptics/react"
 
-type ButtonVariant = "none" | "normal" | "outlined" | "filled"
+/** Pictor button variants plus "white", the solid white primary call to action used across sections. */
+export type ButtonVariant = "none" | "normal" | "outlined" | "filled" | "white"
+
+const WHITE_BUTTON_CLASSNAME = "bg-white/80! text-primary! hover:bg-white!"
 
 export function buttonLinkClassName(variant: ButtonVariant | null | undefined = "normal", className?: string) {
-    return cn(`button button--secondary button--${variant ?? "normal"} button--xs`, "focus-visible:outline-2! focus-visible:outline-offset-2! focus-visible:outline-white/60!", className)
+    const isWhite = variant === "white"
+    const pictorVariant = isWhite ? "filled" : (variant ?? "normal")
+
+    return cn(
+        `button button--secondary button--${pictorVariant} button--xs`,
+        "focus-visible:outline-2! focus-visible:outline-offset-2! focus-visible:outline-white/60!",
+        isWhite && WHITE_BUTTON_CLASSNAME,
+        className
+    )
 }
 
 interface HapticButtonLinkProps {

@@ -1,7 +1,7 @@
 "use client"
 
 import type { CheckoutPricing } from "@/components/checkout/summary/useCheckoutPricing"
-import type { AppLocale } from "@/lib/i18n"
+import { type AppLocale, getIntlLocale } from "@/lib/i18n"
 import { cn } from "@/lib/utils"
 import NumberFlow from "@number-flow/react"
 import { IconArrowRight } from "@tabler/icons-react"
@@ -35,7 +35,7 @@ export function CheckoutMobileBar({ buttonRef, continueLabel, hidden, includingT
                         <NumberFlow
                             value={pricing.totalPrice}
                             className="text-lg font-semibold tabular-nums text-brand"
-                            locales={locale === "de" ? "de-DE" : "en-US"}
+                            locales={getIntlLocale(locale)}
                             format={{ style: "currency", currency: pricing.currency.toUpperCase(), minimumFractionDigits: 2, maximumFractionDigits: 2 }}
                         />
                         {pricing.hasTax && <span className="text-xs text-tertiary">{includingTaxSuffix}</span>}

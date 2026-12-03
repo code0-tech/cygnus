@@ -37,10 +37,7 @@ export function OptionCheck({ active, accentColor }: { active: boolean; accentCo
         <span
             aria-hidden="true"
             style={active ? { background: accentColor, borderColor: accentColor } : undefined}
-            className={cn(
-                "pointer-events-none relative mt-0.5 flex size-6 shrink-0 items-center justify-center rounded-full border text-primary transition-colors duration-200",
-                !active && "border-white/25"
-            )}
+            className={cn("pointer-events-none relative mt-0.5 flex size-6 shrink-0 items-center justify-center rounded-full border text-primary transition-colors duration-200", !active && "border-white/25")}
         >
             {active && <IconCheck size={14} stroke={3} />}
         </span>
@@ -52,6 +49,7 @@ export const mixAccent = (color: string, percent: number) => `color-mix(in oklab
 export interface SubscriptionOptionPrice {
     amount: string
     suffix: string
+    // A difference to the current selection rather than the price of the selection itself.
     relative?: boolean
 }
 

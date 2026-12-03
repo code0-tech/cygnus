@@ -1,9 +1,10 @@
 import { StaggerContainer, StaggerItem } from "@/components/animations/Stagger"
+import { PictorCard } from "@/components/ui/PictorCard"
 import { LinkButton } from "@/components/ui/LinkButton"
 import { PlaygroundFrame } from "@/components/ui/PlaygroundFrame"
 import { Section } from "@/components/ui/Section"
 import type { CardRowLayoutBlock } from "@/lib/cms"
-import { getMediaUrl } from "@/lib/media"
+import { getMediaObject, getMediaUrl } from "@/lib/media"
 import type { Media } from "@/payload-types"
 import Image from "next/image"
 import { Children, type ReactNode } from "react"
@@ -11,10 +12,6 @@ import { Children, type ReactNode } from "react"
 interface CardRowSectionProps {
     content?: CardRowLayoutBlock | null
     children?: ReactNode
-}
-
-function getImageUrl(image: number | Media | null | undefined) {
-    return typeof image === "object" ? getMediaUrl(image?.url) : ""
 }
 
 export function CardRowSection({ content, children }: CardRowSectionProps) {
@@ -32,20 +29,20 @@ export function CardRowSection({ content, children }: CardRowSectionProps) {
         >
             <StaggerContainer className="grid grid-cols-1 gap-12 lg:grid-cols-3 lg:gap-8 z-10" delayChildren={0.04} staggerChildren={0.08}>
                 {cards.map((card, index) => {
-                    const mediaImage = typeof card.image === "object" ? card.image : null
-                    const imageUrl = getImageUrl(card.image)
+                    const mediaImage = getMediaObject<Media>(card.image)
+                    const imageUrl = getMediaUrl(mediaImage?.url)
                     const fallbackImage = fallbackImages[index]
                     const isPlayground = card.mediaType === "playground"
 
                     return (
                         <StaggerItem key={card.id ?? `${card.title}-${index}`} y={14} duration={0.48} className="h-full">
-                            <div className="group relative flex h-full flex-col overflow-hidden rounded-3xl bg-light p-2 shadow-[inset_0_1px_1px_#bfbfbf1a]">
+                            <PictorCard className="group relative flex! h-full flex-col overflow-hidden p-2!">
                                 {isPlayground ? (
-                                    <div className="relative aspect-[243.476/160] overflow-hidden rounded-2xl bg-primary/40">
+                                    <div className="relative aspect-[243.476/160] overflow-hidden rounded-xl bg-primary/40">
                                         <PlaygroundFrame url={card.playgroundUrl} title={`${card.title} playground`} />
                                     </div>
                                 ) : imageUrl ? (
-                                    <div className="relative aspect-[243.476/160] overflow-hidden rounded-2xl bg-primary/40">
+                                    <div className="relative aspect-[243.476/160] overflow-hidden rounded-xl bg-primary/40">
                                         <Image src={imageUrl} alt={mediaImage?.alt ?? card.title ?? ""} fill sizes="(min-width: 1024px) 33vw, 100vw" className="object-cover" />
                                     </div>
                                 ) : (
@@ -61,7 +58,7 @@ export function CardRowSection({ content, children }: CardRowSectionProps) {
                                         </LinkButton>
                                     )}
                                 </div>
-                            </div>
+                            </PictorCard>
                         </StaggerItem>
                     )
                 })}

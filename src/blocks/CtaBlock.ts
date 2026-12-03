@@ -1,3 +1,4 @@
+import { glowColorsField } from "@/fields/glowColorsField"
 import { linkField } from "@/fields/linkField"
 import type { Block } from "payload"
 
@@ -21,5 +22,6 @@ export const CtaBlock: Block = {
             localized: true,
         },
         linkField({ name: "ctaLink", label: "CTA Link", required: true }),
+        glowColorsField({ defaultColor: "pink" }),
     ],
 }
