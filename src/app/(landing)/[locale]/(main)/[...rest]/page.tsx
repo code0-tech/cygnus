@@ -15,6 +15,11 @@ async function getCatchAllParams(params: CatchAllPageParams) {
     return { locale, slug: rest[0] }
 }
 
+// Render on first request and serve from the ISR cache afterwards (see the `[locale]` layout).
+export function generateStaticParams() {
+    return []
+}
+
 export default async function CustomLandingPage({ params }: { params: CatchAllPageParams }) {
     const { locale, slug } = await getCatchAllParams(params)
     const page = await getCustomLandingPage(slug, locale)

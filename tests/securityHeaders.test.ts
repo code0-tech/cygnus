@@ -1,7 +1,7 @@
 import assert from "node:assert/strict"
 import test from "node:test"
 import { NextRequest } from "next/server"
-import { createContentSecurityPolicy } from "../src/lib/security/contentSecurityPolicy"
+import { createContentSecurityPolicy, createPublicContentSecurityPolicy } from "../src/lib/security/contentSecurityPolicy"
 import { staticSecurityHeaders } from "../src/lib/security/staticSecurityHeaders"
 import { proxy } from "../src/proxy"
 
@@ -78,9 +78,36 @@ test("proxy redirects unprefixed paths to the visitor's preferred locale", () =>
     assert.match(headers.get("vary") ?? "", /accept-language/)
 })
 
-test("proxy forwards the path locale for <html lang> and ignores spoofed values", () => {
+test("public pages get a static policy without nonce so they can be served from the ISR cache", () => {
     const response = proxy(new NextRequest("https://code0.example/de/pricing", { headers: { "x-app-locale": "en" } }))
-    assert.equal(response.headers.get("x-middleware-request-x-app-locale"), "de")
+    const policy = response.headers.get("content-security-policy") ?? ""
+
+    assert.equal(policy, createPublicContentSecurityPolicy(false))
+    assert.equal(response.headers.get("x-middleware-request-x-nonce"), null)
+    assert.equal(response.headers.get("x-middleware-request-content-security-policy"), null)
+    assert.equal(response.headers.get("x-middleware-request-x-app-locale"), null)
+})
+
+test("public CSP allowlists script hosts instead of trusting script-inserted scripts", () => {
+    const policy = createPublicContentSecurityPolicy(false)
+
+    assert.match(policy, /script-src 'self' 'unsafe-inline' https:\/\/www\.googletagmanager\.com https:\/\/\*\.stripe\.com/)
+    assert.doesNotMatch(policy, /strict-dynamic|nonce-|unsafe-eval/)
+    assert.match(policy, /object-src 'none'/)
+    assert.match(policy, /frame-ancestors 'self'/)
+    assert.match(policy, /upgrade-insecure-requests/)
+})
+
+test("checkout, licenses and admin keep the per-request nonce policy", () => {
+    for (const path of ["/en/checkout", "/de/checkout/login", "/en/licenses/customer/35", "/admin/collections/pages"]) {
+        const response = proxy(new NextRequest(`https://code0.example${path}`))
+        assert.match(response.headers.get("content-security-policy") ?? "", /'nonce-[A-Za-z0-9+/]+=*' 'strict-dynamic'/, path)
+        assert.ok(response.headers.get("x-middleware-request-x-nonce"), path)
+    }
+
+    // Only the exact section segment counts; similarly named marketing pages stay public.
+    const lookalike = proxy(new NextRequest("https://code0.example/en/checkout-faq"))
+    assert.doesNotMatch(lookalike.headers.get("content-security-policy") ?? "", /nonce-/)
 })
 
 test("proxy redirects legacy GraphQL license paths to short ids", () => {

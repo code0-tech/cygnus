@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from "next/server"
-import { detectLocale, getPathLocale, LOCALE_COOKIE_NAME } from "@/lib/i18n"
+import { detectLocale, getPathLocale, isSupportedLocale, LOCALE_COOKIE_NAME } from "@/lib/i18n"
 import { canonicalizeLicensePathname, createLicenseDashboardEntryPath } from "@/lib/licenses/routes"
-import { createContentSecurityPolicy } from "@/lib/security/contentSecurityPolicy"
+import { createContentSecurityPolicy, createPublicContentSecurityPolicy } from "@/lib/security/contentSecurityPolicy"
 
 // Geo headers set by common CDNs / reverse proxies; the first present one is used.
 const COUNTRY_HEADERS = ["cf-ipcountry", "x-vercel-ip-country", "cloudfront-viewer-country", "x-country-code"] as const
@@ -14,16 +14,28 @@ function getRequestCountry(request: NextRequest): string | null {
     return null
 }
 
+// Routes that handle payments, Crater sessions or admin access keep the strict nonce-based CSP. Nonces only work with
+// dynamic rendering, so every other page uses a static policy and can be served statically (ISR).
+const NONCE_SECTIONS = new Set(["checkout", "licenses"])
+
+function requiresNonce(pathname: string) {
+    if (pathname === "/admin" || pathname.startsWith("/admin/")) return true
+    const [first, second] = pathname.split("/").filter(Boolean)
+    return Boolean(first && isSupportedLocale(first) && second && NONCE_SECTIONS.has(second))
+}
+
 function secureResponse(request: NextRequest, response?: NextResponse) {
+    if (!requiresNonce(request.nextUrl.pathname)) {
+        const publicResponse = response ?? NextResponse.next()
+        publicResponse.headers.set("Content-Security-Policy", createPublicContentSecurityPolicy())
+        return publicResponse
+    }
+
     const nonce = btoa(crypto.randomUUID())
     const contentSecurityPolicy = createContentSecurityPolicy(nonce)
     const requestHeaders = new Headers(request.headers)
     requestHeaders.set("x-nonce", nonce)
     requestHeaders.set("content-security-policy", contentSecurityPolicy)
-    // Lets the root layout render the matching `<html lang>`; never trust a client-supplied value.
-    requestHeaders.delete("x-app-locale")
-    const pathLocale = getPathLocale(request.nextUrl.pathname)
-    if (pathLocale) requestHeaders.set("x-app-locale", pathLocale)
 
     const securedResponse = response ?? NextResponse.next({ request: { headers: requestHeaders } })
     securedResponse.headers.set("Content-Security-Policy", contentSecurityPolicy)

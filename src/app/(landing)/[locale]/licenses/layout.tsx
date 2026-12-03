@@ -11,6 +11,9 @@ export const metadata: Metadata = {
     robots: { index: false, follow: false },
 }
 
+// The strict CSP for this section relies on a per-request nonce, which Next.js can only apply when rendering dynamically.
+export const dynamic = "force-dynamic"
+
 interface LicensesLayoutProps {
     children: ReactNode
     modal: ReactNode

@@ -6,6 +6,10 @@ const isDev = process.env.NODE_ENV === "development"
 
 const nextConfig: NextConfig = {
     output: "standalone",
+    experimental: {
+        // The landing root layout sits in the dynamic `[locale]` segment; see src/app/global-not-found.tsx.
+        globalNotFound: true,
+    },
     async headers() {
         return [
             {

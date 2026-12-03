@@ -9,6 +9,11 @@ import { convertLexicalToHTML } from "@payloadcms/richtext-lexical/html"
 import type { Metadata } from "next"
 import { notFound } from "next/navigation"
 
+// Render on first request and serve from the ISR cache afterwards (see the `[locale]` layout).
+export function generateStaticParams() {
+    return []
+}
+
 export default async function JobDetailPage({ params }: { params: LocaleSlugPageParams }) {
     const { locale, slug } = await getPageLocaleAndSlug(params)
     const job = await getJobBySlug(slug, locale)
