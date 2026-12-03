@@ -1,4 +1,3 @@
-import ConsentManager from "@/components/providers/ConsentManager"
 import { Navigation } from "@/components/navigation/Navigation"
 import { FooterSection } from "@/components/sections/FooterSection"
 import { getFooter } from "@/lib/cms"
@@ -30,21 +29,20 @@ export default async function LocaleLayout({ children, params }: LocaleLayoutPro
     const buttons = navigation?.buttons?.buttons ?? []
     const currentYear = new Date().getUTCFullYear()
 
+    // Consent is provided once by the root `[locale]` layout.
     return (
-        <ConsentManager locale={locale}>
-            <div className="relative bg-primary overflow-x-clip">
-                <a
-                    href="#main-content"
-                    className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-100 focus:rounded-xl focus:bg-white focus:px-4 focus:py-2 focus:text-sm focus:text-primary"
-                >
-                    {SKIP_LINK_LABELS[locale]}
-                </a>
-                <Navigation locale={locale} items={items} buttons={buttons} logo={navigation?.logo} />
-                <main id="main-content" tabIndex={-1} className="bg-primary outline-none">
-                    {children}
-                </main>
-                <FooterSection locale={locale} footer={footer} currentYear={currentYear} />
-            </div>
-        </ConsentManager>
+        <div className="relative bg-primary overflow-x-clip">
+            <a
+                href="#main-content"
+                className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-100 focus:rounded-xl focus:bg-white focus:px-4 focus:py-2 focus:text-sm focus:text-primary"
+            >
+                {SKIP_LINK_LABELS[locale]}
+            </a>
+            <Navigation locale={locale} items={items} buttons={buttons} logo={navigation?.logo} />
+            <main id="main-content" tabIndex={-1} className="bg-primary outline-none">
+                {children}
+            </main>
+            <FooterSection locale={locale} footer={footer} currentYear={currentYear} />
+        </div>
     )
 }
