@@ -25,6 +25,7 @@ import { TeamMembers } from "./collections/teamMembers"
 import { Users } from "./collections/users"
 import { GraphLexicalBlock, PlaygroundLexicalBlock, TriggerLexicalBlock } from "./lib/richText/customLexicalBlocks"
 import { DEFAULT_SITE_URL, resolveSiteUrl } from "./lib/siteConfig"
+import { withCmsRevalidation, withGlobalCmsRevalidation } from "./lib/cmsCache"
 import { payloadAiPlugin } from "@mvriu5/payload-ai"
 import { payloadColorPlugin } from "@mvriu5/payload-color-picker"
 import { payloadIconPlugin } from "@mvriu5/payload-icon-picker"
@@ -86,8 +87,9 @@ export default buildConfig({
         locales: ["en", "de"],
         defaultLocale: "en",
     },
-    collections: [Users, Media, Pages, Actions, Jobs, Blog, TeamMembers],
-    globals: [Navigation, Footer, CookieBanner, SubscriptionCollection, Checkout, Licenses, LicenseDialogs, LicenseToasts, Errors],
+    // Content changes invalidate the cross-request CMS cache (src/lib/cmsCache.ts). Users are not site content.
+    collections: [Users, ...[Media, Pages, Actions, Jobs, Blog, TeamMembers].map(withCmsRevalidation)],
+    globals: [Navigation, Footer, CookieBanner, SubscriptionCollection, Checkout, Licenses, LicenseDialogs, LicenseToasts, Errors].map(withGlobalCmsRevalidation),
     jobs: {
         autoRun: [
             {
