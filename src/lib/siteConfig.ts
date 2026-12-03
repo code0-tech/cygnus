@@ -3,7 +3,8 @@ import type { Metadata } from "next"
 const TITLE_TEMPLATE = "%s | CodeZero"
 const TITLE_DEFAULT = "CodeZero"
 const DESCRIPTION = "Revolutionize the backend development"
-const DEFAULT_OG_IMAGE = "/og/home/image.webp"
+// The former /og/ route was removed; this static image is the fallback when a page sets no SEO image.
+const DEFAULT_OG_IMAGE = "/og-image.jpg"
 // Payload's server URL, CORS and CSRF origins derive from this too, so every fallback points at the same site.
 export const DEFAULT_SITE_URL = "https://codezero.build"
 const DEFAULT_KEYWORDS = ["Code0", "NoCode", "Backend", "CodeZero", "SEO"]

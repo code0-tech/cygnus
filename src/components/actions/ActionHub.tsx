@@ -95,7 +95,7 @@ export function ActionHub({ icon, color1, color2, satelliteIcons }: ActionHubPro
                 className="relative flex items-center justify-center rounded-3xl border border-white/25 bg-white shadow-[0_0_0_4px_rgba(255,255,255,0.045),0_12px_32px_rgba(0,0,0,0.18)]"
                 style={{ width: CODE0_SIZE, height: CODE0_SIZE, padding: CODE0_SIZE * 0.18 }}
             >
-                <Image src="/code0_logo_white.png" alt="" width={80} height={80} className="size-full object-contain invert" />
+                <Image src="/code0_logo_white.svg" alt="" width={80} height={80} className="size-full object-contain invert" />
             </div>
         </div>
     )

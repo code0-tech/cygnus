@@ -1,7 +1,5 @@
 import ConsentManager from "@/components/providers/ConsentManager"
 import { MotionProvider } from "@/components/providers/MotionProvider"
-import { StripeProvider } from "@/components/providers/StripeProvider"
-import { getClientConfig } from "@/lib/clientConfig.server"
 import { DEFAULT_LOCALE, isSupportedLocale } from "@/lib/i18n"
 import { createMetadata } from "@/lib/siteConfig"
 import type { Metadata } from "next"
@@ -31,7 +29,6 @@ export function generateStaticParams() {
 export default async function LocaleLayout({ children, params }: LocaleLayoutProps) {
     const { locale: requestedLocale } = await params
     const locale = isSupportedLocale(requestedLocale) ? requestedLocale : DEFAULT_LOCALE
-    const { stripePublicKey } = getClientConfig()
 
     return (
         <html lang={locale} data-scroll-behavior="smooth">
@@ -39,11 +36,9 @@ export default async function LocaleLayout({ children, params }: LocaleLayoutPro
                 <MotionProvider>
                     <div className={"bg-primary"}>
                         <ConsentManager locale={locale}>
-                            <StripeProvider key={`${stripePublicKey}:${locale}`} locale={locale} publicKey={stripePublicKey}>
-                                <div className="relative bg-primary overflow-x-clip">
-                                    <div className="bg-primary">{children}</div>
-                                </div>
-                            </StripeProvider>
+                            <div className="relative bg-primary overflow-x-clip">
+                                <div className="bg-primary">{children}</div>
+                            </div>
                         </ConsentManager>
                     </div>
                 </MotionProvider>
