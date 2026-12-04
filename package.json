@@ -75,7 +75,7 @@
     "devDependencies": {
         "@ai-sdk/mistral": "^4.0.89",
         "@swc-node/register": "^1.12.1",
-        "@tailwindcss/postcss": "^4.3.3",
+        "@tailwindcss/postcss": "^4.3.5",
         "@testing-library/react": "^16.3.3",
         "@testing-library/user-event": "^14.6.13",
         "@types/node": "^26.6.10",
@@ -85,7 +85,7 @@
         "happy-dom": "^21.0.4",
         "postcss": "^8.5.33",
         "prettier": "^3.10.1",
-        "tailwindcss": "^4.3.3",
+        "tailwindcss": "^4.3.5",
         "tsx": "^4.23.15",
         "typescript": "^6.0.3"
     },
