@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from "next/server"
-import { detectLocale, getPathLocale, isSupportedLocale, LOCALE_COOKIE_NAME } from "@/lib/i18n"
+import { DEFAULT_LOCALE, detectLocale, getPathLocale, isSupportedLocale, LOCALE_COOKIE_NAME } from "@/lib/i18n"
 import { canonicalizeLicensePathname, createLicenseDashboardEntryPath } from "@/lib/licenses/routes"
 import { createContentSecurityPolicy, createPublicContentSecurityPolicy } from "@/lib/security/contentSecurityPolicy"
 import { NONCE_SECTIONS as NONCE_SECTION_LIST } from "@/lib/security/securityHeaderRoutes"
@@ -44,6 +44,29 @@ function secureResponse(request: NextRequest, response?: NextResponse) {
     return securedResponse
 }
 
+/**
+ * "/" serves the default-locale home page directly through an internal rewrite, so a first visit costs no redirect
+ * round trip and the response comes from the ISR cache of /<default locale>. The language is not guessed from
+ * Accept-Language or the country here: visitors pick it with the language switcher, which stores it in the locale
+ * cookie. Only visitors whose cookie names another locale are redirected to it.
+ */
+function rootResponse(request: NextRequest) {
+    const cookieLocale = request.cookies.get(LOCALE_COOKIE_NAME)?.value
+    const url = request.nextUrl.clone()
+
+    if (cookieLocale && isSupportedLocale(cookieLocale) && cookieLocale !== DEFAULT_LOCALE) {
+        url.pathname = `/${cookieLocale}`
+        const response = NextResponse.redirect(url)
+        // The target depends on the visitor's cookie, so shared caches must not reuse this redirect.
+        response.headers.set("cache-control", "private, no-store")
+        response.headers.set("vary", "cookie")
+        return secureResponse(request, response)
+    }
+
+    url.pathname = `/${DEFAULT_LOCALE}`
+    return secureResponse(request, NextResponse.rewrite(url))
+}
+
 export function proxy(request: NextRequest) {
     const { pathname: path } = request.nextUrl
     const canonicalPath = canonicalizeLicensePathname(path)
@@ -67,6 +90,8 @@ export function proxy(request: NextRequest) {
         return secureResponse(request)
     }
 
+    if (path === "/") return rootResponse(request)
+
     const locale = detectLocale({
         cookieLocale: request.cookies.get(LOCALE_COOKIE_NAME)?.value,
         acceptLanguage: request.headers.get("accept-language"),
@@ -74,7 +99,7 @@ export function proxy(request: NextRequest) {
     })
 
     const url = request.nextUrl.clone()
-    url.pathname = path === "/" ? `/${locale}` : `/${locale}${path}`
+    url.pathname = `/${locale}${path}`
 
     const response = NextResponse.redirect(url)
     // The target depends on the visitor, so shared caches must not reuse this redirect.
@@ -85,7 +110,8 @@ export function proxy(request: NextRequest) {
 
 /**
  * The proxy only runs where it has work to do:
- * - "/" and paths without a locale prefix (locale redirect); this includes /admin (nonce policy),
+ * - "/" (rewrite to the default locale) and paths without a locale prefix (locale redirect); this includes /admin
+ *   (nonce policy),
  * - the checkout and licenses sections (nonce policy, legacy license path and license entry redirects).
  * Every other locale page gets its static policy from next.config.ts and is served without the proxy.
  *

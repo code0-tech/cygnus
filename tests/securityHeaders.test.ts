@@ -90,12 +90,35 @@ test("proxy redirects unprefixed paths to the visitor's preferred locale", () =>
 
     assert.equal(redirect({ "accept-language": "de-DE,de;q=0.9,en;q=0.8" }).get("location"), "https://code0.example/de/pricing")
     assert.equal(redirect({ "accept-language": "en-US,en;q=0.9" }).get("location"), "https://code0.example/en/pricing")
-    assert.equal(redirect({ "accept-language": "fr-FR", "cf-ipcountry": "AT" }, "/").get("location"), "https://code0.example/de")
+    assert.equal(redirect({ "accept-language": "fr-FR", "cf-ipcountry": "AT" }, "/about-us").get("location"), "https://code0.example/de/about-us")
     assert.equal(redirect({ "accept-language": "de-DE", cookie: "NEXT_LOCALE=en" }).get("location"), "https://code0.example/en/pricing")
 
     const headers = redirect({ "accept-language": "de" })
     assert.equal(headers.get("cache-control"), "private, no-store")
     assert.match(headers.get("vary") ?? "", /accept-language/)
+})
+
+test("the home page is served from the default locale without a redirect, whatever the browser language", () => {
+    const variants: Record<string, string>[] = [{}, { "accept-language": "de-DE,de;q=0.9" }, { "cf-ipcountry": "AT" }, { cookie: "NEXT_LOCALE=en" }, { cookie: "NEXT_LOCALE=fr" }]
+    for (const headers of variants) {
+        const response = proxy(new NextRequest("https://code0.example/?utm_source=test", { headers }))
+
+        assert.equal(response.status, 200, JSON.stringify(headers))
+        assert.equal(response.headers.get("location"), null)
+        assert.equal(response.headers.get("x-middleware-rewrite"), "https://code0.example/en?utm_source=test")
+        assert.equal(response.headers.get("content-security-policy"), createPublicContentSecurityPolicy(false))
+        assert.equal(response.headers.get("cache-control"), null)
+    }
+})
+
+test("the home page redirects only visitors who chose another language with the switcher", () => {
+    const response = proxy(new NextRequest("https://code0.example/?utm_source=test", { headers: { cookie: "NEXT_LOCALE=de", "accept-language": "en" } }))
+
+    assert.equal(response.status, 307)
+    assert.equal(response.headers.get("location"), "https://code0.example/de?utm_source=test")
+    assert.equal(response.headers.get("cache-control"), "private, no-store")
+    assert.equal(response.headers.get("vary"), "cookie")
+    assert.equal(response.headers.get("x-middleware-rewrite"), null)
 })
 
 test("public locale pages skip the proxy and get the static policy from next.config.ts", () => {
