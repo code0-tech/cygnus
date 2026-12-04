@@ -34,8 +34,8 @@ export function BlogCtaSection({ content, locale }: BlogCtaSectionProps) {
                 <LogoTile className="md:aspect-square md:h-auto md:w-auto md:self-stretch" />
 
                 <div className="flex max-w-2xl flex-col items-center gap-4 md:items-start">
-                    <h2 className="text-balance text-4xl font-extrabold text-white">{content.heading}</h2>
-                    {content.subheading && <p className="text-pretty text-lg text-secondary">{content.subheading}</p>}
+                    <h2 className="typo-card-title text-balance text-white">{content.heading}</h2>
+                    {content.subheading && <p className="typo-body text-pretty text-secondary">{content.subheading}</p>}
                     <HapticButtonLink href={localizeHref(content.ctaLink.url, locale)} variant="white" className="mt-2 h-10 px-8!">
                         {content.ctaLink.label}
                     </HapticButtonLink>

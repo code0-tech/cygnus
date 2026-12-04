@@ -56,7 +56,7 @@ export function SmallPricingSection({ content, locale, subscriptionConfig, subsc
                         return (
                             <div key={pricingPackage.key} className={`relative flex min-h-[220px] min-w-0 flex-col rounded-2xl p-5 sm:p-6 ${highlighted ? "bg-white/[0.06]" : ""}`}>
                                 <div className="flex items-start justify-between gap-2">
-                                    <h3 className="text-xl font-semibold text-white">{pricingPackage.title}</h3>
+                                    <h3 className="typo-card-title text-white">{pricingPackage.title}</h3>
                                     {highlighted && <PopularBadge label={copy?.popularLabel} />}
                                 </div>
                                 {pricingPackage.description && <p className="mt-1 text-sm leading-5 text-secondary">{pricingPackage.description}</p>}
@@ -75,7 +75,7 @@ export function SmallPricingSection({ content, locale, subscriptionConfig, subsc
                         )
                     })}
                     <div className="flex min-h-[220px] min-w-0 flex-col p-5 sm:p-6">
-                        <h3 className="text-xl font-semibold text-white">{copy?.notSureTitle ?? ""}</h3>
+                        <h3 className="typo-card-title text-white">{copy?.notSureTitle ?? ""}</h3>
                         <p className="mt-1 text-sm leading-5 text-secondary">{copy?.notSureDescription ?? ""}</p>
                         <div className="mt-auto pt-6">
                             <HapticButtonLink href={copy?.detailsUrl ?? ""} variant="white" className="w-full">{copy?.detailsButtonLabel ?? ""}</HapticButtonLink>

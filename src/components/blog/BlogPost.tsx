@@ -114,8 +114,8 @@ export async function BlogPost({ slug, locale }: BlogPostProps) {
             </div>
 
             <header className="text-center">
-                <h1 className="text-4xl font-extrabold mb-3">{post.title}</h1>
-                {post.shortDescription ? <p className="text-balance text-lg text-secondary mb-4">{post.shortDescription}</p> : null}
+                <h1 className="typo-section-title mb-3">{post.title}</h1>
+                {post.shortDescription ? <p className="typo-body mb-4 text-balance text-secondary">{post.shortDescription}</p> : null}
             </header>
 
             {/* Pictor secondary card around the hero media, framed like the media in the scroll cards. */}

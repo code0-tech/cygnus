@@ -19,6 +19,34 @@
     --color-lime: var(--bg-lime);
 }
 
+/*
+ * Typography scale. Every heading and body text uses exactly one of these roles so they look the same everywhere:
+ * - typo-section-title: a heading that is NOT wrapped in a card (section funnels, page headings, unframed hero text).
+ * - typo-card-title:    a heading inside a card (e.g. the hero heading, because the hero is wrapped in a card).
+ * - typo-body:          normal text (descriptions, paragraphs).
+ * Never add size or weight utilities next to these; if the scale changes for a breakpoint, change it here so all
+ * headings of one role stay identical.
+ * The names deliberately avoid the text-* prefix: tailwind-merge would treat them as text colors and drop them
+ * next to text-white.
+ */
+@utility typo-section-title {
+    font-size: var(--text-4xl);
+    line-height: var(--text-4xl--line-height);
+    font-weight: 800;
+}
+
+@utility typo-card-title {
+    font-size: var(--text-3xl);
+    line-height: var(--text-3xl--line-height);
+    font-weight: 600;
+}
+
+@utility typo-body {
+    font-size: 1rem;
+    line-height: 1.5rem;
+    font-weight: 400;
+}
+
 :root {
     /* BACKGROUNDS */
     --bg-primary: oklch(0.1298 0.0346 288.38);

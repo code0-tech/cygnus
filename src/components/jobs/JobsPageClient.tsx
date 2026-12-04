@@ -62,7 +62,7 @@ export function JobsPageClient({ jobs, locale, content }: JobsPageClientProps) {
 
     return (
         <div className="mx-auto flex w-full max-w-5xl flex-col gap-8">
-            <h1 className="text-4xl font-extrabold text-white">{labels.heading}</h1>
+            <h1 className="typo-section-title text-white">{labels.heading}</h1>
 
             <nav aria-label={labels.allCategoriesLabel} className="-mx-4 flex gap-1 overflow-x-auto px-4 [scrollbar-width:none] md:mx-0 md:px-0">
                 {categories.map((category) => (

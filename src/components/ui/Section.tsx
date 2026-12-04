@@ -52,11 +52,11 @@ export function Section({
 
     const funnel = (
         <div className={cn("section-funnel flex min-w-0 flex-col gap-4", isCenter ? "items-center justify-center text-center" : "items-start text-left")}>
-            {heading && createElement(`h${headingLevel}`, { className: cn("section-stagger-item text-4xl font-extrabold", getHeadingColorClassName(heading)) }, <FormattedText text={heading} />)}
+            {heading && createElement(`h${headingLevel}`, { className: cn("section-stagger-item typo-section-title", getHeadingColorClassName(heading)) }, <FormattedText text={heading} />)}
             {description && (
                 <p
                     className={cn(
-                        "section-stagger-item relative z-10 text-lg text-secondary",
+                        "section-stagger-item typo-body relative z-10 text-secondary",
                         isCenter && "max-w-[90vw] text-center lg:w-1/2",
                         funnelType === "left" && (hasHeaderAction ? "max-w-2xl" : "max-w-[90vw] lg:w-1/2")
                     )}

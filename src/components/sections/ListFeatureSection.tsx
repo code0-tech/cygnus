@@ -55,11 +55,11 @@ export function ListFeatureSection({ content, icons = [] }: ListFeatureSectionPr
                                         {feature.renderedIcon}
                                     </Card>
                                     <div className="flex flex-col gap-3">
-                                        <Text size="lg" hierarchy="primary" className="font-semibold! leading-snug">
+                                        <Text size="lg" hierarchy="primary" className="typo-card-title!">
                                             {feature.title}
                                         </Text>
                                         {feature.description && (
-                                            <Text size="md" hierarchy="tertiary" className="leading-7">
+                                            <Text size="md" hierarchy="tertiary" className="typo-body!">
                                                 {feature.description}
                                             </Text>
                                         )}

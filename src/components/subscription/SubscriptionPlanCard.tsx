@@ -49,10 +49,10 @@ export function SubscriptionPlanCard({ title, description, active, onClick, acce
             <div className="pointer-events-none relative min-w-0 flex-1">
                 <div className="flex items-start justify-between gap-4">
                     <div className="min-w-0">
-                        <p id={titleId} className="text-lg font-semibold text-white">
+                        <p id={titleId} className="typo-card-title text-white">
                             {title}
                         </p>
-                        <p id={descriptionId} className="mt-1 text-sm text-secondary">
+                        <p id={descriptionId} className="typo-body mt-1 text-secondary">
                             {description}
                         </p>
                     </div>

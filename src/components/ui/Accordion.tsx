@@ -44,7 +44,7 @@ const AccordionItemComponent = ({ index, question, answer, isOpen, onToggle, cla
                     aria-controls={answerId}
                     className="flex w-full min-w-0 cursor-pointer items-center justify-between gap-4 px-5 py-4 text-left"
                 >
-                    <span className="min-w-0 flex-1 text-base font-semibold text-white warp-anywhere">{question}</span>
+                    <span className="typo-body min-w-0 flex-1 text-white warp-anywhere">{question}</span>
                     <ToggleIcon aria-hidden="true" className="size-4 shrink-0 text-tertiary" />
                 </button>
                 <motion.div
@@ -59,7 +59,7 @@ const AccordionItemComponent = ({ index, question, answer, isOpen, onToggle, cla
                     className="overflow-hidden"
                 >
                     <div ref={contentRef} className="px-5 pb-5">
-                        <div className="min-w-0 max-w-2xl text-base leading-7 text-secondary warp-anywhere">{answer}</div>
+                        <div className="typo-body min-w-0 max-w-2xl text-secondary warp-anywhere">{answer}</div>
                     </div>
                 </motion.div>
             </div>

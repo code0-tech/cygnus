@@ -27,9 +27,9 @@ export function FirstBlogCard({ locale, post }: { locale: string; post: BlogPost
                         {(post.author as TeamMember).name} - {publishedDate}
                     </p>
                     <Link href={postHref} onClick={() => trigger("medium")} className="rounded-lg focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white/60">
-                        <h2 className="text-3xl md:text-4xl font-semibold tracking-tight text-white text-balance leading-tight transition-colors duration-300 group-hover:text-brand">{post.title}</h2>
+                        <h2 className="typo-section-title text-balance text-white transition-colors duration-300 group-hover:text-brand">{post.title}</h2>
                     </Link>
-                    {post.shortDescription && <p className="text-base text-balance md:text-lg leading-7 text-secondary mt-4 mb-2">{post.shortDescription}</p>}
+                    {post.shortDescription && <p className="typo-body mt-4 mb-2 text-balance text-secondary">{post.shortDescription}</p>}
                 </div>
 
                 <PictorCard className="aspect-video w-full shrink-0 p-2! xl:w-3/5">

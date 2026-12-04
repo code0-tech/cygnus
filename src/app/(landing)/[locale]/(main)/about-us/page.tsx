@@ -19,7 +19,7 @@ export default async function AboutPage({ params }: { params: LocalePageParams }
                 <div className="max-w-5xl mx-auto">
                     <div className={"w-full md:w-[50vw] mx-auto flex flex-col gap-8"}>
                         <MarkdownContent content={contentHtml} />
-                        <p className="text-3xl -mb-4">Team</p>
+                        <h2 className="typo-section-title -mb-4">Team</h2>
                         <div className="grid grid-cols-1 gap-4 mt-2">
                             {teamMembers.map((member) => (
                                 <TeamMemberCard key={member.id} member={member} locale={locale} />
