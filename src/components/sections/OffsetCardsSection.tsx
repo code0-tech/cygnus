@@ -47,7 +47,7 @@ export function OffsetCardsSection({ content }: OffsetCardsSectionProps) {
                             preset={animationPreset}
                         >
                             <StaggerContainer className="mt-4 hidden w-1/2 px-2 pb-2 text-left lg:block" delayChildren={0.06} staggerChildren={0.08}>
-                                <StaggerItem as="p" className="typo-section-title text-white">
+                                <StaggerItem as="p" className="typo-title text-white">
                                     {item.title}
                                 </StaggerItem>
                                 <StaggerItem as="p" className="typo-body mt-3 max-w-xl text-secondary">
@@ -72,7 +72,7 @@ export function OffsetCardsSection({ content }: OffsetCardsSectionProps) {
                                 </div>
                             </OptionalPictorCard>
                             <StaggerContainer className="w-full px-2 pb-2 text-left lg:hidden" delayChildren={0.06} staggerChildren={0.08}>
-                                <StaggerItem as="p" className="typo-section-title text-white">
+                                <StaggerItem as="p" className="typo-title text-white">
                                     {item.title}
                                 </StaggerItem>
                                 <StaggerItem as="p" className="typo-body mt-3 text-secondary">

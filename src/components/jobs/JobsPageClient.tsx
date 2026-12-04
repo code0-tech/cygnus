@@ -63,7 +63,7 @@ export function JobsPageClient({ jobs, locale, content }: JobsPageClientProps) {
 
     return (
         <div className="mx-auto flex w-full max-w-5xl flex-col gap-8">
-            <h1 className={cn("typo-section-title", getHeadingColorClassName(labels.heading))}>
+            <h1 className={cn("typo-title", getHeadingColorClassName(labels.heading))}>
                 <FormattedText text={labels.heading} />
             </h1>
 

@@ -63,7 +63,7 @@ export function WideHeroSection({ content }: WideHeroSectionProps) {
                             </StaggerItem>
                         )}
 
-                        <StaggerItem as="h1" className="typo-section-title mt-6 text-balance text-white">
+                        <StaggerItem as="h1" className="typo-title mt-6 text-balance text-white">
                             {content.heading}
                         </StaggerItem>
 

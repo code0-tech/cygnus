@@ -33,7 +33,7 @@ export function BlogCard({ locale, post }: { locale: string; post: BlogPostItem 
                     )}
 
                     <div className="min-w-0 flex-1 px-1 pb-1 md:flex md:flex-col md:justify-between">
-                        <h2 className="typo-card-title line-clamp-2 text-white transition-colors duration-300 group-hover:text-brand">{post.title}</h2>
+                        <h2 className="typo-small-card-title line-clamp-2 text-white transition-colors duration-300 group-hover:text-brand">{post.title}</h2>
                         {post.shortDescription ? <p className="typo-body mt-2 line-clamp-3 text-secondary">{post.shortDescription}</p> : null}
                         <p className="mt-4 mb-2 truncate text-xs text-tertiary">
                             {(post.author as TeamMember).name} - {publishedDate}
