@@ -219,7 +219,7 @@ export function ActionListSection({ initialResult, locale, content }: { initialR
                 <div className="flex min-w-0 flex-col gap-5">
                     <div className="flex flex-wrap items-end justify-between gap-3">
                         <div className="flex flex-col gap-1">
-                            <h2 className="text-3xl font-extrabold tracking-tight text-white">{selectedCategoryLabel}</h2>
+                            <h2 className="typo-section-title text-white">{selectedCategoryLabel}</h2>
                             <p className={cn("text-sm tabular-nums text-tertiary", isLoading && "animate-pulse")}>
                                 <span className="font-semibold text-white">{totalDocs}</span> Actions
                             </p>

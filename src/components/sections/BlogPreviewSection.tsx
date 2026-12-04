@@ -76,11 +76,11 @@ export async function BlogPreviewSection({ content, locale = "en" }: BlogPreview
                                 <StaggerItem as="p" className="mb-3 text-xs text-tertiary">
                                     {[authorName, publishedDate].filter(Boolean).join(" \u00b7 ")}
                                 </StaggerItem>
-                                <StaggerItem as="h2" className="max-w-3xl text-3xl font-semibold leading-tight tracking-tight text-white transition-colors duration-300 group-hover:text-brand md:text-4xl">
+                                <StaggerItem as="h2" className={cn("max-w-3xl text-white transition-colors duration-300 group-hover:text-brand", showBorder ? "typo-card-title" : "typo-section-title")}>
                                     {post.title}
                                 </StaggerItem>
                                 {post.shortDescription && (
-                                    <StaggerItem as="p" className="mt-4 max-w-2xl text-base leading-7 text-secondary">
+                                    <StaggerItem as="p" className="typo-body mt-4 max-w-2xl text-secondary">
                                         {post.shortDescription}
                                     </StaggerItem>
                                 )}

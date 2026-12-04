@@ -1,7 +1,9 @@
 "use client"
 
 import { AcceptTermsCheckbox } from "@/components/forms/AcceptTermsCheckbox"
+import { FormattedText, getHeadingColorClassName } from "@/components/ui/FormattedText"
 import type { AppLocale } from "@/lib/i18n"
+import { cn } from "@/lib/utils"
 import { Alert, Button, EmailInput, emailValidation, TextAreaInput, TextInput, useForm } from "@code0-tech/pictor"
 import type { FocusEvent } from "react"
 import { useMemo, useState } from "react"
@@ -135,7 +137,9 @@ export function JobApplicationForm({ jobSlug, content, locale }: JobApplicationF
 
     return (
         <div className="min-w-0 space-y-4 rounded-3xl bg-light p-4 shadow-[inset_0_1px_1px_#bfbfbf1a]">
-            <h1 className="text-2xl font-extrabold text-white mb-4">{labels.applicationHeading}</h1>
+            <h1 className={cn("typo-card-title mb-4", getHeadingColorClassName(labels.applicationHeading))}>
+                <FormattedText text={labels.applicationHeading} />
+            </h1>
             <TextInput
                 maxLength={100}
                 placeholder={labels.applicationNamePlaceholder}

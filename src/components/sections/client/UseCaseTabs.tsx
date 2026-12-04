@@ -88,9 +88,9 @@ export function UseCaseTabs({ items }: UseCaseTabsProps) {
                                     onKeyDown={(event) => handleKeyDown(event, index)}
                                     className="flex cursor-pointer flex-col gap-2 rounded-lg text-left focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand"
                                 >
-                                    <span className={cn("text-lg font-semibold leading-tight transition-colors duration-300", active ? "text-white" : "text-white/70")}>{item.title}</span>
+                                    <span className={cn("typo-card-title transition-colors duration-300", active ? "text-white" : "text-white/70")}>{item.title}</span>
                                     {item.description && (
-                                        <span className={cn("line-clamp-3 text-base leading-7 transition-colors duration-300", active ? "text-secondary" : "text-tertiary")}>{item.description}</span>
+                                        <span className={cn("typo-body line-clamp-3 transition-colors duration-300", active ? "text-secondary" : "text-tertiary")}>{item.description}</span>
                                     )}
                                 </button>
 

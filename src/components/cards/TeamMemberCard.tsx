@@ -49,7 +49,7 @@ export function TeamMemberCard({ member, locale }: TeamMemberCardProps) {
                         <div className="flex items-center gap-4">
                             <PersonAvatar name={member.name} image={image} size={32} />
                             <div className="flex min-w-0 flex-1 flex-col gap-1">
-                                <Text size="lg" hierarchy="primary" className="truncate font-semibold! leading-snug">
+                                <Text size="lg" hierarchy="primary" className="typo-card-title! truncate">
                                     {member.name}
                                 </Text>
                                 {member.role && (
@@ -62,7 +62,7 @@ export function TeamMemberCard({ member, locale }: TeamMemberCardProps) {
                         </div>
 
                         {member.shortDescription && (
-                            <Text size="md" hierarchy="tertiary" className="leading-7">
+                            <Text size="md" hierarchy="tertiary" className="typo-body!">
                                 {member.shortDescription}
                             </Text>
                         )}

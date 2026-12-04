@@ -68,11 +68,11 @@ export async function ActionHeroSection({ action, locale, content }: { action: A
                 <StaggerContainer className="relative z-10 flex h-full flex-col items-center justify-between gap-8 p-8 lg:flex-row lg:p-16">
                     <div className="flex w-full flex-col gap-4 text-left lg:w-1/2">
                         <HeroBadge badge={content?.badge} link={content?.badge_link} />
-                        <StaggerItem as="h1" className="text-balance text-3xl font-extrabold text-white lg:text-4xl">
+                        <StaggerItem as="h1" className="typo-card-title text-balance text-white">
                             {heading}
                         </StaggerItem>
                         {description && (
-                            <StaggerItem as="p" className="max-w-2xl whitespace-pre-line text-base text-secondary lg:text-xl">
+                            <StaggerItem as="p" className="typo-body max-w-2xl whitespace-pre-line text-secondary">
                                 {description}
                             </StaggerItem>
                         )}

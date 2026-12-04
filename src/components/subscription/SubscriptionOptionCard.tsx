@@ -83,8 +83,8 @@ export function SubscriptionOptionCard({ title, description, active, onClick, di
         >
             <OptionCheck active={active} accentColor={accentColor} />
             <div className="min-w-0 flex-1">
-                <p className="text-lg font-semibold text-white">{title}</p>
-                <p className="mt-1 text-sm text-secondary">{description}</p>
+                <p className="typo-card-title text-white">{title}</p>
+                <p className="typo-body mt-1 text-secondary">{description}</p>
                 {children}
                 {price && (
                     <p className="mt-2 flex items-baseline gap-1.5 whitespace-nowrap">

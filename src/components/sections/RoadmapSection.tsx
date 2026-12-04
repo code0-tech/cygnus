@@ -37,8 +37,8 @@ export function RoadmapSection({ content }: RoadmapSectionProps) {
                                     <StableBadge color="info" className="text-sm px-3 py-1">
                                         {item.time}
                                     </StableBadge>
-                                    <h3 className="mt-4 text-xl font-semibold tracking-tight text-white md:text-2xl">{item.title}</h3>
-                                    <p className="my-2 text-sm text-secondary">{item.description}</p>
+                                    <h3 className="typo-card-title mt-4 text-white">{item.title}</h3>
+                                    <p className="typo-body my-2 text-secondary">{item.description}</p>
                                 </PictorCard>
                             </div>
                         </div>

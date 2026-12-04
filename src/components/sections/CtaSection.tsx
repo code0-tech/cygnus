@@ -41,11 +41,11 @@ export function CtaSection({ content, floatingCta = false }: CtaSectionProps) {
                         <LogoTile />
                     </StaggerItem>
 
-                    <StaggerItem as="h2" className="text-balance text-4xl font-extrabold text-white">
+                    <StaggerItem as="h2" className="typo-card-title text-balance text-white">
                         {content.heading}
                     </StaggerItem>
 
-                    <StaggerItem as="p" className="max-w-2xl text-pretty text-lg text-secondary">
+                    <StaggerItem as="p" className="typo-body max-w-2xl text-pretty text-secondary">
                         {content.subheading}
                     </StaggerItem>
 

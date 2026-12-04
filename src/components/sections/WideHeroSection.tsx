@@ -63,12 +63,12 @@ export function WideHeroSection({ content }: WideHeroSectionProps) {
                             </StaggerItem>
                         )}
 
-                        <StaggerItem as="h1" className="mt-6 text-balance text-4xl font-extrabold leading-[1.05] tracking-tight text-white sm:text-5xl lg:text-6xl">
+                        <StaggerItem as="h1" className="typo-section-title mt-6 text-balance text-white">
                             {content.heading}
                         </StaggerItem>
 
                         {texts.length > 0 && (
-                            <StaggerItem as="p" className="mt-6 max-w-2xl text-pretty text-base leading-7 text-white/80 sm:text-lg">
+                            <StaggerItem as="p" className="typo-body mt-6 max-w-2xl text-pretty text-white/80">
                                 {texts.map((text, index) => (
                                     <Fragment key={`${text}-${index}`}>
                                         {text}

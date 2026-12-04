@@ -40,11 +40,11 @@ export function HeroSection({ content }: HeroSectionProps) {
                         <div className="flex w-full max-w-6xl flex-col items-center gap-4">
                             <HeroBadge badge={content.badge} link={content.badge_link} />
 
-                            <StaggerItem as="h1" className="relative z-10 text-balance text-3xl font-extrabold text-white lg:text-5xl text-center">
+                            <StaggerItem as="h1" className="typo-card-title relative z-10 text-balance text-center text-white">
                                 {content.heading}
                             </StaggerItem>
 
-                            <HeroTexts texts={content.texts} className="relative z-10 max-w-2xl text-base text-pretty text-secondary lg:text-xl text-center" />
+                            <HeroTexts texts={content.texts} className="typo-body relative z-10 max-w-2xl text-pretty text-center text-secondary" />
 
                             <HeroButtons buttons={content.buttons} className="w-full items-center sm:w-auto sm:flex-row sm:flex-wrap" />
                         </div>
@@ -92,11 +92,11 @@ export function HeroSection({ content }: HeroSectionProps) {
                     <div className={cn("flex w-full flex-col gap-4 text-start", hasHeroImage ? "lg:w-2/5" : "lg:max-w-3xl")}>
                         <HeroBadge badge={content.badge} link={content.badge_link} />
 
-                        <StaggerItem as="h1" className="relative z-10 font-extrabold text-3xl lg:text-4xl text-white text-balance">
+                        <StaggerItem as="h1" className="typo-card-title relative z-10 text-balance text-white">
                             {content.heading}
                         </StaggerItem>
 
-                        <HeroTexts texts={content.texts} className="relative z-10 text-secondary text-base lg:text-xl text-pretty" />
+                        <HeroTexts texts={content.texts} className="typo-body relative z-10 text-pretty text-secondary" />
 
                         <HeroButtons buttons={content.buttons} />
                     </div>

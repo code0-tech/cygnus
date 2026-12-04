@@ -88,7 +88,7 @@ export function BlogPageClient({ heading, initialPosts, initialHasNextPage, init
             {(remainingPosts.length > 0 || isPending) && (
                 <>
                     <div className="flex items-center gap-4">
-                        <h2 className="text-2xl font-extrabold text-secondary">{viewOtherBlogsLabel}</h2>
+                        <h2 className="typo-body text-secondary">{viewOtherBlogsLabel}</h2>
                         <div className="flex-1 h-px bg-white/10" />
                     </div>
                     <div className="grid grid-cols-1 gap-6 md:grid-cols-2 xl:grid-cols-3">

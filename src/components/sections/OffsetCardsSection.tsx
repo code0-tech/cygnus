@@ -47,10 +47,10 @@ export function OffsetCardsSection({ content }: OffsetCardsSectionProps) {
                             preset={animationPreset}
                         >
                             <StaggerContainer className="mt-4 hidden w-1/2 px-2 pb-2 text-left lg:block" delayChildren={0.06} staggerChildren={0.08}>
-                                <StaggerItem as="p" className="text-xl font-semibold text-white lg:text-3xl">
+                                <StaggerItem as="p" className="typo-section-title text-white">
                                     {item.title}
                                 </StaggerItem>
-                                <StaggerItem as="p" className="mt-3 max-w-xl text-base leading-7 text-secondary">
+                                <StaggerItem as="p" className="typo-body mt-3 max-w-xl text-secondary">
                                     {item.description}
                                 </StaggerItem>
                                 <BulletList points={item.bulletPoints} className="mt-5" />
@@ -72,13 +72,13 @@ export function OffsetCardsSection({ content }: OffsetCardsSectionProps) {
                                 </div>
                             </OptionalPictorCard>
                             <StaggerContainer className="w-full px-2 pb-2 text-left lg:hidden" delayChildren={0.06} staggerChildren={0.08}>
-                                <StaggerItem as="p" className="text-xl font-semibold tracking-tight text-white">
+                                <StaggerItem as="p" className="typo-section-title text-white">
                                     {item.title}
                                 </StaggerItem>
-                                <StaggerItem as="p" className="mt-3 text-base leading-7 text-secondary">
+                                <StaggerItem as="p" className="typo-body mt-3 text-secondary">
                                     {item.description}
                                 </StaggerItem>
-                                <BulletList points={item.bulletPoints} className="mt-5 md:text-sm" />
+                                <BulletList points={item.bulletPoints} className="mt-5" />
                                 {item.link?.label && item.link?.url && (
                                     <StaggerItem className="mt-5">
                                         <LinkButton href={item.link.url}>{item.link.label}</LinkButton>
