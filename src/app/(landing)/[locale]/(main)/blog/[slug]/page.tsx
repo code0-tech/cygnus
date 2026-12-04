@@ -17,6 +17,11 @@ function getMediaUrl(value?: number | Media | null) {
     return new URL(value.url, resolveSiteUrl()).toString()
 }
 
+// Render on first request and serve from the ISR cache afterwards (see the `[locale]` layout).
+export function generateStaticParams() {
+    return []
+}
+
 export default async function Page({ params }: { params: LocaleSlugPageParams }) {
     const { locale, slug } = await getPageLocaleAndSlug(params)
     const blogDetailsPage = await getLandingPage("blog-details", locale)

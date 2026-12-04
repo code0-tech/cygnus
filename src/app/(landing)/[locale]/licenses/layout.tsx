@@ -1,4 +1,5 @@
 import { LicenseLayout } from "@/components/licenses/layout/LicenseLayout"
+import { StripeProvider } from "@/components/providers/StripeProvider"
 import { getGlobal, getLicenseContent } from "@/lib/cms"
 import { isSupportedLocale } from "@/lib/i18n"
 import { getClientConfig } from "@/lib/clientConfig.server"
@@ -10,6 +11,9 @@ export const metadata: Metadata = {
     title: { absolute: "CodeZero | License Dashboard" },
     robots: { index: false, follow: false },
 }
+
+// The strict CSP for this section relies on a per-request nonce, which Next.js can only apply when rendering dynamically.
+export const dynamic = "force-dynamic"
 
 interface LicensesLayoutProps {
     children: ReactNode
@@ -24,9 +28,13 @@ export default async function LicensesLayout({ children, modal, params }: Licens
     const [content, errors, toasts] = await Promise.all([getLicenseContent(locale), getGlobal("errors", locale), getGlobal("license-toasts", locale)])
     if (!content || !errors || !toasts) notFound()
 
+    const { sculptorUrl, stripePublicKey } = getClientConfig()
+
     return (
-        <LicenseLayout content={content} errors={errors} locale={locale} modal={modal} toasts={toasts} sculptorUrl={getClientConfig().sculptorUrl}>
-            {children}
-        </LicenseLayout>
+        <StripeProvider key={`${stripePublicKey}:${locale}`} locale={locale} publicKey={stripePublicKey}>
+            <LicenseLayout content={content} errors={errors} locale={locale} modal={modal} toasts={toasts} sculptorUrl={sculptorUrl}>
+                {children}
+            </LicenseLayout>
+        </StripeProvider>
     )
 }

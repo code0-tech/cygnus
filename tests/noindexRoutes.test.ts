@@ -1,8 +1,15 @@
 import assert from "node:assert/strict"
-import { createRequire } from "node:module"
+import { createRequire, registerHooks } from "node:module"
 import test from "node:test"
 
 const require = createRequire(import.meta.url)
+
+// The checkout layout reads the Stripe key from server-only config; outside Next.js that marker module is not resolvable.
+registerHooks({
+    resolve(specifier, context, nextResolve) {
+        return nextResolve(specifier === "server-only" ? "next/dist/compiled/server-only/empty.js" : specifier, context)
+    },
+})
 
 test("keeps checkout and license routes out of the sitemap", () => {
     const { exclude } = require("../next-sitemap.config.cjs") as { exclude: string[] }

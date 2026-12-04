@@ -8,6 +8,11 @@ import type { Media } from "@/payload-types"
 import type { Metadata } from "next"
 import { notFound } from "next/navigation"
 
+// Render on first request and serve from the ISR cache afterwards (see the `[locale]` layout).
+export function generateStaticParams() {
+    return []
+}
+
 export default async function ActionDetailPage({ params }: { params: LocaleSlugPageParams }) {
     const { locale, slug } = await getPageLocaleAndSlug(params)
     const action = await getActionBySlug(slug, locale)

@@ -1,4 +1,6 @@
 import { CheckoutStageProvider } from "@/components/checkout/state/CheckoutStageProvider"
+import { StripeProvider } from "@/components/providers/StripeProvider"
+import { getClientConfig } from "@/lib/clientConfig.server"
 import { isSupportedLocale } from "@/lib/i18n"
 import type { Metadata } from "next"
 import type { ReactNode } from "react"
@@ -7,6 +9,9 @@ import { notFound } from "next/navigation"
 export const metadata: Metadata = {
     robots: { index: false, follow: false },
 }
+
+// The strict CSP for this section relies on a per-request nonce, which Next.js can only apply when rendering dynamically.
+export const dynamic = "force-dynamic"
 
 interface CheckoutLayoutProps {
     children: ReactNode
@@ -19,11 +24,15 @@ export default async function CheckoutLayout({ children, params }: CheckoutLayou
     const { locale } = await params
     if (!isSupportedLocale(locale)) notFound()
 
+    const { stripePublicKey } = getClientConfig()
+
     return (
-        <CheckoutStageProvider>
-            <div data-checkout-shell="" className="flex min-h-dvh flex-col">
-                {children}
-            </div>
-        </CheckoutStageProvider>
+        <StripeProvider key={`${stripePublicKey}:${locale}`} locale={locale} publicKey={stripePublicKey}>
+            <CheckoutStageProvider>
+                <div data-checkout-shell="" className="flex min-h-dvh flex-col">
+                    {children}
+                </div>
+            </CheckoutStageProvider>
+        </StripeProvider>
     )
 }

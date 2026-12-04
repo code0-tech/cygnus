@@ -299,5 +299,5 @@ function NavigationLogo({ logo }: { logo?: NavigationLogoData }) {
         return <Image src={logo.url} width={32} height={32} alt={logo.alt ?? "Code0 Logo"} loading="eager" className="size-8 object-contain" />
     }
 
-    return <Image src="/code0_logo_white.png" width={32} height={32} alt="Code0 Logo" loading="eager" />
+    return <Image src="/code0_logo_white.svg" width={32} height={32} alt="Code0 Logo" loading="eager" />
 }

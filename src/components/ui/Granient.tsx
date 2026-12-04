@@ -3,13 +3,7 @@
 import React, { useEffect, useRef } from "react"
 import { useReducedMotion } from "motion/react"
 import { Renderer, Program, Mesh, Triangle } from "ogl"
-
-type GrainientPalette = {
-    color1: string
-    color2: string
-    color3: string
-    backgroundColor?: string
-}
+import { DEFAULT_GRAINIENT_PALETTE, type GrainientPalette } from "./grainientPalette"
 
 const hexToRgb = (hex: string): [number, number, number] => {
     const result = /^#?([a-f\d]{2})([a-f\d]{2})([a-f\d]{2})$/i.exec(hex)
@@ -165,12 +159,14 @@ const GRAINIENT_CONFIG = {
     centerX: 0,
     centerY: 0,
     zoom: 0.9,
-    color1: "#13102d",
-    color2: "#72f896",
-    color3: "#7472f8",
 } as const
 
-const Grainient: React.FC<Partial<GrainientPalette>> = ({ color1 = GRAINIENT_CONFIG.color1, color2 = GRAINIENT_CONFIG.color2, color3 = GRAINIENT_CONFIG.color3, backgroundColor = "#13102d" }) => {
+const Grainient: React.FC<Partial<GrainientPalette>> = ({
+    color1 = DEFAULT_GRAINIENT_PALETTE.color1,
+    color2 = DEFAULT_GRAINIENT_PALETTE.color2,
+    color3 = DEFAULT_GRAINIENT_PALETTE.color3,
+    backgroundColor = DEFAULT_GRAINIENT_PALETTE.backgroundColor,
+}) => {
     const containerRef = useRef<HTMLDivElement | null>(null)
     const runtimeRef = useRef<GrainientRuntime | null>(null)
     const prefersReducedMotion = useReducedMotion()
