@@ -161,7 +161,9 @@ test("public pages served by next.config.ts use the development policy in develo
 test("public CSP allowlists script hosts instead of trusting script-inserted scripts", () => {
     const policy = createPublicContentSecurityPolicy(false)
 
-    assert.match(policy, /script-src 'self' 'unsafe-inline' https:\/\/www\.googletagmanager\.com https:\/\/\*\.stripe\.com/)
+    assert.match(policy, /script-src 'self' 'unsafe-inline' https:\/\/www\.googletagmanager\.com https:\/\/www\.youtube\.com https:\/\/\*\.stripe\.com/)
+    // YouTube embeds in the video section: the iframe API script and both embed hosts react-player can use.
+    assert.match(policy, /frame-src[^;]*https:\/\/www\.youtube\.com[^;]*https:\/\/www\.youtube-nocookie\.com/)
     assert.doesNotMatch(policy, /strict-dynamic|nonce-|unsafe-eval/)
     assert.match(policy, /object-src 'none'/)
     assert.match(policy, /frame-ancestors 'self'/)

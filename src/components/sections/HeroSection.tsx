@@ -6,7 +6,7 @@ import { cn } from "@/lib/utils"
 import Image from "next/image"
 import { SurfaceHighlight } from "../ui/SurfaceHighlight"
 import { PictorCard } from "../ui/PictorCard"
-import Grainient from "../ui/Granient"
+import { LazyGrainient } from "../ui/LazyGrainient"
 import { HeroBadge, HeroButtons, HeroTexts } from "../ui/HeroContent"
 import { ProductHuntBadge } from "./client/ProductHuntBadge"
 
@@ -33,7 +33,7 @@ export function HeroSection({ content }: HeroSectionProps) {
         return (
             <Section showFunnel={false}>
                 <PictorCard className={cn("isolate overflow-hidden rounded-3xl! p-0!", hasHeroImage ? "h-[min(85svh,918px)] md:h-[min(85dvh,918px)]" : "h-fit")}>
-                    <Grainient {...grainientColors} />
+                    <LazyGrainient {...grainientColors} />
                     <SurfaceHighlight />
                     <div aria-hidden="true" className="pointer-events-none absolute inset-0 z-10 bg-[linear-gradient(180deg,rgba(5,8,18,0.68)_0%,rgba(5,8,18,0.4)_34%,transparent_68%)]" />
                     <StaggerContainer className="relative z-20 flex flex-col items-center justify-center gap-10 p-8 lg:p-16">
@@ -81,7 +81,7 @@ export function HeroSection({ content }: HeroSectionProps) {
             <PictorCard className={cn("isolate overflow-hidden rounded-3xl! p-0!", hasHeroImage ? "h-[min(85svh,918px)] md:h-[min(85dvh,918px)]" : "h-fit")}>
                 <ProductHuntBadge />
 
-                <Grainient />
+                <LazyGrainient />
                 <SurfaceHighlight />
                 <div
                     aria-hidden="true"

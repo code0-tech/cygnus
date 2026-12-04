@@ -5,7 +5,7 @@ import { HeroBadge, HeroButtons } from "@/components/ui/HeroContent"
 import { getActions, type ActionItem } from "@/lib/cms"
 import type { AppLocale } from "@/lib/i18n"
 import { SurfaceHighlight } from "@/components/ui/SurfaceHighlight"
-import Grainient from "@/components/ui/Granient"
+import { LazyGrainient } from "@/components/ui/LazyGrainient"
 import { PictorCard } from "@/components/ui/PictorCard"
 
 type ActionHeroContent = {
@@ -62,7 +62,7 @@ export async function ActionHeroSection({ action, locale, content }: { action: A
     return (
         <Section showFunnel={false} className="w-full">
             <PictorCard className="min-h-[min(58svh,620px)] overflow-hidden rounded-3xl! p-0! lg:h-[min(62dvh,680px)]">
-                <Grainient {...grainientColors} />
+                <LazyGrainient {...grainientColors} />
                 <SurfaceHighlight />
                 <div aria-hidden="true" className="pointer-events-none absolute inset-0 z-1 bg-[linear-gradient(90deg,rgba(5,8,18,0.64)_0%,rgba(5,8,18,0.4)_42%,rgba(5,8,18,0.16)_100%)]" />
                 <StaggerContainer className="relative z-10 flex h-full flex-col items-center justify-between gap-8 p-8 lg:flex-row lg:p-16">
