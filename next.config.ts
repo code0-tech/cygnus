@@ -1,6 +1,6 @@
 import { withPayload } from "@payloadcms/next/withPayload"
 import { NextConfig } from "next"
-import { staticSecurityHeaders } from "./src/lib/security/staticSecurityHeaders"
+import { securityHeaderRoutes } from "./src/lib/security/securityHeaderRoutes"
 
 const isDev = process.env.NODE_ENV === "development"
 
@@ -11,12 +11,7 @@ const nextConfig: NextConfig = {
         globalNotFound: true,
     },
     async headers() {
-        return [
-            {
-                source: "/:path*",
-                headers: staticSecurityHeaders,
-            },
-        ]
+        return securityHeaderRoutes()
     },
     images: {
         dangerouslyAllowLocalIP: isDev,

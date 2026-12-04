@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from "next/server"
 import { detectLocale, getPathLocale, isSupportedLocale, LOCALE_COOKIE_NAME } from "@/lib/i18n"
 import { canonicalizeLicensePathname, createLicenseDashboardEntryPath } from "@/lib/licenses/routes"
 import { createContentSecurityPolicy, createPublicContentSecurityPolicy } from "@/lib/security/contentSecurityPolicy"
+import { NONCE_SECTIONS as NONCE_SECTION_LIST } from "@/lib/security/securityHeaderRoutes"
 
 // Geo headers set by common CDNs / reverse proxies; the first present one is used.
 const COUNTRY_HEADERS = ["cf-ipcountry", "x-vercel-ip-country", "cloudfront-viewer-country", "x-country-code"] as const
@@ -15,8 +16,9 @@ function getRequestCountry(request: NextRequest): string | null {
 }
 
 // Routes that handle payments, Crater sessions or admin access keep the strict nonce-based CSP. Nonces only work with
-// dynamic rendering, so every other page uses a static policy and can be served statically (ISR).
-const NONCE_SECTIONS = new Set(["checkout", "licenses"])
+// dynamic rendering, so every other page uses a static policy and can be served statically (ISR). That static policy
+// comes from next.config.ts (src/lib/security/securityHeaderRoutes.ts); the proxy only sets it on its own redirects.
+const NONCE_SECTIONS = new Set<string>(NONCE_SECTION_LIST)
 
 function requiresNonce(pathname: string) {
     if (pathname === "/admin" || pathname.startsWith("/admin/")) return true
@@ -81,6 +83,15 @@ export function proxy(request: NextRequest) {
     return secureResponse(request, response)
 }
 
+/**
+ * The proxy only runs where it has work to do:
+ * - "/" and paths without a locale prefix (locale redirect); this includes /admin (nonce policy),
+ * - the checkout and licenses sections (nonce policy, legacy license path and license entry redirects).
+ * Every other locale page gets its static policy from next.config.ts and is served without the proxy.
+ *
+ * The matcher must be a static literal, so locales (SUPPORTED_LOCALES) and sections (NONCE_SECTIONS) are written out
+ * here; tests/securityHeaders.test.ts fails if they drift apart.
+ */
 export const config = {
-    matcher: ["/((?!api|_next/static|_next/image|favicon.ico|.*\\..*).*)"],
+    matcher: ["/((?!api|_next/static|_next/image|favicon.ico|(?:en|de)(?:/|$)|.*\\..*).*)", "/:locale(en|de)/:section(checkout|licenses)/:path*"],
 }

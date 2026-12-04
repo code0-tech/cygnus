@@ -3,7 +3,27 @@ import test from "node:test"
 import { NextRequest } from "next/server"
 import { createContentSecurityPolicy, createPublicContentSecurityPolicy } from "../src/lib/security/contentSecurityPolicy"
 import { staticSecurityHeaders } from "../src/lib/security/staticSecurityHeaders"
-import { proxy } from "../src/proxy"
+import { NONCE_SECTIONS, securityHeaderRoutes } from "../src/lib/security/securityHeaderRoutes"
+import { SUPPORTED_LOCALES } from "../src/lib/i18n"
+import { config, proxy } from "../src/proxy"
+import { createRequire } from "node:module"
+import { buildCustomRoute } from "next/dist/lib/build-custom-route"
+
+// The same compilers Next.js uses for the proxy matcher and for next.config.ts header sources. getMiddlewareMatchers is
+// exported at runtime but missing from Next's type declarations.
+const { getMiddlewareMatchers } = createRequire(import.meta.url)("next/dist/build/analysis/get-page-static-info") as {
+    getMiddlewareMatchers: (matcher: string[], nextConfig: object) => { regexp: string }[]
+}
+
+const proxyMatchers = getMiddlewareMatchers(config.matcher, {}).map((matcher) => new RegExp(matcher.regexp))
+const proxyRuns = (path: string) => proxyMatchers.some((regexp) => regexp.test(path))
+
+function headerRoutesFor(path: string, development = false) {
+    return securityHeaderRoutes(development).filter((route) => new RegExp(buildCustomRoute("header", route).regex).test(path))
+}
+
+const configCsp = (path: string) =>
+    headerRoutesFor(path).flatMap((route) => route.headers.filter((header) => header.key === "Content-Security-Policy").map((header) => header.value))
 
 test("static security headers limit referrer data, disable MIME sniffing, enforce HTTPS and unused features", () => {
     assert.deepEqual(staticSecurityHeaders, [
@@ -78,14 +98,41 @@ test("proxy redirects unprefixed paths to the visitor's preferred locale", () =>
     assert.match(headers.get("vary") ?? "", /accept-language/)
 })
 
-test("public pages get a static policy without nonce so they can be served from the ISR cache", () => {
-    const response = proxy(new NextRequest("https://code0.example/de/pricing", { headers: { "x-app-locale": "en" } }))
-    const policy = response.headers.get("content-security-policy") ?? ""
+test("public locale pages skip the proxy and get the static policy from next.config.ts", () => {
+    for (const path of ["/en", "/de", "/de/pricing", "/en/blog/some-post", "/en/checkout-faq", "/de/licenses-info", "/en/actions/github"]) {
+        assert.equal(proxyRuns(path), false, path)
+        assert.deepEqual(configCsp(path), [createPublicContentSecurityPolicy(false)], path)
+    }
+})
 
-    assert.equal(policy, createPublicContentSecurityPolicy(false))
-    assert.equal(response.headers.get("x-middleware-request-x-nonce"), null)
-    assert.equal(response.headers.get("x-middleware-request-content-security-policy"), null)
-    assert.equal(response.headers.get("x-middleware-request-x-app-locale"), null)
+test("the proxy runs for locale redirects, admin, checkout and licenses, and next.config.ts adds no CSP there", () => {
+    const proxied = ["/", "/pricing", "/blog/some-post", "/english", "/admin", "/admin/collections/pages", "/en/checkout", "/de/checkout/login", "/en/licenses", "/en/licenses/customer/35/license/9/edit", "/en/checkout.rsc"]
+
+    for (const path of proxied) {
+        assert.equal(proxyRuns(path), true, path)
+        assert.deepEqual(configCsp(path), [], path)
+    }
+})
+
+test("API routes, assets and files get neither proxy nor CSP, but keep the static security headers", () => {
+    for (const path of ["/api/crater/licenses", "/_next/static/chunks/main.js", "/favicon.ico", "/sitemap.xml", "/server-sitemap.xml", "/robots.txt"]) {
+        assert.equal(proxyRuns(path), false, path)
+        assert.deepEqual(configCsp(path), [], path)
+        assert.ok(headerRoutesFor(path).some((route) => route.headers === staticSecurityHeaders), path)
+    }
+})
+
+test("the proxy matcher literal stays in sync with the supported locales and nonce sections", () => {
+    const [unprefixed, sections] = config.matcher
+
+    assert.ok(unprefixed.includes(`(?:${SUPPORTED_LOCALES.join("|")})(?:/|$)`), "locale exclusion in the first matcher")
+    assert.equal(sections, `/:locale(${SUPPORTED_LOCALES.join("|")})/:section(${NONCE_SECTIONS.join("|")})/:path*`)
+})
+
+test("public pages served by next.config.ts use the development policy in development", () => {
+    const [policy] = headerRoutesFor("/en", true).flatMap((route) => route.headers.filter((header) => header.key === "Content-Security-Policy"))
+
+    assert.equal(policy?.value, createPublicContentSecurityPolicy(true))
 })
 
 test("public CSP allowlists script hosts instead of trusting script-inserted scripts", () => {
