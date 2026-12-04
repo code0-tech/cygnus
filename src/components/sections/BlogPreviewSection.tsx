@@ -76,7 +76,7 @@ export async function BlogPreviewSection({ content, locale = "en" }: BlogPreview
                                 <StaggerItem as="p" className="mb-3 text-xs text-tertiary">
                                     {[authorName, publishedDate].filter(Boolean).join(" \u00b7 ")}
                                 </StaggerItem>
-                                <StaggerItem as="h2" className={cn("max-w-3xl text-white transition-colors duration-300 group-hover:text-brand", showBorder ? "typo-card-title" : "typo-section-title")}>
+                                <StaggerItem as="h2" className={cn("max-w-3xl text-white transition-colors duration-300 group-hover:text-brand", showBorder ? "typo-card-title" : "typo-title")}>
                                     {post.title}
                                 </StaggerItem>
                                 {post.shortDescription && (

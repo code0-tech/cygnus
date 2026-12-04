@@ -27,13 +27,17 @@ export function FirstBlogCard({ locale, post }: { locale: string; post: BlogPost
                         {(post.author as TeamMember).name} - {publishedDate}
                     </p>
                     <Link href={postHref} onClick={() => trigger("medium")} className="rounded-lg focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white/60">
-                        <h2 className="typo-section-title text-balance text-white transition-colors duration-300 group-hover:text-brand">{post.title}</h2>
+                        <h2 className="typo-title text-balance text-white transition-colors duration-300 group-hover:text-brand">{post.title}</h2>
                     </Link>
-                    {post.shortDescription && <p className="typo-body mt-4 mb-2 text-balance text-secondary">{post.shortDescription}</p>}
+                    {post.shortDescription && <p className="typo-body mt-2 text-balance text-secondary">{post.shortDescription}</p>}
                 </div>
 
                 <PictorCard className="aspect-video w-full shrink-0 p-2! xl:w-3/5">
-                    <Link href={postHref} onClick={() => trigger("medium")} className="relative block h-full w-full overflow-hidden rounded-xl bg-primary/50 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white/60">
+                    <Link
+                        href={postHref}
+                        onClick={() => trigger("medium")}
+                        className="relative block h-full w-full overflow-hidden rounded-xl bg-primary/50 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white/60"
+                    >
                         {post.heroMediaType === "playground" && post.heroPlaygroundUrl ? (
                             <PlaygroundThumbnail title={post.title} url={post.heroPlaygroundUrl} className="h-full w-full" />
                         ) : heroImageUrl ? (

@@ -114,7 +114,7 @@ export async function BlogPost({ slug, locale }: BlogPostProps) {
             </div>
 
             <header className="text-center">
-                <h1 className="typo-section-title mb-3">{post.title}</h1>
+                <h1 className="typo-title mb-3">{post.title}</h1>
                 {post.shortDescription ? <p className="typo-body mb-4 text-balance text-secondary">{post.shortDescription}</p> : null}
             </header>
 

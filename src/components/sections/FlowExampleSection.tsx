@@ -32,7 +32,7 @@ export function FlowExampleSection({ content }: FlowExampleSectionProps) {
             staggerChildren={0.08}
         >
             {content.contentHeading && (
-                <StaggerItem as="h2" className={cn("text-white", showBorder ? "typo-card-title" : "typo-section-title")}>
+                <StaggerItem as="h2" className={cn("text-white", showBorder ? "typo-card-title" : "typo-title")}>
                     {content.contentHeading}
                 </StaggerItem>
             )}

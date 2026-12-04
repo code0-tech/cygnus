@@ -21,8 +21,11 @@
 
 /*
  * Typography scale. Every heading and body text uses exactly one of these roles so they look the same everywhere:
- * - typo-section-title: a heading that is NOT wrapped in a card (section funnels, page headings, unframed hero text).
+ * - typo-section-title: ONLY the heading of a section (the funnel heading rendered by components/ui/Section.tsx).
+ * - typo-title:         any other heading that is NOT wrapped in a card (page headings, unframed hero text, item and
+ *                       post titles inside a section, category labels).
  * - typo-card-title:    a heading inside a card (e.g. the hero heading, because the hero is wrapped in a card).
+ * - typo-small-card-title: a heading inside a compact card shown in a grid (e.g. BlogCard).
  * - typo-body:          normal text (descriptions, paragraphs).
  * Never add size or weight utilities next to these; if the scale changes for a breakpoint, change it here so all
  * headings of one role stay identical.
@@ -35,9 +38,21 @@
     font-weight: 800;
 }
 
+@utility typo-title {
+    font-size: var(--text-2xl);
+    line-height: var(--text-2xl--line-height);
+    font-weight: 600;
+}
+
 @utility typo-card-title {
     font-size: var(--text-3xl);
     line-height: var(--text-3xl--line-height);
+    font-weight: 600;
+}
+
+@utility typo-small-card-title {
+    font-size: var(--text-xl);
+    line-height: var(--text-xl--line-height);
     font-weight: 600;
 }
 

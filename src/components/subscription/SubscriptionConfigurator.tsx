@@ -41,7 +41,7 @@ function getStepImageKey(stepIndex: number, selection: SubscriptionSelection): S
 function SubscriptionOptionCategoryLabel({ label, description }: { label: string; description?: string | null }) {
     return (
         <div>
-            <p className={cn("typo-section-title", getHeadingColorClassName(label))}>
+            <p className={cn("typo-title", getHeadingColorClassName(label))}>
                 <FormattedText text={label} />
             </p>
             {description && <p className="typo-body mt-2 text-tertiary">{description}</p>}

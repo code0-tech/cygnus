@@ -37,7 +37,7 @@ export function CTAImageSection({ content }: CTAImageSectionProps) {
 
                 <StaggerContainer className={cn("relative z-20 flex min-h-0 flex-col items-center justify-between gap-8 lg:flex-row", showCard ? "rounded-3xl p-8 lg:p-16" : "p-0")}>
                     <div className={cn("flex w-full flex-col gap-4 text-center lg:text-start", showCard ? "lg:w-2/5" : "lg:w-[42%]")}>
-                        <StaggerItem as="h2" className={cn("relative z-10 text-balance text-white", showCard ? "typo-card-title" : "typo-section-title")}>
+                        <StaggerItem as="h2" className={cn("relative z-10 text-balance text-white", showCard ? "typo-card-title" : "typo-title")}>
                             {content.title}
                         </StaggerItem>
 
