@@ -1,6 +1,6 @@
 "use client"
 
-import { buttonLinkClassName } from "@/components/ui/HapticButtonLink"
+import { buttonLinkClassName } from "@/components/ui/buttonLinkClassName"
 import type { NavButton } from "@/lib/navigation"
 import { cn } from "@/lib/utils"
 import Link from "next/link"

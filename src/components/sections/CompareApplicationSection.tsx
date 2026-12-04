@@ -140,7 +140,7 @@ export function CompareApplicationSection({ content }: CompareApplicationSection
                                                     {button.label}
                                                 </HapticButtonLink>
                                             ) : app.comparisonUrl && app.comparisonLinkLabel ? (
-                                                <HapticButtonLink href={app.comparisonUrl} variant="normal" className="whitespace-nowrap text-sm!">
+                                                <HapticButtonLink href={app.comparisonUrl} variant="brand" className="whitespace-nowrap text-sm!">
                                                     <span className="inline-flex items-center gap-1">
                                                         {app.comparisonLinkLabel.replace(/\s*\u203a$/u, "")}
                                                         <IconChevronRight size={14} aria-hidden="true" />
