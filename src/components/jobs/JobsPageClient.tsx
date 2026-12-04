@@ -1,5 +1,6 @@
 "use client"
 
+import { FormattedText, getHeadingColorClassName } from "@/components/ui/FormattedText"
 import type { JobItem } from "@/lib/cms"
 import { cn } from "@/lib/utils"
 import { Button, Menu, MenuContent, MenuItem, MenuTrigger, TextInput } from "@code0-tech/pictor"
@@ -62,9 +63,11 @@ export function JobsPageClient({ jobs, locale, content }: JobsPageClientProps) {
 
     return (
         <div className="mx-auto flex w-full max-w-5xl flex-col gap-8">
-            <h1 className="typo-section-title text-white">{labels.heading}</h1>
+            <h1 className={cn("typo-section-title", getHeadingColorClassName(labels.heading))}>
+                <FormattedText text={labels.heading} />
+            </h1>
 
-            <nav aria-label={labels.allCategoriesLabel} className="-mx-4 flex gap-1 overflow-x-auto px-4 [scrollbar-width:none] md:mx-0 md:px-0">
+            <nav aria-label={labels.allCategoriesLabel} className="-mx-4 flex gap-1 overflow-x-auto px-4 scrollbar-none md:mx-0 md:px-0">
                 {categories.map((category) => (
                     <button
                         key={category}
