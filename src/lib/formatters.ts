@@ -52,3 +52,8 @@ export function formatLongDate(value: Date, locale: string) {
 export function formatMediumDate(value: Date, locale: string) {
     return mediumDateFormatters[getFormatterLocale(locale)].format(value)
 }
+
+/** Fills the `{minutes}` placeholder of a CMS reading time label, e.g. "{minutes} min read". */
+export function formatReadingTime(minutes: number, label: string) {
+    return label.replaceAll("{minutes}", String(minutes))
+}

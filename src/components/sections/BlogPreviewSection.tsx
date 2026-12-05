@@ -1,6 +1,7 @@
 import { StaggerContainer, StaggerItem } from "@/components/animations/Stagger"
 import { Section } from "@/components/ui/Section"
 import { getBlogPostBySlug, type BlogPreviewLayoutBlock } from "@/lib/cms"
+import { getBlogPostImageTransitionName } from "@/lib/blogTransitions"
 import { formatLongDate } from "@/lib/formatters"
 import type { AppLocale } from "@/lib/i18n"
 import { PictorCard } from "@/components/ui/PictorCard"
@@ -11,12 +12,13 @@ import Image from "next/image"
 import { ImagePlaceholder } from "@/components/ui/ImagePlaceholder"
 import { PlaygroundThumbnail } from "@/components/blog/PlaygroundThumbnail"
 import Link from "next/link"
-import type { ReactNode } from "react"
+import { ViewTransition, type ReactNode } from "react"
 import { OffsetCardMotion } from "./client/OffsetCardMotion"
 
 interface BlogPreviewSectionProps {
     content?: BlogPreviewLayoutBlock | null
     locale?: AppLocale
+    imageTransition?: boolean
 }
 
 function PreviewFrame({ children, showBorder }: { children: ReactNode; showBorder: boolean }) {
@@ -25,7 +27,17 @@ function PreviewFrame({ children, showBorder }: { children: ReactNode; showBorde
     return <PictorCard className="p-2!">{children}</PictorCard>
 }
 
-export async function BlogPreviewSection({ content, locale = "en" }: BlogPreviewSectionProps) {
+function ImageTransition({ postId, enabled, children }: { postId: number; enabled: boolean; children: ReactNode }) {
+    if (!enabled) return children
+
+    return (
+        <ViewTransition name={getBlogPostImageTransitionName(postId)} share="morph" default="none">
+            {children}
+        </ViewTransition>
+    )
+}
+
+export async function BlogPreviewSection({ content, locale = "en", imageTransition = false }: BlogPreviewSectionProps) {
     const referencedPost = content?.blog && typeof content.blog === "object" ? content.blog : null
 
     if (!content || !referencedPost) return null
@@ -56,21 +68,30 @@ export async function BlogPreviewSection({ content, locale = "en" }: BlogPreview
                 <Link href={postHref} className="group block rounded-3xl focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white/60">
                     <PreviewFrame showBorder={showBorder}>
                         <article className={cn("relative z-10 overflow-hidden", isImageCenter ? "flex flex-col" : "grid min-h-96 lg:grid-cols-2")}>
-                            <div className={cn("relative overflow-hidden rounded-xl bg-primary/40", !showBorder && "border border-white/10", isImageCenter ? "aspect-video" : "min-h-64 lg:min-h-96", isImageRight && "lg:order-2")}>
-                                {post.heroMediaType === "playground" && post.heroPlaygroundUrl ? (
-                                    <PlaygroundThumbnail title={post.title} url={post.heroPlaygroundUrl} className="h-full w-full rounded-none" />
-                                ) : heroImageUrl ? (
-                                    <Image
-                                        src={heroImageUrl}
-                                        alt={heroImage?.alt ?? post.title}
-                                        fill
-                                        sizes={isImageCenter ? "(min-width: 1024px) 960px, 100vw" : "(min-width: 1024px) 50vw, 100vw"}
-                                        className="object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03] motion-reduce:transition-none motion-reduce:group-hover:scale-100"
-                                    />
-                                ) : (
-                                    <ImagePlaceholder className="h-full min-h-64 w-full rounded-none border-0" />
-                                )}
-                            </div>
+                            <ImageTransition postId={post.id} enabled={imageTransition}>
+                                <div
+                                    className={cn(
+                                        "relative overflow-hidden rounded-xl bg-primary/40",
+                                        !showBorder && "border border-white/10",
+                                        isImageCenter ? "aspect-video" : "min-h-64 lg:min-h-96",
+                                        isImageRight && "lg:order-2"
+                                    )}
+                                >
+                                    {post.heroMediaType === "playground" && post.heroPlaygroundUrl ? (
+                                        <PlaygroundThumbnail title={post.title} url={post.heroPlaygroundUrl} className="h-full w-full rounded-none" />
+                                    ) : heroImageUrl ? (
+                                        <Image
+                                            src={heroImageUrl}
+                                            alt={heroImage?.alt ?? post.title}
+                                            fill
+                                            sizes={isImageCenter ? "(min-width: 1024px) 960px, 100vw" : "(min-width: 1024px) 50vw, 100vw"}
+                                            className="object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03] motion-reduce:transition-none motion-reduce:group-hover:scale-100"
+                                        />
+                                    ) : (
+                                        <ImagePlaceholder className="h-full min-h-64 w-full rounded-none border-0" />
+                                    )}
+                                </div>
+                            </ImageTransition>
 
                             <StaggerContainer className={cn("flex flex-col justify-center", contentSpacingClassName, isImageRight && "lg:order-1")} delayChildren={0.06} staggerChildren={0.08}>
                                 <StaggerItem as="p" className="mb-3 text-xs text-tertiary">

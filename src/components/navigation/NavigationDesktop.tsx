@@ -75,7 +75,7 @@ const NavigationDesktop: React.FC<NavigationDesktopProps> = ({ homeHref, items: 
     }
 
     return (
-        <div className="fixed z-50 h-max w-full pt-3">
+        <div className="site-header fixed z-50 h-max w-full pt-3">
             <Container>
                 <div
                     ref={rootRef}
@@ -88,7 +88,7 @@ const NavigationDesktop: React.FC<NavigationDesktopProps> = ({ homeHref, items: 
                     }}
                 >
                     <motion.div
-                        className={cn("pointer-events-none absolute inset-0 rounded-2xl", isScrolled ? "bg-primary/50 backdrop-blur-lg" : "bg-transparent")}
+                        className={cn("pointer-events-none absolute inset-0 rounded-[1.375rem]", isScrolled ? "bg-primary/50 backdrop-blur-lg" : "bg-transparent")}
                         initial={false}
                         animate={{
                             left: shellInset,
@@ -97,7 +97,7 @@ const NavigationDesktop: React.FC<NavigationDesktopProps> = ({ homeHref, items: 
                         transition={SHELL_TRANSITION}
                     />
                     <motion.div
-                        className="pointer-events-none absolute inset-0 z-10 rounded-2xl border border-white/5"
+                        className="pointer-events-none absolute inset-0 z-10 rounded-[1.375rem] border border-white/5"
                         initial={false}
                         animate={{
                             left: shellInset,
@@ -107,7 +107,7 @@ const NavigationDesktop: React.FC<NavigationDesktopProps> = ({ homeHref, items: 
                         transition={SHELL_TRANSITION}
                     />
                     <motion.div
-                        className="relative z-10 flex flex-col overflow-visible rounded-2xl p-1.5"
+                        className="relative z-10 flex flex-col overflow-visible rounded-[1.375rem] p-1.5"
                         initial={false}
                         animate={{
                             paddingLeft: isScrolled ? contentInset : 0,

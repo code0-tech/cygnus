@@ -77,7 +77,6 @@ export function TableOfContents({ headings }: TableOfContentsProps) {
     const barOpacity = useMotionValue(0)
 
     const mobileTocRef = useRef<HTMLDivElement>(null)
-    const desktopTocRef = useRef<HTMLDivElement>(null)
     const desktopWrapperRef = useRef<HTMLDivElement>(null)
     const desktopContainerRef = useRef<HTMLDivElement>(null)
 
@@ -136,8 +135,9 @@ export function TableOfContents({ headings }: TableOfContentsProps) {
     }, [headings, isMobile])
 
     useEffect(() => {
-        const currentRef = isMobile ? mobileTocRef : desktopTocRef
-        if (!currentRef.current) return
+        // The animated active bar only exists in the mobile panel; the desktop list marks the active heading by color.
+        const currentRef = mobileTocRef
+        if (!isMobile || !currentRef.current) return
 
         if (!activeIds.length) {
             const opacityAnimation = animate(barOpacity, 0, { duration: 0.2, ease: "easeOut" })
@@ -334,19 +334,14 @@ export function TableOfContents({ headings }: TableOfContentsProps) {
                               : undefined
                     }
                 >
-                    <div className="flex items-start gap-2">
-                        <IconAlignLeft size={20} />
-                        <h3 className="mb-2 text-sm font-semibold">Content</h3>
-                    </div>
-                    <div ref={desktopTocRef} className="relative border-l border-white/20 ml-1">
-                        <motion.div className="absolute top-0 w-px origin-top bg-white will-change-transform" style={{ left: "-1.5px", height: 1, y: barY, scaleY: barScaleY, opacity: barOpacity }} />
+                    <nav aria-label="Table of contents">
                         {headings.map((heading) => (
                             <div key={heading.id} id={`toc-${heading.id}`} data-toc-item="true">
                                 <a
                                     href={`#${heading.id}`}
                                     className={cn(
-                                        "block py-1 pl-4 text-sm text-tertiary transition-colors hover:text-white",
-                                        heading.level >= 3 && "pl-7",
+                                        "block py-1 text-sm text-tertiary transition-colors hover:text-white",
+                                        heading.level >= 3 && "pl-3",
                                         activeIds.includes(heading.id) && "text-white"
                                     )}
                                 >
@@ -354,7 +349,7 @@ export function TableOfContents({ headings }: TableOfContentsProps) {
                                 </a>
                             </div>
                         ))}
-                    </div>
+                    </nav>
                 </div>
             </div>
         </>

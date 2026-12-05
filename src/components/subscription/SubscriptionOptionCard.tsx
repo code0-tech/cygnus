@@ -83,7 +83,7 @@ export function SubscriptionOptionCard({ title, description, active, onClick, di
         >
             <OptionCheck active={active} accentColor={accentColor} />
             <div className="min-w-0 flex-1">
-                <p className="typo-card-title text-white">{title}</p>
+                <p className="typo-small-card-title text-white">{title}</p>
                 <p className="typo-body mt-1 text-secondary">{description}</p>
                 {children}
                 {price && (
