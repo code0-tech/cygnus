@@ -5,11 +5,13 @@ import { ImagePlaceholder } from "@/components/ui/ImagePlaceholder"
 import { StableBadge } from "@/components/ui/StableBadge"
 import type { BlogPostItem } from "@/lib/cms"
 import { formatLongDate, formatReadingTime } from "@/lib/formatters"
+import { getBlogPostImageTransitionName } from "@/lib/blogTransitions"
 import { getMediaUrl } from "@/lib/media"
 import { cn } from "@/lib/utils"
 import type { Media } from "@/payload-types"
 import { IconClock } from "@tabler/icons-react"
 import Image from "next/image"
+import { ViewTransition } from "react"
 
 /** Shared building blocks of the blog grid card and the featured card, so both show their meta in the same places. */
 
@@ -50,21 +52,24 @@ export function BlogPostMedia({ post, sizes, priority, className }: { post: Blog
     const heroImageUrl = getMediaUrl(heroImage?.url)
 
     return (
-        <div className={cn("relative aspect-video w-full overflow-hidden rounded-xl bg-primary/40", className)}>
-            {post.heroMediaType === "playground" && post.heroPlaygroundUrl ? (
-                <PlaygroundThumbnail title={post.title} url={post.heroPlaygroundUrl} className="h-full w-full" />
-            ) : heroImageUrl ? (
-                <Image
-                    src={heroImageUrl}
-                    alt={heroImage?.alt ?? post.title}
-                    fill
-                    sizes={sizes}
-                    priority={priority}
-                    className="object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03] motion-reduce:transition-none motion-reduce:group-hover:scale-100"
-                />
-            ) : (
-                <ImagePlaceholder iconSize={24} className="h-full w-full" />
-            )}
-        </div>
+        // Morphs into the cover image of the detail page; default="none" keeps it out of unrelated transitions.
+        <ViewTransition name={getBlogPostImageTransitionName(post.id)} share="morph" default="none">
+            <div className={cn("relative aspect-video w-full overflow-hidden rounded-xl bg-primary/40", className)}>
+                {post.heroMediaType === "playground" && post.heroPlaygroundUrl ? (
+                    <PlaygroundThumbnail title={post.title} url={post.heroPlaygroundUrl} className="h-full w-full" />
+                ) : heroImageUrl ? (
+                    <Image
+                        src={heroImageUrl}
+                        alt={heroImage?.alt ?? post.title}
+                        fill
+                        sizes={sizes}
+                        priority={priority}
+                        className="object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03] motion-reduce:transition-none motion-reduce:group-hover:scale-100"
+                    />
+                ) : (
+                    <ImagePlaceholder iconSize={24} className="h-full w-full" />
+                )}
+            </div>
+        </ViewTransition>
     )
 }

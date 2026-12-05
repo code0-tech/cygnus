@@ -1,5 +1,4 @@
 import { BlogPost } from "@/components/blog/BlogPost"
-import { BlogSkeleton } from "@/components/blog/BlogSkeleton"
 import { LandingContainer } from "@/components/ui/LandingContainer"
 import { PageBlocks } from "@/components/ui/PageBlockRenderer"
 import { getPageLocaleAndSlug, type LocaleSlugPageParams } from "@/lib/appRoute"
@@ -8,7 +7,7 @@ import { createMetadata, resolveSiteUrl } from "@/lib/siteConfig"
 import { getLocaleAlternates } from "@/lib/blogStructuredData"
 import { type Media } from "@/payload-types"
 import type { Metadata } from "next"
-import { Suspense } from "react"
+import { ViewTransition } from "react"
 
 function getMediaUrl(value?: number | Media | null) {
     if (!value || typeof value === "number" || !value.url) {
@@ -28,9 +27,11 @@ export default async function Page({ params }: { params: LocaleSlugPageParams })
     const blogDetailsPage = await getLandingPage("blog-details", locale)
 
     return (
-        <LandingContainer>
-            <div className={"pt-32 w-full max-w-5xl mx-auto"}>
-                <Suspense fallback={<BlogSkeleton />}>
+        // No Suspense/loading.tsx here on purpose: the page has to render in the same commit as the navigation, otherwise
+        // the card thumbnail cannot morph into the cover image. The rest of the page is crossfaded.
+        <ViewTransition enter="page-enter" exit="page-exit" default="none">
+            <LandingContainer>
+                <div className={"pt-32 w-full max-w-5xl mx-auto"}>
                     <BlogPost slug={slug} locale={locale} />
 
                     {blogDetailsPage?.layout?.length ? (
@@ -39,9 +40,9 @@ export default async function Page({ params }: { params: LocaleSlugPageParams })
                             <PageBlocks blocks={blogDetailsPage.layout} locale={locale} />
                         </>
                     ) : null}
-                </Suspense>
-            </div>
-        </LandingContainer>
+                </div>
+            </LandingContainer>
+        </ViewTransition>
     )
 }
 

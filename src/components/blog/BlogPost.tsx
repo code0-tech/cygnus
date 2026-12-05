@@ -3,6 +3,7 @@ import { formatLongDate, formatReadingTime } from "@/lib/formatters"
 import { findPageBlock } from "@/lib/pageBlocks"
 import { createBlogPostingJsonLd, serializeJsonLd } from "@/lib/blogStructuredData"
 import { resolveSiteUrl } from "@/lib/siteConfig"
+import { getBlogPostImageTransitionName } from "@/lib/blogTransitions"
 import { getMediaUrl } from "@/lib/media"
 import { customLexicalHTMLConverters } from "@/lib/richText/customHTMLConverters"
 import type { AppLocale } from "@/lib/i18n"
@@ -11,6 +12,7 @@ import { IconArrowLeft, IconClock } from "@tabler/icons-react"
 import { convertLexicalToHTMLAsync } from "@payloadcms/richtext-lexical/html-async"
 import Image from "next/image"
 import { notFound } from "next/navigation"
+import { ViewTransition } from "react"
 import { MarkdownContent } from "./MarkdownContent"
 import { TableOfContents, type TocHeading } from "./TableOfContents"
 import { LinkButton } from "../ui/LinkButton"
@@ -173,17 +175,20 @@ export async function BlogPost({ slug, locale }: BlogPostProps) {
                 {/* The hero media sits above the text in the content column, so the table of contents stays beside both. */}
                 <div className="flex flex-col gap-12 lg:col-span-3">
                     <PictorCard className="p-3!">
-                        {post.heroMediaType === "playground" && post.heroPlaygroundUrl ? (
-                            <div className="relative aspect-video w-full overflow-hidden rounded-xl border border-white/10 bg-white/2">
-                                <PlaygroundFrame url={post.heroPlaygroundUrl} title={`${post.title} playground`} />
-                            </div>
-                        ) : heroImageUrl ? (
-                            <div className="relative aspect-video w-full overflow-hidden rounded-xl border border-white/10 bg-white/2">
-                                <Image src={heroImageUrl} alt={heroImage?.alt ?? post.title} fill priority sizes="(min-width: 1024px) 720px, 100vw" className="object-cover" />
-                            </div>
-                        ) : (
-                            <ImagePlaceholder className="aspect-video w-full rounded-xl" />
-                        )}
+                        {/* Same name as the card thumbnail on the overview, so the image morphs between both pages. */}
+                        <ViewTransition name={getBlogPostImageTransitionName(post.id)} share="morph" default="none">
+                            {post.heroMediaType === "playground" && post.heroPlaygroundUrl ? (
+                                <div className="relative aspect-video w-full overflow-hidden rounded-xl border border-white/10 bg-white/2">
+                                    <PlaygroundFrame url={post.heroPlaygroundUrl} title={`${post.title} playground`} />
+                                </div>
+                            ) : heroImageUrl ? (
+                                <div className="relative aspect-video w-full overflow-hidden rounded-xl border border-white/10 bg-white/2">
+                                    <Image src={heroImageUrl} alt={heroImage?.alt ?? post.title} fill priority sizes="(min-width: 1024px) 720px, 100vw" className="object-cover" />
+                                </div>
+                            ) : (
+                                <ImagePlaceholder className="aspect-video w-full rounded-xl" />
+                            )}
+                        </ViewTransition>
                     </PictorCard>
                     <article>
                         <MarkdownContent content={contentHtmlWithIds} />

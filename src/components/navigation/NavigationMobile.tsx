@@ -180,11 +180,11 @@ const NavigationMobile: React.FC<NavigationMobileProps> = ({ homeHref, items: na
     }
 
     return (
-        <header className="fixed z-50 w-full overflow-hidden pt-3" ref={menuRef}>
+        <header className="site-header fixed z-50 w-full overflow-hidden pt-3" ref={menuRef}>
             <Container>
                 <div ref={rootRef} className="relative my-6">
                     <motion.div
-                        className={cn("pointer-events-none absolute inset-0 rounded-2xl will-change-transform", isScrolled || isShellExpanded ? "bg-primary/70 backdrop-blur-md" : "bg-transparent")}
+                        className={cn("pointer-events-none absolute inset-0 rounded-[1.375rem] will-change-transform", isScrolled || isShellExpanded ? "bg-primary/70 backdrop-blur-md" : "bg-transparent")}
                         initial={false}
                         animate={{
                             scaleX: shellScale,
@@ -193,7 +193,7 @@ const NavigationMobile: React.FC<NavigationMobileProps> = ({ homeHref, items: na
                         transition={SHELL_TRANSITION}
                     />
                     <motion.div
-                        className="pointer-events-none absolute inset-0 z-10 rounded-2xl border border-white/5 will-change-transform"
+                        className="pointer-events-none absolute inset-0 z-10 rounded-[1.375rem] border border-white/5 will-change-transform"
                         initial={false}
                         animate={{
                             scaleX: shellScale,
@@ -202,7 +202,7 @@ const NavigationMobile: React.FC<NavigationMobileProps> = ({ homeHref, items: na
                         style={{ transformOrigin: "center" }}
                         transition={SHELL_TRANSITION}
                     />
-                    <motion.div className="relative z-10 flex max-h-[calc(100dvh-3.75rem)] flex-col overflow-hidden rounded-2xl py-1.5" initial={false}>
+                    <motion.div className="relative z-10 flex max-h-[calc(100dvh-3.75rem)] flex-col overflow-hidden rounded-[1.375rem] py-1.5" initial={false}>
                         <motion.div
                             className={"w-full flex shrink-0 items-center justify-between gap-2"}
                             initial={false}
