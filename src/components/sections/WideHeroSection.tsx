@@ -38,8 +38,7 @@ export function WideHeroSection({ content }: WideHeroSectionProps) {
         return value ? [value] : []
     })
     const colors = configuredColors.length > 0 ? configuredColors : DEFAULT_COLORS
-    const frameBackground =
-        colors.length === 1 ? colors[0] : `linear-gradient(90deg, ${colors.map((color, index) => `${color} ${(index / (colors.length - 1)) * 100}%`).join(", ")})`
+    const frameBackground = colors.length === 1 ? colors[0] : `linear-gradient(90deg, ${colors.map((color, index) => `${color} ${(index / (colors.length - 1)) * 100}%`).join(", ")})`
 
     return (
         <Section showFunnel={false} animation={{ preset: "none" }} className="-mt-16 w-dvw max-w-none self-center overflow-hidden lg:-mt-20">
@@ -63,7 +62,7 @@ export function WideHeroSection({ content }: WideHeroSectionProps) {
                             </StaggerItem>
                         )}
 
-                        <StaggerItem as="h1" className="typo-title mt-6 text-balance text-white">
+                        <StaggerItem as="h1" className="typo-section-title mt-6 text-balance text-white">
                             {content.heading}
                         </StaggerItem>
 
