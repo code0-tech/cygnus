@@ -1,7 +1,37 @@
 import { sectionFields } from "@/fields/sectionFields"
-import { colorField } from "@mvriu5/payload-color-picker"
-import { pricingPackageFields } from "@/fields/pricingPackageFields"
-import type { Block } from "payload"
+import type { Block, Field } from "payload"
+
+function pricingButtonField(name: "pro" | "max" | "custom", label: string, defaults: { label: string; url: string }): Field {
+    return {
+        name,
+        label,
+        type: "group",
+        fields: [
+            {
+                name: "button",
+                label: "Button",
+                type: "group",
+                fields: [
+                    { name: "label", type: "text", required: false, localized: true, defaultValue: defaults.label },
+                    { name: "url", type: "text", required: false, defaultValue: defaults.url },
+                    {
+                        name: "variant",
+                        type: "select",
+                        required: false,
+                        defaultValue: "normal",
+                        options: [
+                            { label: "None", value: "none" },
+                            { label: "Normal", value: "normal" },
+                            { label: "Outlined", value: "outlined" },
+                            { label: "Filled", value: "filled" },
+                            { label: "Brand", value: "brand" },
+                        ],
+                    },
+                ],
+            },
+        ],
+    }
+}
 
 export const PricingBlock: Block = {
     slug: "pricing",
@@ -79,42 +109,8 @@ export const PricingBlock: Block = {
                 },
             ],
         },
-        {
-            name: "whatsIncludedText",
-            label: "What's Included Text",
-            type: "text",
-            required: false,
-            localized: true,
-            defaultValue: "What's included",
-        },
-        colorField({
-            name: "titleColor",
-            label: "Card Title Color",
-            required: false,
-            admin: {
-                description: "Optional color applied to all card titles. Leave empty to use white.",
-            },
-        }),
-        {
-            name: "highlightedCardColor",
-            label: "Highlighted Card Color",
-            type: "select",
-            required: false,
-            admin: {
-                description: "Optional accent color for the highlighted card background. Leave empty to use the white gradient.",
-            },
-            options: [
-                { label: "Brand", value: "brand" },
-                { label: "Pink", value: "pink" },
-                { label: "Yellow", value: "yellow" },
-                { label: "Aqua", value: "aqua" },
-                { label: "Blue", value: "blue" },
-                { label: "Lime", value: "lime" },
-                { label: "Magenta", value: "magenta" },
-            ],
-        },
-        pricingPackageFields("pro", "Pro"),
-        pricingPackageFields("max", "Max"),
-        pricingPackageFields("custom", "Custom"),
+        pricingButtonField("pro", "Pro", { label: "Get Pro", url: "/subscription" }),
+        pricingButtonField("max", "Max", { label: "Get Max", url: "/subscription" }),
+        pricingButtonField("custom", "Custom", { label: "Contact sales", url: "/contact" }),
     ],
 }

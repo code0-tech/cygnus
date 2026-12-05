@@ -1,12 +1,12 @@
 "use client"
 
 import { SwipeCard } from "@/components/cards/SwipeCard"
+import { PictorCard } from "@/components/ui/PictorCard"
 import { cn } from "@/lib/utils"
 import type { SwipeCardsLayoutBlock } from "@/lib/cms"
-import { Button } from "@code0-tech/pictor"
 import { IconChevronLeft, IconChevronRight } from "@tabler/icons-react"
 import { m as motion, type PanInfo } from "motion/react"
-import { type TouchEvent as ReactTouchEvent, useRef, useState } from "react"
+import { type ReactNode, type TouchEvent as ReactTouchEvent, useRef, useState } from "react"
 import { useWebHaptics } from "web-haptics/react"
 
 type SwipeCardItem = NonNullable<SwipeCardsLayoutBlock["cards"]>[number]
@@ -137,14 +137,24 @@ export function SwipeCardsClient({ cards }: SwipeCardsClientProps) {
             </div>
 
             <div className="z-20 flex items-center justify-center gap-4">
-                <Button onClick={handlePrevious} variant="filled" className="shrink-0 size-12! rounded-full! p-0!" aria-label="Previous card">
+                <SwipeArrowButton onClick={handlePrevious} label="Previous card">
                     <IconChevronLeft className="size-6 mr-0.5" />
-                </Button>
+                </SwipeArrowButton>
 
-                <Button onClick={handleNext} variant="filled" className="shrink-0 size-12! rounded-full! p-0!" aria-label="Next card">
+                <SwipeArrowButton onClick={handleNext} label="Next card">
                     <IconChevronRight className="size-6 ml-0.5" />
-                </Button>
+                </SwipeArrowButton>
             </div>
         </>
+    )
+}
+
+function SwipeArrowButton({ onClick, label, children }: { onClick: () => void; label: string; children: ReactNode }) {
+    return (
+        <button type="button" onClick={onClick} aria-label={label} className="shrink-0 cursor-pointer rounded-full focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white/60">
+            <PictorCard clickable className="flex! size-12 items-center justify-center rounded-full! p-0! text-white">
+                {children}
+            </PictorCard>
+        </button>
     )
 }

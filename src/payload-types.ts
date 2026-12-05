@@ -1115,70 +1115,25 @@ export interface Page {
                   id?: string | null;
                 }[]
               | null;
-            whatsIncludedText?: string | null;
-            /**
-             * Optional color applied to all card titles. Leave empty to use white.
-             */
-            titleColor?: string | null;
-            /**
-             * Optional accent color for the highlighted card background. Leave empty to use the white gradient.
-             */
-            highlightedCardColor?: ('brand' | 'pink' | 'yellow' | 'aqua' | 'blue' | 'lime' | 'magenta') | null;
             pro?: {
-              features?:
-                | {
-                    text: string;
-                    id?: string | null;
-                  }[]
-                | null;
-              missing?:
-                | {
-                    text: string;
-                    id?: string | null;
-                  }[]
-                | null;
               button?: {
                 label?: string | null;
                 url?: string | null;
-                variant?: ('none' | 'normal' | 'outlined' | 'filled') | null;
+                variant?: ('none' | 'normal' | 'outlined' | 'filled' | 'brand') | null;
               };
             };
             max?: {
-              features?:
-                | {
-                    text: string;
-                    id?: string | null;
-                  }[]
-                | null;
-              missing?:
-                | {
-                    text: string;
-                    id?: string | null;
-                  }[]
-                | null;
               button?: {
                 label?: string | null;
                 url?: string | null;
-                variant?: ('none' | 'normal' | 'outlined' | 'filled') | null;
+                variant?: ('none' | 'normal' | 'outlined' | 'filled' | 'brand') | null;
               };
             };
             custom?: {
-              features?:
-                | {
-                    text: string;
-                    id?: string | null;
-                  }[]
-                | null;
-              missing?:
-                | {
-                    text: string;
-                    id?: string | null;
-                  }[]
-                | null;
               button?: {
                 label?: string | null;
                 url?: string | null;
-                variant?: ('none' | 'normal' | 'outlined' | 'filled') | null;
+                variant?: ('none' | 'normal' | 'outlined' | 'filled' | 'brand') | null;
               };
             };
             id?: string | null;
@@ -2328,24 +2283,9 @@ export interface PagesSelect<T extends boolean = true> {
                         };
                     id?: T;
                   };
-              whatsIncludedText?: T;
-              titleColor?: T;
-              highlightedCardColor?: T;
               pro?:
                 | T
                 | {
-                    features?:
-                      | T
-                      | {
-                          text?: T;
-                          id?: T;
-                        };
-                    missing?:
-                      | T
-                      | {
-                          text?: T;
-                          id?: T;
-                        };
                     button?:
                       | T
                       | {
@@ -2357,18 +2297,6 @@ export interface PagesSelect<T extends boolean = true> {
               max?:
                 | T
                 | {
-                    features?:
-                      | T
-                      | {
-                          text?: T;
-                          id?: T;
-                        };
-                    missing?:
-                      | T
-                      | {
-                          text?: T;
-                          id?: T;
-                        };
                     button?:
                       | T
                       | {
@@ -2380,18 +2308,6 @@ export interface PagesSelect<T extends boolean = true> {
               custom?:
                 | T
                 | {
-                    features?:
-                      | T
-                      | {
-                          text?: T;
-                          id?: T;
-                        };
-                    missing?:
-                      | T
-                      | {
-                          text?: T;
-                          id?: T;
-                        };
                     button?:
                       | T
                       | {
