@@ -15,7 +15,7 @@ export async function up({ db }: MigrateUpArgs): Promise<void> {
         CREATE TABLE IF NOT EXISTS "blog_categories_locales" (
             "title" varchar NOT NULL,
             "id" serial PRIMARY KEY NOT NULL,
-            "_locale" "public"."enum__locales" NOT NULL,
+            "_locale" "public"."_locales" NOT NULL,
             "_parent_id" integer NOT NULL
         );
 
@@ -62,9 +62,9 @@ export async function up({ db }: MigrateUpArgs): Promise<void> {
             RETURNING "id", "slug"
         )
         INSERT INTO "blog_categories_locales" ("title", "_locale", "_parent_id")
-        SELECT d."title_en", 'en', i."id" FROM inserted i JOIN defaults d ON d."slug" = i."slug"
+        SELECT d."title_en", 'en'::"public"."_locales", i."id" FROM inserted i JOIN defaults d ON d."slug" = i."slug"
         UNION ALL
-        SELECT d."title_de", 'de', i."id" FROM inserted i JOIN defaults d ON d."slug" = i."slug";
+        SELECT d."title_de", 'de'::"public"."_locales", i."id" FROM inserted i JOIN defaults d ON d."slug" = i."slug";
     `)
 }
 
