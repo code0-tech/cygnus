@@ -67,7 +67,7 @@ type ActionDetailItem = ActionItem
 export type JobItem = Pick<Job, "id" | "title" | "slug" | "category" | "type" | "location" | "description" | "order">
 type JobDetailItem = Pick<Job, "id" | "title" | "slug" | "category" | "type" | "location" | "description" | "order" | "content">
 export type TeamMemberItem = Pick<TeamMember, "id" | "name" | "image" | "shortDescription" | "about" | "role" | "joinedAt">
-export type BlogPostItem = Pick<Blog, "id" | "title" | "slug" | "content" | "createdAt" | "shortDescription" | "isPinned" | "heroMediaType" | "heroPlaygroundUrl"> & {
+export type BlogPostItem = Pick<Blog, "id" | "title" | "slug" | "content" | "createdAt" | "updatedAt" | "shortDescription" | "isPinned" | "heroMediaType" | "heroPlaygroundUrl"> & {
     heroImage?: (number | null) | Media
     meta?: Blog["meta"]
     author: number | Pick<TeamMember, "name" | "image" | "role">

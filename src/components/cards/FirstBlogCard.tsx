@@ -21,7 +21,7 @@ export function FirstBlogCard({ locale, post, readingTimeLabel }: { locale: stri
                 </div>
 
                 <PictorCard clickable className="w-full shrink-0 p-2! lg:w-3/5">
-                    <BlogPostMedia post={post} sizes="(min-width: 1024px) 60vw, 100vw" priority />
+                    <BlogPostMedia post={post} sizes="(min-width: 1400px) 780px, (min-width: 1024px) 60vw, 100vw" priority />
                 </PictorCard>
             </div>
         </Link>

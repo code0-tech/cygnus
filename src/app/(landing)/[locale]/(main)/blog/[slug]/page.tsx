@@ -5,6 +5,7 @@ import { PageBlocks } from "@/components/ui/PageBlockRenderer"
 import { getPageLocaleAndSlug, type LocaleSlugPageParams } from "@/lib/appRoute"
 import { getBlogPostBySlug, getLandingPage } from "@/lib/cms"
 import { createMetadata, resolveSiteUrl } from "@/lib/siteConfig"
+import { getLocaleAlternates } from "@/lib/blogStructuredData"
 import { type Media } from "@/payload-types"
 import type { Metadata } from "next"
 import { Suspense } from "react"
@@ -64,6 +65,8 @@ export async function generateMetadata({ params }: { params: LocaleSlugPageParam
         description,
         alternates: {
             canonical: canonicalPath,
+            // Slugs are shared across locales and content falls back to English, so every post exists in each locale.
+            languages: getLocaleAlternates(`/blog/${post.slug}`),
         },
         openGraph: {
             title,

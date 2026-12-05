@@ -1,6 +1,8 @@
 import { getBlogPostBySlug, getLandingPage } from "@/lib/cms"
 import { formatLongDate, formatReadingTime } from "@/lib/formatters"
 import { findPageBlock } from "@/lib/pageBlocks"
+import { createBlogPostingJsonLd, serializeJsonLd } from "@/lib/blogStructuredData"
+import { resolveSiteUrl } from "@/lib/siteConfig"
 import { getMediaUrl } from "@/lib/media"
 import { customLexicalHTMLConverters } from "@/lib/richText/customHTMLConverters"
 import type { AppLocale } from "@/lib/i18n"
@@ -109,8 +111,23 @@ export async function BlogPost({ slug, locale }: BlogPostProps) {
     })
     const contentHtmlWithIds = injectHeadingIds(contentHtml, headings)
 
+    const siteUrl = resolveSiteUrl()
+    const jsonLd = createBlogPostingJsonLd({
+        url: new URL(`/${locale}/blog/${post.slug}`, siteUrl).toString(),
+        locale,
+        title: post.title,
+        description: post.meta?.description ?? post.shortDescription,
+        imageUrl: heroImageUrl ? new URL(heroImageUrl, siteUrl).toString() : undefined,
+        authorName: author?.name,
+        category,
+        datePublished: post.createdAt,
+        dateModified: post.updatedAt,
+        siteUrl,
+    })
+
     return (
         <div className="space-y-8">
+            <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd(jsonLd) }} />
             <div className="flex justify-start">
                 <LinkButton href={`/${locale}/blog`} showArrow={false}>
                     <IconArrowLeft size={16} />
@@ -162,7 +179,7 @@ export async function BlogPost({ slug, locale }: BlogPostProps) {
                             </div>
                         ) : heroImageUrl ? (
                             <div className="relative aspect-video w-full overflow-hidden rounded-xl border border-white/10 bg-white/2">
-                                <Image src={heroImageUrl} alt={heroImage?.alt ?? post.title} fill priority sizes="(min-width: 1024px) 50vw, 100vw" className="object-cover" />
+                                <Image src={heroImageUrl} alt={heroImage?.alt ?? post.title} fill priority sizes="(min-width: 1024px) 720px, 100vw" className="object-cover" />
                             </div>
                         ) : (
                             <ImagePlaceholder className="aspect-video w-full rounded-xl" />
