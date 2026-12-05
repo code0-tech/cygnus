@@ -17,10 +17,6 @@ export function BlogSkeleton() {
                 </div>
             </header>
 
-            <div className="rounded-3xl p-2">
-                <div className="relative aspect-video w-full overflow-hidden rounded-2xl bg-white/10 ring ring-white/10" />
-            </div>
-
             <div className="grid grid-cols-1 gap-12 lg:grid-cols-4">
                 <aside className="space-y-6">
                     <div className="hidden space-y-3 lg:block">
@@ -33,6 +29,7 @@ export function BlogSkeleton() {
                 </aside>
 
                 <article className="space-y-6 lg:col-span-3">
+                    <div className="mb-12 aspect-video w-full rounded-2xl bg-white/10 ring ring-white/10" />
                     <div className="h-9 w-3/4 rounded-2xl bg-white/10" />
                     <div className="space-y-3">
                         <div className="h-5 w-full rounded-full bg-white/10" />

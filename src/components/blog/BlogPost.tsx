@@ -119,7 +119,7 @@ export async function BlogPost({ slug, locale }: BlogPostProps) {
             </div>
 
             <header className="flex flex-col items-start gap-4 text-left">
-                <h1 className="typo-title text-balance">{post.title}</h1>
+                <h1 className="typo-section-title text-balance">{post.title}</h1>
                 {post.shortDescription ? <p className="typo-body text-balance text-secondary">{post.shortDescription}</p> : null}
                 <div className="flex w-full flex-wrap items-center justify-between gap-x-6 gap-y-3">
                     <div className="flex flex-wrap items-center gap-x-3 gap-y-2 text-sm text-secondary">
@@ -149,28 +149,29 @@ export async function BlogPost({ slug, locale }: BlogPostProps) {
                 </div>
             </header>
 
-            {/* Pictor secondary card around the hero media, framed like the media in the scroll cards. */}
-            <PictorCard className="p-3!">
-                {post.heroMediaType === "playground" && post.heroPlaygroundUrl ? (
-                    <div className="relative aspect-video w-full overflow-hidden rounded-xl border border-white/10 bg-white/2">
-                        <PlaygroundFrame url={post.heroPlaygroundUrl} title={`${post.title} playground`} />
-                    </div>
-                ) : heroImageUrl ? (
-                    <div className="relative aspect-video w-full overflow-hidden rounded-xl border border-white/10 bg-white/2">
-                        <Image src={heroImageUrl} alt={heroImage?.alt ?? post.title} fill priority sizes="(min-width: 1024px) 75vw, 100vw" className="object-cover" />
-                    </div>
-                ) : (
-                    <ImagePlaceholder className="aspect-video w-full rounded-xl" />
-                )}
-            </PictorCard>
-
             <div className="grid grid-cols-1 gap-12 lg:grid-cols-4">
                 <aside className="space-y-6">
                     <TableOfContents headings={headings} />
                 </aside>
-                <article className="lg:col-span-3">
-                    <MarkdownContent content={contentHtmlWithIds} />
-                </article>
+                {/* The hero media sits above the text in the content column, so the table of contents stays beside both. */}
+                <div className="flex flex-col gap-12 lg:col-span-3">
+                    <PictorCard className="p-3!">
+                        {post.heroMediaType === "playground" && post.heroPlaygroundUrl ? (
+                            <div className="relative aspect-video w-full overflow-hidden rounded-xl border border-white/10 bg-white/2">
+                                <PlaygroundFrame url={post.heroPlaygroundUrl} title={`${post.title} playground`} />
+                            </div>
+                        ) : heroImageUrl ? (
+                            <div className="relative aspect-video w-full overflow-hidden rounded-xl border border-white/10 bg-white/2">
+                                <Image src={heroImageUrl} alt={heroImage?.alt ?? post.title} fill priority sizes="(min-width: 1024px) 50vw, 100vw" className="object-cover" />
+                            </div>
+                        ) : (
+                            <ImagePlaceholder className="aspect-video w-full rounded-xl" />
+                        )}
+                    </PictorCard>
+                    <article>
+                        <MarkdownContent content={contentHtmlWithIds} />
+                    </article>
+                </div>
             </div>
         </div>
     )
