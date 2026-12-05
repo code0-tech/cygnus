@@ -1,7 +1,6 @@
 "use client"
 
 import { BLOG_CARD_DESCRIPTION, BLOG_CARD_FOCUS, BlogCardFooter, BlogPostMedia, BlogReadingTime } from "@/components/blog/BlogCardParts"
-import { PictorCard } from "@/components/ui/PictorCard"
 import type { BlogPostItem } from "@/lib/cms"
 import { cn } from "@/lib/utils"
 import Link from "next/link"
@@ -20,9 +19,9 @@ export function FirstBlogCard({ locale, post, readingTimeLabel }: { locale: stri
                     <BlogCardFooter post={post} locale={locale} className="pt-2" />
                 </div>
 
-                <PictorCard clickable className="w-full shrink-0 p-2! lg:w-3/5">
-                    <BlogPostMedia post={post} sizes="(min-width: 1400px) 780px, (min-width: 1024px) 60vw, 100vw" priority />
-                </PictorCard>
+                <div className="w-full shrink-0 lg:w-3/5">
+                    <BlogPostMedia post={post} sizes="(min-width: 1400px) 780px, (min-width: 1024px) 60vw, 100vw" priority className="border border-white/10" />
+                </div>
             </div>
         </Link>
     )

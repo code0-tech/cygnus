@@ -19,7 +19,6 @@ import { LinkButton } from "../ui/LinkButton"
 import { ImagePlaceholder } from "../ui/ImagePlaceholder"
 import { PersonAvatar } from "../ui/PersonAvatar"
 import { PlaygroundFrame } from "../ui/PlaygroundFrame"
-import { PictorCard } from "@/components/ui/PictorCard"
 import { StableBadge } from "@/components/ui/StableBadge"
 
 interface BlogPostProps {
@@ -174,22 +173,20 @@ export async function BlogPost({ slug, locale }: BlogPostProps) {
                 </aside>
                 {/* The hero media sits above the text in the content column, so the table of contents stays beside both. */}
                 <div className="flex flex-col gap-12 lg:col-span-3">
-                    <PictorCard className="p-3!">
-                        {/* Same name as the card thumbnail on the overview, so the image morphs between both pages. */}
-                        <ViewTransition name={getBlogPostImageTransitionName(post.id)} share="morph" default="none">
-                            {post.heroMediaType === "playground" && post.heroPlaygroundUrl ? (
-                                <div className="relative aspect-video w-full overflow-hidden rounded-xl border border-white/10 bg-white/2">
-                                    <PlaygroundFrame url={post.heroPlaygroundUrl} title={`${post.title} playground`} />
-                                </div>
-                            ) : heroImageUrl ? (
-                                <div className="relative aspect-video w-full overflow-hidden rounded-xl border border-white/10 bg-white/2">
-                                    <Image src={heroImageUrl} alt={heroImage?.alt ?? post.title} fill priority sizes="(min-width: 1024px) 720px, 100vw" className="object-cover" />
-                                </div>
-                            ) : (
-                                <ImagePlaceholder className="aspect-video w-full rounded-xl" />
-                            )}
-                        </ViewTransition>
-                    </PictorCard>
+                    {/* Same name as the card thumbnail on the overview, so the image morphs between both pages. */}
+                    <ViewTransition name={getBlogPostImageTransitionName(post.id)} share="morph" default="none">
+                        {post.heroMediaType === "playground" && post.heroPlaygroundUrl ? (
+                            <div className="relative aspect-video w-full overflow-hidden rounded-xl border border-white/10 bg-white/2">
+                                <PlaygroundFrame url={post.heroPlaygroundUrl} title={`${post.title} playground`} />
+                            </div>
+                        ) : heroImageUrl ? (
+                            <div className="relative aspect-video w-full overflow-hidden rounded-xl border border-white/10 bg-white/2">
+                                <Image src={heroImageUrl} alt={heroImage?.alt ?? post.title} fill priority sizes="(min-width: 1024px) 720px, 100vw" className="object-cover" />
+                            </div>
+                        ) : (
+                            <ImagePlaceholder className="aspect-video w-full rounded-xl" />
+                        )}
+                    </ViewTransition>
                     <article>
                         <MarkdownContent content={contentHtmlWithIds} />
                     </article>
