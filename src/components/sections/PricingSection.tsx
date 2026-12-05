@@ -116,7 +116,7 @@ export function PricingSection({ content, locale, subscriptionConfig, subscripti
                                 const highlighted = pricingPackage.key === "max"
                                 const discount = pricingPackage.pricing ? getDiscountRate(pricingPackage.pricing) : 0
                                 return (
-                                    <th key={pricingPackage.key} scope="col" className={cn("w-[22.6%] px-5 py-6 align-top", highlighted && "bg-white/[0.06]")}>
+                                    <th key={pricingPackage.key} scope="col" className={cn("w-[22.6%] px-5 py-6 align-top font-normal", highlighted && "bg-white/[0.06]")}>
                                         <div className="flex min-h-7 items-center justify-between gap-2">
                                             <span className="text-lg font-semibold text-white">{pricingPackage.title}</span>
                                             {highlighted && <PopularBadge label={content.popularLabel} />}
