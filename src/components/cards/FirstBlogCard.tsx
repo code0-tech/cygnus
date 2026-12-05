@@ -12,16 +12,16 @@ export function FirstBlogCard({ locale, post, readingTimeLabel }: { locale: stri
 
     return (
         <Link href={`/${locale}/blog/${post.slug}`} onClick={() => trigger("medium")} className={cn("group block rounded-2xl", BLOG_CARD_FOCUS)}>
-            <div className="relative z-10 flex flex-col gap-8 xl:flex-row xl:items-center">
-                <div className="flex flex-col gap-3 px-1 xl:w-2/5">
+            <div className="relative z-10 flex flex-col gap-8 lg:flex-row lg:items-center lg:gap-12">
+                <div className="flex flex-col gap-4 px-1 lg:w-2/5">
                     <BlogReadingTime post={post} label={readingTimeLabel} />
-                    <h2 className="typo-title text-balance text-white transition-colors duration-300 group-hover:text-brand">{post.title}</h2>
+                    <h2 className="typo-section-title text-balance text-white transition-colors duration-300 group-hover:text-brand">{post.title}</h2>
                     {post.shortDescription ? <p className={cn(BLOG_CARD_DESCRIPTION, "text-balance")}>{post.shortDescription}</p> : null}
                     <BlogCardFooter post={post} locale={locale} className="pt-2" />
                 </div>
 
-                <PictorCard clickable className="w-full shrink-0 p-2! xl:w-3/5">
-                    <BlogPostMedia post={post} sizes="(min-width: 1280px) 60vw, 100vw" priority />
+                <PictorCard clickable className="w-full shrink-0 p-2! lg:w-3/5">
+                    <BlogPostMedia post={post} sizes="(min-width: 1024px) 60vw, 100vw" priority />
                 </PictorCard>
             </div>
         </Link>
