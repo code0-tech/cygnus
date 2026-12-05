@@ -490,7 +490,7 @@ const getActionSlugsCached = cache(
 
 const getBlogPostBySlugCached = cache(
     cacheCmsQuery("getBlogPostBySlug", async (slug: string, locale: AppLocale): Promise<BlogPostItem | null> => {
-        return cmsFindOne(`getBlogPostBySlug(${slug}, ${locale})`, null, {
+        const post = await cmsFindOne<BlogPostItem>(`getBlogPostBySlug(${slug}, ${locale})`, null, {
             collection: "blog",
             locale,
             fallbackLocale: DEFAULT_LOCALE,
@@ -499,6 +499,8 @@ const getBlogPostBySlugCached = cache(
             limit: 1,
             pagination: false,
         })
+
+        return post ? { ...post, readingTimeMinutes: getReadingTimeMinutes(post.content) } : null
     })
 )
 

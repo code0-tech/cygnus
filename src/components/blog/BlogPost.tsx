@@ -1,10 +1,11 @@
-import { getBlogPostBySlug } from "@/lib/cms"
-import { formatLongDate } from "@/lib/formatters"
+import { getBlogPostBySlug, getLandingPage } from "@/lib/cms"
+import { formatLongDate, formatReadingTime } from "@/lib/formatters"
+import { findPageBlock } from "@/lib/pageBlocks"
 import { getMediaUrl } from "@/lib/media"
 import { customLexicalHTMLConverters } from "@/lib/richText/customHTMLConverters"
 import type { AppLocale } from "@/lib/i18n"
 import type { Blog, Media, TeamMember } from "@/payload-types"
-import { IconArrowLeft } from "@tabler/icons-react"
+import { IconArrowLeft, IconClock } from "@tabler/icons-react"
 import { convertLexicalToHTMLAsync } from "@payloadcms/richtext-lexical/html-async"
 import Image from "next/image"
 import { notFound } from "next/navigation"
@@ -15,6 +16,7 @@ import { ImagePlaceholder } from "../ui/ImagePlaceholder"
 import { PersonAvatar } from "../ui/PersonAvatar"
 import { PlaygroundFrame } from "../ui/PlaygroundFrame"
 import { PictorCard } from "@/components/ui/PictorCard"
+import { StableBadge } from "@/components/ui/StableBadge"
 
 interface BlogPostProps {
     slug: string
@@ -87,7 +89,8 @@ const injectHeadingIds = (html: string, headings: TocHeading[]): string => {
 }
 
 export async function BlogPost({ slug, locale }: BlogPostProps) {
-    const post = await getBlogPostBySlug(slug, locale)
+    // The reading time label lives on the blog overview page's blog block, shared with the blog cards.
+    const [post, blogPage] = await Promise.all([getBlogPostBySlug(slug, locale), getLandingPage("blog", locale)])
     if (!post) notFound()
 
     const heroImage = post.heroImage && typeof post.heroImage === "object" ? (post.heroImage as Media) : null
@@ -95,6 +98,8 @@ export async function BlogPost({ slug, locale }: BlogPostProps) {
     const authorImage = author?.image && typeof author.image !== "number" ? author.image : undefined
     const heroImageUrl = getMediaUrl(heroImage?.url)
     const publishedDate = formatLongDate(new Date(post.createdAt), locale)
+    const readingTimeLabel = findPageBlock(blogPage, "blog")?.readingTimeLabel
+    const category = post.category && typeof post.category === "object" ? post.category.title : null
 
     const headings = getTocHeadings(post.content)
     const contentHtml = await convertLexicalToHTMLAsync({
@@ -107,15 +112,41 @@ export async function BlogPost({ slug, locale }: BlogPostProps) {
     return (
         <div className="space-y-8">
             <div className="flex justify-start">
-                <LinkButton href={`/${locale}/blog`} showArrow={false} className="border-0 hover:bg-white/10 pl-2.5 pr-4 py-1 rounded-[10px] hover:text-white after:hidden">
+                <LinkButton href={`/${locale}/blog`} showArrow={false}>
                     <IconArrowLeft size={16} />
                     {locale === "de" ? "Zurück" : "Back"}
                 </LinkButton>
             </div>
 
-            <header className="text-center">
-                <h1 className="typo-title mb-3">{post.title}</h1>
-                {post.shortDescription ? <p className="typo-body mb-4 text-balance text-secondary">{post.shortDescription}</p> : null}
+            <header className="flex flex-col items-start gap-4 text-left">
+                <h1 className="typo-title text-balance">{post.title}</h1>
+                {post.shortDescription ? <p className="typo-body text-balance text-secondary">{post.shortDescription}</p> : null}
+                <div className="flex w-full flex-wrap items-center justify-between gap-x-6 gap-y-3">
+                    <div className="flex flex-wrap items-center gap-x-3 gap-y-2 text-sm text-secondary">
+                        {author ? (
+                            <span className="flex items-center gap-2">
+                                <PersonAvatar name={author.name} image={authorImage} size={24} />
+                                <span className="font-medium text-white">{author.name}</span>
+                            </span>
+                        ) : null}
+                        {author ? <span aria-hidden>·</span> : null}
+                        <time dateTime={post.createdAt}>{publishedDate}</time>
+                        {readingTimeLabel ? (
+                            <>
+                                <span aria-hidden>·</span>
+                                <span className="flex items-center gap-1.5">
+                                    <IconClock size={14} aria-hidden />
+                                    {formatReadingTime(post.readingTimeMinutes ?? 1, readingTimeLabel)}
+                                </span>
+                            </>
+                        ) : null}
+                    </div>
+                    {category ? (
+                        <StableBadge color="brand" border>
+                            {category}
+                        </StableBadge>
+                    ) : null}
+                </div>
             </header>
 
             {/* Pictor secondary card around the hero media, framed like the media in the scroll cards. */}
@@ -135,19 +166,6 @@ export async function BlogPost({ slug, locale }: BlogPostProps) {
 
             <div className="grid grid-cols-1 gap-12 lg:grid-cols-4">
                 <aside className="space-y-6">
-                    {author ? (
-                        <div className="flex gap-3 text-sm text-tertiary">
-                            <PersonAvatar name={author.name} image={authorImage} size={32} />
-                            <div className="min-w-0 text-left">
-                                <p className="font-semibold text-secondary">{author.name}</p>
-                                <p className="text-xs text-tertiary">{author.role}</p>
-                                <p className="text-xs text-tertiary">{publishedDate}</p>
-                            </div>
-                        </div>
-                    ) : (
-                        <p className="text-sm text-tertiary">{publishedDate}</p>
-                    )}
-
                     <TableOfContents headings={headings} />
                 </aside>
                 <article className="lg:col-span-3">
