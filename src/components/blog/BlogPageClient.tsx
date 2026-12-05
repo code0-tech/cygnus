@@ -131,11 +131,11 @@ export function BlogPageClient({ heading, initialPosts, initialHasNextPage, init
                         {feed && !isLoading && gridPosts.length === 0 ? (
                             <p className="text-tertiary">{content?.noPostsLabel}</p>
                         ) : (
-                            <div className="grid grid-cols-1 gap-8 md:grid-cols-2 xl:grid-cols-3">
+                            <div className="grid grid-cols-1 gap-8 md:grid-cols-2">
                                 {gridPosts.map((post) => (
                                     <BlogCard key={post.id} post={post} locale={locale} readingTimeLabel={readingTimeLabel} />
                                 ))}
-                                {isLoading && Array.from({ length: 3 }).map((_, index) => <BlogCardSkeleton key={`loading-blog-${index}`} />)}
+                                {isLoading && Array.from({ length: 2 }).map((_, index) => <BlogCardSkeleton key={`loading-blog-${index}`} />)}
                             </div>
                         )}
                         {feed?.hasNextPage && (
