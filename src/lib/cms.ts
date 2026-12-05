@@ -77,7 +77,7 @@ export type BlogPostItem = Pick<Blog, "id" | "title" | "slug" | "content" | "cre
 export type BlogCategoryItem = Pick<BlogCategory, "id" | "title" | "slug">
 
 /** Page size shared by the initial server render and "load more", so pages line up without gaps. */
-export const BLOG_PAGE_SIZE = 12
+export const BLOG_PAGE_SIZE = 11
 
 interface PaginatedBlogPostsResult {
     posts: BlogPostItem[]
@@ -208,93 +208,107 @@ async function cmsFindSlugs(operation: string, locale: AppLocale, collection: st
     return slugs
 }
 
-const getLandingPageCached = cache(cacheCmsQuery("getLandingPage", async (cachedSlug: string, cachedLocale: AppLocale): Promise<Page | null> => {
-    return cmsFindOne(`getLandingPage(${cachedSlug}, ${cachedLocale})`, null, {
-        collection: "pages",
-        locale: cachedLocale,
-        fallbackLocale: DEFAULT_LOCALE,
-        where: { slug: { equals: cachedSlug } },
-        limit: 1,
-        depth: 2,
-        pagination: false,
+const getLandingPageCached = cache(
+    cacheCmsQuery("getLandingPage", async (cachedSlug: string, cachedLocale: AppLocale): Promise<Page | null> => {
+        return cmsFindOne(`getLandingPage(${cachedSlug}, ${cachedLocale})`, null, {
+            collection: "pages",
+            locale: cachedLocale,
+            fallbackLocale: DEFAULT_LOCALE,
+            where: { slug: { equals: cachedSlug } },
+            limit: 1,
+            depth: 2,
+            pagination: false,
+        })
     })
-}))
+)
 
-const getCustomLandingPageCached = cache(cacheCmsQuery("getCustomLandingPage", async (customSlug: string, locale: AppLocale): Promise<Page | null> => {
-    return cmsFindOne(`getCustomLandingPage(${customSlug}, ${locale})`, null, {
-        collection: "pages",
-        locale,
-        fallbackLocale: DEFAULT_LOCALE,
-        where: {
-            and: [{ customPage: { equals: true } }, { customSlug: { equals: customSlug } }],
-        },
-        limit: 1,
-        depth: 2,
-        pagination: false,
+const getCustomLandingPageCached = cache(
+    cacheCmsQuery("getCustomLandingPage", async (customSlug: string, locale: AppLocale): Promise<Page | null> => {
+        return cmsFindOne(`getCustomLandingPage(${customSlug}, ${locale})`, null, {
+            collection: "pages",
+            locale,
+            fallbackLocale: DEFAULT_LOCALE,
+            where: {
+                and: [{ customPage: { equals: true } }, { customSlug: { equals: customSlug } }],
+            },
+            limit: 1,
+            depth: 2,
+            pagination: false,
+        })
     })
-}))
+)
 
-const getCustomLandingPageSlugsCached = cache(cacheCmsQuery("getCustomLandingPageSlugs", async (locale: AppLocale): Promise<string[]> => {
-    const pages = await cmsFindMany<Pick<Page, "customSlug">>(`getCustomLandingPageSlugs(${locale})`, [], {
-        collection: "pages",
-        locale,
-        fallbackLocale: DEFAULT_LOCALE,
-        where: { customPage: { equals: true } },
-        pagination: false,
-        limit: 1000,
-        depth: 0,
-        select: { customSlug: true },
+const getCustomLandingPageSlugsCached = cache(
+    cacheCmsQuery("getCustomLandingPageSlugs", async (locale: AppLocale): Promise<string[]> => {
+        const pages = await cmsFindMany<Pick<Page, "customSlug">>(`getCustomLandingPageSlugs(${locale})`, [], {
+            collection: "pages",
+            locale,
+            fallbackLocale: DEFAULT_LOCALE,
+            where: { customPage: { equals: true } },
+            pagination: false,
+            limit: 1000,
+            depth: 0,
+            select: { customSlug: true },
+        })
+
+        return pages.flatMap((page) => (page.customSlug ? [page.customSlug] : []))
     })
+)
 
-    return pages.flatMap((page) => (page.customSlug ? [page.customSlug] : []))
-}))
-
-const getNavigationCached = cache(cacheCmsQuery("getNavigation", async (locale: AppLocale): Promise<NavigationData | null> => {
-    return cmsFindGlobal<Navigation>(`getNavigation(${locale})`, null, {
-        slug: "navigation",
-        locale,
-        fallbackLocale: DEFAULT_LOCALE,
-        depth: 2,
+const getNavigationCached = cache(
+    cacheCmsQuery("getNavigation", async (locale: AppLocale): Promise<NavigationData | null> => {
+        return cmsFindGlobal<Navigation>(`getNavigation(${locale})`, null, {
+            slug: "navigation",
+            locale,
+            fallbackLocale: DEFAULT_LOCALE,
+            depth: 2,
+        })
     })
-}))
+)
 
-const getFooterCached = cache(cacheCmsQuery("getFooter", async (locale: AppLocale): Promise<Footer | null> => {
-    return cmsFindGlobal(`getFooter(${locale})`, null, {
-        slug: "footer",
-        locale,
-        fallbackLocale: DEFAULT_LOCALE,
-        depth: 1,
+const getFooterCached = cache(
+    cacheCmsQuery("getFooter", async (locale: AppLocale): Promise<Footer | null> => {
+        return cmsFindGlobal(`getFooter(${locale})`, null, {
+            slug: "footer",
+            locale,
+            fallbackLocale: DEFAULT_LOCALE,
+            depth: 1,
+        })
     })
-}))
+)
 
-const getCookieBannerCached = cache(cacheCmsQuery("getCookieBanner", async (locale: AppLocale): Promise<CookieBanner | null> => {
-    return cmsFindGlobal(`getCookieBanner(${locale})`, null, {
-        slug: "cookie-banner",
-        locale,
-        fallbackLocale: DEFAULT_LOCALE,
-        depth: 0,
+const getCookieBannerCached = cache(
+    cacheCmsQuery("getCookieBanner", async (locale: AppLocale): Promise<CookieBanner | null> => {
+        return cmsFindGlobal(`getCookieBanner(${locale})`, null, {
+            slug: "cookie-banner",
+            locale,
+            fallbackLocale: DEFAULT_LOCALE,
+            depth: 0,
+        })
     })
-}))
+)
 
-const getJobsCached = cache(cacheCmsQuery("getJobs", async (locale: AppLocale): Promise<JobItem[]> => {
-    return cmsFindMany(`getJobs(${locale})`, [], {
-        collection: "jobs",
-        locale,
-        fallbackLocale: DEFAULT_LOCALE,
-        sort: "order",
-        pagination: false,
-        depth: 0,
-        select: {
-            title: true,
-            slug: true,
-            category: true,
-            type: true,
-            location: true,
-            description: true,
-            order: true,
-        },
+const getJobsCached = cache(
+    cacheCmsQuery("getJobs", async (locale: AppLocale): Promise<JobItem[]> => {
+        return cmsFindMany(`getJobs(${locale})`, [], {
+            collection: "jobs",
+            locale,
+            fallbackLocale: DEFAULT_LOCALE,
+            sort: "order",
+            pagination: false,
+            depth: 0,
+            select: {
+                title: true,
+                slug: true,
+                category: true,
+                type: true,
+                location: true,
+                description: true,
+                order: true,
+            },
+        })
     })
-}))
+)
 
 async function enrichAction(action: Action): Promise<ActionItem> {
     const module = typeof action.module === "number" ? undefined : action.module
@@ -336,25 +350,27 @@ async function enrichActions(actions: Action[], sortByTitle = true): Promise<Act
     return sortByTitle ? resolvedActions.sort((a, b) => a.title.localeCompare(b.title)) : resolvedActions
 }
 
-const getActionsCached = cache(cacheCmsQuery("getActions", async (locale: AppLocale): Promise<ActionItem[]> => {
-    const actions = await cmsFindMany(`getActions(${locale})`, [], {
-        collection: "actions",
-        locale,
-        fallbackLocale: DEFAULT_LOCALE,
-        sort: "createdAt",
-        pagination: false,
-        depth: 1,
-        select: {
-            module: true,
-            identifier: true,
-            tags: true,
-            references: true,
-            createdAt: true,
-        },
-    })
+const getActionsCached = cache(
+    cacheCmsQuery("getActions", async (locale: AppLocale): Promise<ActionItem[]> => {
+        const actions = await cmsFindMany(`getActions(${locale})`, [], {
+            collection: "actions",
+            locale,
+            fallbackLocale: DEFAULT_LOCALE,
+            sort: "createdAt",
+            pagination: false,
+            depth: 1,
+            select: {
+                module: true,
+                identifier: true,
+                tags: true,
+                references: true,
+                createdAt: true,
+            },
+        })
 
-    return enrichActions(actions)
-}))
+        return enrichActions(actions)
+    })
+)
 
 const getPaginatedActionsCached = cache(async (locale: AppLocale, page: number, limit: number, search: string, tag: ActionTag | null, sortOrder: ActionSortOrder): Promise<PaginatedActionsResult> => {
     const normalizedSearch = search.trim().toLowerCase()
@@ -386,169 +402,190 @@ const getPaginatedActionsCached = cache(async (locale: AppLocale, page: number, 
 
 // Only the database branch is cached; searches filter the cached action list in memory, so arbitrary search strings
 // never become cache keys.
-const getPaginatedActionsPage = cacheCmsQuery("getPaginatedActionsPage", async (locale: AppLocale, page: number, limit: number, tag: ActionTag | null, sortOrder: ActionSortOrder): Promise<PaginatedActionsResult> => {
-    return withCmsFallback(`getPaginatedActions(${locale}, ${page}, ${limit}, ${tag ?? "all"}, ${sortOrder})`, { actions: [], hasNextPage: false, nextPage: null, totalDocs: 0 }, async () => {
-        const payload = await getPayloadClient()
-        const result = await payload.find({
-            collection: "actions",
+const getPaginatedActionsPage = cacheCmsQuery(
+    "getPaginatedActionsPage",
+    async (locale: AppLocale, page: number, limit: number, tag: ActionTag | null, sortOrder: ActionSortOrder): Promise<PaginatedActionsResult> => {
+        return withCmsFallback(`getPaginatedActions(${locale}, ${page}, ${limit}, ${tag ?? "all"}, ${sortOrder})`, { actions: [], hasNextPage: false, nextPage: null, totalDocs: 0 }, async () => {
+            const payload = await getPayloadClient()
+            const result = await payload.find({
+                collection: "actions",
+                locale,
+                fallbackLocale: DEFAULT_LOCALE,
+                sort: sortOrder === "newest" ? "-createdAt" : "createdAt",
+                page,
+                limit,
+                pagination: true,
+                depth: 1,
+                where: tag ? { tags: { contains: tag } } : undefined,
+                select: {
+                    module: true,
+                    identifier: true,
+                    tags: true,
+                    references: true,
+                    createdAt: true,
+                },
+            })
+
+            return {
+                actions: await enrichActions(result.docs as Action[], false),
+                hasNextPage: result.hasNextPage,
+                nextPage: result.nextPage ?? null,
+                totalDocs: result.totalDocs,
+            }
+        })
+    }
+)
+
+const getJobBySlugCached = cache(
+    cacheCmsQuery("getJobBySlug", async (slug: string, locale: AppLocale): Promise<JobDetailItem | null> => {
+        return cmsFindOne(`getJobBySlug(${slug}, ${locale})`, null, {
+            collection: "jobs",
             locale,
             fallbackLocale: DEFAULT_LOCALE,
-            sort: sortOrder === "newest" ? "-createdAt" : "createdAt",
-            page,
-            limit,
-            pagination: true,
-            depth: 1,
-            where: tag ? { tags: { contains: tag } } : undefined,
-            select: {
-                module: true,
-                identifier: true,
-                tags: true,
-                references: true,
-                createdAt: true,
-            },
+            where: { slug: { equals: slug } },
+            limit: 1,
+            pagination: false,
+            depth: 0,
         })
-
-        return {
-            actions: await enrichActions(result.docs as Action[], false),
-            hasNextPage: result.hasNextPage,
-            nextPage: result.nextPage ?? null,
-            totalDocs: result.totalDocs,
-        }
     })
-})
-
-const getJobBySlugCached = cache(cacheCmsQuery("getJobBySlug", async (slug: string, locale: AppLocale): Promise<JobDetailItem | null> => {
-    return cmsFindOne(`getJobBySlug(${slug}, ${locale})`, null, {
-        collection: "jobs",
-        locale,
-        fallbackLocale: DEFAULT_LOCALE,
-        where: { slug: { equals: slug } },
-        limit: 1,
-        pagination: false,
-        depth: 0,
-    })
-}))
+)
 
 const getActionBySlugCached = cache(async (slug: string, locale: AppLocale): Promise<ActionDetailItem | null> => {
     const actions = await getActionsCached(locale)
     return actions.find((action) => action.slug === slug) ?? null
 })
 
-const getTeamMembersCached = cache(cacheCmsQuery("getTeamMembers", async (locale: AppLocale): Promise<TeamMemberItem[]> => {
-    return cmsFindMany(`getTeamMembers(${locale})`, [], {
-        collection: "team-members",
-        locale,
-        fallbackLocale: DEFAULT_LOCALE,
-        pagination: false,
-        sort: "name",
-        depth: 1,
-        select: {
-            name: true,
-            image: true,
-            shortDescription: true,
-            about: true,
-            role: true,
-            joinedAt: true,
-        },
+const getTeamMembersCached = cache(
+    cacheCmsQuery("getTeamMembers", async (locale: AppLocale): Promise<TeamMemberItem[]> => {
+        return cmsFindMany(`getTeamMembers(${locale})`, [], {
+            collection: "team-members",
+            locale,
+            fallbackLocale: DEFAULT_LOCALE,
+            pagination: false,
+            sort: "name",
+            depth: 1,
+            select: {
+                name: true,
+                image: true,
+                shortDescription: true,
+                about: true,
+                role: true,
+                joinedAt: true,
+            },
+        })
     })
-}))
+)
 
-const getJobSlugsCached = cache(cacheCmsQuery("getJobSlugs", async (locale: AppLocale): Promise<string[]> => {
-    return cmsFindSlugs(`getJobSlugs(${locale})`, locale, "jobs")
-}))
-
-const getActionSlugsCached = cache(cacheCmsQuery("getActionSlugs", async (locale: AppLocale): Promise<string[]> => {
-    return cmsFindSlugs(`getActionSlugs(${locale})`, locale, "actions")
-}))
-
-const getBlogPostBySlugCached = cache(cacheCmsQuery("getBlogPostBySlug", async (slug: string, locale: AppLocale): Promise<BlogPostItem | null> => {
-    return cmsFindOne(`getBlogPostBySlug(${slug}, ${locale})`, null, {
-        collection: "blog",
-        locale,
-        fallbackLocale: DEFAULT_LOCALE,
-        depth: 2,
-        where: { slug: { equals: slug } },
-        limit: 1,
-        pagination: false,
+const getJobSlugsCached = cache(
+    cacheCmsQuery("getJobSlugs", async (locale: AppLocale): Promise<string[]> => {
+        return cmsFindSlugs(`getJobSlugs(${locale})`, locale, "jobs")
     })
-}))
+)
 
-const getBlogPostsCached = cache(cacheCmsQuery("getBlogPosts", async (locale: AppLocale, page: number, limit: number, category: string | null): Promise<PaginatedBlogPostsResult> => {
-    return withCmsFallback(
-        `getBlogPosts(${locale}, ${page}, ${limit}, ${category ?? "all"})`,
-        {
-            posts: [],
-            hasNextPage: false,
-            nextPage: null,
-            totalDocs: 0,
-        },
-        async () => {
-            const payload = await getPayloadClient()
-            const result = await payload.find({
-                collection: "blog",
-                locale,
-                fallbackLocale: DEFAULT_LOCALE,
-                depth: 1,
-                sort: "-isPinned,-createdAt",
-                ...(category ? { where: { "category.slug": { equals: category } } } : {}),
-                page,
-                limit,
-                pagination: true,
-                select: {
-                    title: true,
-                    slug: true,
-                    isPinned: true,
-                    content: true,
-                    shortDescription: true,
-                    createdAt: true,
-                    heroImage: true,
-                    heroMediaType: true,
-                    heroPlaygroundUrl: true,
-                    author: true,
-                    category: true,
-                },
-                populate: {
-                    "blog-categories": { title: true, slug: true },
-                },
-            })
+const getActionSlugsCached = cache(
+    cacheCmsQuery("getActionSlugs", async (locale: AppLocale): Promise<string[]> => {
+        return cmsFindSlugs(`getActionSlugs(${locale})`, locale, "actions")
+    })
+)
 
-            return {
-                posts: sortBlogPosts(((result.docs as BlogPostItem[]) ?? []).map((post) => ({ ...post, readingTimeMinutes: getReadingTimeMinutes(post.content) }))),
-                hasNextPage: result.hasNextPage,
-                nextPage: result.nextPage ?? null,
-                totalDocs: result.totalDocs,
+const getBlogPostBySlugCached = cache(
+    cacheCmsQuery("getBlogPostBySlug", async (slug: string, locale: AppLocale): Promise<BlogPostItem | null> => {
+        return cmsFindOne(`getBlogPostBySlug(${slug}, ${locale})`, null, {
+            collection: "blog",
+            locale,
+            fallbackLocale: DEFAULT_LOCALE,
+            depth: 2,
+            where: { slug: { equals: slug } },
+            limit: 1,
+            pagination: false,
+        })
+    })
+)
+
+const getBlogPostsCached = cache(
+    cacheCmsQuery("getBlogPosts", async (locale: AppLocale, page: number, limit: number, category: string | null): Promise<PaginatedBlogPostsResult> => {
+        return withCmsFallback(
+            `getBlogPosts(${locale}, ${page}, ${limit}, ${category ?? "all"})`,
+            {
+                posts: [],
+                hasNextPage: false,
+                nextPage: null,
+                totalDocs: 0,
+            },
+            async () => {
+                const payload = await getPayloadClient()
+                const result = await payload.find({
+                    collection: "blog",
+                    locale,
+                    fallbackLocale: DEFAULT_LOCALE,
+                    depth: 1,
+                    sort: "-isPinned,-createdAt",
+                    ...(category ? { where: { "category.slug": { equals: category } } } : {}),
+                    page,
+                    limit,
+                    pagination: true,
+                    select: {
+                        title: true,
+                        slug: true,
+                        isPinned: true,
+                        content: true,
+                        shortDescription: true,
+                        createdAt: true,
+                        heroImage: true,
+                        heroMediaType: true,
+                        heroPlaygroundUrl: true,
+                        author: true,
+                        category: true,
+                    },
+                    populate: {
+                        "blog-categories": { title: true, slug: true },
+                    },
+                })
+
+                return {
+                    posts: sortBlogPosts(((result.docs as BlogPostItem[]) ?? []).map((post) => ({ ...post, readingTimeMinutes: getReadingTimeMinutes(post.content) }))),
+                    hasNextPage: result.hasNextPage,
+                    nextPage: result.nextPage ?? null,
+                    totalDocs: result.totalDocs,
+                }
             }
-        }
-    )
-}))
-
-const getBlogCategoriesCached = cache(cacheCmsQuery("getBlogCategories", async (locale: AppLocale): Promise<BlogCategoryItem[]> => {
-    return cmsFindMany<BlogCategoryItem>(`getBlogCategories(${locale})`, [], {
-        collection: "blog-categories",
-        locale,
-        fallbackLocale: DEFAULT_LOCALE,
-        sort: ["order", "createdAt"],
-        pagination: false,
-        limit: 100,
-        depth: 0,
-        select: { title: true, slug: true },
+        )
     })
-}))
+)
 
-const getBlogSlugsCached = cache(cacheCmsQuery("getBlogSlugs", async (locale: AppLocale): Promise<string[]> => {
-    return cmsFindSlugs(`getBlogSlugs(${locale})`, locale, "blog")
-}))
+const getBlogCategoriesCached = cache(
+    cacheCmsQuery("getBlogCategories", async (locale: AppLocale): Promise<BlogCategoryItem[]> => {
+        return cmsFindMany<BlogCategoryItem>(`getBlogCategories(${locale})`, [], {
+            collection: "blog-categories",
+            locale,
+            fallbackLocale: DEFAULT_LOCALE,
+            sort: ["order", "createdAt"],
+            pagination: false,
+            limit: 100,
+            depth: 0,
+            select: { title: true, slug: true },
+        })
+    })
+)
+
+const getBlogSlugsCached = cache(
+    cacheCmsQuery("getBlogSlugs", async (locale: AppLocale): Promise<string[]> => {
+        return cmsFindSlugs(`getBlogSlugs(${locale})`, locale, "blog")
+    })
+)
 
 const GLOBAL_DEPTH: Partial<Record<GlobalSlug, number>> = { subscriptionConfig: 1 }
 
-const getGlobalCached = cache(cacheCmsQuery("getGlobal", async (slug: GlobalSlug, locale: AppLocale) => {
-    return cmsFindGlobal<Config["globals"][GlobalSlug]>(`getGlobal(${slug}, ${locale})`, null, {
-        slug,
-        locale,
-        fallbackLocale: DEFAULT_LOCALE,
-        depth: GLOBAL_DEPTH[slug] ?? 0,
+const getGlobalCached = cache(
+    cacheCmsQuery("getGlobal", async (slug: GlobalSlug, locale: AppLocale) => {
+        return cmsFindGlobal<Config["globals"][GlobalSlug]>(`getGlobal(${slug}, ${locale})`, null, {
+            slug,
+            locale,
+            fallbackLocale: DEFAULT_LOCALE,
+            depth: GLOBAL_DEPTH[slug] ?? 0,
+        })
     })
-}))
+)
 
 const getLicenseContentCached = cache(async (locale: AppLocale): Promise<LicenseContent | null> => {
     const [licenses, dialogs] = await Promise.all([getGlobal("licenses", locale), getGlobal("license-dialogs", locale)])

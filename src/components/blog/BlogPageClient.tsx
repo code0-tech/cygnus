@@ -121,6 +121,7 @@ export function BlogPageClient({ heading, initialPosts, initialHasNextPage, init
             {featuredPost && (
                 <>
                     <FirstBlogCard post={featuredPost} locale={locale} readingTimeLabel={readingTimeLabel} />
+                    <hr className="h-px border-0 bg-white/10" />
                     <section className="flex flex-col gap-8">
                         <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
                             <h2 className="typo-title shrink-0">{content?.recentPostsLabel}</h2>

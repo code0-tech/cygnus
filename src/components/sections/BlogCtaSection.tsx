@@ -30,10 +30,11 @@ export function BlogCtaSection({ content, locale }: BlogCtaSectionProps) {
             />
 
             <div className="relative z-20 mx-auto flex w-full max-w-4xl flex-col items-center gap-8 px-6 py-10 text-center sm:px-10 sm:py-12 md:flex-row md:text-left">
-                {/* From md the tile is as tall as the text column, from the heading to the button. */}
-                <LogoTile className="md:aspect-square md:h-auto md:w-auto md:self-stretch" />
+                {/* Fixed size: sizing the tile from the stretched row height (aspect-square + self-stretch) made it grow with
+                    the text height and push the text column out of the clipped card. */}
+                <LogoTile className="md:size-40" />
 
-                <div className="flex max-w-2xl flex-col items-center gap-4 md:items-start">
+                <div className="flex min-w-0 max-w-2xl flex-col items-center gap-4 md:items-start">
                     <h2 className="typo-card-title text-balance text-white">{content.heading}</h2>
                     {content.subheading && <p className="typo-body text-pretty text-secondary">{content.subheading}</p>}
                     <HapticButtonLink href={localizeHref(content.ctaLink.url, locale)} variant="white" className="mt-2 h-10 px-8!">
