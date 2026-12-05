@@ -671,7 +671,7 @@ export interface Page {
           }
         | {
             allCategoriesLabel: string;
-            viewOtherBlogsLabel: string;
+            recentPostsLabel: string;
             noPostsLabel: string;
             loadMoreLabel: string;
             loadingLabel: string;
@@ -1825,7 +1825,7 @@ export interface PagesSelect<T extends boolean = true> {
           | T
           | {
               allCategoriesLabel?: T;
-              viewOtherBlogsLabel?: T;
+              recentPostsLabel?: T;
               noPostsLabel?: T;
               loadMoreLabel?: T;
               loadingLabel?: T;

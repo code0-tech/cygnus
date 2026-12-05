@@ -562,7 +562,7 @@ export const pages_blocks_blog = pgTable('pages_blocks_blog', {
   _locale: enum__locales('_locale').notNull(),
   id: varchar('id').primaryKey(),
   allCategoriesLabel: varchar('all_categories_label').notNull().default("All"),
-  viewOtherBlogsLabel: varchar('view_other_blogs_label').notNull().default("View other blog posts"),
+  recentPostsLabel: varchar('recent_posts_label').notNull().default("Recent posts"),
   noPostsLabel: varchar('no_posts_label').notNull().default("No blog posts available."),
   loadMoreLabel: varchar('load_more_label').notNull().default("Load more"),
   loadingLabel: varchar('loading_label').notNull().default("Loading..."),

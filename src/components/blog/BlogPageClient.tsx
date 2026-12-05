@@ -69,11 +69,11 @@ export function BlogPageClient({
     const [isPending, startTransition] = useTransition()
     const [loadingCategory, setLoadingCategory] = useState<string | null>(null)
 
+    // The featured post is always the newest (or pinned) post overall; categories only filter the grid below it.
+    const featuredPost = feeds[ALL_CATEGORIES]?.posts[0]
     const feed = feeds[selectedCategory]
-    const posts = feed?.posts ?? []
-    const isInitialLoad = !feed
+    const gridPosts = (feed?.posts ?? []).filter((post) => post.id !== featuredPost?.id)
     const isLoading = isPending && loadingCategory === selectedCategory
-    const [firstPost, ...remainingPosts] = posts
 
     const allCategoriesLabel = content?.allCategoriesLabel ?? ""
     const categoryOptions = [{ value: ALL_CATEGORIES, label: allCategoriesLabel }, ...categories.map((category) => ({ value: category.slug, label: category.title }))]
@@ -122,33 +122,27 @@ export function BlogPageClient({
             <h1 aria-hidden className="hidden">
                 {heading}
             </h1>
-            {categories.length > 0 && <CategoryNav label={allCategoriesLabel} options={categoryOptions} selected={selectedCategory} onSelect={handleSelectCategory} />}
-            {isInitialLoad && isLoading && (
-                <div className="grid grid-cols-1 gap-6 md:grid-cols-2 xl:grid-cols-3">
-                    {Array.from({ length: 3 }).map((_, index) => (
-                        <BlogCardSkeleton key={`initial-blog-${index}`} />
-                    ))}
-                </div>
-            )}
-            {!isInitialLoad && posts.length === 0 && <p className="text-tertiary">{content?.noPostsLabel}</p>}
-            {firstPost && (
+            {!featuredPost && <p className="text-tertiary">{content?.noPostsLabel}</p>}
+            {featuredPost && (
                 <>
-                    <FirstBlogCard post={firstPost} locale={locale} />
+                    <FirstBlogCard post={featuredPost} locale={locale} />
                     <div aria-hidden className="h-16" />
-                </>
-            )}
-            {(remainingPosts.length > 0 || (isLoading && !isInitialLoad)) && (
-                <>
-                    <div className="flex items-center gap-4">
-                        <h2 className="typo-body text-secondary">{content?.viewOtherBlogsLabel}</h2>
-                        <div className="flex-1 h-px bg-white/10" />
+                    <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
+                        <h2 className="typo-title shrink-0">{content?.recentPostsLabel}</h2>
+                        {categories.length > 0 && (
+                            <CategoryNav label={allCategoriesLabel} options={categoryOptions} selected={selectedCategory} onSelect={handleSelectCategory} className="min-w-0" />
+                        )}
                     </div>
-                    <div className="grid grid-cols-1 gap-6 md:grid-cols-2 xl:grid-cols-3">
-                        {remainingPosts.map((post) => (
-                            <BlogCard key={post.id} post={post} locale={locale} />
-                        ))}
-                        {isLoading && !isInitialLoad && Array.from({ length: 3 }).map((_, index) => <BlogCardSkeleton key={`loading-blog-${index}`} />)}
-                    </div>
+                    {feed && !isLoading && gridPosts.length === 0 ? (
+                        <p className="text-tertiary">{content?.noPostsLabel}</p>
+                    ) : (
+                        <div className="grid grid-cols-1 gap-6 md:grid-cols-2 xl:grid-cols-3">
+                            {gridPosts.map((post) => (
+                                <BlogCard key={post.id} post={post} locale={locale} />
+                            ))}
+                            {isLoading && Array.from({ length: 3 }).map((_, index) => <BlogCardSkeleton key={`loading-blog-${index}`} />)}
+                        </div>
+                    )}
                 </>
             )}
             {feed?.hasNextPage && (

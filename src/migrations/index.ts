@@ -239,6 +239,7 @@ import * as migration_20261202_230000_standalone_card_remove_gradient from './20
 import * as migration_20261202_233000_standalone_card_image_fit from './20261202_233000_standalone_card_image_fit';
 import * as migration_20261205_090000_pricing_table_buttons from './20261205_090000_pricing_table_buttons';
 import * as migration_20261205_120000_blog_categories from './20261205_120000_blog_categories';
+import * as migration_20261205_140000_blog_recent_posts_label from './20261205_140000_blog_recent_posts_label';
 
 export const migrations = [
   {
@@ -1440,5 +1441,10 @@ export const migrations = [
     up: migration_20261205_120000_blog_categories.up,
     down: migration_20261205_120000_blog_categories.down,
     name: '20261205_120000_blog_categories',
+  },
+  {
+    up: migration_20261205_140000_blog_recent_posts_label.up,
+    down: migration_20261205_140000_blog_recent_posts_label.down,
+    name: '20261205_140000_blog_recent_posts_label',
   },
 ];

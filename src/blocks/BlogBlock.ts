@@ -16,12 +16,12 @@ export const BlogBlock: Block = {
             defaultValue: "All",
         },
         {
-            name: "viewOtherBlogsLabel",
-            label: "View other blogs label",
+            name: "recentPostsLabel",
+            label: "Recent posts label",
             type: "text",
             required: true,
             localized: true,
-            defaultValue: "View other blog posts",
+            defaultValue: "Recent posts",
         },
         {
             name: "noPostsLabel",
