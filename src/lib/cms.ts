@@ -5,6 +5,7 @@ import { DEFAULT_LOCALE, type AppLocale } from "@/lib/i18n"
 import type { NavigationData } from "@/lib/navigation"
 import type { SubscriptionSelectionDefaults } from "@/lib/subscription/types"
 import { getPayloadClient } from "@/lib/payloadClient"
+import { getReadingTimeMinutes } from "@/lib/readingTime"
 import { cacheCmsQuery } from "@/lib/cmsCache"
 import type { Action, Blog, BlogCategory, Checkout, Config, CookieBanner, Footer, Job, Media, Navigation, Page, SubscriptionConfig, TeamMember } from "@/payload-types"
 import { cache } from "react"
@@ -71,6 +72,7 @@ export type BlogPostItem = Pick<Blog, "id" | "title" | "slug" | "content" | "cre
     meta?: Blog["meta"]
     author: number | Pick<TeamMember, "name" | "image" | "role">
     category?: (number | null) | BlogCategoryItem
+    readingTimeMinutes?: number
 }
 export type BlogCategoryItem = Pick<BlogCategory, "id" | "title" | "slug">
 
@@ -511,7 +513,7 @@ const getBlogPostsCached = cache(cacheCmsQuery("getBlogPosts", async (locale: Ap
             })
 
             return {
-                posts: sortBlogPosts((result.docs as BlogPostItem[]) ?? []),
+                posts: sortBlogPosts(((result.docs as BlogPostItem[]) ?? []).map((post) => ({ ...post, readingTimeMinutes: getReadingTimeMinutes(post.content) }))),
                 hasNextPage: result.hasNextPage,
                 nextPage: result.nextPage ?? null,
                 totalDocs: result.totalDocs,

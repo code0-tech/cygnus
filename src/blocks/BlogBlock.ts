@@ -24,6 +24,17 @@ export const BlogBlock: Block = {
             defaultValue: "Recent posts",
         },
         {
+            name: "readingTimeLabel",
+            label: "Reading time label",
+            type: "text",
+            required: true,
+            localized: true,
+            defaultValue: "{minutes} min read",
+            admin: {
+                description: "{minutes} is replaced with the estimated reading time.",
+            },
+        },
+        {
             name: "noPostsLabel",
             label: "No posts label",
             type: "text",
