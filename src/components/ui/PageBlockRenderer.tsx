@@ -52,6 +52,7 @@ interface PageBlocksRendererProps {
     action?: ActionItem
     actionModuleJson?: unknown
     actionReferences?: ActionItem[]
+    blogPostImageTransitionIds?: number[]
 }
 
 interface SubscriptionBlockData {
@@ -61,12 +62,14 @@ interface SubscriptionBlockData {
 }
 
 type PageBlockRenderOptions = Pick<PageBlocksRendererProps, "actions" | "paginatedActions" | "cardRowChildren" | "ctaFloating" | "locale" | "action" | "actionModuleJson" | "actionReferences"> &
-    SubscriptionBlockData
+    SubscriptionBlockData & { blogPreviewImageTransition?: boolean }
 type BlockRenderer = (block: PageBlock, options: PageBlockRenderOptions) => ReactNode
 
 const pageBlockRenderers: Partial<Record<PageBlock["blockType"], BlockRenderer>> = {
     hero: (block) => <HeroSection content={block as Extract<PageBlock, { blockType: "hero" }>} />,
-    blogPreview: (block, options) => <BlogPreviewSection content={block as Extract<PageBlock, { blockType: "blogPreview" }>} locale={options.locale} />,
+    blogPreview: (block, options) => (
+        <BlogPreviewSection content={block as Extract<PageBlock, { blockType: "blogPreview" }>} locale={options.locale} imageTransition={options.blogPreviewImageTransition} />
+    ),
     blogCta: (block, options) => <BlogCtaSection content={block as Extract<PageBlock, { blockType: "blogCta" }>} locale={options.locale ?? "en"} />,
     border: (block) => <BorderSection content={block as Extract<PageBlock, { blockType: "border" }>} />,
     brand: (block) => <BrandSection content={block as Extract<PageBlock, { blockType: "brand" }>} />,
@@ -207,11 +210,46 @@ async function loadSubscriptionBlockData(blocks: PageBlock[] | null | undefined,
 // Blocks that belong to the section above them, such as a logo strip under the hero, sit closer to it.
 const TIGHT_SPACING_BLOCK_TYPES = new Set<PageBlock["blockType"]>(["brand"])
 
-export async function PageBlocks({ blocks, actions, paginatedActions, cardRowChildren, ctaFloating = false, locale, action, actionModuleJson, actionReferences }: PageBlocksRendererProps) {
+function getBlogPreviewPostId(block: PageBlock): number | null {
+    if (block.blockType !== "blogPreview" || !block.blog) return null
+    return typeof block.blog === "object" ? block.blog.id : block.blog
+}
+
+export async function PageBlocks({
+    blocks,
+    actions,
+    paginatedActions,
+    cardRowChildren,
+    ctaFloating = false,
+    locale,
+    action,
+    actionModuleJson,
+    actionReferences,
+    blogPostImageTransitionIds = [],
+}: PageBlocksRendererProps) {
     const { subscriptionConfig, subscriptionPrices, checkoutPackages } = await loadSubscriptionBlockData(blocks, locale ?? DEFAULT_LOCALE)
+    // Only the first preview of a post that is not already named on this page gets the shared image transition.
+    const namedBlogPostIds = new Set(blogPostImageTransitionIds)
     const renderableBlocks =
         blocks?.flatMap((block) => {
-            const element = renderPageBlock(block, { actions, paginatedActions, cardRowChildren, ctaFloating, locale, action, actionModuleJson, actionReferences, subscriptionConfig, subscriptionPrices, checkoutPackages })
+            const blogPreviewPostId = getBlogPreviewPostId(block)
+            const blogPreviewImageTransition = blogPreviewPostId !== null && !namedBlogPostIds.has(blogPreviewPostId)
+            if (blogPreviewImageTransition) namedBlogPostIds.add(blogPreviewPostId)
+
+            const element = renderPageBlock(block, {
+                actions,
+                paginatedActions,
+                cardRowChildren,
+                ctaFloating,
+                locale,
+                action,
+                actionModuleJson,
+                actionReferences,
+                subscriptionConfig,
+                subscriptionPrices,
+                checkoutPackages,
+                blogPreviewImageTransition,
+            })
             return element ? [{ block, element }] : []
         }) ?? []
 

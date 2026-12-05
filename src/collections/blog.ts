@@ -7,7 +7,7 @@ export const Blog: CollectionConfig = {
     slug: "blog",
     admin: {
         useAsTitle: "title",
-        defaultColumns: ["title", "isPinned", "slug", "updatedAt"],
+        defaultColumns: ["title", "category", "isPinned", "slug", "updatedAt"],
     },
     hooks: {
         beforeChange: [
@@ -71,6 +71,12 @@ export const Blog: CollectionConfig = {
             label: "Pin this post",
             type: "checkbox",
             defaultValue: false,
+            index: true,
+        },
+        {
+            name: "category",
+            type: "relationship",
+            relationTo: "blog-categories",
             index: true,
         },
         {

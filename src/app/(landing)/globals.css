@@ -301,3 +301,75 @@
 html:has([data-checkout-shell]) {
     scrollbar-gutter: stable;
 }
+
+/*
+ * View transitions (React <ViewTransition>, used on the blog): the post image morphs between the overview card and the
+ * detail cover, the rest of the page crossfades. Browsers without support navigate without animation.
+ */
+::view-transition {
+    /* The overlay would otherwise swallow clicks while a transition runs. */
+    pointer-events: none;
+}
+
+::view-transition-group(*.morph) {
+    z-index: 50;
+    animation-duration: 0.6s;
+    animation-timing-function: cubic-bezier(0.19, 1, 0.22, 1);
+}
+
+::view-transition-old(*.morph),
+::view-transition-new(*.morph) {
+    object-fit: cover;
+    block-size: 100%;
+}
+
+::view-transition-old(*.page-exit) {
+    animation: 0.1s linear both vt-fade-out;
+}
+
+::view-transition-new(*.page-enter) {
+    animation: 0.5s ease-out 0.1s both vt-fade-in;
+}
+
+@keyframes vt-fade-out {
+    to {
+        opacity: 0;
+    }
+}
+
+@keyframes vt-fade-in {
+    from {
+        opacity: 0;
+    }
+}
+
+/*
+ * The fixed header stays in place instead of being crossfaded with the page. The name is only set while a transition
+ * runs: an element with a view-transition-name is a backdrop root, so a permanent name would stop the header's
+ * backdrop-blur from blurring the page behind it.
+ */
+:root:active-view-transition .site-header {
+    view-transition-name: site-header;
+}
+
+::view-transition-group(site-header) {
+    z-index: 100;
+    animation: none;
+}
+
+::view-transition-old(site-header) {
+    display: none;
+}
+
+::view-transition-new(site-header) {
+    animation: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    ::view-transition-group(*),
+    ::view-transition-old(*),
+    ::view-transition-new(*) {
+        animation-duration: 0s !important;
+        animation-delay: 0s !important;
+    }
+}

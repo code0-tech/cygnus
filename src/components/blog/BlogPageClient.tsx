@@ -2,9 +2,10 @@
 
 import { BlogCard } from "@/components/cards/BlogCard"
 import { FirstBlogCard } from "@/components/cards/FirstBlogCard"
-import type { BlogPostItem } from "@/lib/cms"
+import { CategoryNav } from "@/components/ui/CategoryNav"
+import type { BlogCategoryItem, BlogLayoutBlock, BlogPostItem } from "@/lib/cms"
 import { Alert, Button } from "@code0-tech/pictor"
-import { useRef, useState, useTransition } from "react"
+import { useState, useTransition } from "react"
 import { PictorCard } from "@/components/ui/PictorCard"
 
 interface BlogPageClientProps {
@@ -12,101 +13,143 @@ interface BlogPageClientProps {
     initialPosts: BlogPostItem[]
     initialHasNextPage: boolean
     initialNextPage: number | null
+    categories: BlogCategoryItem[]
+    content: BlogLayoutBlock | null
     locale: string
-    viewOtherBlogsLabel: string
-    noPostsLabel: string
-    loadMoreLabel: string
-    loadingLabel: string
+}
+
+const ALL_CATEGORIES = "__all__"
+
+interface BlogFeed {
+    posts: BlogPostItem[]
+    hasNextPage: boolean
+    nextPage: number | null
+}
+
+interface BlogPostsResponse {
+    posts?: BlogPostItem[]
+    hasNextPage?: boolean
+    nextPage?: number | null
 }
 
 function BlogCardSkeleton() {
     return (
         <PictorCard aria-hidden="true" className="h-full animate-pulse p-2!">
-            <div className="relative z-10 flex h-full flex-row items-stretch gap-4 md:flex-col">
-                <div className="aspect-video w-40 shrink-0 rounded-xl bg-primary/40 md:w-full" />
-                <div className="min-w-0 flex-1 px-1 pb-1 md:flex md:flex-col md:justify-between">
-                    <div>
-                        <div className="h-6 w-full rounded-full bg-white/10" />
-                        <div className="mt-2 h-6 w-4/5 rounded-full bg-white/10" />
-                        <div className="mt-4 h-4 w-full rounded-full bg-white/10" />
-                        <div className="mt-2 h-4 w-5/6 rounded-full bg-white/10" />
+            <div className="relative z-10 flex h-full flex-col gap-4">
+                <div className="aspect-video w-full rounded-xl bg-primary/40" />
+                <div className="flex flex-1 flex-col gap-2 px-2 pb-2">
+                    <div className="h-4 w-24 rounded-full bg-white/10" />
+                    <div className="h-6 w-full rounded-full bg-white/10" />
+                    <div className="h-6 w-4/5 rounded-full bg-white/10" />
+                    <div className="mt-2 h-4 w-full rounded-full bg-white/10" />
+                    <div className="h-4 w-5/6 rounded-full bg-white/10" />
+                    <div className="mt-auto flex flex-col gap-3 pt-4">
+                        <div className="h-4 w-1/2 rounded-full bg-white/10" />
+                        <div className="h-7 w-20 rounded-full bg-white/10" />
                     </div>
-                    <div className="mb-2 mt-4 h-4 w-3/4 rounded-full bg-white/10" />
                 </div>
             </div>
         </PictorCard>
     )
 }
 
-export function BlogPageClient({ heading, initialPosts, initialHasNextPage, initialNextPage, locale, viewOtherBlogsLabel, noPostsLabel, loadMoreLabel, loadingLabel }: BlogPageClientProps) {
-    const [posts, setPosts] = useState(initialPosts)
-    const [hasNextPage, setHasNextPage] = useState(initialHasNextPage)
-    const nextPageRef = useRef(initialNextPage)
+export function BlogPageClient({ heading, initialPosts, initialHasNextPage, initialNextPage, categories = [], content, locale }: BlogPageClientProps) {
+    // One feed per category, so switching back to an already loaded category is instant and keeps its loaded pages.
+    const [feeds, setFeeds] = useState<Record<string, BlogFeed>>({
+        [ALL_CATEGORIES]: { posts: initialPosts, hasNextPage: initialHasNextPage, nextPage: initialNextPage },
+    })
+    const [selectedCategory, setSelectedCategory] = useState(ALL_CATEGORIES)
     const [error, setError] = useState<string | null>(null)
     const [isPending, startTransition] = useTransition()
+    const [loadingCategory, setLoadingCategory] = useState<string | null>(null)
 
-    const [firstPost, ...remainingPosts] = posts
+    // The featured post is always the newest (or pinned) post overall; categories only filter the grid below it.
+    const featuredPost = feeds[ALL_CATEGORIES]?.posts[0]
+    const feed = feeds[selectedCategory]
+    const gridPosts = (feed?.posts ?? []).filter((post) => post.id !== featuredPost?.id)
+    const isLoading = isPending && loadingCategory === selectedCategory
 
-    const handleLoadMore = () => {
-        const nextPage = nextPageRef.current
-        if (!nextPage || isPending) return
+    const allCategoriesLabel = content?.allCategoriesLabel ?? ""
+    const readingTimeLabel = content?.readingTimeLabel ?? ""
+    const categoryOptions = [{ value: ALL_CATEGORIES, label: allCategoriesLabel }, ...categories.map((category) => ({ value: category.slug, label: category.title }))]
 
+    const loadPage = (category: string, page: number) => {
+        setLoadingCategory(category)
         startTransition(async () => {
             setError(null)
 
-            const response = await fetch(`/api/payload_blog?locale=${encodeURIComponent(locale)}&page=${nextPage}&limit=12`)
+            const params = new URLSearchParams({ locale, page: String(page) })
+            if (category !== ALL_CATEGORIES) params.set("category", category)
+
+            const response = await fetch(`/api/payload_blog?${params.toString()}`)
 
             if (!response.ok) {
-                setError(locale === "de" ? "Weitere Blogbeiträge konnten nicht geladen werden." : "Failed to load more blog posts.")
+                setError(locale === "de" ? "Blogbeiträge konnten nicht geladen werden." : "Failed to load blog posts.")
                 return
             }
 
-            const data = (await response.json()) as {
-                posts?: BlogPostItem[]
-                hasNextPage?: boolean
-                nextPage?: number | null
-            }
+            const data = (await response.json()) as BlogPostsResponse
 
-            setPosts((current) => [...current, ...(data.posts ?? [])])
-            setHasNextPage(Boolean(data.hasNextPage))
-            nextPageRef.current = data.nextPage ?? null
+            setFeeds((current) => ({
+                ...current,
+                [category]: {
+                    posts: page === 1 ? (data.posts ?? []) : [...(current[category]?.posts ?? []), ...(data.posts ?? [])],
+                    hasNextPage: Boolean(data.hasNextPage),
+                    nextPage: data.nextPage ?? null,
+                },
+            }))
         })
     }
 
+    const handleSelectCategory = (category: string) => {
+        setSelectedCategory(category)
+        setError(null)
+        if (!feeds[category]) loadPage(category, 1)
+    }
+
+    const handleLoadMore = () => {
+        if (!feed?.nextPage || isLoading) return
+        loadPage(selectedCategory, feed.nextPage)
+    }
+
     return (
-        <div className="flex flex-col gap-8">
+        <div className="flex flex-col gap-16">
             <h1 aria-hidden className="hidden">
                 {heading}
             </h1>
-            {posts.length === 0 && <p className="text-tertiary">{noPostsLabel}</p>}
-            {firstPost && (
+            {!featuredPost && <p className="text-tertiary">{content?.noPostsLabel}</p>}
+            {featuredPost && (
                 <>
-                    <FirstBlogCard post={firstPost} locale={locale} />
-                    <div aria-hidden className="h-16" />
+                    <FirstBlogCard post={featuredPost} locale={locale} readingTimeLabel={readingTimeLabel} />
+                    <hr className="h-px border-0 bg-white/10" />
+                    <section className="flex flex-col gap-8">
+                        <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
+                            <h2 className="typo-title shrink-0">{content?.recentPostsLabel}</h2>
+                            {categories.length > 0 && (
+                                <CategoryNav label={allCategoriesLabel} options={categoryOptions} selected={selectedCategory} onSelect={handleSelectCategory} className="min-w-0" />
+                            )}
+                        </div>
+                        {feed && !isLoading && gridPosts.length === 0 ? (
+                            <p className="text-tertiary">{content?.noPostsLabel}</p>
+                        ) : (
+                            <div className="grid grid-cols-1 gap-8 md:grid-cols-2">
+                                {gridPosts.map((post) => (
+                                    <BlogCard key={post.id} post={post} locale={locale} readingTimeLabel={readingTimeLabel} />
+                                ))}
+                                {isLoading && Array.from({ length: 2 }).map((_, index) => <BlogCardSkeleton key={`loading-blog-${index}`} />)}
+                            </div>
+                        )}
+                        {feed?.hasNextPage && (
+                            <div className="flex justify-center">
+                                <Button type="button" variant="normal" onClick={handleLoadMore} disabled={isLoading} className="min-w-40">
+                                    {isLoading ? content?.loadingLabel : content?.loadMoreLabel}
+                                </Button>
+                            </div>
+                        )}
+                        {error && <Alert color="error">{error}</Alert>}
+                    </section>
                 </>
             )}
-            {(remainingPosts.length > 0 || isPending) && (
-                <>
-                    <div className="flex items-center gap-4">
-                        <h2 className="typo-body text-secondary">{viewOtherBlogsLabel}</h2>
-                        <div className="flex-1 h-px bg-white/10" />
-                    </div>
-                    <div className="grid grid-cols-1 gap-6 md:grid-cols-2 xl:grid-cols-3">
-                        {remainingPosts.map((post) => (
-                            <BlogCard key={post.id} post={post} locale={locale} />
-                        ))}
-                        {isPending && Array.from({ length: 3 }).map((_, index) => <BlogCardSkeleton key={`loading-blog-${index}`} />)}
-                    </div>
-                </>
-            )}
-            {hasNextPage && (
-                <div className="flex justify-center">
-                    <Button type="button" variant="normal" onClick={handleLoadMore} disabled={isPending} className="min-w-40">
-                        {isPending ? loadingLabel : loadMoreLabel}
-                    </Button>
-                </div>
-            )}
-            {error && <Alert color="error">{error}</Alert>}
         </div>
     )
 }

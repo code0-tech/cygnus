@@ -8,12 +8,31 @@ export const BlogBlock: Block = {
     },
     fields: [
         {
-            name: "viewOtherBlogsLabel",
-            label: "View other blogs label",
+            name: "allCategoriesLabel",
+            label: "All categories label",
             type: "text",
             required: true,
             localized: true,
-            defaultValue: "View other blog posts",
+            defaultValue: "All",
+        },
+        {
+            name: "recentPostsLabel",
+            label: "Recent posts label",
+            type: "text",
+            required: true,
+            localized: true,
+            defaultValue: "Recent posts",
+        },
+        {
+            name: "readingTimeLabel",
+            label: "Reading time label",
+            type: "text",
+            required: true,
+            localized: true,
+            defaultValue: "{minutes} min read",
+            admin: {
+                description: "{minutes} is replaced with the estimated reading time.",
+            },
         },
         {
             name: "noPostsLabel",

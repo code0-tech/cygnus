@@ -1,13 +1,13 @@
 import { BlogPost } from "@/components/blog/BlogPost"
-import { BlogSkeleton } from "@/components/blog/BlogSkeleton"
 import { LandingContainer } from "@/components/ui/LandingContainer"
 import { PageBlocks } from "@/components/ui/PageBlockRenderer"
 import { getPageLocaleAndSlug, type LocaleSlugPageParams } from "@/lib/appRoute"
 import { getBlogPostBySlug, getLandingPage } from "@/lib/cms"
 import { createMetadata, resolveSiteUrl } from "@/lib/siteConfig"
+import { getLocaleAlternates } from "@/lib/blogStructuredData"
 import { type Media } from "@/payload-types"
 import type { Metadata } from "next"
-import { Suspense } from "react"
+import { ViewTransition } from "react"
 
 function getMediaUrl(value?: number | Media | null) {
     if (!value || typeof value === "number" || !value.url) {
@@ -24,23 +24,26 @@ export function generateStaticParams() {
 
 export default async function Page({ params }: { params: LocaleSlugPageParams }) {
     const { locale, slug } = await getPageLocaleAndSlug(params)
-    const blogDetailsPage = await getLandingPage("blog-details", locale)
+    const [blogDetailsPage, post] = await Promise.all([getLandingPage("blog-details", locale), getBlogPostBySlug(slug, locale)])
 
     return (
-        <LandingContainer>
-            <div className={"pt-32 w-full max-w-5xl mx-auto"}>
-                <Suspense fallback={<BlogSkeleton />}>
+        // No Suspense/loading.tsx here on purpose: the page has to render in the same commit as the navigation, otherwise
+        // the card thumbnail cannot morph into the cover image. The rest of the page is crossfaded.
+        <ViewTransition enter="page-enter" exit="page-exit" default="none">
+            <LandingContainer>
+                <div className={"pt-32 w-full max-w-5xl mx-auto"}>
                     <BlogPost slug={slug} locale={locale} />
 
                     {blogDetailsPage?.layout?.length ? (
                         <>
                             <div className="h-32" aria-hidden="true" />
-                            <PageBlocks blocks={blogDetailsPage.layout} locale={locale} />
+                            {/* The open post's cover already carries its image transition name. */}
+                            <PageBlocks blocks={blogDetailsPage.layout} locale={locale} blogPostImageTransitionIds={post ? [post.id] : []} />
                         </>
                     ) : null}
-                </Suspense>
-            </div>
-        </LandingContainer>
+                </div>
+            </LandingContainer>
+        </ViewTransition>
     )
 }
 
@@ -64,6 +67,8 @@ export async function generateMetadata({ params }: { params: LocaleSlugPageParam
         description,
         alternates: {
             canonical: canonicalPath,
+            // Slugs are shared across locales and content falls back to English, so every post exists in each locale.
+            languages: getLocaleAlternates(`/blog/${post.slug}`),
         },
         openGraph: {
             title,
