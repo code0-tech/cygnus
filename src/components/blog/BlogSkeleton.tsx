@@ -20,7 +20,6 @@ export function BlogSkeleton() {
             <div className="grid grid-cols-1 gap-12 lg:grid-cols-4">
                 <aside className="space-y-6">
                     <div className="hidden space-y-3 lg:block">
-                        <div className="h-4 w-28 rounded-full bg-white/10" />
                         <div className="h-3 w-40 rounded-full bg-white/10" />
                         <div className="h-3 w-32 rounded-full bg-white/10" />
                         <div className="h-3 w-44 rounded-full bg-white/10" />
