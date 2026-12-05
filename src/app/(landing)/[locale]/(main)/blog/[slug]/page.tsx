@@ -24,7 +24,7 @@ export function generateStaticParams() {
 
 export default async function Page({ params }: { params: LocaleSlugPageParams }) {
     const { locale, slug } = await getPageLocaleAndSlug(params)
-    const blogDetailsPage = await getLandingPage("blog-details", locale)
+    const [blogDetailsPage, post] = await Promise.all([getLandingPage("blog-details", locale), getBlogPostBySlug(slug, locale)])
 
     return (
         // No Suspense/loading.tsx here on purpose: the page has to render in the same commit as the navigation, otherwise
@@ -37,7 +37,8 @@ export default async function Page({ params }: { params: LocaleSlugPageParams })
                     {blogDetailsPage?.layout?.length ? (
                         <>
                             <div className="h-32" aria-hidden="true" />
-                            <PageBlocks blocks={blogDetailsPage.layout} locale={locale} />
+                            {/* The open post's cover already carries its image transition name. */}
+                            <PageBlocks blocks={blogDetailsPage.layout} locale={locale} blogPostImageTransitionIds={post ? [post.id] : []} />
                         </>
                     ) : null}
                 </div>
