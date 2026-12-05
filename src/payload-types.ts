@@ -73,6 +73,7 @@ export interface Config {
     actions: Action;
     jobs: Job;
     blog: Blog;
+    'blog-categories': BlogCategory;
     'team-members': TeamMember;
     'payload-ai-auditlog': PayloadAiAuditlog;
     'payload-kv': PayloadKv;
@@ -88,6 +89,7 @@ export interface Config {
     actions: ActionsSelect<false> | ActionsSelect<true>;
     jobs: JobsSelect<false> | JobsSelect<true>;
     blog: BlogSelect<false> | BlogSelect<true>;
+    'blog-categories': BlogCategoriesSelect<false> | BlogCategoriesSelect<true>;
     'team-members': TeamMembersSelect<false> | TeamMembersSelect<true>;
     'payload-ai-auditlog': PayloadAiAuditlogSelect<false> | PayloadAiAuditlogSelect<true>;
     'payload-kv': PayloadKvSelect<false> | PayloadKvSelect<true>;
@@ -668,6 +670,7 @@ export interface Page {
             blockType: 'jobs';
           }
         | {
+            allCategoriesLabel: string;
             viewOtherBlogsLabel: string;
             noPostsLabel: string;
             loadMoreLabel: string;
@@ -1279,6 +1282,7 @@ export interface Blog {
   title: string;
   slug: string;
   isPinned?: boolean | null;
+  category?: (number | null) | BlogCategory;
   author: number | TeamMember;
   content: {
     root: {
@@ -1307,6 +1311,21 @@ export interface Blog {
      */
     image?: (number | null) | Media;
   };
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "blog-categories".
+ */
+export interface BlogCategory {
+  id: number;
+  title: string;
+  slug: string;
+  /**
+   * Optional manual sort order. Lower values appear first.
+   */
+  order?: number | null;
   updatedAt: string;
   createdAt: string;
 }
@@ -1488,6 +1507,10 @@ export interface PayloadLockedDocument {
     | ({
         relationTo: 'blog';
         value: number | Blog;
+      } | null)
+    | ({
+        relationTo: 'blog-categories';
+        value: number | BlogCategory;
       } | null)
     | ({
         relationTo: 'team-members';
@@ -1801,6 +1824,7 @@ export interface PagesSelect<T extends boolean = true> {
         blog?:
           | T
           | {
+              allCategoriesLabel?: T;
               viewOtherBlogsLabel?: T;
               noPostsLabel?: T;
               loadMoreLabel?: T;
@@ -2512,6 +2536,7 @@ export interface BlogSelect<T extends boolean = true> {
   title?: T;
   slug?: T;
   isPinned?: T;
+  category?: T;
   author?: T;
   content?: T;
   shortDescription?: T;
@@ -2525,6 +2550,17 @@ export interface BlogSelect<T extends boolean = true> {
         description?: T;
         image?: T;
       };
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "blog-categories_select".
+ */
+export interface BlogCategoriesSelect<T extends boolean = true> {
+  title?: T;
+  slug?: T;
+  order?: T;
   updatedAt?: T;
   createdAt?: T;
 }

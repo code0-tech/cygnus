@@ -26,7 +26,7 @@ const getPayloadClient = mock.fn(async () => ({ sendEmail, find, create, update 
 mock.module("@/lib/payloadClient", { namedExports: { getPayloadClient } })
 const getPaginatedActions = mock.fn(async (..._args: unknown[]) => ({ docs: [] }))
 const getBlogPosts = mock.fn(async (..._args: unknown[]) => ({ docs: [] }))
-mock.module("@/lib/cms", { namedExports: { getPaginatedActions, getBlogPosts } })
+mock.module("@/lib/cms", { namedExports: { getPaginatedActions, getBlogPosts, BLOG_PAGE_SIZE: 12 } })
 
 const { POST: contact } = await import("@/app/api/contact/route")
 const { POST: application } = await import("@/app/api/job-applications/[slug]/route")
@@ -163,6 +163,22 @@ for (const route of [{ name: "actions", handler: actions, query: getPaginatedAct
         assert.equal((route.query.mock.calls.at(-1)?.arguments[1] as { page: number }).page, 2)
     })
 }
+
+test("blog rejects malformed category slugs before querying CMS", async () => {
+    const before = getBlogPosts.mock.callCount()
+    for (const category of ["", "-news", "news%20posts", "news%2Fsecurity", "x".repeat(101)]) {
+        assert.equal((await blog(new NextRequest(`https://example.com/api?locale=en&category=${category}`))).status, 400)
+    }
+    assert.equal(getBlogPosts.mock.callCount(), before)
+})
+
+test("blog forwards the category filter and defaults to the shared page size", async () => {
+    assert.equal((await blog(new NextRequest("https://example.com/api?locale=de&category=security"))).status, 200)
+    assert.deepEqual(getBlogPosts.mock.calls.at(-1)?.arguments, ["de", { page: 1, limit: 12, category: "security" }])
+
+    assert.equal((await blog(new NextRequest("https://example.com/api?locale=en&page=2"))).status, 200)
+    assert.deepEqual(getBlogPosts.mock.calls.at(-1)?.arguments, ["en", { page: 2, limit: 12, category: null }])
+})
 
 test("actions rejects invalid filters and excessive search text before querying CMS", async () => {
     const before = getPaginatedActions.mock.callCount()

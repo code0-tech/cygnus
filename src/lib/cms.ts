@@ -6,7 +6,7 @@ import type { NavigationData } from "@/lib/navigation"
 import type { SubscriptionSelectionDefaults } from "@/lib/subscription/types"
 import { getPayloadClient } from "@/lib/payloadClient"
 import { cacheCmsQuery } from "@/lib/cmsCache"
-import type { Action, Blog, Checkout, Config, CookieBanner, Footer, Job, Media, Navigation, Page, SubscriptionConfig, TeamMember } from "@/payload-types"
+import type { Action, Blog, BlogCategory, Checkout, Config, CookieBanner, Footer, Job, Media, Navigation, Page, SubscriptionConfig, TeamMember } from "@/payload-types"
 import { cache } from "react"
 
 const isBuildPhase = process.env.NEXT_PHASE === "phase-production-build" || process.env.npm_lifecycle_event === "build"
@@ -70,7 +70,12 @@ export type BlogPostItem = Pick<Blog, "id" | "title" | "slug" | "content" | "cre
     heroImage?: (number | null) | Media
     meta?: Blog["meta"]
     author: number | Pick<TeamMember, "name" | "image" | "role">
+    category?: (number | null) | BlogCategoryItem
 }
+export type BlogCategoryItem = Pick<BlogCategory, "id" | "title" | "slug">
+
+/** Page size shared by the initial server render and "load more", so pages line up without gaps. */
+export const BLOG_PAGE_SIZE = 12
 
 interface PaginatedBlogPostsResult {
     posts: BlogPostItem[]
@@ -466,9 +471,9 @@ const getBlogPostBySlugCached = cache(cacheCmsQuery("getBlogPostBySlug", async (
     })
 }))
 
-const getBlogPostsCached = cache(cacheCmsQuery("getBlogPosts", async (locale: AppLocale, page: number, limit: number): Promise<PaginatedBlogPostsResult> => {
+const getBlogPostsCached = cache(cacheCmsQuery("getBlogPosts", async (locale: AppLocale, page: number, limit: number, category: string | null): Promise<PaginatedBlogPostsResult> => {
     return withCmsFallback(
-        `getBlogPosts(${locale}, ${page}, ${limit})`,
+        `getBlogPosts(${locale}, ${page}, ${limit}, ${category ?? "all"})`,
         {
             posts: [],
             hasNextPage: false,
@@ -483,6 +488,7 @@ const getBlogPostsCached = cache(cacheCmsQuery("getBlogPosts", async (locale: Ap
                 fallbackLocale: DEFAULT_LOCALE,
                 depth: 1,
                 sort: "-isPinned,-createdAt",
+                ...(category ? { where: { "category.slug": { equals: category } } } : {}),
                 page,
                 limit,
                 pagination: true,
@@ -497,6 +503,10 @@ const getBlogPostsCached = cache(cacheCmsQuery("getBlogPosts", async (locale: Ap
                     heroMediaType: true,
                     heroPlaygroundUrl: true,
                     author: true,
+                    category: true,
+                },
+                populate: {
+                    "blog-categories": { title: true, slug: true },
                 },
             })
 
@@ -508,6 +518,19 @@ const getBlogPostsCached = cache(cacheCmsQuery("getBlogPosts", async (locale: Ap
             }
         }
     )
+}))
+
+const getBlogCategoriesCached = cache(cacheCmsQuery("getBlogCategories", async (locale: AppLocale): Promise<BlogCategoryItem[]> => {
+    return cmsFindMany<BlogCategoryItem>(`getBlogCategories(${locale})`, [], {
+        collection: "blog-categories",
+        locale,
+        fallbackLocale: DEFAULT_LOCALE,
+        sort: ["order", "createdAt"],
+        pagination: false,
+        limit: 100,
+        depth: 0,
+        select: { title: true, slug: true },
+    })
 }))
 
 const getBlogSlugsCached = cache(cacheCmsQuery("getBlogSlugs", async (locale: AppLocale): Promise<string[]> => {
@@ -596,8 +619,12 @@ export async function getBlogPostBySlug(slug: string, locale: AppLocale = DEFAUL
     return getBlogPostBySlugCached(slug, locale)
 }
 
-export async function getBlogPosts(locale: AppLocale = DEFAULT_LOCALE, options?: { page?: number; limit?: number }): Promise<PaginatedBlogPostsResult> {
-    return getBlogPostsCached(locale, options?.page ?? 1, options?.limit ?? 12)
+export async function getBlogPosts(locale: AppLocale = DEFAULT_LOCALE, options?: { page?: number; limit?: number; category?: string | null }): Promise<PaginatedBlogPostsResult> {
+    return getBlogPostsCached(locale, options?.page ?? 1, options?.limit ?? BLOG_PAGE_SIZE, options?.category ?? null)
+}
+
+export async function getBlogCategories(locale: AppLocale = DEFAULT_LOCALE): Promise<BlogCategoryItem[]> {
+    return getBlogCategoriesCached(locale)
 }
 
 export async function getBlogSlugs(locale: AppLocale = DEFAULT_LOCALE): Promise<string[]> {

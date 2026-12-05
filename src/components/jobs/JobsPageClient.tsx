@@ -1,5 +1,6 @@
 "use client"
 
+import { CategoryNav } from "@/components/ui/CategoryNav"
 import { FormattedText, getHeadingColorClassName } from "@/components/ui/FormattedText"
 import type { JobItem } from "@/lib/cms"
 import { cn } from "@/lib/utils"
@@ -67,21 +68,12 @@ export function JobsPageClient({ jobs, locale, content }: JobsPageClientProps) {
                 <FormattedText text={labels.heading} />
             </h1>
 
-            <nav aria-label={labels.allCategoriesLabel} className="-mx-4 flex gap-1 overflow-x-auto px-4 scrollbar-none md:mx-0 md:px-0">
-                {categories.map((category) => (
-                    <button
-                        key={category}
-                        type="button"
-                        onClick={() => setSelectedCategory(category)}
-                        className={cn(
-                            "shrink-0 rounded-full px-4 py-2 text-sm whitespace-nowrap capitalize transition-colors",
-                            selectedCategory === category ? cn(HOUSE_SURFACE, "text-white") : "text-tertiary hover:bg-white/4 hover:text-white"
-                        )}
-                    >
-                        {category}
-                    </button>
-                ))}
-            </nav>
+            <CategoryNav
+                label={labels.allCategoriesLabel}
+                options={categories.map((category) => ({ value: category, label: category }))}
+                selected={selectedCategory}
+                onSelect={setSelectedCategory}
+            />
 
             {/* Layout lives on our own wrappers: pictor's className lands on inner elements, not the outer box. */}
             <div className="flex flex-col gap-2 sm:flex-row">

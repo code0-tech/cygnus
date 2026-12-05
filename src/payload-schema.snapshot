@@ -50,10 +50,9 @@ export const subscription_config_period_b2c_default = pgEnum('subscription_confi
 export const subscription_config_period_b2b_default = pgEnum('subscription_config_period_b2b_default', ['monthly', 'quarterly', 'yearly'])
 export const enum_pages_blocks_pricing_pricing_customer_type = pgEnum('enum_pages_blocks_pricing_pricing_customer_type', ['b2c', 'b2b'])
 export const enum_pages_blocks_pricing_section_layout = pgEnum('enum_pages_blocks_pricing_section_layout', ['center', 'left'])
-export const enum_pages_blocks_pricing_highlighted_card_color = pgEnum('enum_pages_blocks_pricing_highlighted_card_color', ['brand', 'pink', 'yellow', 'aqua', 'blue', 'lime', 'magenta'])
-export const enum_pages_blocks_pricing_pro_button_variant = pgEnum('enum_pages_blocks_pricing_pro_button_variant', ['none', 'normal', 'outlined', 'filled'])
-export const enum_pages_blocks_pricing_max_button_variant = pgEnum('enum_pages_blocks_pricing_max_button_variant', ['none', 'normal', 'outlined', 'filled'])
-export const enum_pages_blocks_pricing_custom_button_variant = pgEnum('enum_pages_blocks_pricing_custom_button_variant', ['none', 'normal', 'outlined', 'filled'])
+export const enum_pages_blocks_pricing_pro_button_variant = pgEnum('enum_pages_blocks_pricing_pro_button_variant', ['none', 'normal', 'outlined', 'filled', 'brand'])
+export const enum_pages_blocks_pricing_max_button_variant = pgEnum('enum_pages_blocks_pricing_max_button_variant', ['none', 'normal', 'outlined', 'filled', 'brand'])
+export const enum_pages_blocks_pricing_custom_button_variant = pgEnum('enum_pages_blocks_pricing_custom_button_variant', ['none', 'normal', 'outlined', 'filled', 'brand'])
 export const enum_pages_blocks_small_pricing_pricing_customer_type = pgEnum('enum_pages_blocks_small_pricing_pricing_customer_type', ['b2c', 'b2b'])
 export const enum_pages_blocks_small_pricing_section_layout = pgEnum('enum_pages_blocks_small_pricing_section_layout', ['center', 'left'])
 export const enum_pages_blocks_small_pricing_pricing_period = pgEnum('enum_pages_blocks_small_pricing_pricing_period', ['monthly', 'quarterly', 'yearly'])
@@ -562,6 +561,7 @@ export const pages_blocks_blog = pgTable('pages_blocks_blog', {
   _path: text('_path').notNull(),
   _locale: enum__locales('_locale').notNull(),
   id: varchar('id').primaryKey(),
+  allCategoriesLabel: varchar('all_categories_label').notNull().default("All"),
   viewOtherBlogsLabel: varchar('view_other_blogs_label').notNull().default("View other blog posts"),
   noPostsLabel: varchar('no_posts_label').notNull().default("No blog posts available."),
   loadMoreLabel: varchar('load_more_label').notNull().default("Load more"),
@@ -1315,102 +1315,6 @@ export const pages_blocks_pricing_comparison_categories = pgTable('pages_blocks_
 )
 
 
-export const pages_blocks_pricing_pro_features = pgTable('pages_blocks_pricing_pro_features', {
-  _order: integer('_order').notNull(),
-  _parentID: varchar('_parent_id').notNull(),
-  _locale: enum__locales('_locale').notNull(),
-  id: varchar('id').primaryKey(),
-  text: varchar('text').notNull(),
-}, (columns) => [
-    index('pages_blocks_pricing_pro_features_order_idx').on(columns._order), index('pages_blocks_pricing_pro_features_parent_id_idx').on(columns._parentID), index('pages_blocks_pricing_pro_features_locale_idx').on(columns._locale), foreignKey({
-      columns: [columns['_parentID']],
-      foreignColumns: [pages_blocks_pricing.id],
-      name: 'pages_blocks_pricing_pro_features_parent_id_fk'
-    }).onDelete('cascade'),
-]
-)
-
-
-export const pages_blocks_pricing_pro_missing = pgTable('pages_blocks_pricing_pro_missing', {
-  _order: integer('_order').notNull(),
-  _parentID: varchar('_parent_id').notNull(),
-  _locale: enum__locales('_locale').notNull(),
-  id: varchar('id').primaryKey(),
-  text: varchar('text').notNull(),
-}, (columns) => [
-    index('pages_blocks_pricing_pro_missing_order_idx').on(columns._order), index('pages_blocks_pricing_pro_missing_parent_id_idx').on(columns._parentID), index('pages_blocks_pricing_pro_missing_locale_idx').on(columns._locale), foreignKey({
-      columns: [columns['_parentID']],
-      foreignColumns: [pages_blocks_pricing.id],
-      name: 'pages_blocks_pricing_pro_missing_parent_id_fk'
-    }).onDelete('cascade'),
-]
-)
-
-
-export const pages_blocks_pricing_max_features = pgTable('pages_blocks_pricing_max_features', {
-  _order: integer('_order').notNull(),
-  _parentID: varchar('_parent_id').notNull(),
-  _locale: enum__locales('_locale').notNull(),
-  id: varchar('id').primaryKey(),
-  text: varchar('text').notNull(),
-}, (columns) => [
-    index('pages_blocks_pricing_max_features_order_idx').on(columns._order), index('pages_blocks_pricing_max_features_parent_id_idx').on(columns._parentID), index('pages_blocks_pricing_max_features_locale_idx').on(columns._locale), foreignKey({
-      columns: [columns['_parentID']],
-      foreignColumns: [pages_blocks_pricing.id],
-      name: 'pages_blocks_pricing_max_features_parent_id_fk'
-    }).onDelete('cascade'),
-]
-)
-
-
-export const pages_blocks_pricing_max_missing = pgTable('pages_blocks_pricing_max_missing', {
-  _order: integer('_order').notNull(),
-  _parentID: varchar('_parent_id').notNull(),
-  _locale: enum__locales('_locale').notNull(),
-  id: varchar('id').primaryKey(),
-  text: varchar('text').notNull(),
-}, (columns) => [
-    index('pages_blocks_pricing_max_missing_order_idx').on(columns._order), index('pages_blocks_pricing_max_missing_parent_id_idx').on(columns._parentID), index('pages_blocks_pricing_max_missing_locale_idx').on(columns._locale), foreignKey({
-      columns: [columns['_parentID']],
-      foreignColumns: [pages_blocks_pricing.id],
-      name: 'pages_blocks_pricing_max_missing_parent_id_fk'
-    }).onDelete('cascade'),
-]
-)
-
-
-export const pages_blocks_pricing_custom_features = pgTable('pages_blocks_pricing_custom_features', {
-  _order: integer('_order').notNull(),
-  _parentID: varchar('_parent_id').notNull(),
-  _locale: enum__locales('_locale').notNull(),
-  id: varchar('id').primaryKey(),
-  text: varchar('text').notNull(),
-}, (columns) => [
-    index('pages_blocks_pricing_custom_features_order_idx').on(columns._order), index('pages_blocks_pricing_custom_features_parent_id_idx').on(columns._parentID), index('pages_blocks_pricing_custom_features_locale_idx').on(columns._locale), foreignKey({
-      columns: [columns['_parentID']],
-      foreignColumns: [pages_blocks_pricing.id],
-      name: 'pages_blocks_pricing_custom_features_parent_id_fk'
-    }).onDelete('cascade'),
-]
-)
-
-
-export const pages_blocks_pricing_custom_missing = pgTable('pages_blocks_pricing_custom_missing', {
-  _order: integer('_order').notNull(),
-  _parentID: varchar('_parent_id').notNull(),
-  _locale: enum__locales('_locale').notNull(),
-  id: varchar('id').primaryKey(),
-  text: varchar('text').notNull(),
-}, (columns) => [
-    index('pages_blocks_pricing_custom_missing_order_idx').on(columns._order), index('pages_blocks_pricing_custom_missing_parent_id_idx').on(columns._parentID), index('pages_blocks_pricing_custom_missing_locale_idx').on(columns._locale), foreignKey({
-      columns: [columns['_parentID']],
-      foreignColumns: [pages_blocks_pricing.id],
-      name: 'pages_blocks_pricing_custom_missing_parent_id_fk'
-    }).onDelete('cascade'),
-]
-)
-
-
 export const pages_blocks_pricing = pgTable('pages_blocks_pricing', {
   _order: integer('_order').notNull(),
   _parentID: integer('_parent_id').notNull(),
@@ -1431,17 +1335,14 @@ export const pages_blocks_pricing = pgTable('pages_blocks_pricing', {
   discountPrefix: varchar('discount_prefix').default("-"),
   includedAriaLabel: varchar('included_aria_label').default("Included"),
   emptyValue: varchar('empty_value').default("—"),
-  whatsIncludedText: varchar('whats_included_text').default("What's included"),
-  titleColor: varchar('title_color'),
-  highlightedCardColor: enum_pages_blocks_pricing_highlighted_card_color('highlighted_card_color'),
-  pro_button_label: varchar('pro_button_label'),
-  pro_button_url: varchar('pro_button_url'),
+  pro_button_label: varchar('pro_button_label').default("Get Pro"),
+  pro_button_url: varchar('pro_button_url').default("/subscription"),
   pro_button_variant: enum_pages_blocks_pricing_pro_button_variant('pro_button_variant').default("normal"),
-  max_button_label: varchar('max_button_label'),
-  max_button_url: varchar('max_button_url'),
+  max_button_label: varchar('max_button_label').default("Get Max"),
+  max_button_url: varchar('max_button_url').default("/subscription"),
   max_button_variant: enum_pages_blocks_pricing_max_button_variant('max_button_variant').default("normal"),
-  custom_button_label: varchar('custom_button_label'),
-  custom_button_url: varchar('custom_button_url'),
+  custom_button_label: varchar('custom_button_label').default("Contact sales"),
+  custom_button_url: varchar('custom_button_url').default("/contact"),
   custom_button_variant: enum_pages_blocks_pricing_custom_button_variant('custom_button_variant').default("normal"),
   blockName: varchar('block_name'),
 }, (columns) => [
@@ -1768,6 +1669,9 @@ export const blog = pgTable('blog', {
   id: serial('id').primaryKey(),
   slug: varchar('slug').notNull(),
   isPinned: boolean('is_pinned').default(false),
+  category: integer('category_id').references(() => blog_categories.id, {
+      onDelete: 'set null'
+  }),
   author: integer('author_id').notNull().references(() => team_members.id, {
       onDelete: 'set null'
   }),
@@ -1779,7 +1683,7 @@ export const blog = pgTable('blog', {
   updatedAt: timestamp('updated_at', {mode: 'string',withTimezone: true,precision: 3}).defaultNow().notNull(),
   createdAt: timestamp('created_at', {mode: 'string',withTimezone: true,precision: 3}).defaultNow().notNull(),
 }, (columns) => [
-    uniqueIndex('blog_slug_idx').on(columns.slug), index('blog_is_pinned_idx').on(columns.isPinned), index('blog_author_idx').on(columns.author), index('blog_hero_image_idx').on(columns.heroImage), index('blog_updated_at_idx').on(columns.updatedAt), index('blog_created_at_idx').on(columns.createdAt),
+    uniqueIndex('blog_slug_idx').on(columns.slug), index('blog_is_pinned_idx').on(columns.isPinned), index('blog_category_idx').on(columns.category), index('blog_author_idx').on(columns.author), index('blog_hero_image_idx').on(columns.heroImage), index('blog_updated_at_idx').on(columns.updatedAt), index('blog_created_at_idx').on(columns.createdAt),
 ]
 )
 
@@ -1801,6 +1705,33 @@ export const blog_locales = pgTable('blog_locales', {
       columns: [columns['_parentID']],
       foreignColumns: [blog.id],
       name: 'blog_locales_parent_id_fk'
+    }).onDelete('cascade'),
+]
+)
+
+
+export const blog_categories = pgTable('blog_categories', {
+  id: serial('id').primaryKey(),
+  slug: varchar('slug').notNull(),
+  order: numeric('order', {mode: 'number'}),
+  updatedAt: timestamp('updated_at', {mode: 'string',withTimezone: true,precision: 3}).defaultNow().notNull(),
+  createdAt: timestamp('created_at', {mode: 'string',withTimezone: true,precision: 3}).defaultNow().notNull(),
+}, (columns) => [
+    uniqueIndex('blog_categories_slug_idx').on(columns.slug), index('blog_categories_updated_at_idx').on(columns.updatedAt), index('blog_categories_created_at_idx').on(columns.createdAt),
+]
+)
+
+
+export const blog_categories_locales = pgTable('blog_categories_locales', {
+  title: varchar('title').notNull(),
+  id: serial('id').primaryKey(),
+  _locale: enum__locales('_locale').notNull(),
+  _parentID: integer('_parent_id').notNull(),
+}, (columns) => [
+    uniqueIndex('blog_categories_locales_locale_parent_id_unique').on(columns._locale, columns._parentID), foreignKey({
+      columns: [columns['_parentID']],
+      foreignColumns: [blog_categories.id],
+      name: 'blog_categories_locales_parent_id_fk'
     }).onDelete('cascade'),
 ]
 )
@@ -1899,10 +1830,11 @@ export const payload_locked_documents_rels = pgTable('payload_locked_documents_r
   actionsID: integer('actions_id'),
   jobsID: integer('jobs_id'),
   blogID: integer('blog_id'),
+  'blog-categoriesID': integer('blog_categories_id'),
   'team-membersID': integer('team_members_id'),
   'payload-ai-auditlogID': integer('payload_ai_auditlog_id'),
 }, (columns) => [
-    index('payload_locked_documents_rels_order_idx').on(columns.order), index('payload_locked_documents_rels_parent_idx').on(columns.parent), index('payload_locked_documents_rels_path_idx').on(columns.path), index('payload_locked_documents_rels_users_id_idx').on(columns.usersID), index('payload_locked_documents_rels_media_id_idx').on(columns.mediaID), index('payload_locked_documents_rels_pages_id_idx').on(columns.pagesID), index('payload_locked_documents_rels_actions_id_idx').on(columns.actionsID), index('payload_locked_documents_rels_jobs_id_idx').on(columns.jobsID), index('payload_locked_documents_rels_blog_id_idx').on(columns.blogID), index('payload_locked_documents_rels_team_members_id_idx').on(columns['team-membersID']), index('payload_locked_documents_rels_payload_ai_auditlog_id_idx').on(columns['payload-ai-auditlogID']), foreignKey({
+    index('payload_locked_documents_rels_order_idx').on(columns.order), index('payload_locked_documents_rels_parent_idx').on(columns.parent), index('payload_locked_documents_rels_path_idx').on(columns.path), index('payload_locked_documents_rels_users_id_idx').on(columns.usersID), index('payload_locked_documents_rels_media_id_idx').on(columns.mediaID), index('payload_locked_documents_rels_pages_id_idx').on(columns.pagesID), index('payload_locked_documents_rels_actions_id_idx').on(columns.actionsID), index('payload_locked_documents_rels_jobs_id_idx').on(columns.jobsID), index('payload_locked_documents_rels_blog_id_idx').on(columns.blogID), index('payload_locked_documents_rels_blog_categories_id_idx').on(columns['blog-categoriesID']), index('payload_locked_documents_rels_team_members_id_idx').on(columns['team-membersID']), index('payload_locked_documents_rels_payload_ai_auditlog_id_idx').on(columns['payload-ai-auditlogID']), foreignKey({
       columns: [columns['parent']],
       foreignColumns: [payload_locked_documents.id],
       name: 'payload_locked_documents_rels_parent_fk'
@@ -1930,6 +1862,10 @@ export const payload_locked_documents_rels = pgTable('payload_locked_documents_r
       columns: [columns['blogID']],
       foreignColumns: [blog.id],
       name: 'payload_locked_documents_rels_blog_fk'
+    }).onDelete('cascade'), foreignKey({
+      columns: [columns['blog-categoriesID']],
+      foreignColumns: [blog_categories.id],
+      name: 'payload_locked_documents_rels_blog_categories_fk'
     }).onDelete('cascade'), foreignKey({
       columns: [columns['team-membersID']],
       foreignColumns: [team_members.id],
@@ -3511,54 +3447,6 @@ export const relations_pages_blocks_pricing_comparison_categories = relations(pa
             relationName: 'rows',
     }),
       }))
-export const relations_pages_blocks_pricing_pro_features = relations(pages_blocks_pricing_pro_features, ({ one }) => ({
-  _parentID: one(pages_blocks_pricing, {
-    
-    fields: [pages_blocks_pricing_pro_features._parentID],
-    references: [pages_blocks_pricing.id],
-    relationName: 'pro_features',
-    }),
-      }))
-export const relations_pages_blocks_pricing_pro_missing = relations(pages_blocks_pricing_pro_missing, ({ one }) => ({
-  _parentID: one(pages_blocks_pricing, {
-    
-    fields: [pages_blocks_pricing_pro_missing._parentID],
-    references: [pages_blocks_pricing.id],
-    relationName: 'pro_missing',
-    }),
-      }))
-export const relations_pages_blocks_pricing_max_features = relations(pages_blocks_pricing_max_features, ({ one }) => ({
-  _parentID: one(pages_blocks_pricing, {
-    
-    fields: [pages_blocks_pricing_max_features._parentID],
-    references: [pages_blocks_pricing.id],
-    relationName: 'max_features',
-    }),
-      }))
-export const relations_pages_blocks_pricing_max_missing = relations(pages_blocks_pricing_max_missing, ({ one }) => ({
-  _parentID: one(pages_blocks_pricing, {
-    
-    fields: [pages_blocks_pricing_max_missing._parentID],
-    references: [pages_blocks_pricing.id],
-    relationName: 'max_missing',
-    }),
-      }))
-export const relations_pages_blocks_pricing_custom_features = relations(pages_blocks_pricing_custom_features, ({ one }) => ({
-  _parentID: one(pages_blocks_pricing, {
-    
-    fields: [pages_blocks_pricing_custom_features._parentID],
-    references: [pages_blocks_pricing.id],
-    relationName: 'custom_features',
-    }),
-      }))
-export const relations_pages_blocks_pricing_custom_missing = relations(pages_blocks_pricing_custom_missing, ({ one }) => ({
-  _parentID: one(pages_blocks_pricing, {
-    
-    fields: [pages_blocks_pricing_custom_missing._parentID],
-    references: [pages_blocks_pricing.id],
-    relationName: 'custom_missing',
-    }),
-      }))
 export const relations_pages_blocks_pricing = relations(pages_blocks_pricing, ({ one, many }) => ({
   _parentID: one(pages, {
     
@@ -3568,24 +3456,6 @@ export const relations_pages_blocks_pricing = relations(pages_blocks_pricing, ({
     }),
     comparisonCategories: many(pages_blocks_pricing_comparison_categories, {
             relationName: 'comparisonCategories',
-    }),
-    pro_features: many(pages_blocks_pricing_pro_features, {
-            relationName: 'pro_features',
-    }),
-    pro_missing: many(pages_blocks_pricing_pro_missing, {
-            relationName: 'pro_missing',
-    }),
-    max_features: many(pages_blocks_pricing_max_features, {
-            relationName: 'max_features',
-    }),
-    max_missing: many(pages_blocks_pricing_max_missing, {
-            relationName: 'max_missing',
-    }),
-    custom_features: many(pages_blocks_pricing_custom_features, {
-            relationName: 'custom_features',
-    }),
-    custom_missing: many(pages_blocks_pricing_custom_missing, {
-            relationName: 'custom_missing',
     }),
       }))
 export const relations_pages_blocks_small_pricing = relations(pages_blocks_small_pricing, ({ one }) => ({
@@ -3864,7 +3734,13 @@ export const relations_blog_locales = relations(blog_locales, ({ one }) => ({
     }),
       }))
 export const relations_blog = relations(blog, ({ one, many }) => ({
-  author: one(team_members, {
+  category: one(blog_categories, {
+    
+    fields: [blog.category],
+    references: [blog_categories.id],
+    relationName: 'category',
+    }),
+    author: one(team_members, {
     
     fields: [blog.author],
     references: [team_members.id],
@@ -3877,6 +3753,19 @@ export const relations_blog = relations(blog, ({ one, many }) => ({
     relationName: 'heroImage',
     }),
     _locales: many(blog_locales, {
+            relationName: '_locales',
+    }),
+      }))
+export const relations_blog_categories_locales = relations(blog_categories_locales, ({ one }) => ({
+  _parentID: one(blog_categories, {
+    
+    fields: [blog_categories_locales._parentID],
+    references: [blog_categories.id],
+    relationName: '_locales',
+    }),
+      }))
+export const relations_blog_categories = relations(blog_categories, ({ many }) => ({
+  _locales: many(blog_categories_locales, {
             relationName: '_locales',
     }),
       }))
@@ -3947,6 +3836,12 @@ export const relations_payload_locked_documents_rels = relations(payload_locked_
     fields: [payload_locked_documents_rels.blogID],
     references: [blog.id],
     relationName: 'blog',
+    }),
+    'blog-categoriesID': one(blog_categories, {
+    
+    fields: [payload_locked_documents_rels['blog-categoriesID']],
+    references: [blog_categories.id],
+    relationName: 'blog-categories',
     }),
     'team-membersID': one(team_members, {
     
@@ -4428,7 +4323,6 @@ type DatabaseSchema = {
   subscription_config_period_b2b_default: typeof subscription_config_period_b2b_default
   enum_pages_blocks_pricing_pricing_customer_type: typeof enum_pages_blocks_pricing_pricing_customer_type
   enum_pages_blocks_pricing_section_layout: typeof enum_pages_blocks_pricing_section_layout
-  enum_pages_blocks_pricing_highlighted_card_color: typeof enum_pages_blocks_pricing_highlighted_card_color
   enum_pages_blocks_pricing_pro_button_variant: typeof enum_pages_blocks_pricing_pro_button_variant
   enum_pages_blocks_pricing_max_button_variant: typeof enum_pages_blocks_pricing_max_button_variant
   enum_pages_blocks_pricing_custom_button_variant: typeof enum_pages_blocks_pricing_custom_button_variant
@@ -4519,12 +4413,6 @@ type DatabaseSchema = {
   pages_blocks_subscription_configurator: typeof pages_blocks_subscription_configurator
   pages_blocks_pricing_comparison_categories_rows: typeof pages_blocks_pricing_comparison_categories_rows
   pages_blocks_pricing_comparison_categories: typeof pages_blocks_pricing_comparison_categories
-  pages_blocks_pricing_pro_features: typeof pages_blocks_pricing_pro_features
-  pages_blocks_pricing_pro_missing: typeof pages_blocks_pricing_pro_missing
-  pages_blocks_pricing_max_features: typeof pages_blocks_pricing_max_features
-  pages_blocks_pricing_max_missing: typeof pages_blocks_pricing_max_missing
-  pages_blocks_pricing_custom_features: typeof pages_blocks_pricing_custom_features
-  pages_blocks_pricing_custom_missing: typeof pages_blocks_pricing_custom_missing
   pages_blocks_pricing: typeof pages_blocks_pricing
   pages_blocks_small_pricing: typeof pages_blocks_small_pricing
   pages_blocks_compare_application_apps_features: typeof pages_blocks_compare_application_apps_features
@@ -4543,6 +4431,8 @@ type DatabaseSchema = {
   jobs_locales: typeof jobs_locales
   blog: typeof blog
   blog_locales: typeof blog_locales
+  blog_categories: typeof blog_categories
+  blog_categories_locales: typeof blog_categories_locales
   team_members: typeof team_members
   team_members_locales: typeof team_members_locales
   payload_ai_auditlog: typeof payload_ai_auditlog
@@ -4646,12 +4536,6 @@ type DatabaseSchema = {
   relations_pages_blocks_subscription_configurator: typeof relations_pages_blocks_subscription_configurator
   relations_pages_blocks_pricing_comparison_categories_rows: typeof relations_pages_blocks_pricing_comparison_categories_rows
   relations_pages_blocks_pricing_comparison_categories: typeof relations_pages_blocks_pricing_comparison_categories
-  relations_pages_blocks_pricing_pro_features: typeof relations_pages_blocks_pricing_pro_features
-  relations_pages_blocks_pricing_pro_missing: typeof relations_pages_blocks_pricing_pro_missing
-  relations_pages_blocks_pricing_max_features: typeof relations_pages_blocks_pricing_max_features
-  relations_pages_blocks_pricing_max_missing: typeof relations_pages_blocks_pricing_max_missing
-  relations_pages_blocks_pricing_custom_features: typeof relations_pages_blocks_pricing_custom_features
-  relations_pages_blocks_pricing_custom_missing: typeof relations_pages_blocks_pricing_custom_missing
   relations_pages_blocks_pricing: typeof relations_pages_blocks_pricing
   relations_pages_blocks_small_pricing: typeof relations_pages_blocks_small_pricing
   relations_pages_blocks_compare_application_apps_features: typeof relations_pages_blocks_compare_application_apps_features
@@ -4670,6 +4554,8 @@ type DatabaseSchema = {
   relations_jobs: typeof relations_jobs
   relations_blog_locales: typeof relations_blog_locales
   relations_blog: typeof relations_blog
+  relations_blog_categories_locales: typeof relations_blog_categories_locales
+  relations_blog_categories: typeof relations_blog_categories
   relations_team_members_locales: typeof relations_team_members_locales
   relations_team_members: typeof relations_team_members
   relations_payload_ai_auditlog: typeof relations_payload_ai_auditlog

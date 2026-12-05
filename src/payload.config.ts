@@ -9,6 +9,7 @@ import { fileURLToPath } from "url"
 import nodemailer from "nodemailer"
 import { Actions } from "./collections/actions"
 import { Blog } from "./collections/blog"
+import { BlogCategories } from "./collections/blogCategories"
 import { Checkout } from "./globals/checkout"
 import { CookieBanner } from "./globals/cookieBanner"
 import { Errors } from "./globals/errors"
@@ -88,7 +89,7 @@ export default buildConfig({
         defaultLocale: "en",
     },
     // Content changes invalidate the cross-request CMS cache (src/lib/cmsCache.ts). Users are not site content.
-    collections: [Users, ...[Media, Pages, Actions, Jobs, Blog, TeamMembers].map(withCmsRevalidation)],
+    collections: [Users, ...[Media, Pages, Actions, Jobs, Blog, BlogCategories, TeamMembers].map(withCmsRevalidation)],
     globals: [Navigation, Footer, CookieBanner, SubscriptionCollection, Checkout, Licenses, LicenseDialogs, LicenseToasts, Errors].map(withGlobalCmsRevalidation),
     jobs: {
         autoRun: [
@@ -193,6 +194,12 @@ export default buildConfig({
                 actions: true,
                 jobs: true,
                 blog: {
+                    read: true,
+                    create: true,
+                    update: true,
+                    delete: false,
+                },
+                "blog-categories": {
                     read: true,
                     create: true,
                     update: true,

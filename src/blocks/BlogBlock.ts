@@ -8,6 +8,14 @@ export const BlogBlock: Block = {
     },
     fields: [
         {
+            name: "allCategoriesLabel",
+            label: "All categories label",
+            type: "text",
+            required: true,
+            localized: true,
+            defaultValue: "All",
+        },
+        {
             name: "viewOtherBlogsLabel",
             label: "View other blogs label",
             type: "text",

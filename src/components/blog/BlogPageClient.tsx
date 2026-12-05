@@ -2,9 +2,10 @@
 
 import { BlogCard } from "@/components/cards/BlogCard"
 import { FirstBlogCard } from "@/components/cards/FirstBlogCard"
-import type { BlogPostItem } from "@/lib/cms"
+import { CategoryNav } from "@/components/ui/CategoryNav"
+import type { BlogCategoryItem, BlogLayoutBlock, BlogPostItem } from "@/lib/cms"
 import { Alert, Button } from "@code0-tech/pictor"
-import { useRef, useState, useTransition } from "react"
+import { useState, useTransition } from "react"
 import { PictorCard } from "@/components/ui/PictorCard"
 
 interface BlogPageClientProps {
@@ -12,11 +13,23 @@ interface BlogPageClientProps {
     initialPosts: BlogPostItem[]
     initialHasNextPage: boolean
     initialNextPage: number | null
+    categories: BlogCategoryItem[]
+    content: BlogLayoutBlock | null
     locale: string
-    viewOtherBlogsLabel: string
-    noPostsLabel: string
-    loadMoreLabel: string
-    loadingLabel: string
+}
+
+const ALL_CATEGORIES = "__all__"
+
+interface BlogFeed {
+    posts: BlogPostItem[]
+    hasNextPage: boolean
+    nextPage: number | null
+}
+
+interface BlogPostsResponse {
+    posts?: BlogPostItem[]
+    hasNextPage?: boolean
+    nextPage?: number | null
 }
 
 function BlogCardSkeleton() {
@@ -38,39 +51,70 @@ function BlogCardSkeleton() {
     )
 }
 
-export function BlogPageClient({ heading, initialPosts, initialHasNextPage, initialNextPage, locale, viewOtherBlogsLabel, noPostsLabel, loadMoreLabel, loadingLabel }: BlogPageClientProps) {
-    const [posts, setPosts] = useState(initialPosts)
-    const [hasNextPage, setHasNextPage] = useState(initialHasNextPage)
-    const nextPageRef = useRef(initialNextPage)
+export function BlogPageClient({
+    heading,
+    initialPosts,
+    initialHasNextPage,
+    initialNextPage,
+    categories = [],
+    content,
+    locale,
+}: BlogPageClientProps) {
+    // One feed per category, so switching back to an already loaded category is instant and keeps its loaded pages.
+    const [feeds, setFeeds] = useState<Record<string, BlogFeed>>({
+        [ALL_CATEGORIES]: { posts: initialPosts, hasNextPage: initialHasNextPage, nextPage: initialNextPage },
+    })
+    const [selectedCategory, setSelectedCategory] = useState(ALL_CATEGORIES)
     const [error, setError] = useState<string | null>(null)
     const [isPending, startTransition] = useTransition()
+    const [loadingCategory, setLoadingCategory] = useState<string | null>(null)
 
+    const feed = feeds[selectedCategory]
+    const posts = feed?.posts ?? []
+    const isInitialLoad = !feed
+    const isLoading = isPending && loadingCategory === selectedCategory
     const [firstPost, ...remainingPosts] = posts
 
-    const handleLoadMore = () => {
-        const nextPage = nextPageRef.current
-        if (!nextPage || isPending) return
+    const allCategoriesLabel = content?.allCategoriesLabel ?? ""
+    const categoryOptions = [{ value: ALL_CATEGORIES, label: allCategoriesLabel }, ...categories.map((category) => ({ value: category.slug, label: category.title }))]
 
+    const loadPage = (category: string, page: number) => {
+        setLoadingCategory(category)
         startTransition(async () => {
             setError(null)
 
-            const response = await fetch(`/api/payload_blog?locale=${encodeURIComponent(locale)}&page=${nextPage}&limit=12`)
+            const params = new URLSearchParams({ locale, page: String(page) })
+            if (category !== ALL_CATEGORIES) params.set("category", category)
+
+            const response = await fetch(`/api/payload_blog?${params.toString()}`)
 
             if (!response.ok) {
-                setError(locale === "de" ? "Weitere Blogbeiträge konnten nicht geladen werden." : "Failed to load more blog posts.")
+                setError(locale === "de" ? "Blogbeiträge konnten nicht geladen werden." : "Failed to load blog posts.")
                 return
             }
 
-            const data = (await response.json()) as {
-                posts?: BlogPostItem[]
-                hasNextPage?: boolean
-                nextPage?: number | null
-            }
+            const data = (await response.json()) as BlogPostsResponse
 
-            setPosts((current) => [...current, ...(data.posts ?? [])])
-            setHasNextPage(Boolean(data.hasNextPage))
-            nextPageRef.current = data.nextPage ?? null
+            setFeeds((current) => ({
+                ...current,
+                [category]: {
+                    posts: page === 1 ? (data.posts ?? []) : [...(current[category]?.posts ?? []), ...(data.posts ?? [])],
+                    hasNextPage: Boolean(data.hasNextPage),
+                    nextPage: data.nextPage ?? null,
+                },
+            }))
         })
+    }
+
+    const handleSelectCategory = (category: string) => {
+        setSelectedCategory(category)
+        setError(null)
+        if (!feeds[category]) loadPage(category, 1)
+    }
+
+    const handleLoadMore = () => {
+        if (!feed?.nextPage || isLoading) return
+        loadPage(selectedCategory, feed.nextPage)
     }
 
     return (
@@ -78,31 +122,39 @@ export function BlogPageClient({ heading, initialPosts, initialHasNextPage, init
             <h1 aria-hidden className="hidden">
                 {heading}
             </h1>
-            {posts.length === 0 && <p className="text-tertiary">{noPostsLabel}</p>}
+            {categories.length > 0 && <CategoryNav label={allCategoriesLabel} options={categoryOptions} selected={selectedCategory} onSelect={handleSelectCategory} />}
+            {isInitialLoad && isLoading && (
+                <div className="grid grid-cols-1 gap-6 md:grid-cols-2 xl:grid-cols-3">
+                    {Array.from({ length: 3 }).map((_, index) => (
+                        <BlogCardSkeleton key={`initial-blog-${index}`} />
+                    ))}
+                </div>
+            )}
+            {!isInitialLoad && posts.length === 0 && <p className="text-tertiary">{content?.noPostsLabel}</p>}
             {firstPost && (
                 <>
                     <FirstBlogCard post={firstPost} locale={locale} />
                     <div aria-hidden className="h-16" />
                 </>
             )}
-            {(remainingPosts.length > 0 || isPending) && (
+            {(remainingPosts.length > 0 || (isLoading && !isInitialLoad)) && (
                 <>
                     <div className="flex items-center gap-4">
-                        <h2 className="typo-body text-secondary">{viewOtherBlogsLabel}</h2>
+                        <h2 className="typo-body text-secondary">{content?.viewOtherBlogsLabel}</h2>
                         <div className="flex-1 h-px bg-white/10" />
                     </div>
                     <div className="grid grid-cols-1 gap-6 md:grid-cols-2 xl:grid-cols-3">
                         {remainingPosts.map((post) => (
                             <BlogCard key={post.id} post={post} locale={locale} />
                         ))}
-                        {isPending && Array.from({ length: 3 }).map((_, index) => <BlogCardSkeleton key={`loading-blog-${index}`} />)}
+                        {isLoading && !isInitialLoad && Array.from({ length: 3 }).map((_, index) => <BlogCardSkeleton key={`loading-blog-${index}`} />)}
                     </div>
                 </>
             )}
-            {hasNextPage && (
+            {feed?.hasNextPage && (
                 <div className="flex justify-center">
-                    <Button type="button" variant="normal" onClick={handleLoadMore} disabled={isPending} className="min-w-40">
-                        {isPending ? loadingLabel : loadMoreLabel}
+                    <Button type="button" variant="normal" onClick={handleLoadMore} disabled={isLoading} className="min-w-40">
+                        {isLoading ? content?.loadingLabel : content?.loadMoreLabel}
                     </Button>
                 </div>
             )}
