@@ -1,5 +1,5 @@
 import { RevealHeadline } from "@/components/animations/RevealHeadline"
-import { StaggerContainer, StaggerItem } from "@/components/animations/Stagger"
+import { HERO_SEQUENCE } from "@/lib/motion"
 import { Section } from "@/components/ui/Section"
 import type { HeroLayoutBlock } from "@/lib/cms"
 import { getMediaObject, getMediaUrl } from "@/lib/media"
@@ -34,18 +34,18 @@ export function HeroSection({ content }: HeroSectionProps) {
         return (
             <Section showFunnel={false}>
                 <PictorCard className={cn("isolate overflow-hidden rounded-3xl! p-0!", hasHeroImage ? "h-[min(85svh,918px)] md:h-[min(85dvh,918px)]" : "h-fit")}>
-                    <LazyGrainient {...grainientColors} />
+                    <LazyGrainient {...grainientColors} introDelay={HERO_SEQUENCE.gradient} />
                     <SurfaceHighlight />
                     <div aria-hidden="true" className="pointer-events-none absolute inset-0 z-10 bg-[linear-gradient(180deg,rgba(5,8,18,0.68)_0%,rgba(5,8,18,0.4)_34%,transparent_68%)]" />
-                    <StaggerContainer className="relative z-20 flex flex-col items-center justify-center gap-10 p-8 lg:p-16">
+                    <div className="relative z-20 flex flex-col items-center justify-center gap-10 p-8 lg:p-16">
                         <div className="flex w-full max-w-6xl flex-col items-center gap-4">
-                            <HeroBadge badge={content.badge} link={content.badge_link} />
+                            <HeroBadge badge={content.badge} link={content.badge_link} delay={HERO_SEQUENCE.badge} />
 
-                            <RevealHeadline as="h1" text={content.heading} delayStart={0.3} className="typo-card-title relative z-10 text-balance text-center text-white" />
+                            <RevealHeadline as="h1" text={content.heading} delayStart={HERO_SEQUENCE.headline} className="typo-card-title relative z-10 text-balance text-center text-white" />
 
-                            <HeroTexts texts={content.texts} className="typo-body relative z-10 max-w-2xl text-pretty text-center text-secondary" />
+                            <HeroTexts texts={content.texts} delay={HERO_SEQUENCE.subline} className="typo-body relative z-10 max-w-2xl text-pretty text-center text-secondary" />
 
-                            <HeroButtons buttons={content.buttons} className="w-full items-center sm:w-auto sm:flex-row sm:flex-wrap" />
+                            <HeroButtons buttons={content.buttons} delay={HERO_SEQUENCE.button} delayStep={HERO_SEQUENCE.buttonStep} className="w-full items-center sm:w-auto sm:flex-row sm:flex-wrap" />
                         </div>
 
                         {hasHeroImage && (
@@ -69,7 +69,7 @@ export function HeroSection({ content }: HeroSectionProps) {
                                 </PictorCard>
                             </div>
                         )}
-                    </StaggerContainer>
+                    </div>
                 </PictorCard>
             </Section>
         )
@@ -80,22 +80,22 @@ export function HeroSection({ content }: HeroSectionProps) {
             <PictorCard className={cn("isolate overflow-hidden rounded-3xl! p-0!", hasHeroImage ? "h-[min(85svh,918px)] md:h-[min(85dvh,918px)]" : "h-fit")}>
                 <ProductHuntBadge />
 
-                <LazyGrainient />
+                <LazyGrainient introDelay={HERO_SEQUENCE.gradient} />
                 <SurfaceHighlight />
                 <div
                     aria-hidden="true"
                     className="pointer-events-none absolute inset-y-0 left-0 z-10 w-full bg-[radial-gradient(circle_at_18%_24%,rgba(5,8,18,0.68),transparent_40%),linear-gradient(90deg,rgba(5,8,18,0.56)_0%,rgba(5,8,18,0.28)_34%,transparent_62%)] lg:w-[56%]"
                 />
 
-                <StaggerContainer className={"relative z-20 flex h-full flex-col items-center justify-between gap-8 rounded-3xl p-8 lg:flex-row lg:p-16"}>
+                <div className="relative z-20 flex h-full flex-col items-center justify-between gap-8 rounded-3xl p-8 lg:flex-row lg:p-16">
                     <div className={cn("flex w-full flex-col gap-4 text-start", hasHeroImage ? "lg:w-2/5" : "lg:max-w-3xl")}>
-                        <HeroBadge badge={content.badge} link={content.badge_link} />
+                        <HeroBadge badge={content.badge} link={content.badge_link} delay={HERO_SEQUENCE.badge} />
 
-                        <RevealHeadline as="h1" text={content.heading} delayStart={0.3} className="typo-card-title relative z-10 text-balance text-white" />
+                        <RevealHeadline as="h1" text={content.heading} delayStart={HERO_SEQUENCE.headline} className="typo-card-title relative z-10 text-balance text-white" />
 
-                        <HeroTexts texts={content.texts} className="typo-body relative z-10 text-pretty text-secondary" />
+                        <HeroTexts texts={content.texts} delay={HERO_SEQUENCE.subline} className="typo-body relative z-10 text-pretty text-secondary" />
 
-                        <HeroButtons buttons={content.buttons} />
+                        <HeroButtons buttons={content.buttons} delay={HERO_SEQUENCE.button} delayStep={HERO_SEQUENCE.buttonStep} />
                     </div>
                     {hasHeroImage && (
                         <div className="h-auto w-full lg:w-4/5 lg:-mr-56">
@@ -118,7 +118,7 @@ export function HeroSection({ content }: HeroSectionProps) {
                             </PictorCard>
                         </div>
                     )}
-                </StaggerContainer>
+                </div>
             </PictorCard>
         </Section>
     )

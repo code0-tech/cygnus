@@ -11,3 +11,19 @@ export const dur = { fast: 0.15, base: 0.4, reveal: 0.9 }
 
 /** Delay of the i-th item in a staggered reveal (in seconds). */
 export const stagger = (i: number, start = 0.1) => start + i * 0.06
+
+/**
+ * Hero intro timeline in seconds. The H1 (RevealHeadline, word by word from `headline`) comes first, then subline,
+ * badge and buttons, and the background gradient last.
+ * Lives here, not in a "use client" module: the server-rendered HeroSection reads it, and a client module would only
+ * hand it a client reference instead of the values.
+ */
+export const HERO_SEQUENCE = {
+    headline: 0.3,
+    subline: 0.45,
+    badge: 0.55,
+    /** First button; every further button follows `buttonStep` later. */
+    button: 0.6,
+    buttonStep: 0.05,
+    gradient: 0.9,
+} as const

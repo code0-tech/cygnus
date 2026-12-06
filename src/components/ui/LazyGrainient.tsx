@@ -1,5 +1,7 @@
 "use client"
 
+import { ease } from "@/lib/motion"
+import { m as motion } from "motion/react"
 import dynamic from "next/dynamic"
 import { useEffect, useState } from "react"
 import { DEFAULT_GRAINIENT_PALETTE, getGrainientPlaceholderBackground, type GrainientPalette } from "./grainientPalette"
@@ -29,7 +31,18 @@ function useAfterFirstRender() {
  * The hero's animated WebGL gradient, loaded after the first render. Until then (and if WebGL is unavailable) a CSS
  * gradient in the same colors fills the area, so the hero never shows an empty surface.
  */
-export function LazyGrainient(props: Partial<GrainientPalette>) {
+interface LazyGrainientProps extends Partial<GrainientPalette> {
+    /**
+     * Delay in seconds after which the gradient (placeholder and WebGL) fades and settles in, so the hero content shows
+     * first. Without it the gradient is visible immediately.
+     */
+    introDelay?: number
+}
+
+// Slower than the content reveals on purpose: the background settles in behind the already visible hero.
+const INTRO_DURATION = 1.2
+
+export function LazyGrainient({ introDelay, ...props }: LazyGrainientProps) {
     const ready = useAfterFirstRender()
     const palette = {
         color1: props.color1 ?? DEFAULT_GRAINIENT_PALETTE.color1,
@@ -38,7 +51,7 @@ export function LazyGrainient(props: Partial<GrainientPalette>) {
         backgroundColor: props.backgroundColor ?? DEFAULT_GRAINIENT_PALETTE.backgroundColor,
     }
 
-    return (
+    const layers = (
         <>
             <div
                 aria-hidden="true"
@@ -47,5 +60,20 @@ export function LazyGrainient(props: Partial<GrainientPalette>) {
             />
             {ready && <WebGLGrainient {...palette} />}
         </>
+    )
+
+    if (introDelay === undefined) return layers
+
+    // Only opacity and scale animate (compositor only); the card around it clips the 4% overscale.
+    return (
+        <motion.div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 z-0 rounded-[inherit]"
+            initial={{ opacity: 0, scale: 1.04 }}
+            animate={{ opacity: 1, scale: 1 }}
+            transition={{ duration: INTRO_DURATION, ease, delay: introDelay }}
+        >
+            {layers}
+        </motion.div>
     )
 }
