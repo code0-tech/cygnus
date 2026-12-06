@@ -5,7 +5,8 @@ import { FirstBlogCard } from "@/components/cards/FirstBlogCard"
 import { CategoryNav } from "@/components/ui/CategoryNav"
 import type { BlogCategoryItem, BlogLayoutBlock, BlogPostItem } from "@/lib/cms"
 import { Alert, Button } from "@code0-tech/pictor"
-import { useState, useTransition } from "react"
+import { useCategoryParam } from "@/hooks/useCategoryParam"
+import { useEffect, useState, useTransition } from "react"
 import { PictorCard } from "@/components/ui/PictorCard"
 
 interface BlogPageClientProps {
@@ -58,7 +59,8 @@ export function BlogPageClient({ heading, initialPosts, initialHasNextPage, init
     const [feeds, setFeeds] = useState<Record<string, BlogFeed>>({
         [ALL_CATEGORIES]: { posts: initialPosts, hasNextPage: initialHasNextPage, nextPage: initialNextPage },
     })
-    const [selectedCategory, setSelectedCategory] = useState(ALL_CATEGORIES)
+    const [categoryParam, setCategoryParam] = useCategoryParam(categories.map((category) => category.slug))
+    const selectedCategory = categoryParam ?? ALL_CATEGORIES
     const [error, setError] = useState<string | null>(null)
     const [isPending, startTransition] = useTransition()
     const [loadingCategory, setLoadingCategory] = useState<string | null>(null)
@@ -101,10 +103,16 @@ export function BlogPageClient({ heading, initialPosts, initialHasNextPage, init
         })
     }
 
+    // Loads the first page of a category on selection and when it is restored from the URL.
+    useEffect(() => {
+        if (!feeds[selectedCategory]) loadPage(selectedCategory, 1)
+        // Only a category change should trigger this; feeds/loadPage change on every load.
+        // eslint-disable-next-line react-hooks/exhaustive-deps
+    }, [selectedCategory])
+
     const handleSelectCategory = (category: string) => {
-        setSelectedCategory(category)
+        setCategoryParam(category === ALL_CATEGORIES ? null : category)
         setError(null)
-        if (!feeds[category]) loadPage(category, 1)
     }
 
     const handleLoadMore = () => {

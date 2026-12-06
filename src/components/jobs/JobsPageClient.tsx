@@ -8,6 +8,7 @@ import { Button, Menu, MenuContent, MenuItem, MenuTrigger, TextInput } from "@co
 import { IconChevronDown, IconChevronRight, IconSearch } from "@tabler/icons-react"
 import Link from "next/link"
 import type { ChangeEvent } from "react"
+import { useCategoryParam } from "@/hooks/useCategoryParam"
 import { useMemo, useState } from "react"
 import { useWebHaptics } from "web-haptics/react"
 
@@ -35,6 +36,8 @@ const defaultContent: JobsPageContent = {
     noJobsFoundLabel: "No jobs found for your filter.",
 }
 
+const ALL_CATEGORIES = "__all__"
+
 const HOUSE_SURFACE = "bg-light shadow-[inset_0_1px_1px_#bfbfbf1a]"
 
 export function JobsPageClient({ jobs, locale, content }: JobsPageClientProps) {
@@ -42,11 +45,12 @@ export function JobsPageClient({ jobs, locale, content }: JobsPageClientProps) {
     const [search, setSearch] = useState("")
     const [selectedLocation, setSelectedLocation] = useState(labels.allLocationsLabel)
     const [selectedType, setSelectedType] = useState(labels.allJobTypesLabel)
-    const [selectedCategory, setSelectedCategory] = useState(labels.allCategoriesLabel)
 
     const locations = useMemo(() => [labels.allLocationsLabel, ...Array.from(new Set(jobs.map((job) => job.location)))], [jobs, labels.allLocationsLabel])
     const jobTypes = useMemo(() => [labels.allJobTypesLabel, ...Array.from(new Set(jobs.map((job) => job.type)))], [jobs, labels.allJobTypesLabel])
-    const categories = useMemo(() => [labels.allCategoriesLabel, ...Array.from(new Set(jobs.map((job) => job.category)))], [jobs, labels.allCategoriesLabel])
+    // Category values are the CMS select values (e.g. "engineering"), so they are stable across locales and fit in the URL.
+    const categories = useMemo(() => Array.from(new Set(jobs.map((job) => job.category))), [jobs])
+    const [selectedCategory, setSelectedCategory] = useCategoryParam(categories)
 
     const filteredJobs = useMemo(() => {
         const searchTerm = search.trim().toLowerCase()
@@ -56,11 +60,11 @@ export function JobsPageClient({ jobs, locale, content }: JobsPageClientProps) {
 
             const matchesLocation = selectedLocation === labels.allLocationsLabel || job.location === selectedLocation
             const matchesType = selectedType === labels.allJobTypesLabel || job.type === selectedType
-            const matchesCategory = selectedCategory === labels.allCategoriesLabel || job.category === selectedCategory
+            const matchesCategory = selectedCategory === null || job.category === selectedCategory
 
             return matchesSearch && matchesLocation && matchesType && matchesCategory
         })
-    }, [jobs, labels.allCategoriesLabel, labels.allJobTypesLabel, labels.allLocationsLabel, search, selectedCategory, selectedLocation, selectedType])
+    }, [jobs, labels.allJobTypesLabel, labels.allLocationsLabel, search, selectedCategory, selectedLocation, selectedType])
 
     return (
         <div className="mx-auto flex w-full max-w-5xl flex-col gap-8">
@@ -70,9 +74,9 @@ export function JobsPageClient({ jobs, locale, content }: JobsPageClientProps) {
 
             <CategoryNav
                 label={labels.allCategoriesLabel}
-                options={categories.map((category) => ({ value: category, label: category }))}
-                selected={selectedCategory}
-                onSelect={setSelectedCategory}
+                options={[{ value: ALL_CATEGORIES, label: labels.allCategoriesLabel }, ...categories.map((category) => ({ value: category, label: category }))]}
+                selected={selectedCategory ?? ALL_CATEGORIES}
+                onSelect={(value) => setSelectedCategory(value === ALL_CATEGORIES ? null : (value as JobItem["category"]))}
             />
 
             {/* Layout lives on our own wrappers: pictor's className lands on inner elements, not the outer box. */}

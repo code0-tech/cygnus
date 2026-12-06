@@ -6,6 +6,7 @@ import { cn } from "@/lib/utils"
 import { Button, SegmentedControl, SegmentedControlItem, TextInput } from "@code0-tech/pictor"
 import { IconSearch } from "@tabler/icons-react"
 import { Section } from "@/components/ui/Section"
+import { useCategoryParam } from "@/hooks/useCategoryParam"
 import type { ChangeEvent } from "react"
 import { useEffect, useRef, useState } from "react"
 
@@ -56,6 +57,16 @@ const CATEGORY_LABEL_KEYS: Array<{ tag: ActionTag; label: CategoryLabelKey }> = 
     { tag: "Utility", label: "utility" },
 ]
 
+// URL-friendly form of a tag for ?category=, e.g. "Data & Storage" -> "data-storage".
+export function actionTagToSlug(tag: string) {
+    return tag
+        .toLowerCase()
+        .replace(/[^a-z0-9]+/g, "-")
+        .replace(/^-|-$/g, "")
+}
+
+const CATEGORY_SLUGS = CATEGORY_LABEL_KEYS.map(({ tag }) => actionTagToSlug(tag))
+
 const PAGE_SIZE = 12
 const ACTION_FETCH_LIMIT = 18
 
@@ -85,7 +96,8 @@ async function fetchActionPage({
 
 export function ActionListSection({ initialResult, locale, content }: { initialResult: PaginatedActionsResult; locale: string; content: ActionListContent }) {
     const [search, setSearch] = useState("")
-    const [selectedTag, setSelectedTag] = useState<ActionTag | null>(null)
+    const [categorySlug, setCategorySlug] = useCategoryParam(CATEGORY_SLUGS)
+    const selectedTag = CATEGORY_LABEL_KEYS.find(({ tag }) => actionTagToSlug(tag) === categorySlug)?.tag ?? null
     const [sortOrder, setSortOrder] = useState<ActionSortOrder>("newest")
     const [actions, setActions] = useState(initialResult.actions)
     const [hasNextPage, setHasNextPage] = useState(initialResult.hasNextPage)
@@ -156,7 +168,7 @@ export function ActionListSection({ initialResult, locale, content }: { initialR
         resetVisible()
     }
     const selectTag = (tag: ActionTag | null) => {
-        setSelectedTag(tag)
+        setCategorySlug(tag ? actionTagToSlug(tag) : null)
         resetVisible()
     }
     const selectSortOrder = (value: ActionSortOrder) => {
