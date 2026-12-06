@@ -1249,7 +1249,13 @@ export interface Page {
               url?: string | null;
             };
             items: {
+              /**
+               * Max. 50 characters (shown on up to 2 lines).
+               */
               title: string;
+              /**
+               * Max. 110 characters (shown on up to 3 lines, only for the selected use case).
+               */
               description?: string | null;
               mediaType: 'image' | 'playground';
               image?: (number | null) | Media;

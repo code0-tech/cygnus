@@ -16,7 +16,7 @@ export const NONCE_SECTIONS = ["checkout", "licenses"] as const
  * matcher, or a page would receive two Content-Security-Policy headers (browsers enforce both). A section is excluded
  * when followed by "/", "." (Next.js transport routes such as /en/checkout.rsc, which also reach the proxy) or the end.
  */
-export const PUBLIC_CSP_SOURCES = [`/:locale(${LOCALE_PATTERN})`, `/:locale(${LOCALE_PATTERN})/:path((?!(?:${NONCE_SECTIONS.join("|")})(?:[/.]|$)).*)`]
+const PUBLIC_CSP_SOURCES = [`/:locale(${LOCALE_PATTERN})`, `/:locale(${LOCALE_PATTERN})/:path((?!(?:${NONCE_SECTIONS.join("|")})(?:[/.]|$)).*)`]
 
 /** Header rules for next.config.ts. */
 export function securityHeaderRoutes(development = process.env.NODE_ENV === "development") {

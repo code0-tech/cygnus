@@ -44,7 +44,7 @@ function isHighlighted(part: string) {
 }
 
 /** The headline as read by screen readers: markup removed, line breaks as spaces. */
-export function getHeadlinePlainText(text: string) {
+function getHeadlinePlainText(text: string) {
     return text
         .split(HIGHLIGHT_PATTERN)
         .map((part) => (isHighlighted(part) ? part.slice(2, -2) : part))

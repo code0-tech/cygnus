@@ -59,7 +59,7 @@ const CATEGORY_LABEL_KEYS: Array<{ tag: ActionTag; label: CategoryLabelKey }> = 
 ]
 
 // URL-friendly form of a tag for ?category=, e.g. "Data & Storage" -> "data-storage".
-export function actionTagToSlug(tag: string) {
+function actionTagToSlug(tag: string) {
     return tag
         .toLowerCase()
         .replace(/[^a-z0-9]+/g, "-")

@@ -11,8 +11,8 @@ export const USE_CASE_MAX_ITEMS = 3
  * (~300px at a 1024px viewport): about 25 title characters per line (2 lines shown) and 36 description characters per
  * line (3 lines shown). The tabs also clamp to these line counts, so longer legacy text never breaks the layout.
  */
-export const USE_CASE_TITLE_MAX_LENGTH = 50
-export const USE_CASE_DESCRIPTION_MAX_LENGTH = 110
+const USE_CASE_TITLE_MAX_LENGTH = 50
+const USE_CASE_DESCRIPTION_MAX_LENGTH = 110
 
 export const UseCaseBlock: Block = {
     slug: "useCase",
