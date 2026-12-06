@@ -1,4 +1,4 @@
-import { StaggerContainer, StaggerItem } from "@/components/animations/Stagger"
+import { Reveal } from "@/components/animations/Reveal"
 import { Section } from "@/components/ui/Section"
 import { getBlogPostBySlug, type BlogPreviewLayoutBlock } from "@/lib/cms"
 import { getBlogPostImageTransitionName } from "@/lib/blogTransitions"
@@ -6,6 +6,7 @@ import { formatLongDate } from "@/lib/formatters"
 import type { AppLocale } from "@/lib/i18n"
 import { PictorCard } from "@/components/ui/PictorCard"
 import { getMediaObject, getMediaUrl } from "@/lib/media"
+import { stagger } from "@/lib/motion"
 import { cn } from "@/lib/utils"
 import type { Media } from "@/payload-types"
 import Image from "next/image"
@@ -13,7 +14,6 @@ import { ImagePlaceholder } from "@/components/ui/ImagePlaceholder"
 import { PlaygroundThumbnail } from "@/components/blog/PlaygroundThumbnail"
 import Link from "next/link"
 import { ViewTransition, type ReactNode } from "react"
-import { OffsetCardMotion } from "./client/OffsetCardMotion"
 
 interface BlogPreviewSectionProps {
     content?: BlogPreviewLayoutBlock | null
@@ -52,7 +52,8 @@ export async function BlogPreviewSection({ content, locale = "en", imageTransiti
     const isImageCenter = content.sectionLayout === "imageCenter"
     const isImageRight = content.sectionLayout === "imageRight"
     const isImageLeft = content.sectionLayout === "imageLeft"
-    const motionPreset = isImageLeft ? "slide-right" : "slide-left"
+    // Meta line, title and text follow the teaser card one step later.
+    const textStart = stagger(1)
     const postHref = `/${locale}/blog/${post.slug}`
     const contentSpacingClassName = isImageCenter
         ? showBorder
@@ -64,7 +65,7 @@ export async function BlogPreviewSection({ content, locale = "en", imageTransiti
 
     return (
         <Section heading={content.sectionHeading} description={content.sectionDescription} funnelType="center" animation={{ preset: "none" }}>
-            <OffsetCardMotion index={0} preset={motionPreset} className={cn(isImageCenter && "mx-auto w-full max-w-5xl")}>
+            <Reveal i={0} className={cn(isImageCenter && "mx-auto w-full max-w-5xl")}>
                 <Link href={postHref} className="group block rounded-3xl focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white/60">
                     <PreviewFrame showBorder={showBorder}>
                         <article className={cn("relative z-10 overflow-hidden", isImageCenter ? "flex flex-col" : "grid min-h-96 lg:grid-cols-2")}>
@@ -93,23 +94,23 @@ export async function BlogPreviewSection({ content, locale = "en", imageTransiti
                                 </div>
                             </ImageTransition>
 
-                            <StaggerContainer className={cn("flex flex-col justify-center", contentSpacingClassName, isImageRight && "lg:order-1")}>
-                                <StaggerItem as="p" className="mb-3 text-xs text-tertiary">
+                            <div className={cn("flex flex-col justify-center", contentSpacingClassName, isImageRight && "lg:order-1")}>
+                                <Reveal as="p" i={0} start={textStart} className="mb-3 text-xs text-tertiary">
                                     {[authorName, publishedDate].filter(Boolean).join(" \u00b7 ")}
-                                </StaggerItem>
-                                <StaggerItem as="h2" className={cn("max-w-3xl text-white transition-colors duration-(--dur-fast) group-hover:text-brand", showBorder ? "typo-card-title" : "typo-title")}>
+                                </Reveal>
+                                <Reveal as="h2" i={1} start={textStart} className={cn("max-w-3xl text-white transition-colors duration-(--dur-fast) group-hover:text-brand", showBorder ? "typo-card-title" : "typo-title")}>
                                     {post.title}
-                                </StaggerItem>
+                                </Reveal>
                                 {post.shortDescription && (
-                                    <StaggerItem as="p" className="typo-body mt-4 max-w-2xl text-secondary">
+                                    <Reveal as="p" i={2} start={textStart} className="typo-body mt-4 max-w-2xl text-secondary">
                                         {post.shortDescription}
-                                    </StaggerItem>
+                                    </Reveal>
                                 )}
-                            </StaggerContainer>
+                            </div>
                         </article>
                     </PreviewFrame>
                 </Link>
-            </OffsetCardMotion>
+            </Reveal>
         </Section>
     )
 }
