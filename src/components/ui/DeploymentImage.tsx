@@ -1,4 +1,3 @@
-import { CARD_HOVER_MEDIA } from "@/lib/interactions"
 import { cn } from "@/lib/utils"
 import { IconCloud, IconCloudComputing, IconServer } from "@tabler/icons-react"
 import { useId } from "react"
@@ -43,62 +42,59 @@ export function DeploymentImage({ color, icon, text }: DeploymentImageProps) {
 
     return (
         <div className="relative overflow-hidden rounded-2xl border border-white/5 bg-primary">
-            {/* Zooms slightly when a surrounding group/card is hovered; the bordered frame stays put and clips it. */}
-            <div className={cn("relative", CARD_HOVER_MEDIA)}>
-                <div className={cn("absolute inset-x-[6%] -top-1/2 h-full rounded-full", accent.glow)} aria-hidden="true" />
+            <div className={cn("absolute inset-x-[6%] -top-1/2 h-full rounded-full", accent.glow)} aria-hidden="true" />
 
-                <div className="relative aspect-[243.476/160] w-full px-5 py-4">
-                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 243.476 160" className="absolute inset-0 h-full w-full p-4" aria-hidden="true">
-                        <defs>
-                            <linearGradient id={`${gradientId}-left`} x1="5.036" y1="80" x2="121.738" y2="80" gradientUnits="userSpaceOnUse">
-                                <stop offset="0" stopColor={accent.stroke} stopOpacity="0" />
-                                <stop offset="0.5" stopColor={accent.stroke} />
-                                <stop offset="1" stopColor={accent.stroke} />
-                            </linearGradient>
-                            <linearGradient id={`${gradientId}-right`} x1="238.439" y1="80" x2="121.738" y2="80" gradientUnits="userSpaceOnUse">
-                                <stop offset="0" stopColor={accent.stroke} stopOpacity="0" />
-                                <stop offset="0.5" stopColor={accent.stroke} />
-                                <stop offset="1" stopColor={accent.stroke} />
-                            </linearGradient>
-                        </defs>
-                        <path
-                            d="M5.036 31.856h20.441c6.988 0 12.653 5.665 12.653 12.653v22.838c0 6.988 5.665 12.653 12.653 12.653h70.956"
-                            fill="none"
-                            stroke={`url(#${gradientId}-left)`}
-                            strokeLinecap="round"
-                            strokeLinejoin="round"
-                            strokeWidth={4}
-                        />
-                        <path
-                            d="M238.439 31.856h-20.441c-6.988 0-12.653 5.665-12.653 12.653v22.838c0 6.988-5.665 12.653-12.653 12.653h-70.956"
-                            fill="none"
-                            stroke={`url(#${gradientId}-right)`}
-                            strokeLinecap="round"
-                            strokeLinejoin="round"
-                            strokeWidth={4}
-                        />
-                        <path
-                            d="M5.036 128.144h20.441c6.988 0 12.653-5.665 12.653-12.653v-22.838c0-6.988 5.665-12.653 12.653-12.653h70.956"
-                            fill="none"
-                            stroke={`url(#${gradientId}-left)`}
-                            strokeLinecap="round"
-                            strokeLinejoin="round"
-                            strokeWidth={4}
-                        />
-                        <path
-                            d="M238.439 128.144h-20.441c-6.988 0-12.653-5.665-12.653-12.653v-22.838c0-6.988-5.665-12.653-12.653-12.653h-70.956"
-                            fill="none"
-                            stroke={`url(#${gradientId}-right)`}
-                            strokeLinecap="round"
-                            strokeLinejoin="round"
-                            strokeWidth={4}
-                        />
-                    </svg>
-                    <div className="relative flex h-full items-center justify-center">
-                        <div className="relative flex size-24 items-center justify-center overflow-hidden rounded-2xl ring-2 ring-white/5 bg-linear-to-br from-slate-900 to-primary">
-                            <Icon aria-hidden="true" stroke={2} className={cn("pointer-events-none absolute left-4 top-4 size-16 opacity-5", accent.chip)} />
-                            <span className={cn("relative z-10 inline-flex font-semibold tracking-wider text-sm", accent.chip)}>{text}</span>
-                        </div>
+            <div className="relative aspect-[243.476/160] w-full px-5 py-4">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 243.476 160" className="absolute inset-0 h-full w-full p-4" aria-hidden="true">
+                    <defs>
+                        <linearGradient id={`${gradientId}-left`} x1="5.036" y1="80" x2="121.738" y2="80" gradientUnits="userSpaceOnUse">
+                            <stop offset="0" stopColor={accent.stroke} stopOpacity="0" />
+                            <stop offset="0.5" stopColor={accent.stroke} />
+                            <stop offset="1" stopColor={accent.stroke} />
+                        </linearGradient>
+                        <linearGradient id={`${gradientId}-right`} x1="238.439" y1="80" x2="121.738" y2="80" gradientUnits="userSpaceOnUse">
+                            <stop offset="0" stopColor={accent.stroke} stopOpacity="0" />
+                            <stop offset="0.5" stopColor={accent.stroke} />
+                            <stop offset="1" stopColor={accent.stroke} />
+                        </linearGradient>
+                    </defs>
+                    <path
+                        d="M5.036 31.856h20.441c6.988 0 12.653 5.665 12.653 12.653v22.838c0 6.988 5.665 12.653 12.653 12.653h70.956"
+                        fill="none"
+                        stroke={`url(#${gradientId}-left)`}
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                        strokeWidth={4}
+                    />
+                    <path
+                        d="M238.439 31.856h-20.441c-6.988 0-12.653 5.665-12.653 12.653v22.838c0 6.988-5.665 12.653-12.653 12.653h-70.956"
+                        fill="none"
+                        stroke={`url(#${gradientId}-right)`}
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                        strokeWidth={4}
+                    />
+                    <path
+                        d="M5.036 128.144h20.441c6.988 0 12.653-5.665 12.653-12.653v-22.838c0-6.988 5.665-12.653 12.653-12.653h70.956"
+                        fill="none"
+                        stroke={`url(#${gradientId}-left)`}
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                        strokeWidth={4}
+                    />
+                    <path
+                        d="M238.439 128.144h-20.441c-6.988 0-12.653-5.665-12.653-12.653v-22.838c0-6.988-5.665-12.653-12.653-12.653h-70.956"
+                        fill="none"
+                        stroke={`url(#${gradientId}-right)`}
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                        strokeWidth={4}
+                    />
+                </svg>
+                <div className="relative flex h-full items-center justify-center">
+                    <div className="relative flex size-24 items-center justify-center overflow-hidden rounded-2xl ring-2 ring-white/5 bg-linear-to-br from-slate-900 to-primary">
+                        <Icon aria-hidden="true" stroke={2} className={cn("pointer-events-none absolute left-4 top-4 size-16 opacity-5", accent.chip)} />
+                        <span className={cn("relative z-10 inline-flex font-semibold tracking-wider text-sm", accent.chip)}>{text}</span>
                     </div>
                 </div>
             </div>

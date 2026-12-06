@@ -7,7 +7,7 @@ import type { AppLocale } from "@/lib/i18n"
 import { PictorCard } from "@/components/ui/PictorCard"
 import { getMediaObject, getMediaUrl } from "@/lib/media"
 import { stagger } from "@/lib/motion"
-import { CARD_HOVER_BORDER, CARD_HOVER_FRAME, CARD_HOVER_MEDIA } from "@/lib/interactions"
+import { CARD_HOVER_MEDIA } from "@/lib/interactions"
 import { cn } from "@/lib/utils"
 import type { Media } from "@/payload-types"
 import Image from "next/image"
@@ -25,7 +25,7 @@ interface BlogPreviewSectionProps {
 function PreviewFrame({ children, showBorder }: { children: ReactNode; showBorder: boolean }) {
     if (!showBorder) return children
 
-    return <PictorCard className={cn("p-2!", CARD_HOVER_FRAME)}>{children}</PictorCard>
+    return <PictorCard className="p-2!">{children}</PictorCard>
 }
 
 function ImageTransition({ postId, enabled, children }: { postId: number; enabled: boolean; children: ReactNode }) {
@@ -74,7 +74,7 @@ export async function BlogPreviewSection({ content, locale = "en", imageTransiti
                                 <div
                                     className={cn(
                                         "relative overflow-hidden rounded-xl bg-primary/40",
-                                        !showBorder && CARD_HOVER_BORDER,
+                                        !showBorder && "border border-white/10",
                                         isImageCenter ? "aspect-video" : "min-h-64 lg:min-h-96",
                                         isImageRight && "lg:order-2"
                                     )}

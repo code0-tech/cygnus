@@ -4,9 +4,7 @@ import { LinkButton } from "@/components/ui/LinkButton"
 import { PlaygroundFrame } from "@/components/ui/PlaygroundFrame"
 import { Section } from "@/components/ui/Section"
 import type { CardRowLayoutBlock } from "@/lib/cms"
-import { CARD_HOVER_FRAME, CARD_HOVER_MEDIA } from "@/lib/interactions"
 import { getMediaObject, getMediaUrl } from "@/lib/media"
-import { cn } from "@/lib/utils"
 import type { Media } from "@/payload-types"
 import Image from "next/image"
 import { Children, type ReactNode } from "react"
@@ -37,15 +35,15 @@ export function CardRowSection({ content, children }: CardRowSectionProps) {
                     const isPlayground = card.mediaType === "playground"
 
                     return (
-                        <Reveal key={card.id ?? `${card.title}-${index}`} i={index} className="group/card h-full">
-                            <PictorCard className={cn("group relative flex! h-full flex-col overflow-hidden p-2!", CARD_HOVER_FRAME)}>
+                        <Reveal key={card.id ?? `${card.title}-${index}`} i={index} className="h-full">
+                            <PictorCard className="group relative flex! h-full flex-col overflow-hidden p-2!">
                                 {isPlayground ? (
                                     <div className="relative aspect-[243.476/160] overflow-hidden rounded-xl bg-primary/40">
                                         <PlaygroundFrame url={card.playgroundUrl} title={`${card.title} playground`} />
                                     </div>
                                 ) : imageUrl ? (
                                     <div className="relative aspect-[243.476/160] overflow-hidden rounded-xl bg-primary/40">
-                                        <Image src={imageUrl} alt={mediaImage?.alt ?? card.title ?? ""} fill sizes="(min-width: 1024px) 33vw, 100vw" className={cn("object-cover", CARD_HOVER_MEDIA)} />
+                                        <Image src={imageUrl} alt={mediaImage?.alt ?? card.title ?? ""} fill sizes="(min-width: 1024px) 33vw, 100vw" className="object-cover" />
                                     </div>
                                 ) : (
                                     fallbackImage

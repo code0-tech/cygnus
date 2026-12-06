@@ -23,7 +23,7 @@ export function CtaSection({ content, floatingCta = false }: CtaSectionProps) {
 
     const glowBackground = getGlowBackground(content.glowColors, ["pink"])
     // Floating over page content the button needs a fully opaque background to stay readable.
-    const floatingCtaClassName = "bg-white! hover:scale-105"
+    const floatingCtaClassName = "bg-white!"
 
     return (
         <Section showFunnel={false} animation={{ preset: floatingCta ? "none" : "fade-in" }}>

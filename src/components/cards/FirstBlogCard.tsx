@@ -2,7 +2,6 @@
 
 import { BLOG_CARD_DESCRIPTION, BLOG_CARD_FOCUS, BlogCardFooter, BlogPostMedia, BlogReadingTime } from "@/components/blog/BlogCardParts"
 import type { BlogPostItem } from "@/lib/cms"
-import { CARD_HOVER_BORDER } from "@/lib/interactions"
 import { cn } from "@/lib/utils"
 import Link from "next/link"
 import { useWebHaptics } from "web-haptics/react"
@@ -21,7 +20,7 @@ export function FirstBlogCard({ locale, post, readingTimeLabel }: { locale: stri
                 </div>
 
                 <div className="w-full shrink-0 lg:w-3/5">
-                    <BlogPostMedia post={post} sizes="(min-width: 1400px) 780px, (min-width: 1024px) 60vw, 100vw" priority className={CARD_HOVER_BORDER} />
+                    <BlogPostMedia post={post} sizes="(min-width: 1400px) 780px, (min-width: 1024px) 60vw, 100vw" priority />
                 </div>
             </div>
         </Link>
