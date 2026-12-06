@@ -5,6 +5,7 @@ const entry = (title: string, description = `${title}.`) => ({ title, descriptio
 export const licenseToastContent: LicenseToastsContent = {
     errorTitle: "Something went wrong",
     customerSaved: entry("Customer details saved"),
+    customerDeleted: entry("Customer deleted"),
     planUpdated: entry("Plan updated"),
     changeScheduled: entry("Subscription change scheduled", "Applies on {date}."),
     periodUpdated: entry("Billing period updated"),

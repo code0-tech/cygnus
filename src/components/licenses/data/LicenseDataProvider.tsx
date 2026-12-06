@@ -23,6 +23,7 @@ interface LicenseDataContextValue extends LicenseDashboardData {
     loadMore: (resource: "customers" | "invoices" | "licenses") => Promise<void>
     notice: LicenseDataNotice | null
     reload: () => void
+    removeCustomer: (id: string) => void
     sidebarLicenses: LicenseDashboardLicense[]
     updateCustomer: (id: string, values: { address?: LicenseDashboardCustomerAddress; email?: string; name?: string; phone?: string }) => void
     updateLicense: (
@@ -116,6 +117,16 @@ export function LicenseDataProvider({ children, loadError, sessionError }: { chi
             customers: current.customers.map((customer) => (customer.id === id ? { ...customer, ...values } : customer)),
             licenses: current.licenses.map((license) => (license.customerId === id ? { ...license, customerName: values.name || values.email || id } : license)),
             navigationLicenses: current.navigationLicenses?.map((license) => (license.customerId === id ? { ...license, customerName: values.name || values.email || id } : license)),
+        }))
+    }
+
+    // Drops a deleted customer at once, so pages that forward to the first customer do not lead back to it.
+    const removeCustomer: LicenseDataContextValue["removeCustomer"] = (id) => {
+        setData((current) => ({
+            ...current,
+            customers: current.customers.filter((customer) => customer.id !== id),
+            licenses: current.licenses.filter((license) => license.customerId !== id),
+            navigationLicenses: current.navigationLicenses?.filter((license) => license.customerId !== id),
         }))
     }
 
@@ -289,6 +300,7 @@ export function LicenseDataProvider({ children, loadError, sessionError }: { chi
                 loadMore,
                 notice,
                 reload,
+                removeCustomer,
                 sidebarLicenses: data.navigationLicenses ? mergeLicensePages(data.navigationLicenses, data.licenses) : data.licenses,
                 updateCustomer,
                 updateLicense,

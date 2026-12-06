@@ -53,6 +53,14 @@ export const LicenseDialogs: GlobalConfig = {
                                                 localizedText("country", "Two-letter ISO country code, e.g. DE.", "Zweistelliger ISO-Ländercode, z. B. DE."),
                                             ],
                                         },
+                                        localizedText("deleteCustomerLabel", "Delete customer", "Kunden löschen"),
+                                        localizedText(
+                                            "deleteCustomerDescription",
+                                            "Permanently deletes this customer and its billing details. This cannot be undone.",
+                                            "Löscht diesen Kunden und seine Rechnungsdaten dauerhaft. Das kann nicht rückgängig gemacht werden.",
+                                            { type: "textarea" }
+                                        ),
+                                        localizedText("deleteCustomerConfirmLabel", "Delete permanently", "Endgültig löschen"),
                                     ],
                                 },
                                 {

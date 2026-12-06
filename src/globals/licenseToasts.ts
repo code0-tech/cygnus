@@ -34,6 +34,12 @@ export const LicenseToasts: GlobalConfig = {
             ]
         ),
         toast(
+            "customerDeleted",
+            "Customer deleted",
+            ["Customer deleted", "Kunde gelöscht"],
+            ["The customer and its billing details were deleted.", "Der Kunde und seine Rechnungsdaten wurden gelöscht."]
+        ),
+        toast(
             "planUpdated",
             "Plan updated",
             ["Plan updated", "Plan aktualisiert"],
