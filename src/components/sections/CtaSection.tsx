@@ -36,7 +36,7 @@ export function CtaSection({ content, floatingCta = false }: CtaSectionProps) {
                 />
                 <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_top,rgb(255_255_255/0.1),transparent_36%)]" />
 
-                <StaggerContainer className="relative z-20 flex w-full flex-col items-center justify-center gap-4 px-6 py-12 text-center sm:px-10" delayChildren={0.06} staggerChildren={0.12} disabled={floatingCta}>
+                <StaggerContainer className="relative z-20 flex w-full flex-col items-center justify-center gap-4 px-6 py-12 text-center sm:px-10" disabled={floatingCta}>
                     <StaggerItem>
                         <LogoTile />
                     </StaggerItem>
@@ -55,7 +55,7 @@ export function CtaSection({ content, floatingCta = false }: CtaSectionProps) {
                                 href={content.ctaLink.url}
                                 variant="white"
                                 className={cn(
-                                    "h-10 px-8! whitespace-nowrap transition-all duration-300",
+                                    "h-10 px-8! whitespace-nowrap transition-all duration-(--dur-fast)",
                                     floatingCta && floatingCtaClassName,
                                     floatingCta && "group-data-[docked=true]/floating-cta:shadow-none group-data-[docked=false]/floating-cta:shadow-[0_0_60px_20px_rgba(0,0,0,0.75)]"
                                 )}

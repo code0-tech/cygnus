@@ -20,6 +20,24 @@
 }
 
 /*
+ * Motion tokens, mirrored for Motion (JS) in src/lib/motion.ts; change both together.
+ * - --dur-fast:   hover and color changes
+ * - --dur-base:   reveals and open/close of panels and menus
+ * - --dur-reveal: headlines
+ * --ease-out replaces Tailwind's default ease-out curve, so the `ease-out` utility uses it too; `ease-out-expo` is the
+ * explicit name. Use in classes as `ease-out-expo duration-(--dur-fast)`.
+ * `static` emits all of them even when no utility uses them, because CSS rules below reference them via var().
+ */
+@theme static {
+    --ease-out: cubic-bezier(0.19, 1, 0.22, 1);
+    --ease-out-expo: var(--ease-out);
+    --dur-fast: 150ms;
+    --dur-base: 400ms;
+    --dur-reveal: 900ms;
+    --stagger: 60ms;
+}
+
+/*
  * Typography scale. Every heading and body text uses exactly one of these roles so they look the same everywhere:
  * - typo-section-title: ONLY the heading of a section (the funnel heading rendered by components/ui/Section.tsx).
  * - typo-title:         any other heading that is NOT wrapped in a card (page headings, unframed hero text, item and
@@ -183,8 +201,13 @@
         opacity: 0;
         transform: translateY(1rem);
         transition:
-            opacity 0.4s cubic-bezier(0.22, 1, 0.36, 1),
-            transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+            opacity var(--dur-base) var(--ease-out),
+            transform var(--dur-base) var(--ease-out);
+    }
+
+    /* The section heading is a headline and reveals slower. */
+    .section-funnel > .section-stagger-item:is(h1, h2, h3, h4, h5, h6) {
+        transition-duration: var(--dur-reveal);
     }
 
     [data-in-view="true"] .section-funnel > .section-stagger-item {
@@ -193,11 +216,15 @@
     }
 
     [data-in-view="true"] .section-funnel > .section-stagger-item:nth-child(2) {
-        transition-delay: 0.1s;
+        transition-delay: var(--stagger);
     }
 
     [data-in-view="true"] .section-funnel > .section-stagger-item:nth-child(3) {
-        transition-delay: 0.2s;
+        transition-delay: calc(var(--stagger) * 2);
+    }
+
+    [data-in-view="true"] .section-funnel > .section-stagger-item:nth-child(4) {
+        transition-delay: calc(var(--stagger) * 3);
     }
 }
 
@@ -314,7 +341,7 @@ html:has([data-checkout-shell]) {
 ::view-transition-group(*.morph) {
     z-index: 50;
     animation-duration: 0.6s;
-    animation-timing-function: cubic-bezier(0.19, 1, 0.22, 1);
+    animation-timing-function: var(--ease-out);
 }
 
 ::view-transition-old(*.morph),
@@ -328,7 +355,7 @@ html:has([data-checkout-shell]) {
 }
 
 ::view-transition-new(*.page-enter) {
-    animation: 0.5s ease-out 0.1s both vt-fade-in;
+    animation: var(--dur-base) var(--ease-out) 0.1s both vt-fade-in;
 }
 
 @keyframes vt-fade-out {

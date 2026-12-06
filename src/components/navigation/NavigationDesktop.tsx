@@ -1,5 +1,6 @@
 "use client"
 
+import { dur, ease } from "@/lib/motion"
 import { cn } from "@/lib/utils"
 import { useNavigationScrollState } from "@/hooks/useNavigationScrollState"
 import type { NavButton, NavItem, NavigationLogoData } from "@/lib/navigation"
@@ -25,10 +26,7 @@ const NAV_TRIGGER_CLASS_NAME = cn(
     NAV_ITEM_CLASS_NAME,
     "h-auto pr-1 bg-transparent text-base text-white hover:bg-transparent focus:bg-transparent data-popup-open:bg-transparent data-open:bg-transparent"
 )
-const SHELL_TRANSITION = {
-    duration: 0.5,
-    ease: [0.16, 1, 0.3, 1],
-} as const
+const SHELL_TRANSITION = { duration: dur.base, ease }
 
 const NavigationDesktop: React.FC<NavigationDesktopProps> = ({ homeHref, items: navbarItems, buttons: navbarButtons, logo: navigationLogo }) => {
     const rootRef = useRef<HTMLDivElement>(null)

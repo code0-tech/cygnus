@@ -1,5 +1,6 @@
 "use client"
 
+import { dur, ease } from "@/lib/motion"
 import { cn } from "@/lib/utils"
 import { useNavigationScrollState } from "@/hooks/useNavigationScrollState"
 import { useOutsideClick } from "@/hooks/useOutsideClick"
@@ -21,14 +22,8 @@ type NavigationMobileProps = {
     logo?: NavigationLogoData
 }
 
-const MENU_TRANSITION = {
-    duration: 0.34,
-    ease: [0.16, 1, 0.3, 1] as const,
-}
-const SHELL_TRANSITION = {
-    duration: 0.46,
-    ease: [0.16, 1, 0.3, 1] as const,
-}
+const MENU_TRANSITION = { duration: dur.base, ease }
+const SHELL_TRANSITION = { duration: dur.base, ease }
 
 interface NavigationMobileState {
     isOpen: boolean
@@ -254,7 +249,7 @@ const NavigationMobile: React.FC<NavigationMobileProps> = ({ homeHref, items: na
                             }}
                             transition={{
                                 height: MENU_TRANSITION,
-                                opacity: { duration: 0.18, ease: "easeOut" },
+                                opacity: { duration: dur.fast, ease },
                                 y: MENU_TRANSITION,
                                 paddingLeft: SHELL_TRANSITION,
                                 paddingRight: SHELL_TRANSITION,

@@ -64,7 +64,7 @@ export function BlogPostMedia({ post, sizes, priority, className }: { post: Blog
                         fill
                         sizes={sizes}
                         priority={priority}
-                        className="object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03] motion-reduce:transition-none motion-reduce:group-hover:scale-100"
+                        className="object-cover transition-transform duration-(--dur-fast) ease-out-expo group-hover:scale-[1.03] motion-reduce:transition-none motion-reduce:group-hover:scale-100"
                     />
                 ) : (
                     <ImagePlaceholder iconSize={24} className="h-full w-full" />

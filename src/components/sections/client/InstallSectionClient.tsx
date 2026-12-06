@@ -1,5 +1,6 @@
 "use client"
 
+import { dur, ease } from "@/lib/motion"
 import { Section } from "@/components/ui/Section"
 import { cn } from "@/lib/utils"
 import { IconCheck, IconCopy } from "@tabler/icons-react"
@@ -16,7 +17,7 @@ interface InstallSectionClientProps {
 
 const FADE_IN: Variants = {
     hidden: { opacity: 0, y: 16 },
-    show: { opacity: 1, y: 0, transition: { duration: 0.4, ease: [0.22, 1, 0.36, 1], delay: 0.05 } },
+    show: { opacity: 1, y: 0, transition: { duration: dur.base, ease, delay: 0.05 } },
 }
 
 const CODE_CLASSES =
@@ -71,7 +72,7 @@ function CopyButton({ text }: { text: string }) {
                     initial={{ opacity: 0, scale: 0.7, rotate: -8 }}
                     animate={{ opacity: 1, scale: 1, rotate: 0 }}
                     exit={{ opacity: 0, scale: 0.7, rotate: 8 }}
-                    transition={{ duration: 0.18, ease: [0.22, 1, 0.36, 1] }}
+                    transition={{ duration: dur.fast, ease }}
                     className={cn("inline-flex items-center justify-center", copied && "text-brand")}
                 >
                     {copied ? <IconCheck size={12} /> : <IconCopy size={12} />}

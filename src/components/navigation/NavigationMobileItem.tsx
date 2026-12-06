@@ -1,5 +1,6 @@
 "use client"
 
+import { dur, ease } from "@/lib/motion"
 import { NavItem } from "@/lib/navigation"
 import { cn } from "@/lib/utils"
 import { IconChevronUp } from "@tabler/icons-react"
@@ -95,14 +96,8 @@ export function NavigationMobileItem({ item, isOpen, onToggle, onNavigate }: Nav
                     initial={false}
                     animate={{ height: isOpen ? submenuHeight : 0, opacity: isOpen ? 1 : 0 }}
                     transition={{
-                        height: {
-                            duration: 0.24,
-                            ease: [0.22, 1, 0.36, 1],
-                        },
-                        opacity: {
-                            duration: 0.16,
-                            ease: "easeOut",
-                        },
+                        height: { duration: dur.base, ease },
+                        opacity: { duration: dur.fast, ease },
                     }}
                     className="overflow-hidden"
                 >

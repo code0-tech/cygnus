@@ -12,7 +12,7 @@ const HORIZONTAL = "M5 12h14"
 const VERTICAL = "M12 5v14"
 
 // CSS fallback for <details> accordions, which have no React state: driven by the parent `group`'s open state.
-const CSS_TRANSITION = "transition-transform duration-400 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:duration-0"
+const CSS_TRANSITION = "transition-transform duration-(--dur-base) ease-out-expo motion-reduce:duration-0"
 
 interface PlusMinusIconProps {
     /** Controlled state, animated with Motion. Leave undefined to follow a parent `group` <details> via CSS. */

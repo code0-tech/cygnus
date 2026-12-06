@@ -85,7 +85,7 @@ export async function BlogPreviewSection({ content, locale = "en", imageTransiti
                                             alt={heroImage?.alt ?? post.title}
                                             fill
                                             sizes={isImageCenter ? "(min-width: 1024px) 960px, 100vw" : "(min-width: 1024px) 50vw, 100vw"}
-                                            className="object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03] motion-reduce:transition-none motion-reduce:group-hover:scale-100"
+                                            className="object-cover transition-transform duration-(--dur-fast) ease-out-expo group-hover:scale-[1.03] motion-reduce:transition-none motion-reduce:group-hover:scale-100"
                                         />
                                     ) : (
                                         <ImagePlaceholder className="h-full min-h-64 w-full rounded-none border-0" />
@@ -93,11 +93,11 @@ export async function BlogPreviewSection({ content, locale = "en", imageTransiti
                                 </div>
                             </ImageTransition>
 
-                            <StaggerContainer className={cn("flex flex-col justify-center", contentSpacingClassName, isImageRight && "lg:order-1")} delayChildren={0.06} staggerChildren={0.08}>
+                            <StaggerContainer className={cn("flex flex-col justify-center", contentSpacingClassName, isImageRight && "lg:order-1")}>
                                 <StaggerItem as="p" className="mb-3 text-xs text-tertiary">
                                     {[authorName, publishedDate].filter(Boolean).join(" \u00b7 ")}
                                 </StaggerItem>
-                                <StaggerItem as="h2" className={cn("max-w-3xl text-white transition-colors duration-300 group-hover:text-brand", showBorder ? "typo-card-title" : "typo-title")}>
+                                <StaggerItem as="h2" className={cn("max-w-3xl text-white transition-colors duration-(--dur-fast) group-hover:text-brand", showBorder ? "typo-card-title" : "typo-title")}>
                                     {post.title}
                                 </StaggerItem>
                                 {post.shortDescription && (

@@ -19,7 +19,7 @@ type ScrollCardItem = NonNullable<ScrollCardsLayoutBlock["items"]>[number]
 
 function ScrollCardContent({ item }: { item: ScrollCardItem }) {
     return (
-        <StaggerContainer className="flex flex-col gap-4 text-left" delayChildren={0.04} staggerChildren={0.08}>
+        <StaggerContainer className="flex flex-col gap-4 text-left">
             <StaggerItem as="h3" className="typo-card-title max-w-xl text-white">
                 {item.title}
             </StaggerItem>

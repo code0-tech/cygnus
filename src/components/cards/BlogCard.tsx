@@ -19,7 +19,7 @@ export function BlogCard({ locale, post, readingTimeLabel }: { locale: string; p
                     <div className="flex flex-1 flex-col gap-2 px-2 pb-2">
                         <BlogReadingTime post={post} label={readingTimeLabel} />
                         {/* Two reserved title lines keep descriptions and footers of neighbouring cards on the same height. */}
-                        <h2 className="typo-small-card-title line-clamp-2 min-h-[calc(2*var(--text-xl--line-height)*var(--text-xl))] text-white transition-colors duration-300 group-hover:text-brand">
+                        <h2 className="typo-small-card-title line-clamp-2 min-h-[calc(2*var(--text-xl--line-height)*var(--text-xl))] text-white transition-colors duration-(--dur-fast) group-hover:text-brand">
                             {post.title}
                         </h2>
                         {post.shortDescription ? <p className={cn(BLOG_CARD_DESCRIPTION, "line-clamp-3")}>{post.shortDescription}</p> : null}

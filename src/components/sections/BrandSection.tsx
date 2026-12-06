@@ -29,13 +29,13 @@ export function BrandSection({ content }: BrandSectionProps) {
         <Section showFunnel={false} animation={{ preset: "none" }}>
             <StaggerContainer
                 className="flex w-full flex-col items-center justify-center gap-8 lg:flex-row"
-                delayChildren={0.06}
-                staggerChildren={0.08}
+               
+               
             >
                 <StaggerItem as="p" className={"w-full text-center text-secondary lg:w-1/3 lg:shrink-0 lg:text-left"}>
                     {content.description}
                 </StaggerItem>
-                <StaggerContainer delayChildren={0.06} staggerChildren={0.08} className={shouldLoopDesktop ? "hidden" : "hidden w-full min-w-0 grid-cols-4 gap-16 text-center text-secondary md:grid lg:flex-1"}>
+                <StaggerContainer className={shouldLoopDesktop ? "hidden" : "hidden w-full min-w-0 grid-cols-4 gap-16 text-center text-secondary md:grid lg:flex-1"}>
                     {logoItems.map((item) => (
                         <StaggerItem key={item.id}>
                             <LogoItem logo={item.logo} className="w-full" />

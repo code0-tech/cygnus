@@ -1,5 +1,6 @@
 "use client"
 
+import { stagger } from "@/lib/motion"
 import { ANIMATION_PRESETS, type AnimationPreset } from "@/lib/utils"
 import { m as motion } from "motion/react"
 import type { ReactNode } from "react"
@@ -22,7 +23,7 @@ export function OffsetCardMotion({ children, className, index, preset }: OffsetC
             viewport={{ once: true, amount: 0.2 }}
             transition={{
                 ...animationConfig.transition,
-                delay: index * 0.08,
+                delay: stagger(index, 0),
             }}
         >
             {children}

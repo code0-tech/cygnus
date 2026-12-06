@@ -46,7 +46,7 @@ export function OffsetCardsSection({ content }: OffsetCardsSectionProps) {
                             index={index}
                             preset={animationPreset}
                         >
-                            <StaggerContainer className="mt-4 hidden w-1/2 px-2 pb-2 text-left lg:block" delayChildren={0.06} staggerChildren={0.08}>
+                            <StaggerContainer className="mt-4 hidden w-1/2 px-2 pb-2 text-left lg:block">
                                 <StaggerItem as="p" className="typo-title text-white">
                                     {item.title}
                                 </StaggerItem>
@@ -71,7 +71,7 @@ export function OffsetCardsSection({ content }: OffsetCardsSectionProps) {
                                     <ImageMasks sides={item.mask} className={cn(hasFrame && "from-[#191825]")} />
                                 </div>
                             </OptionalPictorCard>
-                            <StaggerContainer className="w-full px-2 pb-2 text-left lg:hidden" delayChildren={0.06} staggerChildren={0.08}>
+                            <StaggerContainer className="w-full px-2 pb-2 text-left lg:hidden">
                                 <StaggerItem as="p" className="typo-title text-white">
                                     {item.title}
                                 </StaggerItem>

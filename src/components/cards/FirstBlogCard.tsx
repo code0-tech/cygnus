@@ -14,7 +14,7 @@ export function FirstBlogCard({ locale, post, readingTimeLabel }: { locale: stri
             <div className="relative z-10 flex flex-col gap-8 lg:flex-row lg:items-center lg:gap-12">
                 <div className="flex flex-col gap-4 px-1 lg:w-2/5">
                     <BlogReadingTime post={post} label={readingTimeLabel} />
-                    <h2 className="typo-section-title text-balance text-white transition-colors duration-300 group-hover:text-brand">{post.title}</h2>
+                    <h2 className="typo-section-title text-balance text-white transition-colors duration-(--dur-fast) group-hover:text-brand">{post.title}</h2>
                     {post.shortDescription ? <p className={cn(BLOG_CARD_DESCRIPTION, "text-balance")}>{post.shortDescription}</p> : null}
                     <BlogCardFooter post={post} locale={locale} className="pt-2" />
                 </div>

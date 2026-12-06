@@ -1,5 +1,6 @@
 "use client"
 
+import { dur, ease, stagger } from "@/lib/motion"
 import { m as motion, type Variants } from "motion/react"
 import type { CSSProperties, ReactNode } from "react"
 
@@ -20,7 +21,7 @@ interface StaggerItemProps {
     style?: CSSProperties
 }
 
-export function StaggerContainer({ children, className, delayChildren = 0, staggerChildren = 0.08, disabled = false }: StaggerContainerProps) {
+export function StaggerContainer({ children, className, delayChildren = stagger(0), staggerChildren = stagger(1, 0), disabled = false }: StaggerContainerProps) {
     const variants: Variants = {
         hidden: {},
         show: { transition: { staggerChildren, delayChildren } },
@@ -39,11 +40,14 @@ export function StaggerContainer({ children, className, delayChildren = 0, stagg
     )
 }
 
-export function StaggerItem({ children, className, as = "div", y = 14, duration = 0.38, style }: StaggerItemProps) {
+// Headlines reveal slower than body text and buttons.
+const HEADLINE_TAGS = new Set<StaggerItemProps["as"]>(["h1", "h2", "h3"])
+
+export function StaggerItem({ children, className, as = "div", y = 14, duration = HEADLINE_TAGS.has(as) ? dur.reveal : dur.base, style }: StaggerItemProps) {
     const Component = motion[as]
     const variants: Variants = {
         hidden: { opacity: 0, y },
-        show: { opacity: 1, y: 0, transition: { duration, ease: [0.22, 1, 0.36, 1] } },
+        show: { opacity: 1, y: 0, transition: { duration, ease } },
     }
 
     return (

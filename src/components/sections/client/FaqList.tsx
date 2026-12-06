@@ -1,6 +1,7 @@
 "use client"
 
 import { AccordionItem } from "@/components/ui/Accordion"
+import { dur, ease, stagger } from "@/lib/motion"
 import { m as motion } from "motion/react"
 import { useCallback, useState } from "react"
 import { useWebHaptics } from "web-haptics/react"
@@ -33,9 +34,9 @@ export function FaqList({ items }: FaqListProps) {
                     whileInView={{ opacity: 1, y: 0 }}
                     viewport={{ once: true, amount: 0.2 }}
                     transition={{
-                        duration: 0.38,
-                        delay: index * 0.08,
-                        ease: [0.22, 1, 0.36, 1],
+                        duration: dur.base,
+                        delay: stagger(index, 0),
+                        ease,
                     }}
                 >
                     <AccordionItem index={index} isOpen={openItem === index} onToggle={toggleItem} {...faq} />

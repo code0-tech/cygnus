@@ -19,7 +19,7 @@ const ICON_CARD = "rounded-xl bg-[#201e2c] shadow-[inset_0_1px_1px_#bfbfbf1a]"
  * the height animation uses ::details-content and is skipped by browsers that don't support it.
  */
 const DETAILS_ANIMATION =
-    "[interpolate-size:allow-keywords] [&::details-content]:h-0 [&::details-content]:overflow-hidden [&::details-content]:transition-[height,content-visibility] [&::details-content]:duration-300 [&::details-content]:ease-out [&::details-content]:[transition-behavior:allow-discrete] open:[&::details-content]:h-auto"
+    "[interpolate-size:allow-keywords] [&::details-content]:h-0 [&::details-content]:overflow-hidden [&::details-content]:transition-[height,content-visibility] [&::details-content]:duration-(--dur-base) [&::details-content]:ease-out-expo [&::details-content]:[transition-behavior:allow-discrete] open:[&::details-content]:h-auto"
 
 /** Rows shown before the "show all" toggle. */
 const INITIAL_VISIBLE_COUNT = 5
@@ -56,7 +56,7 @@ export function ActionDefinitionAccordion({
                     {/* group-has-[.show-all-toggle:checked]/list = "show all" is active (classes must stay literal for Tailwind) */}
                     <div
                         id={regionId}
-                        className="invisible grid grid-rows-[0fr] transition-[grid-template-rows,visibility] duration-500 ease-out group-has-[.show-all-toggle:checked]/list:visible group-has-[.show-all-toggle:checked]/list:grid-rows-[1fr]"
+                        className="invisible grid grid-rows-[0fr] transition-[grid-template-rows,visibility] duration-(--dur-base) ease-out-expo group-has-[.show-all-toggle:checked]/list:visible group-has-[.show-all-toggle:checked]/list:grid-rows-[1fr]"
                     >
                         <div className="min-h-0 overflow-hidden">
                             <div className="flex flex-col divide-y divide-white/5 border-t border-white/5">{hiddenItems.map(renderRow)}</div>
@@ -70,7 +70,7 @@ export function ActionDefinitionAccordion({
                         <span className="group-has-[.show-all-toggle:checked]/list:hidden">{showAllLabel}</span>
                         <span className="hidden group-has-[.show-all-toggle:checked]/list:inline">{showLessLabel}</span>
                         <span className={cn("rounded-full px-2 py-0.5 text-xs tabular-nums text-tertiary", HOUSE_INNER, "group-has-[.show-all-toggle:checked]/list:hidden")}>{items.length}</span>
-                        <IconChevronDown size={16} className={cn("text-tertiary transition-transform duration-300", "group-has-[.show-all-toggle:checked]/list:rotate-180")} />
+                        <IconChevronDown size={16} className={cn("text-tertiary transition-transform duration-(--dur-base) ease-out-expo", "group-has-[.show-all-toggle:checked]/list:rotate-180")} />
                     </label>
                 </>
             )}

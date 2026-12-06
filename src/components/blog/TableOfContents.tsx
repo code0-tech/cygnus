@@ -1,5 +1,6 @@
 "use client"
 
+import { dur, ease } from "@/lib/motion"
 import { useMediaQuery } from "@/hooks/useMediaQuery"
 import { cn } from "@/lib/utils"
 import { IconAlignLeft, IconChevronDown } from "@tabler/icons-react"
@@ -140,7 +141,7 @@ export function TableOfContents({ headings }: TableOfContentsProps) {
         if (!isMobile || !currentRef.current) return
 
         if (!activeIds.length) {
-            const opacityAnimation = animate(barOpacity, 0, { duration: 0.2, ease: "easeOut" })
+            const opacityAnimation = animate(barOpacity, 0, { duration: dur.fast, ease })
             return () => opacityAnimation.stop()
         }
 
@@ -148,7 +149,7 @@ export function TableOfContents({ headings }: TableOfContentsProps) {
         const activeElements = activeIds.map((id) => listItems.find((item) => item.id === `toc-${id}`)).filter((el): el is HTMLElement => el !== null && el !== undefined)
 
         if (!activeElements.length) {
-            const opacityAnimation = animate(barOpacity, 0, { duration: 0.2, ease: "easeOut" })
+            const opacityAnimation = animate(barOpacity, 0, { duration: dur.fast, ease })
             return () => opacityAnimation.stop()
         }
 
@@ -159,9 +160,9 @@ export function TableOfContents({ headings }: TableOfContentsProps) {
         const bottom = lastElement.offsetTop + lastElement.offsetHeight
         const height = bottom - top
 
-        const yAnimation = animate(barY, top, { duration: 0.2, ease: "easeOut" })
-        const scaleAnimation = animate(barScaleY, height, { duration: 0.2, ease: "easeOut" })
-        const opacityAnimation = animate(barOpacity, 1, { duration: 0.2, ease: "easeOut" })
+        const yAnimation = animate(barY, top, { duration: dur.fast, ease })
+        const scaleAnimation = animate(barScaleY, height, { duration: dur.fast, ease })
+        const opacityAnimation = animate(barOpacity, 1, { duration: dur.fast, ease })
 
         return () => {
             yAnimation.stop()
@@ -253,7 +254,7 @@ export function TableOfContents({ headings }: TableOfContentsProps) {
                         initial={{ opacity: 0, y: -10 }}
                         animate={{ opacity: 1, y: 0 }}
                         exit={{ opacity: 0, y: -10 }}
-                        transition={{ duration: 0.2, ease: "easeOut" }}
+                        transition={{ duration: dur.fast, ease }}
                     >
                         <div className="mx-auto w-[calc(100%-1rem)] max-w-7xl">
                             <div className="rounded-2xl border border-white/5 bg-primary/50 p-1.5 backdrop-blur-lg">
@@ -284,7 +285,7 @@ export function TableOfContents({ headings }: TableOfContentsProps) {
                                             initial={{ opacity: 0, y: -8 }}
                                             animate={{ opacity: 1, y: 0 }}
                                             exit={{ opacity: 0, y: -8 }}
-                                            transition={{ duration: 0.2, ease: "easeOut" }}
+                                            transition={{ duration: dur.fast, ease }}
                                         >
                                             <div className="absolute bottom-2 top-2 w-px bg-white/20" style={{ left: "11px" }} />
                                             <motion.div

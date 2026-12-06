@@ -16,7 +16,7 @@ interface StandaloneCardSectionProps {
 
 function StandaloneCardContent({ content }: { content: StandaloneCardLayoutBlock }) {
     return (
-        <StaggerContainer className="flex flex-col gap-4 text-left" delayChildren={0.04} staggerChildren={0.08}>
+        <StaggerContainer className="flex flex-col gap-4 text-left">
             <StaggerItem as="h2" className="typo-card-title max-w-xl text-white">
                 {content.title}
             </StaggerItem>

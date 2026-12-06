@@ -45,7 +45,7 @@ export function ListFeatureSection({ content, icons = [] }: ListFeatureSectionPr
             animation={{ preset: "none" }}
             className="gap-12"
         >
-            <StaggerContainer delayChildren={0.04} staggerChildren={0.08}>
+            <StaggerContainer>
                 <Row className="gap-y-4">
                     {features.map((feature, index) => (
                         <Col key={feature.id ?? `${feature.title}-${index}`} xs={12} md={columnSpan.md} lg={columnSpan.lg}>

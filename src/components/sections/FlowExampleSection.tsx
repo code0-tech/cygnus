@@ -28,8 +28,8 @@ export function FlowExampleSection({ content }: FlowExampleSectionProps) {
                 !showBorder && isFlowRight && "py-8 pr-8 md:py-10 md:pr-10",
                 isFlowRight && "lg:order-1"
             )}
-            delayChildren={0.06}
-            staggerChildren={0.08}
+           
+           
         >
             {content.contentHeading && (
                 <StaggerItem as="h2" className={cn("text-white", showBorder ? "typo-card-title" : "typo-title")}>

@@ -1,3 +1,4 @@
+import { dur, ease, stagger } from "@/lib/motion"
 import { cn } from "@/lib/utils"
 import { Card } from "@code0-tech/pictor"
 import { m as motion } from "motion/react"
@@ -38,7 +39,7 @@ const AccordionItemComponent = ({ index, question, answer, isOpen, onToggle, cla
                     animate={{ height: isOpen ? "auto" : 0, opacity: isOpen ? 1 : 0 }}
                     transition={{
                         height: PLUS_MINUS_SPRING,
-                        opacity: { duration: isOpen ? 0.2 : 0.14, delay: isOpen ? 0.06 : 0, ease: "easeOut" },
+                        opacity: { duration: dur.fast, delay: isOpen ? stagger(1, 0) : 0, ease },
                     }}
                     aria-hidden={!isOpen}
                     className="overflow-hidden"

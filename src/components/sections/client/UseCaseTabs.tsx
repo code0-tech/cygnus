@@ -1,5 +1,6 @@
 "use client"
 
+import { dur, ease } from "@/lib/motion"
 import { LinkButton } from "@/components/ui/LinkButton"
 import { PlaygroundFrame } from "@/components/ui/PlaygroundFrame"
 import { cn } from "@/lib/utils"
@@ -72,7 +73,7 @@ export function UseCaseTabs({ items }: UseCaseTabsProps) {
                                 key={item.id}
                                 color="secondary"
                                 paddingSize="lg"
-                                className={cn("flex! shrink-0 flex-col transition-[background-color,box-shadow] duration-300 ease-out", !active && "bg-transparent! shadow-none! hover:bg-white/3!")}
+                                className={cn("flex! shrink-0 flex-col transition-[background-color,box-shadow] duration-(--dur-fast) ease-out-expo", !active && "bg-transparent! shadow-none! hover:bg-white/3!")}
                             >
                                 <button
                                     ref={(element) => {
@@ -88,9 +89,9 @@ export function UseCaseTabs({ items }: UseCaseTabsProps) {
                                     onKeyDown={(event) => handleKeyDown(event, index)}
                                     className="flex cursor-pointer flex-col gap-2 rounded-lg text-left focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand"
                                 >
-                                    <span className={cn("typo-card-title transition-colors duration-300", active ? "text-white" : "text-white/70")}>{item.title}</span>
+                                    <span className={cn("typo-card-title transition-colors duration-(--dur-fast)", active ? "text-white" : "text-white/70")}>{item.title}</span>
                                     {item.description && (
-                                        <span className={cn("typo-body line-clamp-3 transition-colors duration-300", active ? "text-secondary" : "text-tertiary")}>{item.description}</span>
+                                        <span className={cn("typo-body line-clamp-3 transition-colors duration-(--dur-fast)", active ? "text-secondary" : "text-tertiary")}>{item.description}</span>
                                     )}
                                 </button>
 
@@ -99,7 +100,7 @@ export function UseCaseTabs({ items }: UseCaseTabsProps) {
                                     <div
                                         inert={!active}
                                         aria-hidden={!active}
-                                        className={cn("grid transition-[grid-template-rows,opacity] duration-300 ease-out", active ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0")}
+                                        className={cn("grid transition-[grid-template-rows,opacity] duration-(--dur-base) ease-out-expo", active ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0")}
                                     >
                                         <div className="min-h-0 overflow-hidden">
                                             <div className="pt-4">
@@ -131,7 +132,7 @@ export function UseCaseTabs({ items }: UseCaseTabsProps) {
                             inert={!active}
                             initial={{ opacity: 0 }}
                             animate={active ? { opacity: 1, visibility: "visible" } : { opacity: 0, transitionEnd: { visibility: "hidden" } }}
-                            transition={{ duration: 0.3, ease: "easeOut" }}
+                            transition={{ duration: dur.base, ease }}
                             className="absolute inset-0 bg-primary"
                             style={{ zIndex: active ? 1 : 0 }}
                         >
