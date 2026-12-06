@@ -1,5 +1,9 @@
 "use client"
 
+import { Reveal } from "@/components/animations/Reveal"
+import { INSTANT_TRANSITION, usePrefersReducedMotion } from "@/components/animations/reducedMotion"
+import { dur, ease } from "@/lib/motion"
+import { m as motion } from "motion/react"
 import { BlogCard } from "@/components/cards/BlogCard"
 import { FirstBlogCard } from "@/components/cards/FirstBlogCard"
 import { CategoryNav } from "@/components/ui/CategoryNav"
@@ -20,6 +24,8 @@ interface BlogPageClientProps {
 }
 
 const ALL_CATEGORIES = "__all__"
+// Cards reveal row by row: the grid has two columns, so each row's second card follows its first by one stagger step.
+const GRID_COLUMNS = 2
 
 interface BlogFeed {
     posts: BlogPostItem[]
@@ -31,6 +37,21 @@ interface BlogPostsResponse {
     posts?: BlogPostItem[]
     hasNextPage?: boolean
     nextPage?: number | null
+}
+
+/** Divider that draws itself from the left once in view (transform only). */
+function RevealDivider() {
+    const reduced = usePrefersReducedMotion()
+
+    return (
+        <motion.hr
+            className="h-px origin-left border-0 bg-white/10"
+            initial={{ scaleX: 0 }}
+            whileInView={{ scaleX: 1 }}
+            viewport={{ once: true, margin: "0px 0px -10% 0px" }}
+            transition={reduced ? INSTANT_TRANSITION : { duration: dur.reveal, ease, delay: 0.2 }}
+        />
+    )
 }
 
 function BlogCardSkeleton() {
@@ -129,20 +150,22 @@ export function BlogPageClient({ heading, initialPosts, initialHasNextPage, init
             {featuredPost && (
                 <>
                     <FirstBlogCard post={featuredPost} locale={locale} readingTimeLabel={readingTimeLabel} />
-                    <hr className="h-px border-0 bg-white/10" />
+                    <RevealDivider />
                     <section className="flex flex-col gap-8">
-                        <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
+                        <Reveal className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
                             <h2 className="typo-title shrink-0">{content?.recentPostsLabel}</h2>
                             {categories.length > 0 && (
                                 <CategoryNav label={allCategoriesLabel} options={categoryOptions} selected={selectedCategory} onSelect={handleSelectCategory} className="min-w-0" />
                             )}
-                        </div>
+                        </Reveal>
                         {feed && !isLoading && gridPosts.length === 0 ? (
                             <p className="text-tertiary">{content?.noPostsLabel}</p>
                         ) : (
                             <div className="grid grid-cols-1 gap-8 md:grid-cols-2">
-                                {gridPosts.map((post) => (
-                                    <BlogCard key={post.id} post={post} locale={locale} readingTimeLabel={readingTimeLabel} />
+                                {gridPosts.map((post, index) => (
+                                    <Reveal key={post.id} i={index % GRID_COLUMNS} className="h-full">
+                                        <BlogCard post={post} locale={locale} readingTimeLabel={readingTimeLabel} />
+                                    </Reveal>
                                 ))}
                                 {isLoading && Array.from({ length: 2 }).map((_, index) => <BlogCardSkeleton key={`loading-blog-${index}`} />)}
                             </div>
