@@ -3,6 +3,7 @@
 import { ANIMATION_PRESETS, cn, type AnimationPreset } from "@/lib/utils"
 import { m as motion } from "motion/react"
 import { type ReactNode, useEffect, useRef } from "react"
+import { INSTANT_TRANSITION, usePrefersReducedMotion } from "@/components/animations/reducedMotion"
 
 export interface SectionAnimation {
     preset?: AnimationPreset
@@ -23,6 +24,7 @@ interface SectionMotionProps {
 export function SectionMotion({ animation = {}, children, className, fullHeight = false }: SectionMotionProps) {
     const { preset = "fade-up", delay = 0, duration, once = true, viewportAmount = 0.2, viewportMargin } = animation
     const sectionRef = useRef<HTMLElement | null>(null)
+    const reduced = usePrefersReducedMotion()
     const animationConfig = preset === "none" ? null : ANIMATION_PRESETS[preset]
 
     useEffect(() => {
@@ -54,13 +56,15 @@ export function SectionMotion({ animation = {}, children, className, fullHeight 
             whileInView={animationConfig?.whileInView}
             viewport={animationConfig ? { once, amount: viewportAmount, margin: viewportMargin } : undefined}
             transition={
-                animationConfig
-                    ? {
-                          ...animationConfig.transition,
-                          delay,
-                          duration: duration ?? animationConfig.transition.duration,
-                      }
-                    : undefined
+                animationConfig && reduced
+                    ? INSTANT_TRANSITION
+                    : animationConfig
+                      ? {
+                            ...animationConfig.transition,
+                            delay,
+                            duration: duration ?? animationConfig.transition.duration,
+                        }
+                      : undefined
             }
         >
             {children}

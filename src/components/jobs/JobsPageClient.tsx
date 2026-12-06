@@ -1,13 +1,17 @@
 "use client"
 
+import { Reveal } from "@/components/animations/Reveal"
+import { RevealHeadline } from "@/components/animations/RevealHeadline"
 import { CategoryNav } from "@/components/ui/CategoryNav"
-import { FormattedText, getHeadingColorClassName } from "@/components/ui/FormattedText"
+import { getHeadingColorClassName } from "@/components/ui/FormattedText"
+import { HERO_SEQUENCE } from "@/lib/motion"
 import type { JobItem } from "@/lib/cms"
 import { cn } from "@/lib/utils"
 import { Button, Menu, MenuContent, MenuItem, MenuTrigger, TextInput } from "@code0-tech/pictor"
 import { IconChevronDown, IconChevronRight, IconSearch } from "@tabler/icons-react"
 import Link from "next/link"
 import type { ChangeEvent } from "react"
+import { useCategoryParam } from "@/hooks/useCategoryParam"
 import { useMemo, useState } from "react"
 import { useWebHaptics } from "web-haptics/react"
 
@@ -35,18 +39,26 @@ const defaultContent: JobsPageContent = {
     noJobsFoundLabel: "No jobs found for your filter.",
 }
 
+const ALL_CATEGORIES = "__all__"
+
 const HOUSE_SURFACE = "bg-light shadow-[inset_0_1px_1px_#bfbfbf1a]"
+
+// After the headline: category nav, filters and the list card one after another (stagger index 0-2 from CONTROLS_START),
+// then the job rows inside the card (no blur, 40ms apart, like the tables) once the card is mostly in.
+const CONTROLS_START = 0.3
+const ROW_REVEAL = { start: 0.55, step: 0.04, blur: false } as const
 
 export function JobsPageClient({ jobs, locale, content }: JobsPageClientProps) {
     const labels = { ...defaultContent, ...content }
     const [search, setSearch] = useState("")
     const [selectedLocation, setSelectedLocation] = useState(labels.allLocationsLabel)
     const [selectedType, setSelectedType] = useState(labels.allJobTypesLabel)
-    const [selectedCategory, setSelectedCategory] = useState(labels.allCategoriesLabel)
 
     const locations = useMemo(() => [labels.allLocationsLabel, ...Array.from(new Set(jobs.map((job) => job.location)))], [jobs, labels.allLocationsLabel])
     const jobTypes = useMemo(() => [labels.allJobTypesLabel, ...Array.from(new Set(jobs.map((job) => job.type)))], [jobs, labels.allJobTypesLabel])
-    const categories = useMemo(() => [labels.allCategoriesLabel, ...Array.from(new Set(jobs.map((job) => job.category)))], [jobs, labels.allCategoriesLabel])
+    // Category values are the CMS select values (e.g. "engineering"), so they are stable across locales and fit in the URL.
+    const categories = useMemo(() => Array.from(new Set(jobs.map((job) => job.category))), [jobs])
+    const [selectedCategory, setSelectedCategory] = useCategoryParam(categories)
 
     const filteredJobs = useMemo(() => {
         const searchTerm = search.trim().toLowerCase()
@@ -56,27 +68,27 @@ export function JobsPageClient({ jobs, locale, content }: JobsPageClientProps) {
 
             const matchesLocation = selectedLocation === labels.allLocationsLabel || job.location === selectedLocation
             const matchesType = selectedType === labels.allJobTypesLabel || job.type === selectedType
-            const matchesCategory = selectedCategory === labels.allCategoriesLabel || job.category === selectedCategory
+            const matchesCategory = selectedCategory === null || job.category === selectedCategory
 
             return matchesSearch && matchesLocation && matchesType && matchesCategory
         })
-    }, [jobs, labels.allCategoriesLabel, labels.allJobTypesLabel, labels.allLocationsLabel, search, selectedCategory, selectedLocation, selectedType])
+    }, [jobs, labels.allJobTypesLabel, labels.allLocationsLabel, search, selectedCategory, selectedLocation, selectedType])
 
     return (
         <div className="mx-auto flex w-full max-w-5xl flex-col gap-8">
-            <h1 className={cn("typo-section-title", getHeadingColorClassName(labels.heading))}>
-                <FormattedText text={labels.heading} />
-            </h1>
+            <RevealHeadline as="h1" text={labels.heading} delayStart={HERO_SEQUENCE.headline} className={cn("typo-section-title", getHeadingColorClassName(labels.heading))} />
 
-            <CategoryNav
-                label={labels.allCategoriesLabel}
-                options={categories.map((category) => ({ value: category, label: category }))}
-                selected={selectedCategory}
-                onSelect={setSelectedCategory}
-            />
+            <Reveal i={0} start={CONTROLS_START}>
+                <CategoryNav
+                    label={labels.allCategoriesLabel}
+                    options={[{ value: ALL_CATEGORIES, label: labels.allCategoriesLabel }, ...categories.map((category) => ({ value: category, label: category }))]}
+                    selected={selectedCategory ?? ALL_CATEGORIES}
+                    onSelect={(value) => setSelectedCategory(value === ALL_CATEGORIES ? null : (value as JobItem["category"]))}
+                />
+            </Reveal>
 
             {/* Layout lives on our own wrappers: pictor's className lands on inner elements, not the outer box. */}
-            <div className="flex flex-col gap-2 sm:flex-row">
+            <Reveal i={1} start={CONTROLS_START} className="flex flex-col gap-2 sm:flex-row">
                 <div className="min-w-0 flex-1">
                     <TextInput
                         value={search}
@@ -93,19 +105,21 @@ export function JobsPageClient({ jobs, locale, content }: JobsPageClientProps) {
                 <div className="w-full shrink-0 sm:w-44">
                     <FilterMenu options={jobTypes} selected={selectedType} onSelect={setSelectedType} />
                 </div>
-            </div>
+            </Reveal>
 
             {filteredJobs.length > 0 ? (
-                <div className={cn("divide-y divide-white/5 overflow-hidden rounded-3xl", HOUSE_SURFACE)}>
-                    {filteredJobs.map((job) => (
-                        <JobRow key={job.id} job={job} locale={locale} />
+                <Reveal i={2} start={CONTROLS_START} className={cn("divide-y divide-white/5 overflow-hidden rounded-3xl", HOUSE_SURFACE)}>
+                    {filteredJobs.map((job, index) => (
+                        <Reveal key={job.id} i={index} {...ROW_REVEAL}>
+                            <JobRow job={job} locale={locale} />
+                        </Reveal>
                     ))}
-                </div>
+                </Reveal>
             ) : (
-                <div className="flex flex-col items-center gap-2 rounded-3xl border border-dashed border-white/10 py-16 text-center">
+                <Reveal className="flex flex-col items-center gap-2 rounded-3xl border border-dashed border-white/10 py-16 text-center">
                     <IconSearch size={20} className="text-tertiary" />
                     <p className="text-sm text-tertiary">{labels.noJobsFoundLabel}</p>
-                </div>
+                </Reveal>
             )}
         </div>
     )

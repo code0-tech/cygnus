@@ -1,4 +1,4 @@
-import { StaggerContainer, StaggerItem } from "@/components/animations/Stagger"
+import { Reveal } from "@/components/animations/Reveal"
 import { PictorCard } from "@/components/ui/PictorCard"
 import { LinkButton } from "@/components/ui/LinkButton"
 import { PlaygroundFrame } from "@/components/ui/PlaygroundFrame"
@@ -27,7 +27,7 @@ export function CardRowSection({ content, children }: CardRowSectionProps) {
             funnelType={content?.sectionLayout ?? "left"}
             animation={{ preset: "none" }}
         >
-            <StaggerContainer className="grid grid-cols-1 gap-12 lg:grid-cols-3 lg:gap-8 z-10" delayChildren={0.04} staggerChildren={0.08}>
+            <div className="z-10 grid grid-cols-1 gap-12 lg:grid-cols-3 lg:gap-8">
                 {cards.map((card, index) => {
                     const mediaImage = getMediaObject<Media>(card.image)
                     const imageUrl = getMediaUrl(mediaImage?.url)
@@ -35,7 +35,7 @@ export function CardRowSection({ content, children }: CardRowSectionProps) {
                     const isPlayground = card.mediaType === "playground"
 
                     return (
-                        <StaggerItem key={card.id ?? `${card.title}-${index}`} y={14} duration={0.48} className="h-full">
+                        <Reveal key={card.id ?? `${card.title}-${index}`} i={index} className="h-full">
                             <PictorCard className="group relative flex! h-full flex-col overflow-hidden p-2!">
                                 {isPlayground ? (
                                     <div className="relative aspect-[243.476/160] overflow-hidden rounded-xl bg-primary/40">
@@ -59,10 +59,10 @@ export function CardRowSection({ content, children }: CardRowSectionProps) {
                                     )}
                                 </div>
                             </PictorCard>
-                        </StaggerItem>
+                        </Reveal>
                     )
                 })}
-            </StaggerContainer>
+            </div>
         </Section>
     )
 }

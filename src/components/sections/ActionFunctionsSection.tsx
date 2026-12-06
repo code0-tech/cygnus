@@ -18,7 +18,7 @@ export function ActionFunctionsSection({ moduleJson, sectionHeading, sectionLayo
     if (!functionDefinitions.length) return null
 
     return (
-        <Section heading={sectionHeading} description={sectionDescription} funnelType={sectionLayout ?? "left"} linkButton={sectionLinkButton} className="w-full">
+        <Section heading={sectionHeading} description={sectionDescription} funnelType={sectionLayout ?? "left"} linkButton={sectionLinkButton} className="w-full" animation={{ preset: "none" }}>
             <ActionDefinitionAccordion items={functionDefinitions} name="action-functions" entriesLabel={parametersLabel || "Parameters"} showAllLabel={showAllLabel || "Show all"} showLessLabel={showLessLabel || "Show less"} />
         </Section>
     )

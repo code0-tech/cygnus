@@ -1,3 +1,4 @@
+import { RevealHeadline } from "@/components/animations/RevealHeadline"
 import { StaggerContainer, StaggerItem } from "@/components/animations/Stagger"
 import { BulletList } from "@/components/ui/BulletList"
 import { LinkButton } from "@/components/ui/LinkButton"
@@ -16,10 +17,8 @@ interface StandaloneCardSectionProps {
 
 function StandaloneCardContent({ content }: { content: StandaloneCardLayoutBlock }) {
     return (
-        <StaggerContainer className="flex flex-col gap-4 text-left" delayChildren={0.04} staggerChildren={0.08}>
-            <StaggerItem as="h2" className="typo-card-title max-w-xl text-white">
-                {content.title}
-            </StaggerItem>
+        <StaggerContainer className="flex flex-col gap-4 text-left">
+            <RevealHeadline as="h2" text={content.title} className="typo-card-title max-w-xl text-white" />
 
             {content.description && (
                 <StaggerItem as="p" className="typo-body max-w-xl text-secondary">

@@ -1,6 +1,6 @@
 "use client"
 
-import React, { useEffect, useRef } from "react"
+import React, { useEffect, useRef, useState } from "react"
 import { useReducedMotion } from "motion/react"
 import { Renderer, Program, Mesh, Triangle } from "ogl"
 import { DEFAULT_GRAINIENT_PALETTE, type GrainientPalette } from "./grainientPalette"
@@ -138,8 +138,20 @@ type GrainientRuntime = {
     stopLoop: () => void
 }
 
+/**
+ * The gradient is rendered at 1/6 of the CSS size (e.g. 214×67 for a 1288×400 hero) and stretched back up by the
+ * browser with smooth filtering. The shader output is low-frequency, so this looks the same at ~1/36 of the fragment
+ * work. Only the grain is per-pixel detail: rendered at 1/6 it would turn into blotches, so the shader's grain is off
+ * and a static full-resolution noise texture is laid over the canvas instead (see GrainOverlay).
+ */
+const RENDER_SCALE = 1 / 6
+
+// Tuned against the shader's own grain (grainAmount 0.1, contrast 1.5) at full resolution: same mean colors, similar
+// grain strength. Soft-light keeps the mean color, so the gradient does not get lighter or darker.
+const GRAIN_OPACITY = 0.35
+const GRAIN_TILE_SIZE = 256
+
 const GRAINIENT_CONFIG = {
-    maxDpr: 1,
     timeSpeed: 0.25,
     colorBalance: 0,
     warpStrength: 1,
@@ -150,7 +162,8 @@ const GRAINIENT_CONFIG = {
     blendSoftness: 0.05,
     rotationAmount: 500,
     noiseScale: 2,
-    grainAmount: 0.1,
+    // Grain comes from GrainOverlay at full resolution; see RENDER_SCALE.
+    grainAmount: 0,
     grainScale: 2,
     grainAnimated: false,
     contrast: 1.5,
@@ -183,7 +196,8 @@ const Grainient: React.FC<Partial<GrainientPalette>> = ({
                 webgl: 2,
                 alpha: true,
                 antialias: false,
-                dpr: Math.min(window.devicePixelRatio || 1, GRAINIENT_CONFIG.maxDpr),
+                // ogl sizes the drawing buffer as CSS size × dpr, so this is the internal render scale.
+                dpr: RENDER_SCALE,
             })
         } catch {
             return
@@ -199,6 +213,8 @@ const Grainient: React.FC<Partial<GrainientPalette>> = ({
         canvas.style.position = "absolute"
         canvas.style.inset = "0"
         canvas.style.borderRadius = "inherit"
+        // Smooth upscaling of the low-resolution buffer.
+        canvas.style.imageRendering = "auto"
 
         const container = containerRef.current
         container.appendChild(canvas)
@@ -267,6 +283,9 @@ const Grainient: React.FC<Partial<GrainientPalette>> = ({
             lastWidth = width
             lastHeight = height
             renderer.setSize(width, height)
+            // setSize writes the size in px; keep the canvas stretched over the container.
+            canvas.style.width = "100%"
+            canvas.style.height = "100%"
             const res = uniforms.iResolution.value
             res[0] = gl.drawingBufferWidth
             res[1] = gl.drawingBufferHeight
@@ -413,6 +432,46 @@ const Grainient: React.FC<Partial<GrainientPalette>> = ({
                 backfaceVisibility: "hidden",
                 WebkitBackfaceVisibility: "hidden",
             }}
+        >
+            {/* The canvas is appended before this overlay at mount; z-index keeps the grain on top either way. */}
+            <GrainOverlay />
+        </div>
+    )
+}
+
+/** Uniform per-pixel noise as a tile, generated once in the browser (the shader's grain is static too). */
+function createGrainTile() {
+    const tile = document.createElement("canvas")
+    tile.width = GRAIN_TILE_SIZE
+    tile.height = GRAIN_TILE_SIZE
+    const context = tile.getContext("2d")
+    if (!context) return null
+
+    const image = context.createImageData(GRAIN_TILE_SIZE, GRAIN_TILE_SIZE)
+    for (let index = 0; index < image.data.length; index += 4) {
+        const value = Math.random() * 255
+        image.data[index] = value
+        image.data[index + 1] = value
+        image.data[index + 2] = value
+        image.data[index + 3] = 255
+    }
+    context.putImageData(image, 0, 0)
+    return tile.toDataURL()
+}
+
+function GrainOverlay() {
+    const [tile, setTile] = useState<string | null>(null)
+
+    useEffect(() => {
+        setTile(createGrainTile())
+    }, [])
+
+    if (!tile) return null
+
+    return (
+        <div
+            className="absolute inset-0 z-10"
+            style={{ backgroundImage: `url(${tile})`, backgroundRepeat: "repeat", mixBlendMode: "soft-light", opacity: GRAIN_OPACITY }}
         />
     )
 }

@@ -18,7 +18,7 @@ export function ActionEventsSection({ moduleJson, sectionHeading, sectionLayout,
     if (!events.length) return null
 
     return (
-        <Section heading={sectionHeading} description={sectionDescription} funnelType={sectionLayout ?? "left"} linkButton={sectionLinkButton} className="w-full">
+        <Section heading={sectionHeading} description={sectionDescription} funnelType={sectionLayout ?? "left"} linkButton={sectionLinkButton} className="w-full" animation={{ preset: "none" }}>
             <ActionDefinitionAccordion items={events} name="action-events" entriesLabel={settingsLabel || "Settings"} showAllLabel={showAllLabel || "Show all"} showLessLabel={showLessLabel || "Show less"} />
         </Section>
     )

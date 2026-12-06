@@ -1,11 +1,13 @@
 "use client"
 
 import { ActionCard, ActionCardSkeleton } from "@/components/actions/ActionCard"
+import { Reveal } from "@/components/animations/Reveal"
 import type { ActionSortOrder, ActionTag, PaginatedActionsResult } from "@/lib/cms"
 import { cn } from "@/lib/utils"
 import { Button, SegmentedControl, SegmentedControlItem, TextInput } from "@code0-tech/pictor"
 import { IconSearch } from "@tabler/icons-react"
 import { Section } from "@/components/ui/Section"
+import { useCategoryParam } from "@/hooks/useCategoryParam"
 import type { ChangeEvent } from "react"
 import { useEffect, useRef, useState } from "react"
 
@@ -56,7 +58,19 @@ const CATEGORY_LABEL_KEYS: Array<{ tag: ActionTag; label: CategoryLabelKey }> = 
     { tag: "Utility", label: "utility" },
 ]
 
+// URL-friendly form of a tag for ?category=, e.g. "Data & Storage" -> "data-storage".
+export function actionTagToSlug(tag: string) {
+    return tag
+        .toLowerCase()
+        .replace(/[^a-z0-9]+/g, "-")
+        .replace(/^-|-$/g, "")
+}
+
+const CATEGORY_SLUGS = CATEGORY_LABEL_KEYS.map(({ tag }) => actionTagToSlug(tag))
+
 const PAGE_SIZE = 12
+// Cards rise in at 40ms so a page of 12 has settled quickly; each loaded batch starts its stagger at its first card.
+const CARD_STAGGER_STEP = 0.04
 const ACTION_FETCH_LIMIT = 18
 
 async function fetchActionPage({
@@ -85,7 +99,8 @@ async function fetchActionPage({
 
 export function ActionListSection({ initialResult, locale, content }: { initialResult: PaginatedActionsResult; locale: string; content: ActionListContent }) {
     const [search, setSearch] = useState("")
-    const [selectedTag, setSelectedTag] = useState<ActionTag | null>(null)
+    const [categorySlug, setCategorySlug] = useCategoryParam(CATEGORY_SLUGS)
+    const selectedTag = CATEGORY_LABEL_KEYS.find(({ tag }) => actionTagToSlug(tag) === categorySlug)?.tag ?? null
     const [sortOrder, setSortOrder] = useState<ActionSortOrder>("newest")
     const [actions, setActions] = useState(initialResult.actions)
     const [hasNextPage, setHasNextPage] = useState(initialResult.hasNextPage)
@@ -156,7 +171,7 @@ export function ActionListSection({ initialResult, locale, content }: { initialR
         resetVisible()
     }
     const selectTag = (tag: ActionTag | null) => {
-        setSelectedTag(tag)
+        setCategorySlug(tag ? actionTagToSlug(tag) : null)
         resetVisible()
     }
     const selectSortOrder = (value: ActionSortOrder) => {
@@ -198,9 +213,10 @@ export function ActionListSection({ initialResult, locale, content }: { initialR
             linkButton={content.sectionLinkButton}
             className="mx-auto w-full gap-2 sm:gap-4 md:gap-8"
             headingLevel={1}
+            animation={{ preset: "none" }}
         >
             <div className="grid items-start gap-6 md:grid-cols-[15rem_minmax(0,1fr)] lg:gap-10">
-                <aside className="flex flex-col gap-3 md:sticky md:top-24">
+                <Reveal as="div" className="flex flex-col gap-3 md:sticky md:top-24">
                     <TextInput
                         value={search}
                         onChange={(event: ChangeEvent<HTMLInputElement>) => changeSearch(event.currentTarget.value)}
@@ -214,10 +230,10 @@ export function ActionListSection({ initialResult, locale, content }: { initialR
                             <CategoryButton key={tag ?? "all"} label={label} active={selectedTag === tag} onClick={() => selectTag(tag)} />
                         ))}
                     </nav>
-                </aside>
+                </Reveal>
 
                 <div className="flex min-w-0 flex-col gap-5">
-                    <div className="flex flex-wrap items-end justify-between gap-3">
+                    <Reveal i={1} className="flex flex-wrap items-end justify-between gap-3">
                         <div className="flex flex-col gap-1">
                             <h2 className="typo-title text-white">{selectedCategoryLabel}</h2>
                             <p className={cn("text-sm tabular-nums text-tertiary", isLoading && "animate-pulse")}>
@@ -242,21 +258,23 @@ export function ActionListSection({ initialResult, locale, content }: { initialR
                                 </SegmentedControlItem>
                             ))}
                         </SegmentedControl>
-                    </div>
+                    </Reveal>
 
                     <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 xl:grid-cols-4" aria-busy={showSkeletons}>
                         {!isFiltering &&
-                            visibleActions.map((action) => (
-                                <ActionCard key={action.id} action={action} locale={locale} categoryLabel={action.tags?.[0] ? getCategoryLabel(action.tags[0], content) : null} />
+                            visibleActions.map((action, index) => (
+                                <Reveal key={action.id} i={index % PAGE_SIZE} step={CARD_STAGGER_STEP}>
+                                    <ActionCard action={action} locale={locale} categoryLabel={action.tags?.[0] ? getCategoryLabel(action.tags[0], content) : null} />
+                                </Reveal>
                             ))}
                         {showSkeletons && Array.from({ length: PAGE_SIZE }, (_, index) => <ActionCardSkeleton key={`skeleton-${index}`} />)}
                     </div>
 
                     {isEmpty && (
-                        <div className="flex flex-col items-center gap-2 rounded-3xl border border-dashed border-white/10 py-16 text-center">
+                        <Reveal className="flex flex-col items-center gap-2 rounded-3xl border border-dashed border-white/10 py-16 text-center">
                             <IconSearch size={20} className="text-tertiary" />
                             <p className="text-sm text-tertiary">{content.noActionsFoundLabel}</p>
-                        </div>
+                        </Reveal>
                     )}
 
                     {!isFiltering && hasMoreActions && (

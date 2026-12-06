@@ -1,5 +1,4 @@
 import { StaggerContainer, StaggerItem } from "@/components/animations/Stagger"
-import { LogoItem } from "@/components/ui/LogoItem"
 import { LogoMarquee } from "@/components/ui/LogoMarquee"
 import { Section } from "@/components/ui/Section"
 import type { BrandLayoutBlock } from "@/lib/cms"
@@ -23,26 +22,14 @@ export function BrandSection({ content }: BrandSectionProps) {
             },
         ]
     })
-    const shouldLoopDesktop = logoItems.length > 4
 
     return (
         <Section showFunnel={false} animation={{ preset: "none" }}>
-            <StaggerContainer
-                className="flex w-full flex-col items-center justify-center gap-8 lg:flex-row"
-                delayChildren={0.06}
-                staggerChildren={0.08}
-            >
-                <StaggerItem as="p" className={"w-full text-center text-secondary lg:w-1/3 lg:shrink-0 lg:text-left"}>
+            <StaggerContainer className="flex w-full flex-col items-center justify-center gap-8 lg:flex-row">
+                <StaggerItem as="p" className="w-full text-center text-secondary lg:w-1/3 lg:shrink-0 lg:text-left">
                     {content.description}
                 </StaggerItem>
-                <StaggerContainer delayChildren={0.06} staggerChildren={0.08} className={shouldLoopDesktop ? "hidden" : "hidden w-full min-w-0 grid-cols-4 gap-16 text-center text-secondary md:grid lg:flex-1"}>
-                    {logoItems.map((item) => (
-                        <StaggerItem key={item.id}>
-                            <LogoItem logo={item.logo} className="w-full" />
-                        </StaggerItem>
-                    ))}
-                </StaggerContainer>
-                <StaggerItem className={shouldLoopDesktop ? "w-full min-w-0 lg:flex-1" : "w-full md:hidden"}>
+                <StaggerItem className="w-full min-w-0 lg:flex-1">
                     <LogoMarquee items={logoItems} />
                 </StaggerItem>
             </StaggerContainer>

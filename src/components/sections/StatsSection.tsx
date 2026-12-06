@@ -57,7 +57,7 @@ export function StatsSection({ content }: StatsSectionProps) {
             funnelType={content.sectionLayout ?? "center"}
             animation={{ preset: "none" }}
         >
-            <StaggerContainer className={cn("grid w-full grid-cols-1", desktopColumns)} delayChildren={0.06} staggerChildren={0.12}>
+            <StaggerContainer className={cn("grid w-full grid-cols-1", desktopColumns)}>
                 {content.items.map((item, index) => (
                     <StaggerItem
                         className={cn(

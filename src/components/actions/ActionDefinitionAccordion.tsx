@@ -1,7 +1,9 @@
 import { ActionIcon } from "@/components/actions/ActionIcon"
+import { Reveal } from "@/components/animations/Reveal"
 import type { ExtractedFlowType, ExtractedFunctionDefinition } from "@/lib/actionExtraction"
 import { cn } from "@/lib/utils"
-import { IconBolt, IconChevronDown, IconMinus, IconPlus } from "@tabler/icons-react"
+import { IconBolt, IconChevronDown } from "@tabler/icons-react"
+import { PlusMinusIcon } from "@/components/ui/PlusMinusIcon"
 
 type ActionDefinition = ExtractedFlowType | ExtractedFunctionDefinition
 
@@ -18,10 +20,14 @@ const ICON_CARD = "rounded-xl bg-[#201e2c] shadow-[inset_0_1px_1px_#bfbfbf1a]"
  * the height animation uses ::details-content and is skipped by browsers that don't support it.
  */
 const DETAILS_ANIMATION =
-    "[interpolate-size:allow-keywords] [&::details-content]:h-0 [&::details-content]:overflow-hidden [&::details-content]:transition-[height,content-visibility] [&::details-content]:duration-300 [&::details-content]:ease-out [&::details-content]:[transition-behavior:allow-discrete] open:[&::details-content]:h-auto"
+    "[interpolate-size:allow-keywords] [&::details-content]:h-0 [&::details-content]:overflow-hidden [&::details-content]:transition-[height,content-visibility] [&::details-content]:duration-(--dur-base) [&::details-content]:ease-out-expo [&::details-content]:[transition-behavior:allow-discrete] open:[&::details-content]:h-auto"
 
 /** Rows shown before the "show all" toggle. */
 const INITIAL_VISIBLE_COUNT = 5
+
+// Build-up like the comparison table: the card stays, its visible rows (and the "show all" row last) rise in one after
+// another without blur. Rows behind "show all" are not revealed again; they open with the grid-rows transition.
+const ROW_REVEAL = { start: 0.1, step: 0.04, blur: false } as const
 
 /**
  * Accordion list for an action's events (flow types) or functions (function definitions).
@@ -49,28 +55,40 @@ export function ActionDefinitionAccordion({
 
     return (
         <div className={cn("group/list flex flex-col", CARD)}>
-            <div className="flex flex-col divide-y divide-white/5">{visibleItems.map(renderRow)}</div>
+            <div className="flex flex-col divide-y divide-white/5">
+                {visibleItems.map((item, index) => (
+                    <Reveal key={item.id} i={index} {...ROW_REVEAL}>
+                        {renderRow(item)}
+                    </Reveal>
+                ))}
+            </div>
             {hiddenItems.length > 0 && (
                 <>
                     {/* group-has-[.show-all-toggle:checked]/list = "show all" is active (classes must stay literal for Tailwind) */}
                     <div
                         id={regionId}
-                        className="invisible grid grid-rows-[0fr] transition-[grid-template-rows,visibility] duration-500 ease-out group-has-[.show-all-toggle:checked]/list:visible group-has-[.show-all-toggle:checked]/list:grid-rows-[1fr]"
+                        className="invisible grid grid-rows-[0fr] transition-[grid-template-rows,visibility] duration-(--dur-base) ease-out-expo group-has-[.show-all-toggle:checked]/list:visible group-has-[.show-all-toggle:checked]/list:grid-rows-[1fr]"
                     >
                         <div className="min-h-0 overflow-hidden">
                             <div className="flex flex-col divide-y divide-white/5 border-t border-white/5">{hiddenItems.map(renderRow)}</div>
                         </div>
                     </div>
-                    <input id={toggleId} type="checkbox" aria-controls={regionId} className="show-all-toggle peer sr-only" />
-                    <label
-                        htmlFor={toggleId}
-                        className="flex cursor-pointer items-center justify-center gap-2 border-t border-white/5 px-5 py-3.5 text-sm text-secondary transition-colors select-none hover:bg-white/2 hover:text-white peer-focus-visible:bg-white/4 peer-focus-visible:text-white"
-                    >
-                        <span className="group-has-[.show-all-toggle:checked]/list:hidden">{showAllLabel}</span>
-                        <span className="hidden group-has-[.show-all-toggle:checked]/list:inline">{showLessLabel}</span>
-                        <span className={cn("rounded-full px-2 py-0.5 text-xs tabular-nums text-tertiary", HOUSE_INNER, "group-has-[.show-all-toggle:checked]/list:hidden")}>{items.length}</span>
-                        <IconChevronDown size={16} className={cn("text-tertiary transition-transform duration-300", "group-has-[.show-all-toggle:checked]/list:rotate-180")} />
-                    </label>
+                    {/* The checkbox sits inside the reveal wrapper so the label stays its sibling (peer-focus-visible). */}
+                    <Reveal i={visibleItems.length} {...ROW_REVEAL}>
+                        <input id={toggleId} type="checkbox" aria-controls={regionId} className="show-all-toggle peer sr-only" />
+                        <label
+                            htmlFor={toggleId}
+                            className="flex cursor-pointer items-center justify-center gap-2 border-t border-white/5 px-5 py-3.5 text-sm text-secondary transition-colors select-none hover:bg-white/2 hover:text-white peer-focus-visible:bg-white/4 peer-focus-visible:text-white"
+                        >
+                            <span className="group-has-[.show-all-toggle:checked]/list:hidden">{showAllLabel}</span>
+                            <span className="hidden group-has-[.show-all-toggle:checked]/list:inline">{showLessLabel}</span>
+                            <span className={cn("rounded-full px-2 py-0.5 text-xs tabular-nums text-tertiary", HOUSE_INNER, "group-has-[.show-all-toggle:checked]/list:hidden")}>{items.length}</span>
+                            <IconChevronDown
+                                size={16}
+                                className={cn("text-tertiary transition-transform duration-(--dur-base) ease-out-expo", "group-has-[.show-all-toggle:checked]/list:rotate-180")}
+                            />
+                        </label>
+                    </Reveal>
                 </>
             )}
         </div>
@@ -92,8 +110,7 @@ function DefinitionRow({ item, name, entriesLabel }: { item: ActionDefinition; n
                     <span className="truncate text-base font-semibold text-white">{item.name || item.identifier}</span>
                     <code className="truncate font-mono text-xs text-tertiary">{item.identifier}</code>
                 </div>
-                <IconPlus aria-hidden="true" className="size-4 shrink-0 text-tertiary group-open:hidden" />
-                <IconMinus aria-hidden="true" className="hidden size-4 shrink-0 text-tertiary group-open:block" />
+                <PlusMinusIcon className="text-tertiary" />
             </summary>
 
             <div className="flex flex-col gap-4 px-5 pb-5 pl-19">

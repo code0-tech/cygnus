@@ -1,8 +1,11 @@
+import { FadeInView, PopIn } from "@/components/animations/PopIn"
+import { Reveal } from "@/components/animations/Reveal"
 import { PictorCard } from "@/components/ui/PictorCard"
 import { HapticButtonLink } from "@/components/ui/HapticButtonLink"
 import { Section } from "@/components/ui/Section"
 import type { CompareApplicationLayoutBlock } from "@/lib/cms"
 import { getMediaObject, getMediaUrl } from "@/lib/media"
+import { BUILD_UP_HIGHLIGHT_DURATION, BUILD_UP_ROW_HOVER, getBuildUpTimeline } from "@/lib/tableBuildUp"
 import { cn } from "@/lib/utils"
 import type { Media } from "@/payload-types"
 import { IconCheck, IconChevronRight, IconX } from "@tabler/icons-react"
@@ -43,15 +46,23 @@ export function CompareApplicationSection({ content }: CompareApplicationSection
         }
     })
 
+    // Header, each category and feature row, footer.
+    const rowCount = 2 + comparisonRows.reduce((sum, category) => sum + 1 + category.rows.length, 0)
+    const timeline = getBuildUpTimeline(rowCount)
+    let rowIndex = 0
+    const nextRow = () => timeline.row(rowIndex++)
+
     return (
         <Section heading={content.sectionHeading} funnelType={content.sectionLayout ?? "center"} animation={{ preset: "none" }}>
             <PictorCard className="relative w-full overflow-hidden p-0!">
-                <div className="overflow-x-auto rounded-[inherit]">
+                {/* overflow-y-hidden: rows rise in from 8px below; a y axis that turned auto would flash a scrollbar. */}
+                <div className="overflow-x-auto overflow-y-hidden rounded-[inherit]">
                     <div className="relative min-w-225">
                         {highlightedAppIndex >= 0 && (
-                            <div
-                                aria-hidden="true"
-                                className="pointer-events-none absolute inset-y-0 z-0 bg-white/[0.06]"
+                            <FadeInView
+                                delay={timeline.highlightDelay}
+                                duration={BUILD_UP_HIGHLIGHT_DURATION}
+                                className="pointer-events-none absolute inset-y-0 z-0 bg-white/5"
                                 style={{
                                     left: `calc(32% + ${highlightedAppIndex * highlightedColumnWidth}%)`,
                                     width: `${highlightedColumnWidth}%`,
@@ -66,7 +77,7 @@ export function CompareApplicationSection({ content }: CompareApplicationSection
                                 ))}
                             </colgroup>
                             <thead>
-                                <tr>
+                                <Reveal as="tr" blur={false} {...nextRow()}>
                                     <th scope="col" className="border-b border-white/10 px-6 py-6 align-bottom text-sm font-normal text-secondary">
                                         {content.featureColumnLabel}
                                     </th>
@@ -94,42 +105,60 @@ export function CompareApplicationSection({ content }: CompareApplicationSection
                                             </th>
                                         )
                                     })}
-                                </tr>
+                                </Reveal>
                             </thead>
                             <tbody>
                                 {comparisonRows.map((category, categoryIndex) => (
                                     <Fragment key={`category-${category.category}`}>
-                                        <tr>
+                                        <Reveal as="tr" blur={false} {...nextRow()}>
                                             <th scope="rowgroup" className="px-6 pt-5 pb-2 text-sm font-semibold text-white">
                                                 {category.category}
                                             </th>
                                             {apps.map((app) => (
                                                 <td key={app.id ?? app.name} className="pt-5 pb-2" />
                                             ))}
-                                        </tr>
-                                        {category.rows.map((row, rowIndex) => (
-                                            <tr
-                                                key={`${category.category}-${row.title}`}
-                                                className={cn(rowIndex === category.rows.length - 1 && categoryIndex < comparisonRows.length - 1 && "border-b border-white/[0.07]")}
-                                            >
-                                                <th scope="row" className="px-6 py-3 text-sm font-normal text-secondary">
-                                                    {row.title}
-                                                </th>
-                                                {row.statuses.map((status, index) => {
-                                                    const app = apps[index]
-                                                    return (
-                                                        <td key={app.id ?? app.name} className="px-4 py-3 text-center text-sm">
-                                                            {status === "included" && showIcon && <IconCheck aria-hidden="true" size={17} className="mx-auto text-brand" />}
-                                                            {status === "partial" && <span className="text-secondary">{content.partialLabel}</span>}
-                                                            {status === "unavailable" && showIcon && <IconX aria-hidden="true" size={16} className="mx-auto text-tertiary" />}
-                                                        </td>
-                                                    )
-                                                })}
-                                            </tr>
-                                        ))}
+                                        </Reveal>
+                                        {category.rows.map((row, indexInCategory) => {
+                                            const rowMotion = nextRow()
+                                            const markDelay = timeline.markDelay(rowMotion.i)
+                                            return (
+                                                <Reveal
+                                                    as="tr"
+                                                    key={`${category.category}-${row.title}`}
+                                                    blur={false}
+                                                    {...rowMotion}
+                                                    className={cn(
+                                                        BUILD_UP_ROW_HOVER,
+                                                        indexInCategory === category.rows.length - 1 && categoryIndex < comparisonRows.length - 1 && "border-b border-white/[0.07]"
+                                                    )}
+                                                >
+                                                    <th scope="row" className="px-6 py-3 text-sm font-normal text-secondary">
+                                                        {row.title}
+                                                    </th>
+                                                    {row.statuses.map((status, index) => {
+                                                        const app = apps[index]
+                                                        return (
+                                                            <td key={app.id ?? app.name} className="px-4 py-3 text-center text-sm">
+                                                                {status === "included" && showIcon && (
+                                                                    <PopIn delay={markDelay} className="inline-flex align-middle">
+                                                                        <IconCheck aria-hidden="true" size={17} className="text-brand" />
+                                                                    </PopIn>
+                                                                )}
+                                                                {status === "partial" && <span className="text-secondary">{content.partialLabel}</span>}
+                                                                {status === "unavailable" && showIcon && (
+                                                                    <PopIn delay={markDelay} className="inline-flex align-middle">
+                                                                        <IconX aria-hidden="true" size={16} className="text-tertiary" />
+                                                                    </PopIn>
+                                                                )}
+                                                            </td>
+                                                        )
+                                                    })}
+                                                </Reveal>
+                                            )
+                                        })}
                                     </Fragment>
                                 ))}
-                                <tr>
+                                <Reveal as="tr" blur={false} {...nextRow()}>
                                     <th scope="row" className="border-t border-white/[0.07] px-6 py-4 text-xs font-normal text-tertiary">
                                         {content.detailedComparisonsLabel}
                                     </th>
@@ -149,7 +178,7 @@ export function CompareApplicationSection({ content }: CompareApplicationSection
                                             ) : null}
                                         </td>
                                     ))}
-                                </tr>
+                                </Reveal>
                             </tbody>
                         </table>
                         {content.footnote && <p className="relative z-10 px-4 py-3 text-xs text-tertiary">{content.footnote}</p>}

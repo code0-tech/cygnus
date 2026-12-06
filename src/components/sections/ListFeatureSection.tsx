@@ -1,6 +1,6 @@
 "use client"
 
-import { StaggerContainer, StaggerItem } from "@/components/animations/Stagger"
+import { Reveal } from "@/components/animations/Reveal"
 import { Section } from "@/components/ui/Section"
 import { LinkButton } from "@/components/ui/LinkButton"
 import type { ListFeatureLayoutBlock } from "@/lib/cms"
@@ -45,11 +45,11 @@ export function ListFeatureSection({ content, icons = [] }: ListFeatureSectionPr
             animation={{ preset: "none" }}
             className="gap-12"
         >
-            <StaggerContainer delayChildren={0.04} staggerChildren={0.08}>
+            <div>
                 <Row className="gap-y-4">
                     {features.map((feature, index) => (
                         <Col key={feature.id ?? `${feature.title}-${index}`} xs={12} md={columnSpan.md} lg={columnSpan.lg}>
-                            <StaggerItem className="h-full">
+                            <Reveal i={index} className="h-full">
                                 <Card color="secondary" className="flex! h-full flex-col gap-6 p-8!">
                                     <Card color="tertiary" className="flex! size-10 shrink-0 items-center justify-center rounded-xl! p-0! text-white">
                                         {feature.renderedIcon}
@@ -65,11 +65,11 @@ export function ListFeatureSection({ content, icons = [] }: ListFeatureSectionPr
                                         )}
                                     </div>
                                 </Card>
-                            </StaggerItem>
+                            </Reveal>
                         </Col>
                     ))}
                 </Row>
-            </StaggerContainer>
+            </div>
         </Section>
     )
 }

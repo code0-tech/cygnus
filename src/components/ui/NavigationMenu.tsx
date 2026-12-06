@@ -62,7 +62,7 @@ function NavigationMenuContent({ className, ...props }: NavigationMenuPrimitive.
         <NavigationMenuPrimitive.Content
             data-slot="navigation-menu-content"
             className={cn(
-                "data-ending-style:data-activation-direction=left:translate-x-1 data-ending-style:data-activation-direction=right:-translate-x-1 data-starting-style:data-activation-direction=left:-translate-x-1 data-starting-style:data-activation-direction=right:translate-x-1 h-full w-auto p-2 transition-[opacity,transform,translate] duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] data-ending-style:opacity-0 data-starting-style:opacity-0 **:data-[slot=navigation-menu-link]:focus:ring-0 **:data-[slot=navigation-menu-link]:focus:outline-none",
+                "data-ending-style:data-activation-direction=left:translate-x-1 data-ending-style:data-activation-direction=right:-translate-x-1 data-starting-style:data-activation-direction=left:-translate-x-1 data-starting-style:data-activation-direction=right:translate-x-1 h-full w-auto p-2 transition-[opacity,transform,translate] duration-(--dur-base) ease-out-expo data-ending-style:opacity-0 data-starting-style:opacity-0 **:data-[slot=navigation-menu-link]:focus:ring-0 **:data-[slot=navigation-menu-link]:focus:outline-none",
                 className
             )}
             {...props}
@@ -82,13 +82,13 @@ function NavigationMenuPositioner({ embedded = false, portalContainer, className
                 align={align}
                 alignOffset={alignOffset}
                 className={cn(
-                    "isolate z-50 h-(--positioner-height) w-(--positioner-width) max-w-(--available-width) transition-[top,left,right,bottom] duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] data-instant:transition-none data-[side=bottom]:before:-top-2.5 data-[side=bottom]:before:right-0 data-[side=bottom]:before:left-0",
+                    "isolate z-50 h-(--positioner-height) w-(--positioner-width) max-w-(--available-width) transition-[top,left,right,bottom] duration-(--dur-base) ease-out-expo data-instant:transition-none data-[side=bottom]:before:-top-2.5 data-[side=bottom]:before:right-0 data-[side=bottom]:before:left-0",
                     embedded && "relative! inset-auto! w-full! max-w-none! transform-none! transition-none",
                     className
                 )}
                 {...props}
             >
-                <NavigationMenuPrimitive.Popup className={cn("xs:w-(--popup-width) relative h-(--popup-height) w-(--popup-width) max-w-[min(var(--available-width),calc(100vw-2rem))] origin-(--transform-origin) rounded-2xl border border-white/10 bg-primary/80 text-white backdrop-blur-lg transition-[opacity,transform,width,height,scale,translate] duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] outline-none data-ending-style:scale-[0.98] data-ending-style:opacity-0 data-ending-style:duration-150 data-starting-style:scale-[0.98] data-starting-style:opacity-0", embedded && "w-full! max-w-none! rounded-none border-0 bg-transparent backdrop-blur-none origin-top data-ending-style:scale-100 data-starting-style:scale-100")}>
+                <NavigationMenuPrimitive.Popup className={cn("xs:w-(--popup-width) relative h-(--popup-height) w-(--popup-width) max-w-[min(var(--available-width),calc(100vw-2rem))] origin-(--transform-origin) rounded-2xl border border-white/10 bg-primary/80 text-white backdrop-blur-lg transition-[opacity,transform,width,height,scale,translate] duration-(--dur-base) ease-out-expo outline-none data-ending-style:scale-[0.98] data-ending-style:opacity-0 data-ending-style:duration-(--dur-fast) data-starting-style:scale-[0.98] data-starting-style:opacity-0", embedded && "w-full! max-w-none! rounded-none border-0 bg-transparent backdrop-blur-none origin-top data-ending-style:scale-100 data-starting-style:scale-100")}>
                     <NavigationMenuPrimitive.Viewport className="relative size-full overflow-hidden" />
                 </NavigationMenuPrimitive.Popup>
             </NavigationMenuPrimitive.Positioner>

@@ -1,3 +1,4 @@
+import { USE_CASE_MAX_ITEMS } from "@/blocks/UseCaseBlock"
 import { Section } from "@/components/ui/Section"
 import type { UseCaseLayoutBlock } from "@/lib/cms"
 import { getMediaUrl } from "@/lib/media"
@@ -26,11 +27,12 @@ function toTabItem(item: UseCaseItem, index: number): UseCaseTabItem {
 }
 
 export function UseCaseSection({ content }: UseCaseSectionProps) {
-    const items = content?.items?.filter((item) => Boolean(item.title)).map(toTabItem) ?? []
+    // Capped here as well, for content saved before the admin limit existed.
+    const items = content?.items?.filter((item) => Boolean(item.title)).slice(0, USE_CASE_MAX_ITEMS).map(toTabItem) ?? []
     if (items.length === 0) return null
 
     return (
-        <Section heading={content?.sectionHeading} description={content?.sectionDescription} linkButton={content?.sectionLinkButton} funnelType="left" className="gap-12">
+        <Section heading={content?.sectionHeading} description={content?.sectionDescription} linkButton={content?.sectionLinkButton} funnelType="left" className="gap-12" animation={{ preset: "none" }}>
             <UseCaseTabs items={items} />
         </Section>
     )

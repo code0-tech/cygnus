@@ -110,7 +110,7 @@ export function SwipeCardsClient({ cards }: SwipeCardsClientProps) {
                                     <div
                                         key={card.id || index}
                                         className={cn(
-                                            "absolute top-0 w-full transition-all duration-500 ease-out",
+                                            "absolute top-0 w-full transition-all duration-(--dur-base) ease-out-expo",
                                             "left-1/2 w-full sm:w-[80%] lg:w-[60%]",
                                             !isVisibleMobile && "lg:opacity-100 lg:pointer-events-auto opacity-0 pointer-events-none",
                                             !isVisibleDesktop && "lg:opacity-0 lg:pointer-events-none"

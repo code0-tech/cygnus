@@ -1,3 +1,4 @@
+import { RevealHeadline } from "@/components/animations/RevealHeadline"
 import { StaggerContainer, StaggerItem } from "@/components/animations/Stagger"
 import { HeroButtons, HeroTexts } from "@/components/ui/HeroContent"
 import { OptionalPictorCard } from "@/components/ui/PictorCard"
@@ -37,9 +38,7 @@ export function CTAImageSection({ content }: CTAImageSectionProps) {
 
                 <StaggerContainer className={cn("relative z-20 flex min-h-0 flex-col items-center justify-between gap-8 lg:flex-row", showCard ? "rounded-3xl p-8 lg:p-16" : "p-0")}>
                     <div className={cn("flex w-full flex-col gap-4 text-center lg:text-start", showCard ? "lg:w-2/5" : "lg:w-[42%]")}>
-                        <StaggerItem as="h2" className="typo-section-title relative z-10 text-balance text-white">
-                            {content.title}
-                        </StaggerItem>
+                        <RevealHeadline as="h2" text={content.title} className="typo-section-title relative z-10 text-balance text-white" />
 
                         <HeroTexts texts={content.texts} className="typo-body relative z-10 text-pretty text-secondary" />
 

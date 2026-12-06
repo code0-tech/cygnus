@@ -26,7 +26,7 @@ export function SwipeCard({ title, description, image, mediaType, playgroundUrl,
     const isPlayground = mediaType === "playground"
 
     return (
-        <div className={cn("group relative flex flex-col overflow-hidden rounded-3xl bg-light shadow-[inset_0_1px_1px_#bfbfbf1a] transition-all duration-500 ease-out", className)}>
+        <div className={cn("group relative flex flex-col overflow-hidden rounded-3xl bg-light shadow-[inset_0_1px_1px_#bfbfbf1a] transition-all duration-(--dur-base) ease-out-expo", className)}>
             <div className="relative flex flex-col items-stretch justify-start rounded-2xl">
                 <div className={"p-2"}>
                     {isPlayground ? (

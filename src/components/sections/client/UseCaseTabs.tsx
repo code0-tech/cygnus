@@ -1,5 +1,8 @@
 "use client"
 
+import { Reveal } from "@/components/animations/Reveal"
+import { INSTANT_TRANSITION, usePrefersReducedMotion } from "@/components/animations/reducedMotion"
+import { dur, ease } from "@/lib/motion"
 import { LinkButton } from "@/components/ui/LinkButton"
 import { PlaygroundFrame } from "@/components/ui/PlaygroundFrame"
 import { cn } from "@/lib/utils"
@@ -25,6 +28,7 @@ interface UseCaseTabsProps {
 
 export function UseCaseTabs({ items }: UseCaseTabsProps) {
     const [activeIndex, setActiveIndex] = useState(0)
+    const reduced = usePrefersReducedMotion()
     const [visited, setVisited] = useState<ReadonlySet<number>>(() => new Set([0]))
     const tabRefs = useRef<(HTMLButtonElement | null)[]>([])
     const baseId = useId()
@@ -57,8 +61,9 @@ export function UseCaseTabs({ items }: UseCaseTabsProps) {
 
     return (
         <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)]">
-            {/* On large screens the media card alone sets the row height: the tab list is taken out of the flow and
-                scrolls if the use cases still do not fit, so long descriptions never make the column taller than the media. */}
+            {/* On large screens the media card alone sets the row height and the tab list is taken out of the flow. All three
+                tabs fit beside it without scrolling: titles are clamped to 2 lines (compact card title size), and only the
+                selected tab shows its description (max 3 lines) and link. The overflow-y-auto is a fallback only. */}
             <div className="relative min-h-0">
                 <div role="tablist" aria-orientation="vertical" className="flex flex-col gap-2 lg:absolute lg:inset-0 lg:overflow-y-auto lg:[scrollbar-width:thin]">
                     {items.map((item, index) => {
@@ -68,82 +73,93 @@ export function UseCaseTabs({ items }: UseCaseTabsProps) {
                         return (
                             // Every card keeps Pictor's normal variant so the background can fade instead of switching classes.
                             // Pictor's .card sets display: block, so the flex layout needs !important to apply.
-                            <Card
-                                key={item.id}
-                                color="secondary"
-                                paddingSize="lg"
-                                className={cn("flex! shrink-0 flex-col transition-[background-color,box-shadow] duration-300 ease-out", !active && "bg-transparent! shadow-none! hover:bg-white/3!")}
-                            >
-                                <button
-                                    ref={(element) => {
-                                        tabRefs.current[index] = element
-                                    }}
-                                    id={tabId(index)}
-                                    type="button"
-                                    role="tab"
-                                    aria-selected={active}
-                                    aria-controls={panelId(index)}
-                                    tabIndex={active ? 0 : -1}
-                                    onClick={() => selectTab(index)}
-                                    onKeyDown={(event) => handleKeyDown(event, index)}
-                                    className="flex cursor-pointer flex-col gap-2 rounded-lg text-left focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand"
-                                >
-                                    <span className={cn("typo-card-title transition-colors duration-300", active ? "text-white" : "text-white/70")}>{item.title}</span>
-                                    {item.description && (
-                                        <span className={cn("typo-body line-clamp-3 transition-colors duration-300", active ? "text-secondary" : "text-tertiary")}>{item.description}</span>
+                            // Tabs rise in one after another; the media card joins with the second one.
+                            <Reveal key={item.id} i={index}>
+                                <Card
+                                    color="secondary"
+                                    paddingSize="lg"
+                                    className={cn(
+                                        "flex! shrink-0 flex-col transition-[background-color,box-shadow] duration-(--dur-fast) ease-out-expo",
+                                        !active && "bg-transparent! shadow-none! hover:bg-white/3!"
                                     )}
-                                </button>
-
-                                {/* The link stays rendered and opens by animating its grid row from 0fr to 1fr, so the card grows smoothly. */}
-                                {link && (
-                                    <div
-                                        inert={!active}
-                                        aria-hidden={!active}
-                                        className={cn("grid transition-[grid-template-rows,opacity] duration-300 ease-out", active ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0")}
+                                >
+                                    <button
+                                        ref={(element) => {
+                                            tabRefs.current[index] = element
+                                        }}
+                                        id={tabId(index)}
+                                        type="button"
+                                        role="tab"
+                                        aria-selected={active}
+                                        aria-controls={panelId(index)}
+                                        tabIndex={active ? 0 : -1}
+                                        onClick={() => selectTab(index)}
+                                        onKeyDown={(event) => handleKeyDown(event, index)}
+                                        className="flex cursor-pointer flex-col rounded-lg text-left focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand"
                                     >
-                                        <div className="min-h-0 overflow-hidden">
-                                            <div className="pt-4">
-                                                <LinkButton href={link.url}>{link.label}</LinkButton>
+                                        <span className={cn("typo-small-card-title line-clamp-2 transition-colors duration-(--dur-fast)", active ? "text-white" : "text-white/70")}>{item.title}</span>
+                                    </button>
+
+                                    {/* Description and link stay rendered and open by animating their grid row from 0fr to 1fr, so the
+                                    selected card grows smoothly and the others stay compact. */}
+                                    {(item.description || link) && (
+                                        <div
+                                            inert={!active}
+                                            aria-hidden={!active}
+                                            className={cn(
+                                                "grid transition-[grid-template-rows,opacity] duration-(--dur-base) ease-out-expo",
+                                                active ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0"
+                                            )}
+                                        >
+                                            <div className="min-h-0 overflow-hidden">
+                                                {item.description && <p className="typo-body line-clamp-3 pt-2 text-secondary">{item.description}</p>}
+                                                {link && (
+                                                    <div className="pt-4">
+                                                        <LinkButton href={link.url}>{link.label}</LinkButton>
+                                                    </div>
+                                                )}
                                             </div>
                                         </div>
-                                    </div>
-                                )}
-                            </Card>
+                                    )}
+                                </Card>
+                            </Reveal>
                         )
                     })}
                 </div>
             </div>
 
             {/* Pictor's .card--secondary sets border: none outside Tailwind's layers, so the border needs !important to apply. */}
-            <Card color="secondary" className="relative h-80 overflow-hidden border! border-white/5! p-0! md:h-112">
-                {items.map((item, index) => {
-                    const active = index === activeIndex
-                    // A panel mounts the first time it is opened and then stays, so a playground keeps its state when switching back.
-                    if (!active && !visited.has(index)) return null
+            <Reveal i={1}>
+                <Card color="secondary" className="relative h-80 overflow-hidden border! border-white/5! p-0! md:h-112">
+                    {items.map((item, index) => {
+                        const active = index === activeIndex
+                        // A panel mounts the first time it is opened and then stays, so a playground keeps its state when switching back.
+                        if (!active && !visited.has(index)) return null
 
-                    return (
-                        <motion.div
-                            key={item.id}
-                            id={panelId(index)}
-                            role="tabpanel"
-                            aria-labelledby={tabId(index)}
-                            aria-hidden={!active}
-                            inert={!active}
-                            initial={{ opacity: 0 }}
-                            animate={active ? { opacity: 1, visibility: "visible" } : { opacity: 0, transitionEnd: { visibility: "hidden" } }}
-                            transition={{ duration: 0.3, ease: "easeOut" }}
-                            className="absolute inset-0 bg-primary"
-                            style={{ zIndex: active ? 1 : 0 }}
-                        >
-                            {item.mediaType === "playground" ? (
-                                <PlaygroundFrame url={item.playgroundUrl} title={`${item.title} playground`} />
-                            ) : (
-                                item.imageUrl && <Image src={item.imageUrl} alt={item.imageAlt} fill sizes="(min-width: 1024px) 66vw, 100vw" className="object-cover object-center" />
-                            )}
-                        </motion.div>
-                    )
-                })}
-            </Card>
+                        return (
+                            <motion.div
+                                key={item.id}
+                                id={panelId(index)}
+                                role="tabpanel"
+                                aria-labelledby={tabId(index)}
+                                aria-hidden={!active}
+                                inert={!active}
+                                initial={{ opacity: 0 }}
+                                animate={active ? { opacity: 1, visibility: "visible" } : { opacity: 0, transitionEnd: { visibility: "hidden" } }}
+                                transition={reduced ? INSTANT_TRANSITION : { duration: dur.base, ease }}
+                                className="absolute inset-0 bg-primary"
+                                style={{ zIndex: active ? 1 : 0 }}
+                            >
+                                {item.mediaType === "playground" ? (
+                                    <PlaygroundFrame url={item.playgroundUrl} title={`${item.title} playground`} />
+                                ) : (
+                                    item.imageUrl && <Image src={item.imageUrl} alt={item.imageAlt} fill sizes="(min-width: 1024px) 66vw, 100vw" className="object-cover object-center" />
+                                )}
+                            </motion.div>
+                        )
+                    })}
+                </Card>
+            </Reveal>
         </div>
     )
 }

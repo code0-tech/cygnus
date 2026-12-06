@@ -1,3 +1,4 @@
+import { RevealHeadline } from "@/components/animations/RevealHeadline"
 import { StaggerContainer, StaggerItem } from "@/components/animations/Stagger"
 import { Section } from "@/components/ui/Section"
 import { StableBadge } from "@/components/ui/StableBadge"
@@ -62,9 +63,7 @@ export function WideHeroSection({ content }: WideHeroSectionProps) {
                             </StaggerItem>
                         )}
 
-                        <StaggerItem as="h1" className="typo-section-title mt-6 text-balance text-white">
-                            {content.heading}
-                        </StaggerItem>
+                        <RevealHeadline as="h1" text={content.heading} delayStart={0.3} className="typo-section-title mt-6 text-balance text-white" />
 
                         {texts.length > 0 && (
                             <StaggerItem as="p" className="typo-body mt-6 max-w-2xl text-pretty text-white/80">

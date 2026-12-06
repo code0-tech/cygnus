@@ -1,5 +1,7 @@
 "use client"
 
+import { PopIn } from "@/components/animations/PopIn"
+import { Reveal } from "@/components/animations/Reveal"
 import type { PaymentPeriod } from "@/lib/subscription/types"
 import { HapticButtonLink } from "@/components/ui/HapticButtonLink"
 import { Section } from "@/components/ui/Section"
@@ -12,10 +14,12 @@ import { type AppLocale, getIntlLocale } from "@/lib/i18n"
 import { formatDiscountBadge } from "@/lib/subscription/calculator"
 import { createSectionPricing, getDiscountRate } from "@/lib/subscription/sectionPricing"
 import type { SubscriptionPriceCatalog } from "@/lib/subscription/prices"
+import { BUILD_UP_HIGHLIGHT_DURATION, BUILD_UP_ROW_HOVER, getBuildUpTimeline } from "@/lib/tableBuildUp"
 import { cn } from "@/lib/utils"
+import { useInView } from "motion/react"
 import NumberFlow from "@number-flow/react"
 import { IconCheck } from "@tabler/icons-react"
-import { Fragment, useState } from "react"
+import { Fragment, useRef, useState, type CSSProperties } from "react"
 
 interface PricingSectionProps {
     content?: PricingLayoutBlock | null
@@ -26,6 +30,8 @@ interface PricingSectionProps {
 
 export function PricingSection({ content, locale, subscriptionConfig, subscriptionPrices }: PricingSectionProps) {
     const [selectedPeriod, setSelectedPeriod] = useState<PaymentPeriod>("monthly")
+    const tableRef = useRef<HTMLTableElement>(null)
+    const tableInView = useInView(tableRef, { once: true, margin: "0px 0px -10% 0px" })
     if (!content || !subscriptionConfig || !subscriptionPrices) return null
     const paymentPeriod = subscriptionConfig.paymentPeriod
 
@@ -78,6 +84,17 @@ export function PricingSection({ content, locale, subscriptionConfig, subscripti
 
     const comparisonCategories = content.comparisonCategories ?? []
 
+    // Header, then each category and its rows.
+    const rowCount = 1 + comparisonCategories.reduce((sum, category) => sum + 1 + (category.rows?.length ?? 0), 0)
+    const timeline = getBuildUpTimeline(rowCount)
+    let rowIndex = 0
+    const nextRow = () => timeline.row(rowIndex++)
+    // The featured column is tinted per cell (the table has no fixed layout, so an overlay would not line up). The tint
+    // fades in as a background-color transition once the table is in view, as the last step of the build-up.
+    const highlightStyle: CSSProperties = { transitionDuration: `${BUILD_UP_HIGHLIGHT_DURATION}s`, transitionDelay: `${timeline.highlightDelay}s` }
+    const highlightClassName = cn("transition-[background-color] ease-out motion-reduce:transition-none", tableInView ? "bg-white/[0.06]" : "bg-transparent")
+    const highlightCell = (key: string) => (key === "max" ? { className: highlightClassName, style: highlightStyle } : { className: undefined, style: undefined })
+
     const periodControl = (
         <SegmentedControl
             type="single"
@@ -107,16 +124,18 @@ export function PricingSection({ content, locale, subscriptionConfig, subscripti
 
     return (
         <Section heading={content.sectionHeading} funnelType="left" headerAction={periodControl} animation={{ preset: "none" }} className="overflow-visible!">
-            <PictorCard className="w-full overflow-x-auto p-0!">
-                <table className="w-full min-w-[850px] border-collapse text-left">
+            {/* overflow-y-hidden: with overflow-x auto the y axis would become auto too, and rows rising in from 8px below
+                would briefly show a vertical scrollbar. */}
+            <PictorCard className="w-full overflow-x-auto overflow-y-hidden p-0!">
+                <table ref={tableRef} className="w-full min-w-[850px] border-collapse text-left">
                     <thead>
-                        <tr className="border-b border-white/10">
+                        <Reveal as="tr" blur={false} {...nextRow()} className="border-b border-white/10">
                             <th scope="col" className="w-[32%] px-6 py-6 align-bottom text-lg font-semibold text-white">{content.comparisonHeading}{content.comparisonIntro && <p className="mt-1 text-sm font-normal text-secondary">{content.comparisonIntro}</p>}</th>
                             {pricingPackages.map((pricingPackage) => {
                                 const highlighted = pricingPackage.key === "max"
                                 const discount = pricingPackage.pricing ? getDiscountRate(pricingPackage.pricing) : 0
                                 return (
-                                    <th key={pricingPackage.key} scope="col" className={cn("w-[22.6%] px-5 py-6 align-top font-normal", highlighted && "bg-white/[0.06]")}>
+                                    <th key={pricingPackage.key} scope="col" className={cn("w-[22.6%] px-5 py-6 align-top font-normal", highlightCell(pricingPackage.key).className)} style={highlightCell(pricingPackage.key).style}>
                                         <div className="flex min-h-7 items-center justify-between gap-2">
                                             <span className="text-lg font-semibold text-white">{pricingPackage.title}</span>
                                             {highlighted && <PopularBadge label={content.popularLabel} />}
@@ -133,21 +152,25 @@ export function PricingSection({ content, locale, subscriptionConfig, subscripti
                                     </th>
                                 )
                             })}
-                        </tr>
+                        </Reveal>
                     </thead>
                     <tbody>
                         {comparisonCategories.map((category, categoryIndex) => <Fragment key={category.id ?? category.title}>
-                            <tr>
+                            <Reveal as="tr" blur={false} {...nextRow()}>
                                 <th scope="rowgroup" className="px-6 pt-5 pb-2 text-sm font-semibold text-white">{category.title}</th>
-                                {pricingPackages.map((pricingPackage) => <td key={pricingPackage.key} className={cn("pt-5 pb-2", pricingPackage.key === "max" && "bg-white/[0.06]")} />)}
-                            </tr>
-                            {category.rows?.map((row, rowIndex) => <tr key={row.id ?? row.label} className={cn(rowIndex === (category.rows?.length ?? 0) - 1 && categoryIndex < comparisonCategories.length - 1 && "border-b border-white/[0.07]")}>
+                                {pricingPackages.map((pricingPackage) => <td key={pricingPackage.key} className={cn("pt-5 pb-2", highlightCell(pricingPackage.key).className)} style={highlightCell(pricingPackage.key).style} />)}
+                            </Reveal>
+                            {category.rows?.map((row, indexInCategory) => {
+                                const rowMotion = nextRow()
+                                const markDelay = timeline.markDelay(rowMotion.i)
+                                return <Reveal key={row.id ?? row.label} as="tr" blur={false} {...rowMotion} className={cn(BUILD_UP_ROW_HOVER, indexInCategory === (category.rows?.length ?? 0) - 1 && categoryIndex < comparisonCategories.length - 1 && "border-b border-white/[0.07]")}>
                                 <th scope="row" className="px-6 py-3.5 text-sm font-normal text-secondary">{row.label}</th>
                                 {pricingPackages.map((pricingPackage) => {
                                     const value = row[pricingPackage.key as "pro" | "max" | "custom"]
-                                    return <td key={pricingPackage.key} className={cn("px-5 py-3.5 text-sm", pricingPackage.key === "max" && "bg-white/[0.06]")}>{value === "\u2713" ? <IconCheck aria-label={content.includedAriaLabel ?? ""} size={17} className="text-brand" /> : <span className="text-white">{value || content.emptyValue}</span>}</td>
+                                    return <td key={pricingPackage.key} className={cn("px-5 py-3.5 text-sm", highlightCell(pricingPackage.key).className)} style={highlightCell(pricingPackage.key).style}>{value === "\u2713" ? <PopIn delay={markDelay} className="inline-flex align-middle"><IconCheck aria-label={content.includedAriaLabel ?? ""} size={17} className="text-brand" /></PopIn> : <span className="text-white">{value || content.emptyValue}</span>}</td>
                                 })}
-                            </tr>)}
+                            </Reveal>
+                            })}
                         </Fragment>)}
                     </tbody>
                 </table>

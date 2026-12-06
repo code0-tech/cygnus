@@ -1,7 +1,7 @@
 "use client"
 
+import { Reveal } from "@/components/animations/Reveal"
 import { AccordionItem } from "@/components/ui/Accordion"
-import { m as motion } from "motion/react"
 import { useCallback, useState } from "react"
 import { useWebHaptics } from "web-haptics/react"
 
@@ -27,19 +27,9 @@ export function FaqList({ items }: FaqListProps) {
     return (
         <div className="flex w-full min-w-0 flex-col gap-3">
             {items.map((faq, index) => (
-                <motion.div
-                    key={`${faq.question}-${index}`}
-                    initial={{ opacity: 0, y: 18 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    viewport={{ once: true, amount: 0.2 }}
-                    transition={{
-                        duration: 0.38,
-                        delay: index * 0.08,
-                        ease: [0.22, 1, 0.36, 1],
-                    }}
-                >
+                <Reveal key={`${faq.question}-${index}`} i={index}>
                     <AccordionItem index={index} isOpen={openItem === index} onToggle={toggleItem} {...faq} />
-                </motion.div>
+                </Reveal>
             ))}
         </div>
     )

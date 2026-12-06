@@ -1,5 +1,6 @@
 "use client"
 
+import { dur, ease } from "@/lib/motion"
 import { cn } from "@/lib/utils"
 import { useNavigationScrollState } from "@/hooks/useNavigationScrollState"
 import type { NavButton, NavItem, NavigationLogoData } from "@/lib/navigation"
@@ -9,6 +10,7 @@ import { m as motion } from "motion/react"
 import Image from "next/image"
 import Link from "next/link"
 import React, { useLayoutEffect, useRef, useState } from "react"
+import { BORDER_LAYER_CLASS_NAME, GLASS_LAYER_CLASS_NAME } from "./headerShell"
 import { NavigationCursor, type NavigationCursorHandle } from "./NavigationCursor"
 import { NavigationLink } from "./NavigationLink"
 import { NavigationSubMenu } from "./NavigationSubMenu"
@@ -25,10 +27,7 @@ const NAV_TRIGGER_CLASS_NAME = cn(
     NAV_ITEM_CLASS_NAME,
     "h-auto pr-1 bg-transparent text-base text-white hover:bg-transparent focus:bg-transparent data-popup-open:bg-transparent data-open:bg-transparent"
 )
-const SHELL_TRANSITION = {
-    duration: 0.5,
-    ease: [0.16, 1, 0.3, 1],
-} as const
+const SHELL_TRANSITION = { duration: dur.base, ease }
 
 const NavigationDesktop: React.FC<NavigationDesktopProps> = ({ homeHref, items: navbarItems, buttons: navbarButtons, logo: navigationLogo }) => {
     const rootRef = useRef<HTMLDivElement>(null)
@@ -88,16 +87,17 @@ const NavigationDesktop: React.FC<NavigationDesktopProps> = ({ homeHref, items: 
                     }}
                 >
                     <motion.div
-                        className={cn("pointer-events-none absolute inset-0 rounded-[1.375rem]", isScrolled ? "bg-primary/50 backdrop-blur-lg" : "bg-transparent")}
+                        className={GLASS_LAYER_CLASS_NAME}
                         initial={false}
                         animate={{
                             left: shellInset,
                             right: shellInset,
+                            opacity: isScrolled ? 1 : 0,
                         }}
                         transition={SHELL_TRANSITION}
                     />
                     <motion.div
-                        className="pointer-events-none absolute inset-0 z-10 rounded-[1.375rem] border border-white/5"
+                        className={BORDER_LAYER_CLASS_NAME}
                         initial={false}
                         animate={{
                             left: shellInset,
