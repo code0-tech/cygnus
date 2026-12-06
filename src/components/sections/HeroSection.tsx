@@ -1,3 +1,4 @@
+import { RevealHeadline } from "@/components/animations/RevealHeadline"
 import { StaggerContainer, StaggerItem } from "@/components/animations/Stagger"
 import { Section } from "@/components/ui/Section"
 import type { HeroLayoutBlock } from "@/lib/cms"
@@ -40,9 +41,7 @@ export function HeroSection({ content }: HeroSectionProps) {
                         <div className="flex w-full max-w-6xl flex-col items-center gap-4">
                             <HeroBadge badge={content.badge} link={content.badge_link} />
 
-                            <StaggerItem as="h1" className="typo-card-title relative z-10 text-balance text-center text-white">
-                                {content.heading}
-                            </StaggerItem>
+                            <RevealHeadline as="h1" text={content.heading} delayStart={0.3} className="typo-card-title relative z-10 text-balance text-center text-white" />
 
                             <HeroTexts texts={content.texts} className="typo-body relative z-10 max-w-2xl text-pretty text-center text-secondary" />
 
@@ -92,9 +91,7 @@ export function HeroSection({ content }: HeroSectionProps) {
                     <div className={cn("flex w-full flex-col gap-4 text-start", hasHeroImage ? "lg:w-2/5" : "lg:max-w-3xl")}>
                         <HeroBadge badge={content.badge} link={content.badge_link} />
 
-                        <StaggerItem as="h1" className="typo-card-title relative z-10 text-balance text-white">
-                            {content.heading}
-                        </StaggerItem>
+                        <RevealHeadline as="h1" text={content.heading} delayStart={0.3} className="typo-card-title relative z-10 text-balance text-white" />
 
                         <HeroTexts texts={content.texts} className="typo-body relative z-10 text-pretty text-secondary" />
 

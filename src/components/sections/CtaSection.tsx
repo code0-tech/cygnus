@@ -1,3 +1,4 @@
+import { RevealHeadline } from "@/components/animations/RevealHeadline"
 import { StaggerContainer, StaggerItem } from "@/components/animations/Stagger"
 import { HapticButtonLink } from "@/components/ui/HapticButtonLink"
 import { InteractiveGridPattern } from "@/components/ui/InteractiveGridPattern"
@@ -41,9 +42,7 @@ export function CtaSection({ content, floatingCta = false }: CtaSectionProps) {
                         <LogoTile />
                     </StaggerItem>
 
-                    <StaggerItem as="h2" className="typo-card-title text-balance text-white">
-                        {content.heading}
-                    </StaggerItem>
+                    <RevealHeadline as="h2" text={content.heading} className="typo-card-title text-balance text-white" disabled={floatingCta} />
 
                     <StaggerItem as="p" className="typo-body max-w-2xl text-pretty text-secondary">
                         {content.subheading}

@@ -1,3 +1,4 @@
+import { RevealHeadline } from "@/components/animations/RevealHeadline"
 import { HapticButtonLink } from "@/components/ui/HapticButtonLink"
 import { InteractiveGridPattern } from "@/components/ui/InteractiveGridPattern"
 import { LogoTile } from "@/components/ui/LogoTile"
@@ -35,7 +36,7 @@ export function BlogCtaSection({ content, locale }: BlogCtaSectionProps) {
                 <LogoTile className="md:size-40" />
 
                 <div className="flex min-w-0 max-w-2xl flex-col items-center gap-4 md:items-start">
-                    <h2 className="typo-card-title text-balance text-white">{content.heading}</h2>
+                    <RevealHeadline as="h2" text={content.heading} className="typo-card-title text-balance text-white" />
                     {content.subheading && <p className="typo-body text-pretty text-secondary">{content.subheading}</p>}
                     <HapticButtonLink href={localizeHref(content.ctaLink.url, locale)} variant="white" className="mt-2 h-10 px-8!">
                         {content.ctaLink.label}

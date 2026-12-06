@@ -1,3 +1,4 @@
+import { RevealHeadline } from "@/components/animations/RevealHeadline"
 import { ActionHub } from "@/components/actions/ActionHub"
 import { StaggerContainer, StaggerItem } from "@/components/animations/Stagger"
 import { Section } from "@/components/ui/Section"
@@ -68,9 +69,7 @@ export async function ActionHeroSection({ action, locale, content }: { action: A
                 <StaggerContainer className="relative z-10 flex h-full flex-col items-center justify-between gap-8 p-8 lg:flex-row lg:p-16">
                     <div className="flex w-full flex-col gap-4 text-left lg:w-1/2">
                         <HeroBadge badge={content?.badge} link={content?.badge_link} />
-                        <StaggerItem as="h1" className="typo-card-title text-balance text-white">
-                            {heading}
-                        </StaggerItem>
+                        <RevealHeadline as="h1" text={heading} delayStart={0.3} className="typo-card-title text-balance text-white" />
                         {description && (
                             <StaggerItem as="p" className="typo-body max-w-2xl whitespace-pre-line text-secondary">
                                 {description}

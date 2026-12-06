@@ -1,3 +1,4 @@
+import { RevealHeadline } from "@/components/animations/RevealHeadline"
 import { StaggerContainer, StaggerItem } from "@/components/animations/Stagger"
 import { PictorCard } from "@/components/ui/PictorCard"
 import { PlaygroundFrame } from "@/components/ui/PlaygroundFrame"
@@ -32,9 +33,7 @@ export function FlowExampleSection({ content }: FlowExampleSectionProps) {
            
         >
             {content.contentHeading && (
-                <StaggerItem as="h2" className={cn("text-white", showBorder ? "typo-card-title" : "typo-title")}>
-                    {content.contentHeading}
-                </StaggerItem>
+                <RevealHeadline as="h2" text={content.contentHeading} className={cn("text-white", showBorder ? "typo-card-title" : "typo-title")} />
             )}
             {content.contentDescription && (
                 <StaggerItem as="p" className="typo-body mt-4 max-w-2xl text-secondary">

@@ -1,8 +1,9 @@
+import { RevealHeadline } from "@/components/animations/RevealHeadline"
 import { LinkButton } from "@/components/ui/LinkButton"
 import { SectionMotion, type SectionAnimation } from "@/components/ui/SectionMotion"
 import { FormattedText, getHeadingColorClassName } from "@/components/ui/FormattedText"
 import { cn } from "@/lib/utils"
-import { createElement, type ReactNode } from "react"
+import type { ReactNode } from "react"
 
 interface SectionLink {
     label?: string | null
@@ -52,7 +53,8 @@ export function Section({
 
     const funnel = (
         <div className={cn("section-funnel flex min-w-0 flex-col gap-4", isCenter ? "items-center justify-center text-center" : "items-start text-left")}>
-            {heading && createElement(`h${headingLevel}`, { className: cn("section-stagger-item typo-section-title", getHeadingColorClassName(heading)) }, <FormattedText text={heading} />)}
+            {/* Animates word by word itself, so it is not a .section-stagger-item. */}
+            {heading && <RevealHeadline as={`h${headingLevel}`} text={heading} className={cn("typo-section-title", getHeadingColorClassName(heading))} />}
             {description && (
                 <p
                     className={cn(

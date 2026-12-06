@@ -205,11 +205,6 @@
             transform var(--dur-base) var(--ease-out);
     }
 
-    /* The section heading is a headline and reveals slower. */
-    .section-funnel > .section-stagger-item:is(h1, h2, h3, h4, h5, h6) {
-        transition-duration: var(--dur-reveal);
-    }
-
     [data-in-view="true"] .section-funnel > .section-stagger-item {
         opacity: 1;
         transform: translateY(0);

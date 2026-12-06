@@ -1,6 +1,7 @@
 "use client"
 
 import { ContactForm } from "@/components/forms/ContactForm"
+import { RevealHeadline } from "@/components/animations/RevealHeadline"
 import { FormattedText, getHeadingColorClassName } from "@/components/ui/FormattedText"
 import { useDesktopPinnedPosition } from "@/hooks/useDesktopPinnedPosition"
 import type { ContactLayoutBlock } from "@/lib/cms"
@@ -22,9 +23,7 @@ export function ContactSection({ locale, content }: ContactSectionProps) {
     return (
         <div className="mx-auto grid w-full max-w-5xl gap-8 lg:grid-cols-2">
             <section className="min-w-0">
-                <h1 className={cn("typo-section-title", getHeadingColorClassName(pageHeading))}>
-                    <FormattedText text={pageHeading} />
-                </h1>
+                <RevealHeadline as="h1" text={pageHeading} delayStart={0.3} className={cn("typo-section-title", getHeadingColorClassName(pageHeading))} />
                 <p className="typo-body mt-4 text-secondary">
                     <FormattedText text={pageDescription} />
                 </p>
