@@ -5,6 +5,7 @@ import { m as motion } from "motion/react"
 import dynamic from "next/dynamic"
 import { useEffect, useState } from "react"
 import { DEFAULT_GRAINIENT_PALETTE, getGrainientPlaceholderBackground, type GrainientPalette } from "./grainientPalette"
+import { INSTANT_TRANSITION, usePrefersReducedMotion } from "@/components/animations/reducedMotion"
 
 // ogl and the shader live in their own chunk, requested only once WebGLGrainient is rendered (see below).
 const WebGLGrainient = dynamic(() => import("./Granient"), { ssr: false })
@@ -44,6 +45,7 @@ const INTRO_DURATION = 1.2
 
 export function LazyGrainient({ introDelay, ...props }: LazyGrainientProps) {
     const ready = useAfterFirstRender()
+    const reduced = usePrefersReducedMotion()
     const palette = {
         color1: props.color1 ?? DEFAULT_GRAINIENT_PALETTE.color1,
         color2: props.color2 ?? DEFAULT_GRAINIENT_PALETTE.color2,
@@ -71,7 +73,7 @@ export function LazyGrainient({ introDelay, ...props }: LazyGrainientProps) {
             className="pointer-events-none absolute inset-0 z-0 rounded-[inherit]"
             initial={{ opacity: 0, scale: 1.04 }}
             animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: INTRO_DURATION, ease, delay: introDelay }}
+            transition={reduced ? INSTANT_TRANSITION : { duration: INTRO_DURATION, ease, delay: introDelay }}
         >
             {layers}
         </motion.div>

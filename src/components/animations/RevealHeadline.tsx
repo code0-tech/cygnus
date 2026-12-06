@@ -3,6 +3,7 @@
 import { dur, ease } from "@/lib/motion"
 import { m as motion, type Variants } from "motion/react"
 import type { ReactNode } from "react"
+import { INSTANT_TRANSITION, usePrefersReducedMotion } from "@/components/animations/reducedMotion"
 
 type HeadingTag = "h1" | "h2" | "h3" | "h4" | "h5" | "h6"
 
@@ -25,14 +26,14 @@ const LINE_BREAK = /^(\\n|\r\n|\n|\r)$/
 // Own variant names, so a surrounding StaggerContainer ("hidden"/"show") does not drive the words.
 const HEADING_VARIANTS: Variants = { revealHidden: {}, revealShown: {} }
 
-function wordVariants(delayStart: number): Variants {
+function wordVariants(delayStart: number, reduced: boolean): Variants {
     return {
         revealHidden: { opacity: 0, y: "50%", rotateX: -45 },
         revealShown: (index: number) => ({
             opacity: 1,
             y: 0,
             rotateX: 0,
-            transition: { duration: dur.reveal, ease, delay: delayStart + index * WORD_STAGGER },
+            transition: reduced ? INSTANT_TRANSITION : { duration: dur.reveal, ease, delay: delayStart + index * WORD_STAGGER },
         }),
     }
 }
@@ -64,7 +65,7 @@ export function getHeadlinePlainText(text: string) {
  */
 export function RevealHeadline({ as = "h2", text, delayStart = 0.15, className, disabled = false }: RevealHeadlineProps) {
     const Heading = motion[as]
-    const variants = wordVariants(delayStart)
+    const variants = wordVariants(delayStart, usePrefersReducedMotion())
     const nodes: ReactNode[] = []
     let unitIndex = 0
 

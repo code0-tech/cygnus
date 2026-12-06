@@ -3,6 +3,7 @@
 import { dur, ease, stagger } from "@/lib/motion"
 import { m as motion, type Variants } from "motion/react"
 import type { CSSProperties, ReactNode } from "react"
+import { INSTANT_TRANSITION, usePrefersReducedMotion } from "@/components/animations/reducedMotion"
 
 interface StaggerContainerProps {
     children: ReactNode
@@ -22,9 +23,10 @@ interface StaggerItemProps {
 }
 
 export function StaggerContainer({ children, className, delayChildren = stagger(0), staggerChildren = stagger(1, 0), disabled = false }: StaggerContainerProps) {
+    const reduced = usePrefersReducedMotion()
     const variants: Variants = {
         hidden: {},
-        show: { transition: { staggerChildren, delayChildren } },
+        show: { transition: reduced ? INSTANT_TRANSITION : { staggerChildren, delayChildren } },
     }
 
     return (
@@ -45,9 +47,10 @@ const HEADLINE_TAGS = new Set<StaggerItemProps["as"]>(["h1", "h2", "h3"])
 
 export function StaggerItem({ children, className, as = "div", y = 14, duration = HEADLINE_TAGS.has(as) ? dur.reveal : dur.base, style }: StaggerItemProps) {
     const Component = motion[as]
+    const reduced = usePrefersReducedMotion()
     const variants: Variants = {
         hidden: { opacity: 0, y },
-        show: { opacity: 1, y: 0, transition: { duration, ease } },
+        show: { opacity: 1, y: 0, transition: reduced ? INSTANT_TRANSITION : { duration, ease } },
     }
 
     return (

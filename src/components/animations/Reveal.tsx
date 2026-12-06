@@ -3,6 +3,7 @@
 import { dur, ease, stagger } from "@/lib/motion"
 import { m as motion } from "motion/react"
 import type { CSSProperties, ReactNode } from "react"
+import { INSTANT_TRANSITION, usePrefersReducedMotion } from "@/components/animations/reducedMotion"
 
 type RevealTag = "div" | "p" | "h2" | "h3" | "ul" | "li" | "article" | "tr"
 
@@ -35,6 +36,7 @@ const VIEWPORT = { once: true, margin: "0px 0px -10% 0px" }
  */
 export function Reveal({ children, i = 0, start = 0.1, step, as = "div", blur = true, className, style }: RevealProps) {
     const Component = motion[as]
+    const reduced = usePrefersReducedMotion()
 
     return (
         <Component
@@ -42,7 +44,7 @@ export function Reveal({ children, i = 0, start = 0.1, step, as = "div", blur = 
             style={style}
             initial={blur ? HIDDEN : HIDDEN_NO_BLUR}
             whileInView={blur ? SHOWN : SHOWN_NO_BLUR}
-            transition={{ duration: dur.base, ease, delay: stagger(i, start, step) }}
+            transition={reduced ? INSTANT_TRANSITION : { duration: dur.base, ease, delay: stagger(i, start, step) }}
             viewport={VIEWPORT}
         >
             {children}

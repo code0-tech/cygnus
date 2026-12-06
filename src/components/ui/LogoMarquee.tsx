@@ -4,6 +4,7 @@ import { getMediaUrl } from "@/lib/media"
 import { cn } from "@/lib/utils"
 import type { Media } from "@/payload-types"
 import Image from "next/image"
+import { useInView } from "motion/react"
 import { useEffect, useRef, useState } from "react"
 
 interface LogoMarqueeProps {
@@ -29,6 +30,9 @@ export function LogoMarquee({ items }: LogoMarqueeProps) {
     const baseRepeats = items.length > 0 && items.length < MIN_LOGOS ? Math.ceil(MIN_LOGOS / items.length) : 1
     const [repeats, setRepeats] = useState(baseRepeats)
     const setRef = useRef<HTMLDivElement>(null)
+    const bandRef = useRef<HTMLDivElement>(null)
+    // Pauses the CSS loop while the band is off screen (hidden tabs are not rendered by the browser anyway).
+    const isOnScreen = useInView(bandRef)
 
     // A single copy must be at least as wide as the viewport (so the track is at least 2× the viewport); otherwise
     // the end of the second copy would scroll into view before the loop restarts.
@@ -71,8 +75,12 @@ export function LogoMarquee({ items }: LogoMarqueeProps) {
     const sequence = Array.from({ length: repeats }, (_, round) => items.map((item) => ({ ...item, round }))).flat()
 
     return (
-        <div className="group/marquee relative w-full overflow-hidden [mask-image:linear-gradient(90deg,transparent,#000_10%,#000_90%,transparent)] motion-reduce:[mask-image:none]">
-            <div className="flex w-max animate-[node-marquee-left_40s_linear_infinite] group-hover/marquee:[animation-play-state:paused] group-focus-within/marquee:[animation-play-state:paused] motion-reduce:w-full motion-reduce:animate-none motion-reduce:justify-center">
+        <div
+            ref={bandRef}
+            data-offscreen={!isOnScreen}
+            className="group/marquee relative w-full overflow-hidden [mask-image:linear-gradient(90deg,transparent,#000_10%,#000_90%,transparent)] motion-reduce:[mask-image:none]"
+        >
+            <div className="flex w-max animate-[node-marquee-left_40s_linear_infinite] group-data-[offscreen=true]/marquee:[animation-play-state:paused] group-hover/marquee:[animation-play-state:paused] group-focus-within/marquee:[animation-play-state:paused] motion-reduce:w-full motion-reduce:animate-none motion-reduce:justify-center">
                 {[0, 1].map((copy) => (
                     <div
                         key={copy}

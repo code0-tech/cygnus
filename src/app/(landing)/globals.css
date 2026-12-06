@@ -195,6 +195,11 @@
     *::after {
         scroll-behavior: auto !important;
     }
+
+    /* Pictor's Aurora background (e.g. on the 404 page) loops forever and has no reduced-motion handling of its own. */
+    .aurora-background__aurora {
+        animation: none !important;
+    }
 }
 @media (prefers-reduced-motion: no-preference) {
     .section-funnel > .section-stagger-item {
