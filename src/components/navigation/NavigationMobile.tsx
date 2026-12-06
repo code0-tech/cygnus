@@ -10,10 +10,11 @@ import { IconMenu2, IconX } from "@tabler/icons-react"
 import { m as motion } from "motion/react"
 import Image from "next/image"
 import Link from "next/link"
-import React, { useEffect, useId, useLayoutEffect, useReducer, useRef } from "react"
+import React, { useEffect, useId, useLayoutEffect, useReducer, useRef, useState } from "react"
 import { useWebHaptics } from "web-haptics/react"
 import { NavigationLink } from "./NavigationLink"
 import { NavigationMobileItem } from "./NavigationMobileItem"
+import { BORDER_LAYER_CLASS_NAME, GLASS_LAYER_CLASS_NAME } from "./headerShell"
 
 type NavigationMobileProps = {
     homeHref: string
@@ -98,10 +99,15 @@ const NavigationMobile: React.FC<NavigationMobileProps> = ({ homeHref, items: na
     const rootRef = useRef<HTMLDivElement>(null)
     const menuContentRef = useRef<HTMLDivElement>(null)
     const isShellExpanded = isOpen || isMenuClosing
+    // The menu may only scroll once its height animation has settled open: while it grows (or a submenu expands) the
+    // content is briefly taller than the box, and overflow-y: auto would flash a scrollbar.
+    const [isMenuSettled, setIsMenuSettled] = useState(false)
     const isScrolled = useNavigationScrollState({
         onScroll: isOpen ? () => dispatch({ type: "setOpen", isOpen: false }) : undefined,
     })
-    const shellScale = isScrolled && !isShellExpanded ? 0.8 : 1
+    // 10% inset on each side = the former scaleX(0.8), but without distorting the radius (see GLASS_LAYER_CLASS_NAME).
+    const shellInset = isScrolled && !isShellExpanded ? shellInsetWidth : 0
+    const showShell = isScrolled || isShellExpanded
     const scrolledHeaderInset = shellInsetWidth + 6
     const menuInlinePadding = isShellExpanded ? 6 : 0
     const headerInlinePadding = isShellExpanded ? 6 : isScrolled ? scrolledHeaderInset : 0
@@ -125,7 +131,8 @@ const NavigationMobile: React.FC<NavigationMobileProps> = ({ homeHref, items: na
     useEffect(() => {
         if (!isMenuClosing) return
 
-        const timeoutId = setTimeout(() => dispatch({ type: "finishClosing" }), 460)
+        // Slightly longer than the menu collapse (MENU_TRANSITION), so it has finished before the closing state ends.
+        const timeoutId = setTimeout(() => dispatch({ type: "finishClosing" }), dur.base * 1000 + 60)
         return () => clearTimeout(timeoutId)
     }, [isMenuClosing])
 
@@ -179,22 +186,15 @@ const NavigationMobile: React.FC<NavigationMobileProps> = ({ homeHref, items: na
             <Container>
                 <div ref={rootRef} className="relative my-6">
                     <motion.div
-                        className={cn("pointer-events-none absolute inset-0 rounded-[1.375rem] will-change-transform", isScrolled || isShellExpanded ? "bg-primary/70 backdrop-blur-md" : "bg-transparent")}
+                        className={GLASS_LAYER_CLASS_NAME}
                         initial={false}
-                        animate={{
-                            scaleX: shellScale,
-                        }}
-                        style={{ transformOrigin: "center" }}
+                        animate={{ left: shellInset, right: shellInset, opacity: showShell ? 1 : 0 }}
                         transition={SHELL_TRANSITION}
                     />
                     <motion.div
-                        className="pointer-events-none absolute inset-0 z-10 rounded-[1.375rem] border border-white/5 will-change-transform"
+                        className={BORDER_LAYER_CLASS_NAME}
                         initial={false}
-                        animate={{
-                            scaleX: shellScale,
-                            opacity: isScrolled || isShellExpanded ? 1 : 0,
-                        }}
-                        style={{ transformOrigin: "center" }}
+                        animate={{ left: shellInset, right: shellInset, opacity: showShell ? 1 : 0 }}
                         transition={SHELL_TRANSITION}
                     />
                     <motion.div className="relative z-10 flex max-h-[calc(100dvh-3.75rem)] flex-col overflow-hidden rounded-[1.375rem] py-1.5" initial={false}>
@@ -254,7 +254,9 @@ const NavigationMobile: React.FC<NavigationMobileProps> = ({ homeHref, items: na
                                 paddingLeft: SHELL_TRANSITION,
                                 paddingRight: SHELL_TRANSITION,
                             }}
-                            className="@container flex min-h-0 flex-col gap-2 overflow-y-auto overscroll-y-contain"
+                            onAnimationStart={() => setIsMenuSettled(false)}
+                            onAnimationComplete={() => setIsMenuSettled(isOpen)}
+                            className={cn("@container flex min-h-0 flex-col gap-2 overscroll-y-contain", isOpen && isMenuSettled ? "overflow-y-auto" : "overflow-y-hidden")}
                         >
                             <div ref={menuContentRef} className="flex shrink-0 flex-col gap-1">
                                 {navbarItems.map((item) => {

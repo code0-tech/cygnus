@@ -10,6 +10,7 @@ import { m as motion } from "motion/react"
 import Image from "next/image"
 import Link from "next/link"
 import React, { useLayoutEffect, useRef, useState } from "react"
+import { BORDER_LAYER_CLASS_NAME, GLASS_LAYER_CLASS_NAME } from "./headerShell"
 import { NavigationCursor, type NavigationCursorHandle } from "./NavigationCursor"
 import { NavigationLink } from "./NavigationLink"
 import { NavigationSubMenu } from "./NavigationSubMenu"
@@ -86,16 +87,17 @@ const NavigationDesktop: React.FC<NavigationDesktopProps> = ({ homeHref, items: 
                     }}
                 >
                     <motion.div
-                        className={cn("pointer-events-none absolute inset-0 rounded-[1.375rem]", isScrolled ? "bg-primary/50 backdrop-blur-lg" : "bg-transparent")}
+                        className={GLASS_LAYER_CLASS_NAME}
                         initial={false}
                         animate={{
                             left: shellInset,
                             right: shellInset,
+                            opacity: isScrolled ? 1 : 0,
                         }}
                         transition={SHELL_TRANSITION}
                     />
                     <motion.div
-                        className="pointer-events-none absolute inset-0 z-10 rounded-[1.375rem] border border-white/5"
+                        className={BORDER_LAYER_CLASS_NAME}
                         initial={false}
                         animate={{
                             left: shellInset,
