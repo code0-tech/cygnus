@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useState } from "react"
 
-export const CATEGORY_PARAM = "category"
+const CATEGORY_PARAM = "category"
 
 /** Returns the `category` query value if it is one of `allowed`, otherwise null (= all categories). */
 export function readCategoryParam<T extends string>(search: string, allowed: readonly T[]): T | null {

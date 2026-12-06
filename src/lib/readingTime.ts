@@ -1,7 +1,7 @@
 const WORDS_PER_MINUTE = 200
 
 /** Counts the words in all text nodes of a Lexical rich text value (root or any nested node). */
-export function countLexicalWords(node: unknown): number {
+function countLexicalWords(node: unknown): number {
     if (!node || typeof node !== "object") return 0
 
     let words = 0

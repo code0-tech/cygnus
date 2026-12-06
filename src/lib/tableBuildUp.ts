@@ -7,7 +7,7 @@ import { stagger } from "@/lib/motion"
  * The row step is 40ms, but shrinks for long tables so the last row still starts by LAST_ROW_START_MAX:
  * last row start + the 0.6s highlight must end before 1s.
  */
-export const BUILD_UP_ROW_START = 0.1
+const BUILD_UP_ROW_START = 0.1
 const ROW_STEP = 0.04
 const LAST_ROW_START_MAX = 0.35
 const MARK_DELAY_AFTER_ROW = 0.15
