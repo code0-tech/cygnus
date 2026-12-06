@@ -1,7 +1,8 @@
 import { ActionIcon } from "@/components/actions/ActionIcon"
 import type { ExtractedFlowType, ExtractedFunctionDefinition } from "@/lib/actionExtraction"
 import { cn } from "@/lib/utils"
-import { IconBolt, IconChevronDown, IconMinus, IconPlus } from "@tabler/icons-react"
+import { IconBolt, IconChevronDown } from "@tabler/icons-react"
+import { PlusMinusIcon } from "@/components/ui/PlusMinusIcon"
 
 type ActionDefinition = ExtractedFlowType | ExtractedFunctionDefinition
 
@@ -92,8 +93,7 @@ function DefinitionRow({ item, name, entriesLabel }: { item: ActionDefinition; n
                     <span className="truncate text-base font-semibold text-white">{item.name || item.identifier}</span>
                     <code className="truncate font-mono text-xs text-tertiary">{item.identifier}</code>
                 </div>
-                <IconPlus aria-hidden="true" className="size-4 shrink-0 text-tertiary group-open:hidden" />
-                <IconMinus aria-hidden="true" className="hidden size-4 shrink-0 text-tertiary group-open:block" />
+                <PlusMinusIcon className="text-tertiary" />
             </summary>
 
             <div className="flex flex-col gap-4 px-5 pb-5 pl-19">

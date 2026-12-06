@@ -1,8 +1,8 @@
 import { cn } from "@/lib/utils"
 import { Card } from "@code0-tech/pictor"
-import { IconMinus, IconPlus } from "@tabler/icons-react"
 import { m as motion } from "motion/react"
-import React, { useId, useLayoutEffect, useRef, useState } from "react"
+import React, { useId } from "react"
+import { PLUS_MINUS_SPRING, PlusMinusIcon } from "./PlusMinusIcon"
 
 interface FAQItemProps {
     index: number
@@ -14,24 +14,7 @@ interface FAQItemProps {
 }
 
 const AccordionItemComponent = ({ index, question, answer, isOpen, onToggle, className }: FAQItemProps) => {
-    const contentRef = useRef<HTMLDivElement>(null)
-    const [contentHeight, setContentHeight] = useState(0)
     const answerId = useId()
-
-    useLayoutEffect(() => {
-        const element = contentRef.current
-        if (!element) return
-
-        const measure = () => setContentHeight(element.scrollHeight)
-        measure()
-
-        const resizeObserver = new ResizeObserver(measure)
-        resizeObserver.observe(element)
-
-        return () => resizeObserver.disconnect()
-    }, [answer, question])
-
-    const ToggleIcon = isOpen ? IconMinus : IconPlus
 
     return (
         <Card color="secondary" className={cn("w-full min-w-0 max-w-full overflow-hidden p-0!", className)}>
@@ -45,20 +28,22 @@ const AccordionItemComponent = ({ index, question, answer, isOpen, onToggle, cla
                     className="flex w-full min-w-0 cursor-pointer items-center justify-between gap-4 px-5 py-4 text-left"
                 >
                     <span className="typo-body min-w-0 flex-1 text-white warp-anywhere">{question}</span>
-                    <ToggleIcon aria-hidden="true" className="size-4 shrink-0 text-tertiary" />
+                    <PlusMinusIcon open={isOpen} className="text-tertiary" />
                 </button>
                 <motion.div
                     id={answerId}
                     initial={false}
-                    animate={{ height: isOpen ? contentHeight : 0, opacity: isOpen ? 1 : 0 }}
+                    // Stays mounted while closed (instead of AnimatePresence), so aria-controls always resolves and the
+                    // answers remain in the server-rendered HTML for search engines.
+                    animate={{ height: isOpen ? "auto" : 0, opacity: isOpen ? 1 : 0 }}
                     transition={{
-                        height: { duration: 0.32, ease: [0.22, 1, 0.36, 1] },
+                        height: PLUS_MINUS_SPRING,
                         opacity: { duration: isOpen ? 0.2 : 0.14, delay: isOpen ? 0.06 : 0, ease: "easeOut" },
                     }}
                     aria-hidden={!isOpen}
                     className="overflow-hidden"
                 >
-                    <div ref={contentRef} className="px-5 pb-5">
+                    <div className="px-5 pb-5">
                         <div className="typo-body min-w-0 max-w-2xl text-secondary warp-anywhere">{answer}</div>
                     </div>
                 </motion.div>
