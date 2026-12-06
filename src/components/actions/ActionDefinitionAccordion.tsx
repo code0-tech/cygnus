@@ -1,4 +1,5 @@
 import { ActionIcon } from "@/components/actions/ActionIcon"
+import { Reveal } from "@/components/animations/Reveal"
 import type { ExtractedFlowType, ExtractedFunctionDefinition } from "@/lib/actionExtraction"
 import { cn } from "@/lib/utils"
 import { IconBolt, IconChevronDown } from "@tabler/icons-react"
@@ -23,6 +24,10 @@ const DETAILS_ANIMATION =
 
 /** Rows shown before the "show all" toggle. */
 const INITIAL_VISIBLE_COUNT = 5
+
+// Build-up like the comparison table: the card stays, its visible rows (and the "show all" row last) rise in one after
+// another without blur. Rows behind "show all" are not revealed again; they open with the grid-rows transition.
+const ROW_REVEAL = { start: 0.1, step: 0.04, blur: false } as const
 
 /**
  * Accordion list for an action's events (flow types) or functions (function definitions).
@@ -50,7 +55,13 @@ export function ActionDefinitionAccordion({
 
     return (
         <div className={cn("group/list flex flex-col", CARD)}>
-            <div className="flex flex-col divide-y divide-white/5">{visibleItems.map(renderRow)}</div>
+            <div className="flex flex-col divide-y divide-white/5">
+                {visibleItems.map((item, index) => (
+                    <Reveal key={item.id} i={index} {...ROW_REVEAL}>
+                        {renderRow(item)}
+                    </Reveal>
+                ))}
+            </div>
             {hiddenItems.length > 0 && (
                 <>
                     {/* group-has-[.show-all-toggle:checked]/list = "show all" is active (classes must stay literal for Tailwind) */}
@@ -62,16 +73,22 @@ export function ActionDefinitionAccordion({
                             <div className="flex flex-col divide-y divide-white/5 border-t border-white/5">{hiddenItems.map(renderRow)}</div>
                         </div>
                     </div>
-                    <input id={toggleId} type="checkbox" aria-controls={regionId} className="show-all-toggle peer sr-only" />
-                    <label
-                        htmlFor={toggleId}
-                        className="flex cursor-pointer items-center justify-center gap-2 border-t border-white/5 px-5 py-3.5 text-sm text-secondary transition-colors select-none hover:bg-white/2 hover:text-white peer-focus-visible:bg-white/4 peer-focus-visible:text-white"
-                    >
-                        <span className="group-has-[.show-all-toggle:checked]/list:hidden">{showAllLabel}</span>
-                        <span className="hidden group-has-[.show-all-toggle:checked]/list:inline">{showLessLabel}</span>
-                        <span className={cn("rounded-full px-2 py-0.5 text-xs tabular-nums text-tertiary", HOUSE_INNER, "group-has-[.show-all-toggle:checked]/list:hidden")}>{items.length}</span>
-                        <IconChevronDown size={16} className={cn("text-tertiary transition-transform duration-(--dur-base) ease-out-expo", "group-has-[.show-all-toggle:checked]/list:rotate-180")} />
-                    </label>
+                    {/* The checkbox sits inside the reveal wrapper so the label stays its sibling (peer-focus-visible). */}
+                    <Reveal i={visibleItems.length} {...ROW_REVEAL}>
+                        <input id={toggleId} type="checkbox" aria-controls={regionId} className="show-all-toggle peer sr-only" />
+                        <label
+                            htmlFor={toggleId}
+                            className="flex cursor-pointer items-center justify-center gap-2 border-t border-white/5 px-5 py-3.5 text-sm text-secondary transition-colors select-none hover:bg-white/2 hover:text-white peer-focus-visible:bg-white/4 peer-focus-visible:text-white"
+                        >
+                            <span className="group-has-[.show-all-toggle:checked]/list:hidden">{showAllLabel}</span>
+                            <span className="hidden group-has-[.show-all-toggle:checked]/list:inline">{showLessLabel}</span>
+                            <span className={cn("rounded-full px-2 py-0.5 text-xs tabular-nums text-tertiary", HOUSE_INNER, "group-has-[.show-all-toggle:checked]/list:hidden")}>{items.length}</span>
+                            <IconChevronDown
+                                size={16}
+                                className={cn("text-tertiary transition-transform duration-(--dur-base) ease-out-expo", "group-has-[.show-all-toggle:checked]/list:rotate-180")}
+                            />
+                        </label>
+                    </Reveal>
                 </>
             )}
         </div>
