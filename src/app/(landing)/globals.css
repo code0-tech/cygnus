@@ -226,6 +226,27 @@
     [data-in-view="true"] .section-funnel > .section-stagger-item:nth-child(4) {
         transition-delay: calc(var(--stagger) * 3);
     }
+
+    /*
+     * Install section: the code lines appear one after another once the terminal is on screen (data-in-view is set by
+     * InstallSectionClient; --line is each line's index, written by the shiki transformer). The first line starts after
+     * the terminal itself has revealed. Without motion preference the lines are simply shown.
+     */
+    .install-code[data-in-view="false"] .line {
+        opacity: 0;
+    }
+
+    .install-code[data-in-view="true"] .line {
+        animation: install-line-in var(--dur-base) var(--ease-out) both;
+        animation-delay: calc(0.3s + var(--line, 0) * var(--stagger));
+    }
+}
+
+@keyframes install-line-in {
+    from {
+        opacity: 0;
+        transform: translateY(4px);
+    }
 }
 
 @keyframes error-code-tear-strong {

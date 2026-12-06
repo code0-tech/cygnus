@@ -1,12 +1,12 @@
 "use client"
 
-import { INSTANT_TRANSITION, usePrefersReducedMotion } from "@/components/animations/reducedMotion"
+import { Reveal } from "@/components/animations/Reveal"
 import { dur, ease } from "@/lib/motion"
 import { Section } from "@/components/ui/Section"
 import { cn } from "@/lib/utils"
 import { IconCheck, IconCopy } from "@tabler/icons-react"
-import { AnimatePresence, m as motion, type Variants } from "motion/react"
-import { useEffect, useState } from "react"
+import { AnimatePresence, m as motion, useInView } from "motion/react"
+import { useEffect, useRef, useState } from "react"
 
 interface InstallSectionClientProps {
     heading: string
@@ -16,20 +16,17 @@ interface InstallSectionClientProps {
     highlightedCode: string
 }
 
-const FADE_IN: Variants = {
-    hidden: { opacity: 0, y: 16 },
-    show: { opacity: 1, y: 0, transition: { duration: dur.base, ease, delay: 0.05 } },
-}
-const FADE_IN_REDUCED: Variants = { hidden: FADE_IN.hidden, show: { opacity: 1, y: 0, transition: INSTANT_TRANSITION } }
-
 const CODE_CLASSES =
     "[&_.shiki]:bg-transparent! [&_.shiki]:py-4 [&_.shiki]:pr-4 [&_.shiki]:font-mono [&_.shiki]:text-sm [&_.shiki]:leading-6 [&_.shiki]:whitespace-pre-wrap [&_.shiki]:[overflow-wrap:anywhere] [&_.shiki_code]:flex [&_.shiki_code]:flex-col [&_.line]:block [&_.line]:pl-11 [&_.line]:-indent-11 [&_.line-number]:mr-3 [&_.line-number]:inline-block [&_.line-number]:w-8 [&_.line-number]:indent-0 [&_.line-number]:select-none [&_.line-number]:pr-2 [&_.line-number]:text-right [&_.line-number]:text-[0px]! [&_.line-number]:before:text-sm [&_.line-number]:before:text-brand/70 [&_.line-number]:before:content-['$']"
 
 export function InstallSectionClient({ heading, subheading, label, code, highlightedCode }: InstallSectionClientProps) {
-    const reduced = usePrefersReducedMotion()
+    const codeRef = useRef<HTMLDivElement>(null)
+    // Starts the line-by-line reveal of the code (CSS, see .install-code in globals.css) once it is on screen.
+    const codeInView = useInView(codeRef, { once: true, margin: "0px 0px -10% 0px" })
+
     return (
-        <Section heading={heading} description={subheading} funnelType="center">
-            <motion.div variants={reduced ? FADE_IN_REDUCED : FADE_IN} initial="hidden" whileInView="show" viewport={{ once: true, amount: 0.2 }} className="relative mx-auto w-full max-w-3xl">
+        <Section heading={heading} description={subheading} funnelType="center" animation={{ preset: "none" }}>
+            <Reveal className="relative mx-auto w-full max-w-3xl">
                 <div
                     aria-hidden
                     className="pointer-events-none absolute inset-x-[10%] -top-10 h-40 rounded-full bg-[radial-gradient(ellipse_at_center,color-mix(in_oklab,var(--color-brand)_14%,transparent),transparent_70%)] blur-2xl"
@@ -45,10 +42,10 @@ export function InstallSectionClient({ heading, subheading, label, code, highlig
                         <CopyButton text={code} />
                     </div>
                     <div className="mx-2 mb-2 rounded-2xl bg-primary/70">
-                        <div className={CODE_CLASSES} dangerouslySetInnerHTML={{ __html: highlightedCode }} />
+                        <div ref={codeRef} data-in-view={codeInView} className={cn("install-code", CODE_CLASSES)} dangerouslySetInnerHTML={{ __html: highlightedCode }} />
                     </div>
                 </div>
-            </motion.div>
+            </Reveal>
         </Section>
     )
 }

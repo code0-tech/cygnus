@@ -14,6 +14,8 @@ async function highlightCode(code: string, language: BundledLanguage) {
         transformers: [
             {
                 line(node, line) {
+                    // Line index for the line-by-line reveal (see .install-code in globals.css).
+                    node.properties.style = `--line: ${line - 1}`
                     node.children.unshift({
                         type: "element",
                         tagName: "span",
