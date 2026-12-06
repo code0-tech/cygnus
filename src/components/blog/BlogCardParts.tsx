@@ -7,6 +7,7 @@ import type { BlogPostItem } from "@/lib/cms"
 import { formatLongDate, formatReadingTime } from "@/lib/formatters"
 import { getBlogPostImageTransitionName } from "@/lib/blogTransitions"
 import { getMediaUrl } from "@/lib/media"
+import { CARD_HOVER_MEDIA } from "@/lib/interactions"
 import { cn } from "@/lib/utils"
 import type { Media } from "@/payload-types"
 import { IconClock } from "@tabler/icons-react"
@@ -64,7 +65,7 @@ export function BlogPostMedia({ post, sizes, priority, className }: { post: Blog
                         fill
                         sizes={sizes}
                         priority={priority}
-                        className="object-cover transition-transform duration-(--dur-fast) ease-out-expo group-hover:scale-[1.03] motion-reduce:transition-none motion-reduce:group-hover:scale-100"
+                        className={cn("object-cover", CARD_HOVER_MEDIA)}
                     />
                 ) : (
                     <ImagePlaceholder iconSize={24} className="h-full w-full" />

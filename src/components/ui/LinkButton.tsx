@@ -19,8 +19,17 @@ interface LinkButtonProps extends Omit<LinkProps, "href" | "locale">, Pick<React
 const linkButtonClassName =
     "group/link relative w-max h-auto min-w-0 px-0 py-0 text-sm inline-flex items-center justify-center gap-1 tracking-normal" +
     " rounded-none cursor-pointer text-tertiary hover:text-brand transition-colors disabled:opacity-50" +
-    " after:pointer-events-none after:absolute after:bottom-0 after:left-0 after:h-px after:w-0 after:bg-current after:transition-[width] after:duration-(--dur-fast) after:ease-out-expo hover:after:w-full" +
     " focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/30 disabled:pointer-events-none"
+
+// Underline drawn as a 1px background on the label only (not the arrow), growing from the left on hover.
+const linkLabelClassName =
+    "flex items-center gap-1 min-w-0 truncate bg-[linear-gradient(currentColor,currentColor)] bg-no-repeat bg-left-bottom bg-[length:0%_1px]" +
+    " transition-[background-size] duration-250 ease-out group-hover/link:bg-[length:100%_1px] motion-reduce:transition-none"
+
+// The arrow nudges up and to the right, toward where it points.
+const linkArrowClassName =
+    "inline-flex shrink-0 transition-transform duration-(--dur-fast) ease-out group-hover/link:translate-x-[1.5px] group-hover/link:-translate-y-[1.5px]" +
+    " motion-reduce:transition-none motion-reduce:translate-none!"
 
 export function LinkButton({ className, children, href, showArrow = true, locale, ...props }: LinkButtonProps) {
     const { trigger } = useWebHaptics()
@@ -30,8 +39,12 @@ export function LinkButton({ className, children, href, showArrow = true, locale
 
     return (
         <Link href={localizedHref} onClick={() => trigger("medium")} className={cn(linkButtonClassName, className)} {...props}>
-            <span className="flex items-center gap-1 min-w-0 truncate">{children}</span>
-            {showArrow && <IconArrowUpRight size={16} className="shrink-0 group-hover/link:text-brand" />}
+            <span className={linkLabelClassName}>{children}</span>
+            {showArrow && (
+                <span aria-hidden="true" className={linkArrowClassName}>
+                    <IconArrowUpRight size={16} />
+                </span>
+            )}
         </Link>
     )
 }
