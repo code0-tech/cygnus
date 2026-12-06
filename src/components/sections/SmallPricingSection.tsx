@@ -1,3 +1,5 @@
+import { FadeInView } from "@/components/animations/PopIn"
+import { Reveal } from "@/components/animations/Reveal"
 import { PopularBadge } from "@/components/subscription/PopularBadge"
 import { PictorCard } from "@/components/ui/PictorCard"
 import { HapticButtonLink } from "@/components/ui/HapticButtonLink"
@@ -8,6 +10,8 @@ import { formatDiscountBadge } from "@/lib/subscription/calculator"
 import { createSectionPricing, getDiscountRate } from "@/lib/subscription/sectionPricing"
 import type { SubscriptionPriceCatalog } from "@/lib/subscription/prices"
 import type { CheckoutPackages } from "@/lib/subscription/usagePackages"
+import { BUILD_UP_HIGHLIGHT_DURATION, getBuildUpTimeline } from "@/lib/tableBuildUp"
+import { cn } from "@/lib/utils"
 import NumberFlow from "@number-flow/react"
 
 interface SmallPricingSectionProps {
@@ -40,6 +44,8 @@ export function SmallPricingSection({ content, locale, subscriptionConfig, subsc
     const periodSavings = (copy?.periodSavingsText ?? "")
         .replaceAll("{quarterly}", formatDiscountBadge(getPeriodDiscount("quarterly"), locale))
         .replaceAll("{yearly}", formatDiscountBadge(getPeriodDiscount("yearly"), locale))
+    // Same build-up as the pricing table: the cells (three plans + "not sure") rise in turn, the featured plan's tint last.
+    const timeline = getBuildUpTimeline(pricingPackages.length + 1)
 
     return (
         <Section
@@ -49,12 +55,27 @@ export function SmallPricingSection({ content, locale, subscriptionConfig, subsc
         >
             <PictorCard className="relative mx-auto w-full max-w-6xl overflow-hidden p-2!">
                 <div className="grid grid-cols-1 gap-0 md:grid-cols-2 xl:grid-cols-4">
-                    {pricingPackages.map((pricingPackage) => {
+                    {pricingPackages.map((pricingPackage, index) => {
                         const highlighted = pricingPackage.key === "max"
                         const discount = pricingPackage.discount
                         const quantities = pricingPackage.key !== "custom" ? checkoutPackages?.planQuantities[pricingPackage.key] : null
                         return (
-                            <div key={pricingPackage.key} className={`relative flex min-h-[220px] min-w-0 flex-col rounded-2xl p-5 sm:p-6 ${highlighted ? "bg-white/[0.06]" : ""}`}>
+                            <Reveal
+                                key={pricingPackage.key}
+                                blur={false}
+                                {...timeline.row(index)}
+                                className={cn(
+                                    "relative isolate flex min-h-[220px] min-w-0 flex-col rounded-2xl p-5 sm:p-6",
+                                    !highlighted && "transition-colors duration-(--dur-fast) ease-out hover:bg-white/[0.03] motion-reduce:transition-none"
+                                )}
+                            >
+                                {highlighted && (
+                                    <FadeInView
+                                        delay={timeline.highlightDelay}
+                                        duration={BUILD_UP_HIGHLIGHT_DURATION}
+                                        className="pointer-events-none absolute inset-0 -z-10 rounded-[inherit] bg-white/[0.06]"
+                                    />
+                                )}
                                 <div className="flex items-start justify-between gap-2">
                                     <h3 className="typo-card-title text-white">{pricingPackage.title}</h3>
                                     {highlighted && <PopularBadge label={copy?.popularLabel} />}
@@ -71,17 +92,17 @@ export function SmallPricingSection({ content, locale, subscriptionConfig, subsc
                                     {quantities && <p className="mt-4 text-sm text-secondary">{formatQuantity(quantities.workflowExecutions)} {copy?.workflowUnitLabel ?? ""} {copy?.usageSeparator ?? ""} {formatQuantity(quantities.aiTokens)} {copy?.aiTokensUnitLabel ?? ""}</p>}
                                     {pricingPackage.key === "custom" && <p className="mt-4 text-sm text-secondary">{copy?.customUsageText ?? ""}</p>}
                                 </div>
-                            </div>
+                            </Reveal>
                         )
                     })}
-                    <div className="flex min-h-[220px] min-w-0 flex-col p-5 sm:p-6">
+                    <Reveal blur={false} {...timeline.row(pricingPackages.length)} className="flex min-h-[220px] min-w-0 flex-col p-5 sm:p-6">
                         <h3 className="typo-card-title text-white">{copy?.notSureTitle ?? ""}</h3>
                         <p className="mt-1 text-sm leading-5 text-secondary">{copy?.notSureDescription ?? ""}</p>
                         <div className="mt-auto pt-6">
                             <HapticButtonLink href={copy?.detailsUrl ?? ""} variant="white" className="w-full">{copy?.detailsButtonLabel ?? ""}</HapticButtonLink>
                             <p className="mt-3 text-center text-xs text-tertiary">{periodSavings}</p>
                         </div>
-                    </div>
+                    </Reveal>
                 </div>
             </PictorCard>
         </Section>
