@@ -9,8 +9,8 @@ export const ease = [0.19, 1, 0.22, 1] as const
 
 export const dur = { fast: 0.15, base: 0.4, reveal: 0.9 }
 
-/** Delay of the i-th item in a staggered reveal (in seconds). */
-export const stagger = (i: number, start = 0.1) => start + i * 0.06
+/** Delay of the i-th item in a staggered reveal (in seconds). `step` defaults to the --stagger token (60ms). */
+export const stagger = (i: number, start = 0.1, step = 0.06) => start + i * step
 
 /**
  * Hero intro timeline in seconds. The H1 (RevealHeadline, word by word from `headline`) comes first, then subline,
