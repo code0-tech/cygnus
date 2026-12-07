@@ -99,7 +99,7 @@ export async function BlogPreviewSection({ content, locale = "en", imageTransiti
                                 <Reveal as="p" i={0} start={textStart} className="mb-3 text-xs text-tertiary">
                                     {[authorName, publishedDate].filter(Boolean).join(" \u00b7 ")}
                                 </Reveal>
-                                <Reveal as="h2" i={1} start={textStart} className={cn("max-w-3xl text-white transition-colors duration-(--dur-fast) group-hover:text-brand", showBorder ? "typo-card-title" : "typo-title")}>
+                                <Reveal as="h2" i={1} start={textStart} className="typo-card-title max-w-3xl text-white transition-colors duration-(--dur-fast) group-hover:text-brand">
                                     {post.title}
                                 </Reveal>
                                 {post.shortDescription && (
