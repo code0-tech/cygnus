@@ -42,6 +42,7 @@ export type PricingLayoutBlock = Extract<PageLayoutBlock, { blockType: "pricing"
 export type SmallPricingLayoutBlock = Extract<PageLayoutBlock, { blockType: "smallPricing" }>
 export type CompareApplicationLayoutBlock = Extract<PageLayoutBlock, { blockType: "compareApplication" }>
 export type UseCaseLayoutBlock = Extract<PageLayoutBlock, { blockType: "useCase" }>
+export type ActionPreviewLayoutBlock = Extract<PageLayoutBlock, { blockType: "actionPreview" }>
 
 export type ActionItem = Pick<Action, "id" | "identifier" | "module" | "tags" | "createdAt"> & {
     slug: string

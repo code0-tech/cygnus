@@ -65,6 +65,8 @@ export const enum_pages_blocks_compare_application_apps_features_status = pgEnum
 export const enum_pages_blocks_compare_application_buttons_variant = pgEnum('enum_pages_blocks_compare_application_buttons_variant', ['none', 'normal', 'outlined', 'filled'])
 export const enum_pages_blocks_compare_application_section_layout = pgEnum('enum_pages_blocks_compare_application_section_layout', ['center', 'left'])
 export const enum_pages_blocks_use_case_items_media_type = pgEnum('enum_pages_blocks_use_case_items_media_type', ['image', 'playground'])
+export const enum_pages_blocks_action_preview_section_layout = pgEnum('enum_pages_blocks_action_preview_section_layout', ['actionsRight', 'actionsLeft'])
+export const enum_pages_blocks_action_preview_display = pgEnum('enum_pages_blocks_action_preview_display', ['wall', 'tilted', 'spotlight'])
 export const enum_pages_slug = pgEnum('enum_pages_slug', ['main', 'jobs', 'blog', 'blog-details', 'features', 'about-us', 'legal-notice', 'privacy', 'terms', 'contact', 'actions', 'action-details', 'community-edition', 'enterprise-edition', 'pricing', 'subscription'])
 export const enum_actions_tags = pgEnum('enum_actions_tags', ['AI', 'Analytics', 'Communication', 'Cybersecurity', 'Data & Storage', 'Developer Tools', 'Development', 'Finance & Accounting', 'HITL', 'Marketing', 'Miscellaneous', 'Productivity', 'Sales', 'Utility'])
 export const enum_jobs_category = pgEnum('enum_jobs_category', ['engineering', 'marketing', 'design', 'product', 'sales', 'operations'])
@@ -1535,6 +1537,32 @@ export const pages_blocks_use_case = pgTable('pages_blocks_use_case', {
 )
 
 
+export const pages_blocks_action_preview = pgTable('pages_blocks_action_preview', {
+  _order: integer('_order').notNull(),
+  _parentID: integer('_parent_id').notNull(),
+  _path: text('_path').notNull(),
+  _locale: enum__locales('_locale').notNull(),
+  id: varchar('id').primaryKey(),
+  sectionHeading: varchar('section_heading').default("**Connect the tools** \\n you already use."),
+  sectionLayout: enum_pages_blocks_action_preview_section_layout('section_layout').notNull().default("actionsRight"),
+  sectionDescription: varchar('section_description').default("Pick from a growing library of actions and plug them into your flows in seconds."),
+  sectionLinkButton_label: varchar('section_link_button_label'),
+  sectionLinkButton_url: varchar('section_link_button_url'),
+  display: enum_pages_blocks_action_preview_display('display').notNull().default("wall"),
+  maxActions: numeric('max_actions', {mode: 'number'}).notNull().default(12),
+  viewActionLabel: varchar('view_action_label').notNull().default("View action"),
+  allActionsLabel: varchar('all_actions_label').notNull().default("All actions"),
+  blockName: varchar('block_name'),
+}, (columns) => [
+    index('pages_blocks_action_preview_order_idx').on(columns._order), index('pages_blocks_action_preview_parent_id_idx').on(columns._parentID), index('pages_blocks_action_preview_path_idx').on(columns._path), index('pages_blocks_action_preview_locale_idx').on(columns._locale), foreignKey({
+      columns: [columns['_parentID']],
+      foreignColumns: [pages.id],
+      name: 'pages_blocks_action_preview_parent_id_fk'
+    }).onDelete('cascade'),
+]
+)
+
+
 export const pages = pgTable('pages', {
   id: serial('id').primaryKey(),
   customPage: boolean('custom_page').default(false),
@@ -1580,6 +1608,27 @@ export const pages_texts = pgTable('pages_texts', {
       columns: [columns['parent']],
       foreignColumns: [pages.id],
       name: 'pages_texts_parent_fk'
+    }).onDelete('cascade'),
+]
+)
+
+
+export const pages_rels = pgTable('pages_rels', {
+  id: serial('id').primaryKey(),
+  order: integer('order'),
+  parent: integer('parent_id').notNull(),
+  path: varchar('path').notNull(),
+  locale: enum__locales('locale'),
+  actionsID: integer('actions_id'),
+}, (columns) => [
+    index('pages_rels_order_idx').on(columns.order), index('pages_rels_parent_idx').on(columns.parent), index('pages_rels_path_idx').on(columns.path), index('pages_rels_locale_idx').on(columns.locale), index('pages_rels_actions_id_idx').on(columns.actionsID, columns.locale), foreignKey({
+      columns: [columns['parent']],
+      foreignColumns: [pages.id],
+      name: 'pages_rels_parent_fk'
+    }).onDelete('cascade'), foreignKey({
+      columns: [columns['actionsID']],
+      foreignColumns: [actions.id],
+      name: 'pages_rels_actions_fk'
     }).onDelete('cascade'),
 ]
 )
@@ -3545,6 +3594,14 @@ export const relations_pages_blocks_use_case = relations(pages_blocks_use_case, 
             relationName: 'items',
     }),
       }))
+export const relations_pages_blocks_action_preview = relations(pages_blocks_action_preview, ({ one }) => ({
+  _parentID: one(pages, {
+    
+    fields: [pages_blocks_action_preview._parentID],
+    references: [pages.id],
+    relationName: '_blocks_actionPreview',
+    }),
+      }))
 export const relations_pages_locales = relations(pages_locales, ({ one }) => ({
   _parentID: one(pages, {
     
@@ -3565,6 +3622,20 @@ export const relations_pages_texts = relations(pages_texts, ({ one }) => ({
     fields: [pages_texts.parent],
     references: [pages.id],
     relationName: '_texts',
+    }),
+      }))
+export const relations_pages_rels = relations(pages_rels, ({ one }) => ({
+  parent: one(pages, {
+    
+    fields: [pages_rels.parent],
+    references: [pages.id],
+    relationName: '_rels',
+    }),
+    actionsID: one(actions, {
+    
+    fields: [pages_rels.actionsID],
+    references: [actions.id],
+    relationName: 'actions',
     }),
       }))
 export const relations_pages = relations(pages, ({ many }) => ({
@@ -3670,11 +3741,17 @@ export const relations_pages = relations(pages, ({ many }) => ({
     _blocks_useCase: many(pages_blocks_use_case, {
             relationName: '_blocks_useCase',
     }),
+    _blocks_actionPreview: many(pages_blocks_action_preview, {
+            relationName: '_blocks_actionPreview',
+    }),
     _locales: many(pages_locales, {
             relationName: '_locales',
     }),
     _texts: many(pages_texts, {
             relationName: '_texts',
+    }),
+    _rels: many(pages_rels, {
+            relationName: '_rels',
     }),
       }))
 export const relations_actions_tags = relations(actions_tags, ({ one }) => ({
@@ -4345,6 +4422,8 @@ type DatabaseSchema = {
   enum_pages_blocks_compare_application_buttons_variant: typeof enum_pages_blocks_compare_application_buttons_variant
   enum_pages_blocks_compare_application_section_layout: typeof enum_pages_blocks_compare_application_section_layout
   enum_pages_blocks_use_case_items_media_type: typeof enum_pages_blocks_use_case_items_media_type
+  enum_pages_blocks_action_preview_section_layout: typeof enum_pages_blocks_action_preview_section_layout
+  enum_pages_blocks_action_preview_display: typeof enum_pages_blocks_action_preview_display
   enum_pages_slug: typeof enum_pages_slug
   enum_actions_tags: typeof enum_actions_tags
   enum_jobs_category: typeof enum_jobs_category
@@ -4428,9 +4507,11 @@ type DatabaseSchema = {
   pages_blocks_compare_application: typeof pages_blocks_compare_application
   pages_blocks_use_case_items: typeof pages_blocks_use_case_items
   pages_blocks_use_case: typeof pages_blocks_use_case
+  pages_blocks_action_preview: typeof pages_blocks_action_preview
   pages: typeof pages
   pages_locales: typeof pages_locales
   pages_texts: typeof pages_texts
+  pages_rels: typeof pages_rels
   actions_tags: typeof actions_tags
   actions: typeof actions
   actions_rels: typeof actions_rels
@@ -4551,8 +4632,10 @@ type DatabaseSchema = {
   relations_pages_blocks_compare_application: typeof relations_pages_blocks_compare_application
   relations_pages_blocks_use_case_items: typeof relations_pages_blocks_use_case_items
   relations_pages_blocks_use_case: typeof relations_pages_blocks_use_case
+  relations_pages_blocks_action_preview: typeof relations_pages_blocks_action_preview
   relations_pages_locales: typeof relations_pages_locales
   relations_pages_texts: typeof relations_pages_texts
+  relations_pages_rels: typeof relations_pages_rels
   relations_pages: typeof relations_pages
   relations_actions_tags: typeof relations_actions_tags
   relations_actions_rels: typeof relations_actions_rels
