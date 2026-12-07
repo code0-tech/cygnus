@@ -17,6 +17,9 @@ hooks.deregister()
 const customer = { id: "customer-1", name: "Example", email: "hello@example.com", phone: "", address: { line1: "Main Street 1", line2: "", city: "Berlin", state: "", postalCode: "10115", country: "DE" } }
 const update = mock.fn(async (_request: unknown) => {})
 const removeMethod = mock.fn(async (_customerId: string, _methodId: string): Promise<string | undefined> => "PAYMENT_METHOD_IN_USE")
+const deleteCustomer = mock.fn(async (_customerId: string): Promise<string | undefined> => undefined)
+const removeCustomer = mock.fn((_customerId: string) => {})
+const successToast = mock.fn((_message: string) => {})
 const errorToast = mock.fn((_message: string) => {})
 let tab = "general"
 const close = mock.fn()
@@ -29,9 +32,9 @@ mock.module("@code0-tech/pictor", { namedExports: {
 } })
 mock.module("next/navigation", { namedExports: { useRouter: () => ({ replace: close }), usePathname: () => "/edit", useSearchParams: () => new URLSearchParams({ tab }) } })
 mock.module("@/lib/licenses/routes", { namedExports: { resolveCustomerRouteId: (id: string) => id, createLicenseCustomerPath: () => "/customer" } })
-mock.module("@/lib/licenses/client", { namedExports: { updateLicenseCustomer: update, removeLicenseCustomerPaymentMethod: removeMethod } })
-mock.module("@/components/licenses/data/LicenseDataProvider", { namedExports: { useLicenseData: () => ({ customers: [customer], updateCustomer: () => {} }) } })
-mock.module("@/components/licenses/layout/LicenseNotifications", { namedExports: { useLicenseToasts: () => ({ success: () => {}, error: errorToast }) } })
+mock.module("@/lib/licenses/client", { namedExports: { deleteLicenseCustomer: deleteCustomer, updateLicenseCustomer: update, removeLicenseCustomerPaymentMethod: removeMethod } })
+mock.module("@/components/licenses/data/LicenseDataProvider", { namedExports: { useLicenseData: () => ({ customers: [customer], removeCustomer, updateCustomer: () => {} }) } })
+mock.module("@/components/licenses/layout/LicenseNotifications", { namedExports: { useLicenseToasts: () => ({ success: successToast, error: errorToast }) } })
 mock.module("@/hooks/usePaymentMethods", { namedExports: { useCustomerPaymentMethods: () => ({ paymentMethods: [{ id: "pm_card" }], refreshPaymentMethods: () => {} }) } })
 // Renders only the active tab, like the real dialog's TabContent.
 const LicenseDialog = ({ tabs, value }: { tabs: { value: string; content: ReactNode }[]; value: string }) => <div>{tabs.find((tab) => tab.value === value)?.content}</div>
@@ -40,17 +43,25 @@ mock.module("@/components/licenses/dialog/customer/CustomerPaymentMethodCard", {
 mock.module("@/components/licenses/dialog/customer/PaymentMethodSetupDialog", { namedExports: { PaymentMethodSetupDialog: Wrap } })
 mock.module("@/components/ui/Loader", { namedExports: { ButtonLoader: () => null } })
 mock.module("@/components/licenses/dialog/shared/LicenseTabLayout", { namedExports: {
-    LicenseTabRow: Wrap, LicenseTabSection: Wrap,
+    LicenseTabRow: ({ action, children }: { action?: ReactNode; children?: ReactNode }) => <div>{action}{children}</div>, LicenseTabSection: Wrap,
     LicenseTabHeader: ({ action }: { action: ReactNode }) => <>{action}</>,
     LicenseTabSaveButton: ({ children, ...props }: React.ButtonHTMLAttributes<HTMLButtonElement>) => <button {...props}>{children}</button>,
 } })
 const { render, screen, fireEvent, cleanup, waitFor } = await import("@testing-library/react")
 const { CustomerEditDialog } = await import("../../src/components/licenses/dialog/customer/CustomerEditDialog")
 const labels = { nameLabel: "Name", emailLabel: "Email", phoneLabel: "Phone", line1Label: "Street", line2Label: "Address extra", cityLabel: "City", stateLabel: "State", postalCodeLabel: "Postal code", countryLabel: "Country" } as CheckoutData["form"]
-const content = { editor: { fieldDescriptions: {}, saveLabel: "Save", removePaymentMethodLabel: "Remove card" } } as LicenseContent
-const errors = { paymentMethodInUse: "This payment method is still in use." } as ErrorsContent
+const content = {
+    editor: { fieldDescriptions: {}, saveLabel: "Save", removePaymentMethodLabel: "Remove card", deleteCustomerLabel: "Delete customer", deleteCustomerConfirmLabel: "Delete permanently" },
+    cancel: { immediateConfirmBackLabel: "Go back" },
+} as LicenseContent
+const errors = { paymentMethodInUse: "This payment method is still in use.", customerDelete: "The customer could not be deleted." } as ErrorsContent
 const show = () => render(<CustomerEditDialog checkoutForm={labels} content={content} customerId={customer.id} errors={errors} locale="en" />)
-afterEach(() => { cleanup(); update.mock.resetCalls(); close.mock.resetCalls(); errorToast.mock.resetCalls(); removeMethod.mock.resetCalls(); tab = "general" })
+afterEach(() => {
+    cleanup()
+    for (const fn of [update, close, errorToast, successToast, removeMethod, deleteCustomer, removeCustomer]) fn.mock.resetCalls()
+    deleteCustomer.mock.restore()
+    tab = "general"
+})
 
 test("a payment method in use is reported only through a toast", async () => {
     tab = "paymentMethods"
@@ -96,4 +107,36 @@ test("invalid email and country are blocked and can be corrected before saving",
     fireEvent.change(screen.getByLabelText("Country"), { target: { value: "DE" } })
     fireEvent.click(screen.getByText("Save"))
     await waitFor(() => assert.equal(close.mock.callCount(), 1))
+})
+
+test("deleting the customer needs a confirmation and can be backed out of", () => {
+    show()
+    fireEvent.click(screen.getByRole("button", { name: "Delete customer" }))
+    assert.equal(deleteCustomer.mock.callCount(), 0)
+    fireEvent.click(screen.getByRole("button", { name: "Go back" }))
+    assert.equal(screen.queryByRole("button", { name: "Delete permanently" }), null)
+    assert.equal(deleteCustomer.mock.callCount(), 0)
+})
+
+test("a confirmed deletion drops the customer locally and leaves for the overview", async () => {
+    show()
+    fireEvent.click(screen.getByRole("button", { name: "Delete customer" }))
+    fireEvent.click(screen.getByRole("button", { name: "Delete permanently" }))
+    await waitFor(() => assert.equal(close.mock.callCount(), 1))
+    assert.deepEqual(deleteCustomer.mock.calls[0].arguments, [customer.id])
+    assert.deepEqual(removeCustomer.mock.calls[0].arguments, [customer.id])
+    assert.deepEqual(close.mock.calls[0].arguments, ["/en/licenses"])
+    assert.deepEqual(successToast.mock.calls[0].arguments, ["customerDeleted"])
+})
+
+test("a refused deletion keeps the customer and reports the failure", async () => {
+    deleteCustomer.mock.mockImplementation(async () => "INVALID_CUSTOMER")
+    show()
+    fireEvent.click(screen.getByRole("button", { name: "Delete customer" }))
+    fireEvent.click(screen.getByRole("button", { name: "Delete permanently" }))
+    await waitFor(() => assert.equal(errorToast.mock.callCount(), 1))
+    assert.deepEqual(errorToast.mock.calls[0].arguments, [errors.customerDelete])
+    assert.equal(removeCustomer.mock.callCount(), 0)
+    assert.equal(close.mock.callCount(), 0)
+    assert.ok(screen.getByRole("button", { name: "Delete customer" }))
 })

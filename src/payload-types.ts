@@ -3308,6 +3308,9 @@ export interface LicenseDialog {
       state: string;
       country: string;
     };
+    deleteCustomerLabel: string;
+    deleteCustomerDescription: string;
+    deleteCustomerConfirmLabel: string;
     paymentMethodDescription: string;
     loadingPaymentMethodLabel: string;
     savePaymentMethodLabel: string;
@@ -3422,6 +3425,10 @@ export interface LicenseToast {
     title: string;
     description: string;
   };
+  customerDeleted: {
+    title: string;
+    description: string;
+  };
   planUpdated: {
     title: string;
     description: string;
@@ -3486,6 +3493,7 @@ export interface Error {
   dashboardLoad: string;
   retry: string;
   customerUpdate: string;
+  customerDelete: string;
   paymentMethodLoad: string;
   paymentMethodUpdate: string;
   paymentMethodRemove: string;
@@ -4151,6 +4159,9 @@ export interface LicenseDialogsSelect<T extends boolean = true> {
               state?: T;
               country?: T;
             };
+        deleteCustomerLabel?: T;
+        deleteCustomerDescription?: T;
+        deleteCustomerConfirmLabel?: T;
         paymentMethodDescription?: T;
         loadingPaymentMethodLabel?: T;
         savePaymentMethodLabel?: T;
@@ -4257,6 +4268,12 @@ export interface LicenseToastsSelect<T extends boolean = true> {
         title?: T;
         description?: T;
       };
+  customerDeleted?:
+    | T
+    | {
+        title?: T;
+        description?: T;
+      };
   planUpdated?:
     | T
     | {
@@ -4347,6 +4364,7 @@ export interface ErrorsSelect<T extends boolean = true> {
   dashboardLoad?: T;
   retry?: T;
   customerUpdate?: T;
+  customerDelete?: T;
   paymentMethodLoad?: T;
   paymentMethodUpdate?: T;
   paymentMethodRemove?: T;

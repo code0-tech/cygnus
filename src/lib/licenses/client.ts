@@ -97,6 +97,21 @@ export async function removeLicenseCustomerPaymentMethod(customerId: string, pay
     return typeof errorCode === "string" ? errorCode : "UNKNOWN"
 }
 
+/** Deletes the customer; resolves to Crater's error code when it refuses, or nothing on success. */
+export async function deleteLicenseCustomer(customerId: string) {
+    const response = await fetch("/api/crater/customer", {
+        method: "DELETE",
+        credentials: "same-origin",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify({ id: customerId }),
+    })
+    if (response.ok) return
+
+    const result: unknown = await response.json().catch(() => null)
+    const errorCode = result && typeof result === "object" && "errorCode" in result ? result.errorCode : null
+    return typeof errorCode === "string" ? errorCode : "UNKNOWN"
+}
+
 async function updateLicenseSubscription(path: "/api/crater/subscriptions/cancel" | "/api/crater/subscriptions/resume", id: string, errorMessage: string, immediately = false) {
     const response = await fetch(path, {
         method: "POST",

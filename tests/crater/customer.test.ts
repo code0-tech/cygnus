@@ -1,7 +1,7 @@
 import assert from "node:assert/strict"
 import test from "node:test"
 import { registerHooks } from "node:module"
-import { GET as listCustomers, PATCH as updateCustomer, POST as createOrGetCustomer } from "../../src/app/api/crater/customer/route"
+import { DELETE as deleteCustomer, GET as listCustomers, PATCH as updateCustomer, POST as createOrGetCustomer } from "../../src/app/api/crater/customer/route"
 import { POST as createCustomerPaymentMethodSetup } from "../../src/app/api/crater/customer/payment-method-setup/route"
 import { GET as getCustomerPaymentMethods } from "../../src/app/api/crater/customer/payment-methods/route"
 import { createGraphQLTestServer, withGraphQLServer } from "../helpers/graphqlTestServer"
@@ -707,4 +707,58 @@ test("tax ID reconciliation failures keep Crater's error code", async () => {
             assert.equal((await response.json()).errorCode, errorCode)
         })
     }
+})
+
+const deletionRequest = (body: unknown, headers: Record<string, string> = sessionHeaders) =>
+    new Request("https://example.com/api/crater/customer", { method: "DELETE", headers, body: JSON.stringify(body) })
+
+test("customer deletion requires a Crater session", async () => {
+    await withGraphQLServer([], async (server) => {
+        const response = await deleteCustomer(deletionRequest({ id: "gid://crater/Customer/1" }, { "content-type": "application/json" }))
+        assert.equal(response.status, 403)
+        assert.equal(server.requests.length, 0)
+    })
+})
+
+test("customer deletion rejects a missing or malformed id before reaching Crater", async () => {
+    await withGraphQLServer([], async (server) => {
+        for (const body of [{}, { id: "123" }, { id: 1 }, null]) {
+            const response = await deleteCustomer(deletionRequest(body))
+            assert.equal(response.status, 400)
+            assert.deepEqual(await response.json(), { error: "A valid Crater customer id is required." })
+        }
+        assert.equal(server.requests.length, 0)
+    })
+})
+
+test("customer deletion sends customersDelete with the customer id and returns the deleted id", async () => {
+    await withGraphQLServer([{ data: { customersDelete: { customer: { id: "gid://crater/Customer/1" }, errors: [] } } }], async (server) => {
+        const response = await deleteCustomer(deletionRequest({ id: " gid://crater/Customer/1 " }))
+        assert.equal(response.status, 200)
+        assert.deepEqual(await response.json(), { id: "gid://crater/Customer/1" })
+        assert.equal(response.headers.get("cache-control"), "no-store")
+        assert.equal(server.requests.length, 1)
+        assert.equal(server.requests[0].body.operationName, "CustomersDelete")
+        assert.deepEqual(server.requests[0].body.variables, { input: { id: "gid://crater/Customer/1" } })
+    })
+})
+
+test("customer deletion keeps Crater's payload error codes", async () => {
+    for (const errorCode of ["INVALID_CUSTOMER", "MISSING_PERMISSION"]) {
+        await withGraphQLServer([{ data: { customersDelete: { customer: null, errors: [{ errorCode }] } } }], async () => {
+            const response = await deleteCustomer(deletionRequest({ id: "gid://crater/Customer/1" }))
+            assert.equal(response.status, 422)
+            const body = await response.json()
+            assert.equal(body.error, "Crater could not delete the customer.")
+            assert.equal(body.errorCode, errorCode)
+        })
+    }
+})
+
+test("customer deletion keeps Crater's execution error code", async () => {
+    await withGraphQLServer([{ errors: [{ message: "Crater execution error", extensions: { errorCode: "INVALID_CUSTOMER" } }] }], async () => {
+        const response = await deleteCustomer(deletionRequest({ id: "gid://crater/Customer/1" }))
+        assert.equal(response.status, 502)
+        assert.deepEqual(await response.json(), { error: "Could not delete Crater customer.", errorCode: "INVALID_CUSTOMER" })
+    })
 })

@@ -11,7 +11,7 @@ import { useCustomerPaymentMethods } from "@/hooks/usePaymentMethods"
 import type { CheckoutData, ErrorsContent, LicenseContent } from "@/lib/cms"
 import type { AppLocale } from "@/lib/i18n"
 import { type CustomerEditSection, getCustomerEditSectionLabels } from "@/lib/licenses/editSections"
-import { removeLicenseCustomerPaymentMethod, updateLicenseCustomer } from "@/lib/licenses/client"
+import { deleteLicenseCustomer, removeLicenseCustomerPaymentMethod, updateLicenseCustomer } from "@/lib/licenses/client"
 import { createLicenseCustomerPath, resolveCustomerRouteId } from "@/lib/licenses/routes"
 import { Alert, Button, EmailInput, Spacing, Text, TextInput, useForm } from "@code0-tech/pictor"
 import { IconCreditCard, IconMail, IconPhone, IconTrash, IconUser } from "@tabler/icons-react"
@@ -56,7 +56,7 @@ export function CustomerEditDialog({ checkoutForm, content, customerId, errors, 
     const router = useRouter()
     const pathname = usePathname()
     const searchParams = useSearchParams()
-    const { customers, updateCustomer } = useLicenseData()
+    const { customers, removeCustomer, updateCustomer } = useLicenseData()
     const resolvedCustomerId = resolveCustomerRouteId(customerId)
     const customer = customers.find((candidate) => candidate.id === resolvedCustomerId)
     const [isSaving, setIsSaving] = useState(false)
@@ -65,6 +65,8 @@ export function CustomerEditDialog({ checkoutForm, content, customerId, errors, 
     const sectionLabels = getCustomerEditSectionLabels(content.editor)
     const { isLoadingPaymentMethods, paymentMethods, paymentMethodsError, refreshPaymentMethods, removePaymentMethodLocally } = useCustomerPaymentMethods(customer?.id, section === "paymentMethods")
     const [removingPaymentMethodId, setRemovingPaymentMethodId] = useState<string | null>(null)
+    const [isConfirmingDelete, setIsConfirmingDelete] = useState(false)
+    const [isDeleting, setIsDeleting] = useState(false)
     const close = () => router.replace(createLicenseCustomerPath(locale, resolvedCustomerId))
 
     const initialValues = useMemo<CustomerFormValues>(() => ({
@@ -120,6 +122,23 @@ export function CustomerEditDialog({ checkoutForm, content, customerId, errors, 
             toasts.error(removeError instanceof Error ? removeError.message : errors.paymentMethodRemove)
         } finally {
             setRemovingPaymentMethodId(null)
+        }
+    }
+
+    const deleteCustomer = async () => {
+        if (!customer || isDeleting) return
+        setIsDeleting(true)
+
+        try {
+            if (await deleteLicenseCustomer(customer.id)) throw new Error(errors.customerDelete)
+
+            removeCustomer(customer.id)
+            toasts.success("customerDeleted")
+            router.replace(`/${locale}/licenses`)
+        } catch (deleteError) {
+            toasts.error(deleteError instanceof Error ? deleteError.message : errors.customerDelete)
+            setIsDeleting(false)
+            setIsConfirmingDelete(false)
         }
     }
 
@@ -245,6 +264,31 @@ export function CustomerEditDialog({ checkoutForm, content, customerId, errors, 
             <Spacing spacing="md" />
             {renderFields(billingFields)}
         </form>
+        <Spacing spacing="xl" />
+        <LicenseTabSection>
+            <LicenseTabRow
+                title={content.editor.deleteCustomerLabel}
+                description={content.editor.deleteCustomerDescription}
+                action={
+                    isConfirmingDelete ? null : (
+                        <Button type="button" variant="normal" color="error" paddingSize="xxs" disabled={!customer || isSaving} onClick={() => setIsConfirmingDelete(true)}>
+                            {content.editor.deleteCustomerLabel}
+                        </Button>
+                    )
+                }
+            >
+                {isConfirmingDelete ? (
+                    <div className="grid grid-cols-2 gap-2">
+                        <Button type="button" variant="normal" paddingSize="xxs" w="100%" justify="center" disabled={isDeleting} onClick={() => setIsConfirmingDelete(false)}>
+                            {content.cancel.immediateConfirmBackLabel}
+                        </Button>
+                        <Button type="button" variant="normal" color="error" paddingSize="xxs" w="100%" justify="center" disabled={isDeleting} onClick={() => void deleteCustomer()}>
+                            {isDeleting ? <ButtonLoader label={content.editor.deleteCustomerConfirmLabel} /> : content.editor.deleteCustomerConfirmLabel}
+                        </Button>
+                    </div>
+                ) : null}
+            </LicenseTabRow>
+        </LicenseTabSection>
             </>
         ),
         paymentMethods: (

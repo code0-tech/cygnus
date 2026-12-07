@@ -241,6 +241,7 @@ import * as migration_20261205_090000_pricing_table_buttons from './20261205_090
 import * as migration_20261205_120000_blog_categories from './20261205_120000_blog_categories';
 import * as migration_20261205_140000_blog_recent_posts_label from './20261205_140000_blog_recent_posts_label';
 import * as migration_20261205_160000_blog_reading_time_label from './20261205_160000_blog_reading_time_label';
+import * as migration_20261206_120000_customer_deletion from './20261206_120000_customer_deletion';
 import * as migration_20261207_090000_action_preview_block from './20261207_090000_action_preview_block';
 
 export const migrations = [
@@ -1453,6 +1454,11 @@ export const migrations = [
     up: migration_20261205_160000_blog_reading_time_label.up,
     down: migration_20261205_160000_blog_reading_time_label.down,
     name: '20261205_160000_blog_reading_time_label',
+  },
+  {
+    up: migration_20261206_120000_customer_deletion.up,
+    down: migration_20261206_120000_customer_deletion.down,
+    name: '20261206_120000_customer_deletion',
   },
   {
     up: migration_20261207_090000_action_preview_block.up,
