@@ -18,6 +18,10 @@ interface SectionProps {
      * split: heading block as a left column, content as a right column from lg.
      */
     funnelType?: "center" | "left" | "split"
+    /** split only: content column on the left, heading block on the right from lg. */
+    splitReverse?: boolean
+    /** split only: centers both columns vertically instead of aligning them to the top. */
+    splitCentered?: boolean
     className?: string
     heading?: string | null
     description?: string | null
@@ -39,6 +43,8 @@ export function Section({
     children,
     className,
     funnelType = "center",
+    splitReverse = false,
+    splitCentered = false,
     showFunnel = true,
     showLinkButton = true,
     fullHeight = false,
@@ -78,8 +84,8 @@ export function Section({
     if (funnelType === "split") {
         return (
             <SectionMotion animation={animation} className={className} fullHeight={fullHeight}>
-                <div className="grid w-full min-w-0 gap-10 lg:grid-cols-5 lg:gap-16">
-                    {shouldShowFunnel && <div className="min-w-0 lg:col-span-2">{funnel}</div>}
+                <div className={cn("grid w-full min-w-0 gap-10 lg:grid-cols-5 lg:gap-16", splitCentered && "lg:items-center")}>
+                    {shouldShowFunnel && <div className={cn("min-w-0 lg:col-span-2", splitReverse && "lg:order-2")}>{funnel}</div>}
                     <div className={cn("min-w-0", shouldShowFunnel ? "lg:col-span-3" : "lg:col-span-5")}>{children}</div>
                 </div>
             </SectionMotion>

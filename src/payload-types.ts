@@ -1270,6 +1270,29 @@ export interface Page {
             blockName?: string | null;
             blockType: 'useCase';
           }
+        | {
+            sectionHeading?: string | null;
+            sectionLayout: 'actionsRight' | 'actionsLeft';
+            sectionDescription?: string | null;
+            sectionLinkButton?: {
+              label?: string | null;
+              url?: string | null;
+            };
+            display: 'wall' | 'tilted' | 'spotlight';
+            /**
+             * Shown in this order. Leave empty to show the newest actions.
+             */
+            actions?: (number | Action)[] | null;
+            /**
+             * Upper limit of actions shown in the preview.
+             */
+            maxActions: number;
+            viewActionLabel: string;
+            allActionsLabel: string;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'actionPreview';
+          }
       )[]
     | null;
   meta?: {
@@ -2497,6 +2520,26 @@ export interface PagesSelect<T extends boolean = true> {
                         };
                     id?: T;
                   };
+              id?: T;
+              blockName?: T;
+            };
+        actionPreview?:
+          | T
+          | {
+              sectionHeading?: T;
+              sectionLayout?: T;
+              sectionDescription?: T;
+              sectionLinkButton?:
+                | T
+                | {
+                    label?: T;
+                    url?: T;
+                  };
+              display?: T;
+              actions?: T;
+              maxActions?: T;
+              viewActionLabel?: T;
+              allActionsLabel?: T;
               id?: T;
               blockName?: T;
             };
