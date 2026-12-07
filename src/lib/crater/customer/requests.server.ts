@@ -2,7 +2,7 @@ import { readGuestCheckoutSession } from "@/lib/checkout/guestCheckoutSession"
 import { craterJson } from "@/lib/crater/api.server"
 import { isCustomerId, isValidEmail, optionalString, readJsonObject, readOptionalAddress } from "@/lib/crater/request"
 import { normalizeCraterCustomerType, toCraterCustomerTypeEnum } from "@/lib/crater/values"
-import type { CustomerAddressCreateInput, CustomerAddressUpdateInput, CustomersCreateInput, CustomersUpdateInput } from "@code0-tech/crater-graphql-types"
+import type { CustomerAddressCreateInput, CustomerAddressUpdateInput, CustomersCreateInput, CustomersDeleteInput, CustomersUpdateInput } from "@code0-tech/crater-graphql-types"
 import type { NextResponse } from "next/server"
 
 type RequestResult<T> = { data: T; response?: never } | { data?: never; response: NextResponse }
@@ -135,4 +135,15 @@ export async function readCustomerUpdateRequest(request: Request): Promise<Reque
             ...(typeof removePaymentMethodId === "string" ? { removePaymentMethodId: removePaymentMethodId.trim() } : {}),
         },
     }
+}
+
+export async function readCustomerDeleteRequest(request: Request): Promise<RequestResult<CustomersDeleteInput>> {
+    const body = await readJsonObject(request)
+    const id = optionalString(body?.id)
+
+    if (!id || !isCustomerId(id)) {
+        return { response: craterJson({ error: "A valid Crater customer id is required." }, 400) }
+    }
+
+    return { data: { id } }
 }

@@ -13,6 +13,7 @@ export const Errors: GlobalConfig = {
         localizedText("dashboardLoad", "The license dashboard could not be loaded.", "Das Lizenz-Dashboard konnte nicht geladen werden."),
         localizedText("retry", "Try again", "Erneut versuchen"),
         localizedText("customerUpdate", "The customer could not be updated.", "Der Kunde konnte nicht aktualisiert werden."),
+        localizedText("customerDelete", "The customer could not be deleted.", "Der Kunde konnte nicht gelöscht werden."),
         localizedText("paymentMethodLoad", "The payment methods could not be loaded.", "Die Zahlungsmethoden konnten nicht geladen werden."),
         localizedText("paymentMethodUpdate", "The payment method could not be updated.", "Die Zahlungsmethode konnte nicht aktualisiert werden."),
         localizedText("paymentMethodRemove", "The payment method could not be removed.", "Die Zahlungsmethode konnte nicht entfernt werden."),

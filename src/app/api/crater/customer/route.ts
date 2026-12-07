@@ -1,8 +1,8 @@
 import { CRATER_ERROR_FIELDS, craterJson, runCraterResourceMutation, withCraterSession } from "@/lib/crater/api.server"
 import { prepareCustomerPaymentMethodRemoval } from "@/lib/crater/customerPaymentMethods.server"
-import { readCustomerCreateRequest, readCustomerUpdateRequest } from "@/lib/crater/customer/requests.server"
+import { readCustomerCreateRequest, readCustomerDeleteRequest, readCustomerUpdateRequest } from "@/lib/crater/customer/requests.server"
 import { CUSTOMER_FIELDS, loadCurrentCustomer, normalizeCustomer } from "@/lib/crater/customer/customerList.server"
-import type { Mutation, MutationCustomersCreateArgs, MutationCustomersUpdateArgs } from "@code0-tech/crater-graphql-types"
+import type { Mutation, MutationCustomersCreateArgs, MutationCustomersDeleteArgs, MutationCustomersUpdateArgs } from "@code0-tech/crater-graphql-types"
 import { gql, type TypedDocumentNode } from "@apollo/client"
 
 export const runtime = "nodejs"
@@ -11,6 +11,8 @@ type CustomersCreateData = Pick<Mutation, "customersCreate">
 type CustomersCreateVariables = MutationCustomersCreateArgs
 type CustomersUpdateData = Pick<Mutation, "customersUpdate">
 type CustomersUpdateVariables = MutationCustomersUpdateArgs
+type CustomersDeleteData = Pick<Mutation, "customersDelete">
+type CustomersDeleteVariables = MutationCustomersDeleteArgs
 
 const CUSTOMERS_CREATE: TypedDocumentNode<CustomersCreateData, CustomersCreateVariables> = gql`
     mutation CustomersCreate($input: CustomersCreateInput!) {
@@ -39,6 +41,21 @@ const CUSTOMERS_UPDATE: TypedDocumentNode<CustomersUpdateData, CustomersUpdateVa
         }
     }
     ${CUSTOMER_FIELDS}
+    ${CRATER_ERROR_FIELDS}
+`
+
+// Only the id is selected: the customer no longer exists once the payload is built, so nothing beyond it is read back.
+const CUSTOMERS_DELETE: TypedDocumentNode<CustomersDeleteData, CustomersDeleteVariables> = gql`
+    mutation CustomersDelete($input: CustomersDeleteInput!) {
+        customersDelete(input: $input) {
+            customer {
+                id
+            }
+            errors {
+                ...CraterErrorFields
+            }
+        }
+    }
     ${CRATER_ERROR_FIELDS}
 `
 
@@ -73,5 +90,17 @@ export const PATCH = withCraterSession({ log: "Crater customer update error", er
         selectResource: (payload) => payload.customer,
         missingResourceMessage: "Crater returned no updated customer.",
         respond: (customer) => craterJson(normalizeCustomer(customer)),
+    })
+})
+
+// A Sagittarius user can only be deleted once no customer is linked to it, so the dashboard has to offer this.
+export const DELETE = withCraterSession({ log: "Crater customer deletion error", error: "Could not delete Crater customer.", rateLimit: "customer" }, async (request, token) => {
+    const parsed = await readCustomerDeleteRequest(request)
+    if (parsed.response) return parsed.response
+    return runCraterResourceMutation(token, CUSTOMERS_DELETE, { input: parsed.data }, (data) => data.customersDelete, {
+        rejectionMessage: "Crater could not delete the customer.",
+        selectResource: (payload) => payload.customer,
+        missingResourceMessage: "Crater returned no deleted customer.",
+        respond: (customer) => craterJson({ id: customer.id }),
     })
 })
