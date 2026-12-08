@@ -47,7 +47,8 @@ const SETTLED_STATES = new Set<string>(["FULFILLMENT_PENDING", "READY"])
 // Stripe only sends the user here after leaving the payment step. A session that is still open on a
 // repeated check was abandoned (e.g. a cancelled PayPal/Klarna redirect), so the user belongs back in checkout.
 const ABANDONED_CHECKOUT_PENDING_CHECKS = 2
-const LINK_BUTTON_CLASS_NAME = "button button--secondary button--xs after:hidden"
+// LinkButton draws its hover underline as a background on the label; a link styled as a button must not get it.
+const LINK_BUTTON_CLASS_NAME = "button button--secondary button--xs [&>span]:bg-none!"
 
 export function CheckoutSuccessStatus({ checkoutSearchParams, content, errorMessage, locale, planQuantities, pricingContent, sculptorUrl, sessionId, subscriptionConfig }: CheckoutSuccessStatusProps) {
     const isGuestCheckout = new URLSearchParams(checkoutSearchParams).has("guestCheckout")
