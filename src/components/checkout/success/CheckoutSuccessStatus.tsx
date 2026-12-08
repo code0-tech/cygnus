@@ -6,6 +6,7 @@ import { LinkButton } from "@/components/ui/LinkButton"
 import { ButtonLoader, Loader } from "@/components/ui/Loader"
 import { CheckoutPricingOverview } from "@/components/checkout/summary/CheckoutPricingOverview"
 import { CheckoutConfetti } from "@/components/checkout/success/CheckoutConfetti"
+import { claimCheckoutCelebration } from "@/lib/checkout/checkoutCelebration"
 import { clearCheckoutContactDraft } from "@/lib/checkout/checkoutDraft"
 import { clearCheckoutReturnQuery, readCheckoutReturnQuery } from "@/lib/checkout/checkoutReturn"
 import type { CheckoutData, SubscriptionConfigData } from "@/lib/cms"
@@ -14,7 +15,7 @@ import { downloadLicenseFile } from "@/lib/licenses/client"
 import type { SubscriptionPlan } from "@/lib/subscription/types"
 import type { CheckoutPackages } from "@/lib/subscription/usagePackages"
 import { Alert, Button } from "@code0-tech/pictor"
-import { IconCheck, IconCloud, IconDownload, IconX } from "@tabler/icons-react"
+import { IconCloud, IconDownload, IconX } from "@tabler/icons-react"
 import { AnimatePresence, m as motion, useReducedMotion, type Variants } from "motion/react"
 import { useRouter } from "next/navigation"
 import { useCallback, useEffect, useRef, useState } from "react"
@@ -36,6 +37,7 @@ interface CheckoutSuccessStatusProps {
 
 interface CheckoutSuccessStatusViewProps extends Omit<CheckoutSuccessStatusProps, "checkoutSearchParams" | "sessionId"> {
     status: CheckoutStatus
+    celebrate: boolean
     checkoutRetryHref: string
     completion: CheckoutCompletionStatus | null
     isGuestCheckout: boolean
@@ -49,6 +51,23 @@ const SETTLED_STATES = new Set<string>(["FULFILLMENT_PENDING", "READY"])
 // Stripe only sends the user here after leaving the payment step. A session that is still open on a
 // repeated check was abandoned (e.g. a cancelled PayPal/Klarna redirect), so the user belongs back in checkout.
 const ABANDONED_CHECKOUT_PENDING_CHECKS = 2
+type RevealStep = 1 | 2 | 3
+const REVEAL_STEP_DELAY: Record<RevealStep, number> = { 1: 0.15, 2: 0.3, 3: 0.45 }
+
+/** The check mark is drawn along its stroke once the icon has scaled in. */
+function DrawnCheck({ reducedMotion }: { reducedMotion: boolean }) {
+    return (
+        <svg aria-hidden="true" width={28} height={28} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round">
+            <motion.path
+                d="M5 12l5 5l10 -10"
+                initial={{ pathLength: reducedMotion ? 1 : 0 }}
+                animate={{ pathLength: 1 }}
+                transition={{ delay: reducedMotion ? 0 : 0.2, duration: reducedMotion ? 0 : 0.4, ease: [0.65, 0, 0.35, 1] }}
+            />
+        </svg>
+    )
+}
+
 // LinkButton draws its hover underline as a background on the label; a link styled as a button must not get it.
 const LINK_BUTTON_CLASS_NAME = "button button--secondary button--xs [&>span]:bg-none!"
 
@@ -68,6 +87,10 @@ export function CheckoutSuccessStatus({ checkoutSearchParams, content, errorMess
     // exists in the browser, so it is read after mounting.
     const [checkoutReturnQuery, setCheckoutReturnQuery] = useState<string | null>(null)
     useEffect(() => setCheckoutReturnQuery(readCheckoutReturnQuery(sessionId, isGuestCheckout)), [isGuestCheckout, sessionId])
+    const [celebrate, setCelebrate] = useState(false)
+    useEffect(() => {
+        if (status === "READY" && claimCheckoutCelebration(sessionId)) setCelebrate(true)
+    }, [sessionId, status])
 
     const checkStatus = useCallback(
         async (signal: AbortSignal) => {
@@ -159,6 +182,7 @@ export function CheckoutSuccessStatus({ checkoutSearchParams, content, errorMess
 
     return (
         <CheckoutSuccessStatusView
+            celebrate={celebrate}
             checkoutRetryHref={checkoutReturnQuery === null ? `/${locale}/subscription` : `/${locale}/checkout${checkoutReturnQuery ? `?${checkoutReturnQuery}` : ""}`}
             completion={completion}
             content={content}
@@ -185,6 +209,7 @@ export function CheckoutSuccessStatus({ checkoutSearchParams, content, errorMess
 }
 
 function CheckoutSuccessStatusView({
+    celebrate,
     checkoutRetryHref,
     completion,
     content,
@@ -202,13 +227,17 @@ function CheckoutSuccessStatusView({
     subscriptionConfig,
 }: CheckoutSuccessStatusViewProps) {
     const reducedMotion = useReducedMotion()
-    const stagger: Variants = {
-        hidden: {},
-        show: { transition: { staggerChildren: reducedMotion ? 0 : 0.12, delayChildren: reducedMotion ? 0 : 0.08 } },
-    }
+    const stagger: Variants = { hidden: {}, show: {} }
+    // The content arrives in three short steps after the icon: the heading with its text, then the order card, then
+    // the hint and the buttons. `custom` on each element names its step.
     const reveal: Variants = {
         hidden: { opacity: 0, y: reducedMotion ? 0 : 12, filter: reducedMotion ? "none" : "blur(4px)" },
-        show: { opacity: 1, y: 0, filter: "none", transition: { duration: reducedMotion ? 0.15 : 0.5, ease: [0.22, 1, 0.36, 1] } },
+        show: (step: RevealStep = 1) => ({
+            opacity: 1,
+            y: 0,
+            filter: "none",
+            transition: { delay: reducedMotion ? 0 : REVEAL_STEP_DELAY[step], duration: reducedMotion ? 0.15 : 0.45, ease: [0.22, 1, 0.36, 1] },
+        }),
     }
     const fulfillmentConfirmed = status === "FULFILLMENT_PENDING" || status === "READY" || (status === "DELAYED" && completion?.state === "FULFILLMENT_PENDING")
     const statusFailed = status === "FAILED" || status === "INVALID"
@@ -242,7 +271,7 @@ function CheckoutSuccessStatusView({
 
     return (
         <>
-            {status === "READY" && !reducedMotion ? <CheckoutConfetti /> : null}
+            {celebrate && !reducedMotion ? <CheckoutConfetti /> : null}
             <AnimatePresence mode="wait" initial={false}>
                 <motion.div
                     key={fulfillmentConfirmed ? "confirmed" : status === "ERROR" ? "error" : statusFailed ? "failed" : "pending"}
@@ -256,23 +285,23 @@ function CheckoutSuccessStatusView({
                         <div className="mb-2 size-12 shrink-0">
                             {status === "READY" || status === "ERROR" ? (
                                 <motion.div
-                                    initial={{ opacity: 0, scale: reducedMotion ? 1 : 0.85 }}
+                                    initial={{ opacity: 0, scale: reducedMotion ? 1 : 0.8 }}
                                     animate={{ opacity: 1, scale: 1 }}
-                                    transition={{ type: "spring", stiffness: 180, damping: 18 }}
+                                    transition={{ duration: reducedMotion ? 0.15 : 0.35, ease: [0.22, 1, 0.36, 1] }}
                                     className={`flex size-12 items-center justify-center rounded-2xl shadow-[inset_0_1px_1px_#bfbfbf1a] ${status === "READY" ? "bg-brand/10 text-brand" : "bg-error/10 text-error"}`}
                                 >
-                                    {status === "READY" ? <IconCheck aria-hidden="true" size={28} /> : <IconX aria-hidden="true" size={28} />}
+                                    {status === "READY" ? <DrawnCheck reducedMotion={Boolean(reducedMotion)} /> : <IconX aria-hidden="true" size={28} />}
                                 </motion.div>
                             ) : null}
                         </div>
                     ) : null}
                     {heading && (
-                        <motion.h1 variants={reveal} className="text-3xl font-extrabold text-white">
+                        <motion.h1 variants={reveal} custom={1} className="text-3xl font-extrabold text-white">
                             {heading}
                         </motion.h1>
                     )}
                     {description && (
-                        <motion.div variants={reveal} className="max-w-lg">
+                        <motion.div variants={reveal} custom={1} className="max-w-lg">
                             {status === "DELAYED" ? (
                                 <Alert color="info">{description}</Alert>
                             ) : statusFailed ? (
@@ -283,12 +312,12 @@ function CheckoutSuccessStatusView({
                         </motion.div>
                     )}
                     {fulfillmentConfirmed && isGuestCheckout && (
-                        <motion.div variants={reveal} className="my-2 max-w-lg">
+                        <motion.div variants={reveal} custom={2} className="my-2 max-w-lg">
                             <Alert color="info">{content.guestAccountHint}</Alert>
                         </motion.div>
                     )}
                     {confirmedConfiguration && confirmedPricing ? (
-                        <motion.div variants={reveal} className="my-2 w-full text-left">
+                        <motion.div variants={reveal} custom={2} className="my-2 w-full text-left">
                             <CheckoutPricingOverview
                                 confirmedPricing={{
                                     aiTokens: confirmedConfiguration.aiTokens ?? includedQuantities?.aiTokens ?? null,
@@ -311,16 +340,16 @@ function CheckoutSuccessStatusView({
                         </motion.div>
                     ) : null}
                     {fulfillmentConfirmed && (
-                        <motion.p variants={reveal} className="text-sm text-tertiary mb-4">
+                        <motion.p variants={reveal} custom={3} className="text-sm text-tertiary mb-4">
                             {content.receiptHint}
                         </motion.p>
                     )}
                     {status === "ERROR" && (
-                        <motion.div variants={reveal}>
+                        <motion.div variants={reveal} custom={3}>
                             <Alert color="error">{errorMessage}</Alert>
                         </motion.div>
                     )}
-                    <motion.div variants={reveal}>
+                    <motion.div variants={reveal} custom={3}>
                         <AnimatePresence mode="wait" initial={false}>
                             {status === "READY" && licenseAccessUrl ? (
                                 <motion.div key="ready" initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="flex flex-col items-center gap-2">

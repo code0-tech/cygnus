@@ -444,3 +444,18 @@ test("the shown order ignores configuration in the URL and the saved return conf
     assert.equal(screen.queryByText("Max"), null)
     assert.equal(readCheckoutReturnQuery("cs_test", false), null)
 })
+
+test("plays the confetti once per purchase and not again after a reload", async () => {
+    respondWith({ state: "READY", customerId: "gid://crater/Customer/1", licenseId: "gid://crater/License/2" })
+    const props = { ...sharedProps, checkoutSearchParams, content, errorMessage, locale: "en" as const, sessionId: "cs_test" }
+
+    const first = render(<CheckoutSuccessStatus {...props} />)
+    await screen.findByRole("link", { name: content.licenseDashboardLabel })
+    assert.ok(screen.getByTestId("checkout-confetti"))
+    first.unmount()
+
+    // A reload shows the confirmed purchase without celebrating it again.
+    render(<CheckoutSuccessStatus {...props} />)
+    await screen.findByRole("link", { name: content.licenseDashboardLabel })
+    assert.equal(screen.queryByTestId("checkout-confetti"), null)
+})
