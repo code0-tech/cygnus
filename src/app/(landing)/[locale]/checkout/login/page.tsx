@@ -103,7 +103,10 @@ export default async function CheckoutLoginPage({ params, searchParams }: Checko
                                         emailLabel={content.form.emailLabel}
                                         emailPlaceholder={content.form.emailPlaceholder}
                                         errorMessage={errors.sessionUnavailable}
+                                        guestCreationErrorMessage={content.login.guestCreationErrorMessage}
                                         guestHref={guestHref}
+                                        invalidEmailMessage={content.login.invalidEmailMessage}
+                                        rateLimitErrorMessage={content.login.rateLimitErrorMessage}
                                         submitLabel={content.login.guestLabel}
                                     />
                                 </div>

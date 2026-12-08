@@ -3017,6 +3017,9 @@ export interface Checkout {
     guestHeading: string;
     guestDescription: string;
     guestLabel: string;
+    invalidEmailMessage: string;
+    guestCreationErrorMessage: string;
+    rateLimitErrorMessage: string;
   };
   summary: {
     eyebrow: string;
@@ -3933,6 +3936,9 @@ export interface CheckoutSelect<T extends boolean = true> {
         guestHeading?: T;
         guestDescription?: T;
         guestLabel?: T;
+        invalidEmailMessage?: T;
+        guestCreationErrorMessage?: T;
+        rateLimitErrorMessage?: T;
       };
   summary?:
     | T

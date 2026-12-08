@@ -32,6 +32,9 @@ export const Checkout: GlobalConfig = {
                     defaultValue: "Complete your subscription checkout without signing in.",
                 },
                 { name: "guestLabel", type: "text", required: true, localized: true, defaultValue: "Continue as guest" },
+                localizedText("invalidEmailMessage", "Please enter a valid email address.", "Bitte gib eine gültige E-Mail-Adresse ein."),
+                localizedText("guestCreationErrorMessage", "Your guest account could not be created. Please try again later.", "Dein Gastkonto konnte nicht erstellt werden. Bitte versuche es später erneut."),
+                localizedText("rateLimitErrorMessage", "Too many attempts. Please wait a moment and try again.", "Zu viele Versuche. Bitte warte einen Moment und versuche es erneut."),
             ],
         },
         {
