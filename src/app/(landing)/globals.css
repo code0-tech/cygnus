@@ -120,6 +120,15 @@
 }
 
 @layer components {
+    /*
+     * pictor clears the background of .checkbox-input with !important, so .input--not-valid on it shows nothing.
+     * The invalid state goes on the checkbox button itself instead, in the red of pictor's other invalid inputs.
+     */
+    .checkbox-input.input--not-valid .checkbox-input__button {
+        background: #1c0516 !important;
+        box-shadow: inset 0 0 0 1px rgba(217, 4, 41, 0.6) !important;
+    }
+
     .input:has(.input__control:disabled),
     .input:has(.input__control[aria-disabled="true"]),
     .input-wrapper:has(.input-wrapper__control:disabled),

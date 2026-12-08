@@ -261,10 +261,9 @@ export function CheckoutPaymentFields({
         const errorCode = error instanceof CheckoutSubmissionError ? error.errorCode : null
         if (errorCode === "MISSING_CHECKOUT_CONSENT") {
             // Crater decides what this customer must consent to. Point at what is unticked, or at every shown consent
-            // when the form considered them complete.
+            // when the form considered them complete. Each highlighted checkbox carries its own message.
             const unticked = { terms: !acceptedTerms, withdrawal: requiresWithdrawalConsent && !acceptedWithdrawalConsent }
             setConsentHighlights(unticked.terms || unticked.withdrawal ? unticked : { terms: true, withdrawal: requiresWithdrawalConsent })
-            setErrorMessage(errors.checkoutConsentMissing)
             return
         }
         if (errorCode === "INVALID_CHECKOUT_CONSENT_SESSION") {
@@ -282,7 +281,15 @@ export function CheckoutPaymentFields({
 
     const handleSubmit = async (event: React.SubmitEvent<HTMLFormElement>) => {
         event.preventDefault()
-        if (checkoutState.type !== "success" || isConfirmingRef.current || !isPaymentElementReady || !hasRequiredConsents || isTaxIdIncomplete) return
+        if (checkoutState.type !== "success" || isConfirmingRef.current || !isPaymentElementReady || isTaxIdIncomplete) return
+        // The pay button stays enabled without the consents, so a click marks each missing one with its own message
+        // instead of a greyed-out button that does not say why it is locked.
+        if (!hasRequiredConsents) {
+            setConsentHighlights({ terms: !acceptedTerms, withdrawal: requiresWithdrawalConsent && !acceptedWithdrawalConsent })
+            setErrorMessage(null)
+            setCanRestartCheckout(false)
+            return
+        }
 
         isConfirmingRef.current = true
         setIsConfirming(true)
@@ -493,19 +500,24 @@ export function CheckoutPaymentFields({
                     )}
 
                     <div className="space-y-3">
-                        <AcceptTermsCheckbox locale={locale} initialValue={false} disabled={isConfirming} formValidation={{ setValue: setTermsConsent, valid: !consentHighlights.terms }} />
+                        <AcceptTermsCheckbox
+                            locale={locale}
+                            initialValue={false}
+                            disabled={isConfirming}
+                            formValidation={{ setValue: setTermsConsent, valid: !consentHighlights.terms, notValidMessage: content.consentRequiredMessage }}
+                        />
                         {requiresWithdrawalConsent && (
                             <WithdrawalConsentCheckbox
                                 text={content.withdrawalConsentText}
                                 disabled={isConfirming}
-                                formValidation={{ setValue: setWithdrawalConsent, valid: !consentHighlights.withdrawal }}
+                                formValidation={{ setValue: setWithdrawalConsent, valid: !consentHighlights.withdrawal, notValidMessage: content.consentRequiredMessage }}
                             />
                         )}
                         <Button
                             type="submit"
                             form={paymentFormId}
                             variant="normal"
-                            disabled={isConfirming || isUpdatingBilling || !isPaymentElementReady || !isPaymentDetailsComplete || !hasRequiredConsents || isTaxIdIncomplete}
+                            disabled={isConfirming || isUpdatingBilling || !isPaymentElementReady || !isPaymentDetailsComplete || isTaxIdIncomplete}
                             className="h-12! w-full! whitespace-nowrap lg:h-10! bg-white! px-8! text-sm! text-primary! ring-1! ring-white/20! hover:bg-white/90!"
                         >
                             {isConfirming ? <ButtonLoader label={content.processingLabel} /> : content.payNowLabel}

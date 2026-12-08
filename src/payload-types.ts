@@ -3098,6 +3098,10 @@ export interface Checkout {
      * Legal consent checkbox in the payment step, shown for personal (B2C) customers only. Required before paying; never pre-checked.
      */
     withdrawalConsentText: string;
+    /**
+     * Error shown below each required consent checkbox in the payment step that is not ticked when paying.
+     */
+    consentRequiredMessage: string;
     sendOfferPrompt: string;
     /**
      * Shown below the primary billing button for business customers only.
@@ -3942,6 +3946,7 @@ export interface CheckoutSelect<T extends boolean = true> {
         payNowLabel?: T;
         securePaymentText?: T;
         withdrawalConsentText?: T;
+        consentRequiredMessage?: T;
         sendOfferPrompt?: T;
         sendOfferLabel?: T;
         sendOfferTitle?: T;

@@ -106,13 +106,16 @@ export const Checkout: GlobalConfig = {
                 }),
                 localizedText(
                     "withdrawalConsentText",
-                    "I expressly request that Code0 begins providing the service before the withdrawal period ends. I acknowledge that if I withdraw, I must pay a pro-rata amount for the service provided up to that point.",
-                    "Ich verlange ausdrücklich, dass Code0 vor Ablauf der Widerrufsfrist mit der Leistung beginnt. Mir ist bekannt, dass ich bei einem Widerruf für die bis dahin erbrachte Leistung einen anteiligen Betrag zahlen muss.",
+                    "I want Code0 to start right away. If I withdraw, I pay pro rata for the service provided until then.",
+                    "Code0 soll sofort starten. Bei einem Widerruf zahle ich anteilig für die bis dahin erbrachte Leistung.",
                     {
                         type: "textarea",
                         description: "Legal consent checkbox in the payment step, shown for personal (B2C) customers only. Required before paying; never pre-checked.",
                     }
                 ),
+                localizedText("consentRequiredMessage", "Please confirm to continue.", "Bitte bestätige, um fortzufahren.", {
+                    description: "Error shown below each required consent checkbox in the payment step that is not ticked when paying.",
+                }),
                 localizedText("sendOfferPrompt", "Need an invoice or a quote first?", "Benötigst du zuerst eine Rechnung oder ein Angebot?"),
                 {
                     name: "sendOfferLabel",
