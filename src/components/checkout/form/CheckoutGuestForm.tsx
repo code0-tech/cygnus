@@ -22,6 +22,10 @@ export function CheckoutGuestForm({ emailLabel, emailPlaceholder, errorMessage, 
     const normalizedEmail = email.trim()
     const validEmail = emailValidation(normalizedEmail)
 
+    const prefetchCheckout = () => {
+        router.prefetch(guestHref)
+    }
+
     const submit = async (event: SyntheticEvent<HTMLFormElement, SubmitEvent>) => {
         event.preventDefault()
         if (!validEmail || isSubmitting) return
@@ -51,6 +55,7 @@ export function CheckoutGuestForm({ emailLabel, emailPlaceholder, errorMessage, 
                 placeholder={emailPlaceholder}
                 value={email}
                 onChange={(event) => setEmail(event.currentTarget.value)}
+                onFocus={prefetchCheckout}
                 className="w-full!"
             />
             <Button type="submit" variant="normal" disabled={!validEmail || isSubmitting} className="h-11! w-full! font-normal! text-base!">
