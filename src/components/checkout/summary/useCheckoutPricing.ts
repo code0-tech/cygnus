@@ -91,6 +91,7 @@ export function useCheckoutPricing({ checkoutPackages, content, locale, subscrip
     })
 
     const setPaymentPeriod = (period: PaymentPeriod) => {
+        if (formState?.checkoutSession) formState.setIsPricingConfigurationPending(true)
         const nextParams = new URLSearchParams(searchParams.toString())
         nextParams.set("paymentPeriod", period)
         router.replace(`${pathname}?${nextParams.toString()}`, { scroll: false })

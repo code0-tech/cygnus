@@ -82,14 +82,20 @@ export function CheckoutSummary({ checkoutPackages, content, errors, nextSteps, 
                 ))}
             </SegmentedControl>
 
-            <CheckoutPricingOverview {...pricing.overview} content={content} locale={locale} subscriptionConfig={subscriptionConfig} />
+            <CheckoutPricingOverview
+                {...pricing.overview}
+                content={content}
+                locale={locale}
+                pricingPending={checkoutFormState?.isPricingConfigurationPending}
+                subscriptionConfig={subscriptionConfig}
+            />
 
             <div className="mt-3 flex flex-wrap items-center justify-between gap-x-4 gap-y-2 text-sm">
                 <p className="text-tertiary">{pricing.nextChargeText}</p>
                 {errors && (
                     <CheckoutDiscount
                         key={checkoutFormState?.checkoutSession?.clientSecret ?? "checkout-discount"}
-                        appliedAmount={pricing.discountAmount > 0 ? pricing.formattedDiscountAmount : null}
+                        appliedAmount={!checkoutFormState?.isPricingConfigurationPending && pricing.discountAmount > 0 ? pricing.formattedDiscountAmount : null}
                         appliedContainerId="checkout-applied-discount"
                         buttonLabel={content.pricing.discountButtonLabel}
                         discountSessionRequiredError={errors.discountSessionRequired}

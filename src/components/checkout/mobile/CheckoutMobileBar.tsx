@@ -14,12 +14,13 @@ interface CheckoutMobileBarProps {
     includingTaxSuffix: string
     locale: AppLocale
     onContinue: () => void
+    pricingPending?: boolean
     pricing: CheckoutPricing
     totalLabel: string
 }
 
 /** Fixed bottom bar below `lg` with the amount due today and the button that leads on to the checkout form. */
-export function CheckoutMobileBar({ buttonRef, continueLabel, hidden, includingTaxSuffix, locale, onContinue, pricing, totalLabel }: CheckoutMobileBarProps) {
+export function CheckoutMobileBar({ buttonRef, continueLabel, hidden, includingTaxSuffix, locale, onContinue, pricing, pricingPending = false, totalLabel }: CheckoutMobileBarProps) {
     return (
         <div
             inert={hidden || undefined}
@@ -32,13 +33,19 @@ export function CheckoutMobileBar({ buttonRef, continueLabel, hidden, includingT
                 <div className="min-w-0 flex-1">
                     <p className="truncate text-xs text-tertiary">{totalLabel}</p>
                     <p className="flex items-baseline gap-1.5">
-                        <NumberFlow
-                            value={pricing.totalPrice}
-                            className="text-lg font-semibold tabular-nums text-brand"
-                            locales={getIntlLocale(locale)}
-                            format={{ style: "currency", currency: pricing.currency.toUpperCase(), minimumFractionDigits: 2, maximumFractionDigits: 2 }}
-                        />
-                        {pricing.hasTax && <span className="text-xs text-tertiary">{includingTaxSuffix}</span>}
+                        {pricingPending ? (
+                            <span aria-hidden="true" className="inline-block h-5 w-28 animate-pulse rounded-full bg-white/10 motion-reduce:animate-none" />
+                        ) : (
+                            <>
+                                <NumberFlow
+                                    value={pricing.totalPrice}
+                                    className="text-lg font-semibold tabular-nums text-brand"
+                                    locales={getIntlLocale(locale)}
+                                    format={{ style: "currency", currency: pricing.currency.toUpperCase(), minimumFractionDigits: 2, maximumFractionDigits: 2 }}
+                                />
+                                {pricing.hasTax && <span className="text-xs text-tertiary">{includingTaxSuffix}</span>}
+                            </>
+                        )}
                     </p>
                 </div>
                 <button

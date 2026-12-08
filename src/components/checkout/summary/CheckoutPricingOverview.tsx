@@ -22,6 +22,7 @@ interface CheckoutPricingOverviewData {
     periodStart: Date
     planDescription?: string | null
     planTitle: string
+    pricingPending?: boolean
     subtotalPrice: number
     taxAmount: number
     taxAmountInclusive?: number
@@ -84,6 +85,10 @@ function TaxPlaceholder({ loading }: { loading: boolean }) {
     )
 }
 
+function PricePlaceholder({ large = false }: { large?: boolean }) {
+    return <span aria-hidden="true" className={`inline-block animate-pulse rounded-full bg-white/10 align-middle motion-reduce:animate-none ${large ? "h-5 w-28" : "h-3.5 w-20"}`} />
+}
+
 function formatCountryName(countryCode: string, locale: AppLocale) {
     try {
         return new Intl.DisplayNames([getIntlLocale(locale)], { type: "region" }).of(countryCode.toUpperCase()) ?? countryCode
@@ -104,6 +109,7 @@ function CheckoutPreviewPricingOverview({
     periodStart,
     planDescription,
     planTitle,
+    pricingPending = false,
     subtotalPrice,
     taxAmount,
     taxAmountInclusive = 0,
@@ -120,6 +126,8 @@ function CheckoutPreviewPricingOverview({
     const totalExcludingTax = Math.round((totalPrice - taxAmount - taxAmountInclusive) * 100) / 100
     const countryName = billingCountry ? formatCountryName(billingCountry, locale) : null
     const hasTax = taxAmount > 0 || taxAmountInclusive > 0
+    const showPriceSkeleton = pricingPending || taxStatus === "loading"
+    const priceValue = (amount: number) => (showPriceSkeleton ? <PricePlaceholder /> : formatAmount(amount))
     const formatTaxRate = (percentage: number | null) =>
         percentage === null
             ? formatAmount(totalExcludingTax)
@@ -152,19 +160,21 @@ function CheckoutPreviewPricingOverview({
                         {dateFormatter.format(periodStart)} — {dateFormatter.format(periodEnd)}
                     </p>
                 </div>
-                <span className="shrink-0 tabular-nums text-white">{formatAmount(lineItemAmount)}</span>
+                <span className="shrink-0 tabular-nums text-white">{priceValue(lineItemAmount)}</span>
             </div>
 
             <div className="-mx-4 mt-4 border-t border-white/5 px-4 pt-4">
                 <div className="space-y-2">
-                    <SummaryRow label={content.pricing.subtotalLabel} value={formatAmount(subtotalPrice)} />
+                    <SummaryRow label={content.pricing.subtotalLabel} value={priceValue(subtotalPrice)} />
 
                     <div id="checkout-applied-discount" className="empty:hidden" aria-live="polite" />
 
-                    <SummaryRow label={content.pricing.totalExcludingTaxLabel} value={formatAmount(totalExcludingTax)} />
+                    <SummaryRow label={content.pricing.totalExcludingTaxLabel} value={priceValue(totalExcludingTax)} />
 
-                    {taxStatus !== "ready" ? (
-                        <SummaryRow label={content.pricing.taxLabel} value={<TaxPlaceholder loading={taxStatus === "loading"} />} />
+                    {showPriceSkeleton ? (
+                        <SummaryRow label={content.pricing.taxLabel} value={<PricePlaceholder />} />
+                    ) : taxStatus !== "ready" ? (
+                        <SummaryRow label={content.pricing.taxLabel} value={<TaxPlaceholder loading={false} />} />
                     ) : taxLines.length > 0 ? (
                         taxLines.map((tax) => (
                             <SummaryRow
@@ -189,7 +199,7 @@ function CheckoutPreviewPricingOverview({
                                             {taxPercentageInclusive !== null && <span className="text-tertiary"> ({formatTaxRate(taxPercentageInclusive * 100)})</span>}
                                         </>
                                     }
-                                    value={formatAmount(taxAmountInclusive)}
+                                    value={priceValue(taxAmountInclusive)}
                                 />
                             )}
                             {(taxAmount > 0 || taxPercentage !== null) && (taxAmount > 0 || taxAmountInclusive === 0) && (
@@ -201,7 +211,7 @@ function CheckoutPreviewPricingOverview({
                                             {taxPercentage !== null && <span className="text-tertiary"> ({formatTaxRate(taxPercentage * 100)})</span>}
                                         </>
                                     }
-                                    value={formatAmount(taxAmount)}
+                                    value={priceValue(taxAmount)}
                                 />
                             )}
                         </>
@@ -213,13 +223,17 @@ function CheckoutPreviewPricingOverview({
                 <span className="font-semibold text-white">{content.pricing.totalDueTodayLabel}</span>
 
                 <div className="flex items-baseline gap-2">
-                    <NumberFlow
-                        value={totalPrice}
-                        className="text-lg font-semibold tabular-nums text-brand"
-                        locales={getIntlLocale(locale)}
-                        format={{ style: "currency", currency: currency.toUpperCase(), minimumFractionDigits: 2, maximumFractionDigits: 2 }}
-                    />
-                    {hasTax && <span className="text-sm text-tertiary">{content.pricing.totalIncludingTaxSuffix}</span>}
+                    {showPriceSkeleton ? (
+                        <PricePlaceholder large />
+                    ) : (
+                        <NumberFlow
+                            value={totalPrice}
+                            className="text-lg font-semibold tabular-nums text-brand"
+                            locales={getIntlLocale(locale)}
+                            format={{ style: "currency", currency: currency.toUpperCase(), minimumFractionDigits: 2, maximumFractionDigits: 2 }}
+                        />
+                    )}
+                    {!showPriceSkeleton && hasTax && <span className="text-sm text-tertiary">{content.pricing.totalIncludingTaxSuffix}</span>}
                 </div>
             </div>
         </Card>

@@ -8,6 +8,7 @@ import { useMobileCheckoutView } from "@/components/checkout/mobile/useMobileChe
 import { CheckoutLegalFooter } from "@/components/checkout/shared/CheckoutLegalFooter"
 import { CheckoutSummary } from "@/components/checkout/summary/CheckoutSummary"
 import { useCheckoutPricing } from "@/components/checkout/summary/useCheckoutPricing"
+import { useOptionalCheckoutFormState } from "@/components/checkout/form/CheckoutFormProvider"
 import { useCheckoutStage } from "@/components/checkout/state/CheckoutStageProvider"
 import type { CheckoutData, ErrorsContent, SubscriptionConfigData } from "@/lib/cms"
 import type { AppLocale } from "@/lib/i18n"
@@ -69,6 +70,7 @@ interface CheckoutPageLayoutProps {
  */
 function CheckoutPageLayout({ errors, form, legalFooter, locale, summaryProps }: CheckoutPageLayoutProps) {
     const { hasError, stage } = useCheckoutStage()
+    const checkoutFormState = useOptionalCheckoutFormState()
     const isMobile = useIsMobileCheckout()
     const pricing = useCheckoutPricing({ ...summaryProps, locale })
     const { goBack, setView, showForm, view } = useMobileCheckoutView(isMobile)
@@ -166,6 +168,7 @@ function CheckoutPageLayout({ errors, form, legalFooter, locale, summaryProps }:
                     locale={locale}
                     onContinue={showForm}
                     pricing={pricing}
+                    pricingPending={checkoutFormState?.isPricingConfigurationPending}
                     totalLabel={content.pricing.totalDueTodayLabel}
                 />
             ) : (
