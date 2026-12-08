@@ -61,6 +61,10 @@ mock.module("@code0-tech/pictor", {
         DialogTitle: ({ children }: { children: React.ReactNode }) => <h2>{children}</h2>,
         DialogTrigger: TestDialogTrigger,
         TextInput: (props: React.InputHTMLAttributes<HTMLInputElement>) => <div className="input"><input {...props} /></div>,
+        Tooltip: ({ children }: { children: React.ReactNode }) => <>{children}</>,
+        TooltipContent: ({ children }: { children: React.ReactNode }) => <>{children}</>,
+        TooltipPortal: ({ children }: { children: React.ReactNode }) => <>{children}</>,
+        TooltipTrigger: ({ children }: { children: React.ReactNode }) => <>{children}</>,
     },
 })
 mock.module("@/components/checkout/summary/CheckoutPricingOverview", { namedExports: { CheckoutPricingOverview: () => null } })

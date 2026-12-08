@@ -73,16 +73,8 @@ function SummaryRow({ label, value }: { label: ReactNode; value: ReactNode }) {
     )
 }
 
-function TaxPlaceholder({ loading }: { loading: boolean }) {
-    return loading ? (
-        <span data-testid="checkout-tax-placeholder" className="inline-block h-3 w-12 animate-pulse rounded-full bg-white/10 align-middle motion-reduce:animate-none">
-            <span className="sr-only">…</span>
-        </span>
-    ) : (
-        <span data-testid="checkout-tax-placeholder" className="text-tertiary">
-            —
-        </span>
-    )
+function TaxPlaceholder() {
+    return <span data-testid="checkout-tax-placeholder" className="text-tertiary">—</span>
 }
 
 function PricePlaceholder({ large = false }: { large?: boolean }) {
@@ -171,10 +163,12 @@ function CheckoutPreviewPricingOverview({
 
                     <SummaryRow label={content.pricing.totalExcludingTaxLabel} value={priceValue(totalExcludingTax)} />
 
-                    {showPriceSkeleton ? (
+                    {taxStatus === "loading" ? (
+                        <SummaryRow label={content.pricing.taxLabel} value={<span data-testid="checkout-tax-placeholder"><PricePlaceholder /></span>} />
+                    ) : showPriceSkeleton ? (
                         <SummaryRow label={content.pricing.taxLabel} value={<PricePlaceholder />} />
                     ) : taxStatus !== "ready" ? (
-                        <SummaryRow label={content.pricing.taxLabel} value={<TaxPlaceholder loading={false} />} />
+                        <SummaryRow label={content.pricing.taxLabel} value={<TaxPlaceholder />} />
                     ) : taxLines.length > 0 ? (
                         taxLines.map((tax) => (
                             <SummaryRow

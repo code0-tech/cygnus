@@ -78,6 +78,10 @@ mock.module("@code0-tech/pictor", {
         },
         SegmentedControlItem: Passthrough,
         TextInput: Passthrough,
+        Tooltip: Passthrough,
+        TooltipContent: Passthrough,
+        TooltipPortal: Passthrough,
+        TooltipTrigger: Passthrough,
     },
 })
 
@@ -131,7 +135,7 @@ test("marks the tax as loading only while Stripe is still loading the checkout s
     cleanup()
     formState = { checkoutSession: { clientSecret: "cs_test" }, stripeCheckoutReady: true }
     renderSummary()
-    assert.equal(pricingOverviewProps?.taxStatus, "unknown")
+    assert.equal(pricingOverviewProps?.taxStatus, "loading")
 
     cleanup()
     formState = null

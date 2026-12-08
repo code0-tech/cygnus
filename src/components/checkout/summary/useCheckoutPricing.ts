@@ -73,7 +73,7 @@ export function useCheckoutPricing({ checkoutPackages, content, locale, subscrip
     const periodStart = new Date()
     const periodEnd = new Date(periodStart)
     periodEnd.setMonth(periodEnd.getMonth() + getPaymentPeriodMonths(paymentPeriod))
-    const taxStatus: CheckoutTaxStatus = stripePricing || taxQuote ? "ready" : formState?.checkoutSession && !formState.stripeCheckoutReady ? "loading" : "unknown"
+    const taxStatus: CheckoutTaxStatus = stripePricing || taxQuote ? "ready" : formState?.checkoutSession ? "loading" : "unknown"
     const dateFormatter = new Intl.DateTimeFormat(locale === "de" ? "de-DE" : "en-GB", { day: "numeric", month: "short", year: "numeric" })
     const monthlyPeriodSuffix = subscriptionConfig.paymentPeriod.monthlyPeriodSuffix ?? content.pricing.perMonthSuffix
 
