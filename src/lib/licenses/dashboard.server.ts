@@ -92,6 +92,32 @@ async function loadLicenseDetail(client: ReturnType<typeof createApolloClient>, 
     throw new Error("Crater returned a different subscription while loading a license detail.")
 }
 
+const LICENSE_DASHBOARD_VIEWS = ["dashboard", "customer", "license"] as const
+type LicenseDashboardView = (typeof LICENSE_DASHBOARD_VIEWS)[number]
+
+function isLicenseDashboardView(value: string): value is LicenseDashboardView {
+    return (LICENSE_DASHBOARD_VIEWS as readonly string[]).includes(value)
+}
+
+type ViewRequest = { customerId: string; licenseId: string; licenseAfter: string | null; invoiceAfter: string | null }
+
+/** The Crater data of the requested view. Independent of the sidebar lookup, so both can be requested together. */
+async function requestView(client: ReturnType<typeof createApolloClient>, view: LicenseDashboardView, { customerId, licenseId, licenseAfter, invoiceAfter }: ViewRequest) {
+    if (view === "license") {
+        return { view, licenseLookup: await loadLicenseDetail(client, customerId, licenseId, invoiceAfter) }
+    }
+    if (view === "dashboard") {
+        const result = await client.query({ query: LICENSE_DASHBOARD, fetchPolicy: "no-cache" })
+        return { view, currentUser: result.data?.currentUser }
+    }
+    const result = await client.query({
+        query: LICENSE_CUSTOMER_DETAIL,
+        variables: { ...(licenseAfter ? { licenseAfter } : {}) },
+        fetchPolicy: "no-cache",
+    })
+    return { view, currentUser: result.data?.currentUser }
+}
+
 export async function loadLicenseDashboardData(requestUrl: URL, sessionToken: string): Promise<LicenseDashboardLoadResult> {
     const view = requestUrl.searchParams.get("view") ?? "dashboard"
     const customerId = requestUrl.searchParams.get("customerId") ?? ""
@@ -100,7 +126,7 @@ export async function loadLicenseDashboardData(requestUrl: URL, sessionToken: st
     const invoiceAfter = readCursor(requestUrl, "invoiceAfter")
     const includeNavigation = requestUrl.searchParams.get("includeNavigation") !== "false"
 
-    if (!(["dashboard", "customer", "license"] as const).includes(view as "dashboard" | "customer" | "license")) {
+    if (!isLicenseDashboardView(view)) {
         return { error: "view must be dashboard, customer, or license.", status: 400 }
     }
     if (view !== "dashboard" && !isCustomerId(customerId)) return { error: "A valid Crater customer id is required.", status: 400 }
@@ -110,18 +136,29 @@ export async function loadLicenseDashboardData(requestUrl: URL, sessionToken: st
     }
 
     const client = createApolloClient(sessionToken)
+
+    // The sidebar and the view do not depend on each other, so they share one Crater round trip. allSettled keeps the
+    // sidebar's 401/404 ahead of a view failure: for a foreign customerId the view lookup may fail for that same reason.
+    const [navigationOutcome, viewOutcome] = await Promise.allSettled([
+        includeNavigation ? collectNavigationLicenses(client) : Promise.resolve(null),
+        requestView(client, view, { customerId, licenseId, licenseAfter, invoiceAfter }),
+    ])
+
+    if (navigationOutcome.status === "rejected") throw navigationOutcome.reason
+    const navigationLookup = navigationOutcome.value
     let navigationLicenses: LicenseDashboardLicense[] | undefined
 
-    if (includeNavigation) {
-        const navigationLookup = await collectNavigationLicenses(client)
+    if (navigationLookup) {
         if (navigationLookup.status === "unauthenticated") return { error: "The Crater session has no authenticated user.", status: 401 }
         navigationLicenses = navigationLookup.navigationLicenses
         if (view !== "dashboard" && navigationLookup.customerId !== customerId) return { error: "The requested customer was not found.", status: 404 }
     }
 
-    if (view === "dashboard") {
-        const result = await client.query({ query: LICENSE_DASHBOARD, fetchPolicy: "no-cache" })
-        const currentUser = result.data?.currentUser
+    if (viewOutcome.status === "rejected") throw viewOutcome.reason
+    const viewData = viewOutcome.value
+
+    if (viewData.view === "dashboard") {
+        const currentUser = viewData.currentUser
         if (!currentUser) return { error: "The Crater session has no authenticated user.", status: 401 }
 
         const data = mapUserData(currentUser)
@@ -136,8 +173,8 @@ export async function loadLicenseDashboardData(requestUrl: URL, sessionToken: st
         }
     }
 
-    if (view === "license") {
-        const licenseLookup = await loadLicenseDetail(client, customerId, licenseId, invoiceAfter)
+    if (viewData.view === "license") {
+        const licenseLookup = viewData.licenseLookup
         if (licenseLookup.status === "unauthenticated") return { error: "The Crater session has no authenticated user.", status: 401 }
         if (licenseLookup.status === "missing") return { error: "The requested license was not found.", status: 404 }
 
@@ -162,12 +199,7 @@ export async function loadLicenseDashboardData(requestUrl: URL, sessionToken: st
         }
     }
 
-    const detailResult = await client.query({
-        query: LICENSE_CUSTOMER_DETAIL,
-        variables: { ...(licenseAfter ? { licenseAfter } : {}) },
-        fetchPolicy: "no-cache",
-    })
-    const detailUser = detailResult.data?.currentUser
+    const detailUser = viewData.currentUser
     if (!detailUser) return { error: "The Crater session has no authenticated user.", status: 401 }
 
     const detailData = mapUserData(detailUser)
