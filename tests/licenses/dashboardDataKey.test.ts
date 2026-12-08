@@ -37,11 +37,12 @@ test("the dashboard request carries exactly the scope of the data key", async ()
             origin: "https://example.test",
             pagination: { cursor: "abc", resource: "licenses" },
         })
+        await fetchLicenseDashboard(createLicenseDashboardDataKey("/de/licenses/customer/1"), { includeNavigation: false, origin: "https://example.test" })
     } finally {
         fetchMock.mock.restore()
     }
 
-    const [license, dashboard, customerPage] = requestedUrls.map((url) => new URL(url))
+    const [license, dashboard, customerPage, customerWithoutNavigation] = requestedUrls.map((url) => new URL(url))
     assert.equal(license.pathname, "/api/crater/licenses")
     assert.deepEqual(Object.fromEntries(license.searchParams), {
         view: "license",
@@ -53,6 +54,11 @@ test("the dashboard request carries exactly the scope of the data key", async ()
         view: "customer",
         customerId: "gid://crater/Customer/1",
         licenseAfter: "abc",
+        includeNavigation: "false",
+    })
+    assert.deepEqual(Object.fromEntries(customerWithoutNavigation.searchParams), {
+        view: "customer",
+        customerId: "gid://crater/Customer/1",
         includeNavigation: "false",
     })
 })

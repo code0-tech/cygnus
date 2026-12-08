@@ -81,6 +81,12 @@ export function LicenseDataProvider({ children, loadError, sessionError }: { chi
     const requestIdRef = useRef(0)
     const requestInFlightRef = useRef(false)
     const queuedReloadRef = useRef(false)
+    // The sidebar navigation pages through every subscription of the customer on the server, so it is loaded once and
+    // kept across route changes. reload() bumps the requested version; the navigation is requested again until a
+    // response for that version arrives, which also covers aborted requests and reloads queued behind a running one.
+    const requestedNavigationVersionRef = useRef(0)
+    const loadedNavigationVersionRef = useRef<number | null>(null)
+    const [navigationLicenses, setNavigationLicenses] = useState<LicenseDashboardLicense[] | null>(null)
     const [data, setData] = useState<LicenseDashboardData>(EMPTY_LICENSE_DASHBOARD_DATA)
     const [hasLoadedOnce, setHasLoadedOnce] = useState(false)
     const [isLoading, setIsLoading] = useState(true)
@@ -95,6 +101,7 @@ export function LicenseDataProvider({ children, loadError, sessionError }: { chi
     const [reloadKey, setReloadKey] = useState(0)
     const [paymentPoll, setPaymentPoll] = useState<{ attempt: number; payment: AwaitedPayment; startedAt: number } | null>(null)
     const reload = useCallback(() => {
+        requestedNavigationVersionRef.current += 1
         if (requestInFlightRef.current) {
             queuedReloadRef.current = true
             return
@@ -112,12 +119,13 @@ export function LicenseDataProvider({ children, loadError, sessionError }: { chi
     )
 
     const updateCustomer: LicenseDataContextValue["updateCustomer"] = (id, values) => {
+        const renameLicense = (license: LicenseDashboardLicense) => (license.customerId === id ? { ...license, customerName: values.name || values.email || id } : license)
         setData((current) => ({
             ...current,
             customers: current.customers.map((customer) => (customer.id === id ? { ...customer, ...values } : customer)),
-            licenses: current.licenses.map((license) => (license.customerId === id ? { ...license, customerName: values.name || values.email || id } : license)),
-            navigationLicenses: current.navigationLicenses?.map((license) => (license.customerId === id ? { ...license, customerName: values.name || values.email || id } : license)),
+            licenses: current.licenses.map(renameLicense),
         }))
+        setNavigationLicenses((current) => current?.map(renameLicense) ?? null)
     }
 
     // Drops a deleted customer at once, so pages that forward to the first customer do not lead back to it.
@@ -126,8 +134,8 @@ export function LicenseDataProvider({ children, loadError, sessionError }: { chi
             ...current,
             customers: current.customers.filter((customer) => customer.id !== id),
             licenses: current.licenses.filter((license) => license.customerId !== id),
-            navigationLicenses: current.navigationLicenses?.filter((license) => license.customerId !== id),
         }))
+        setNavigationLicenses((current) => current?.filter((license) => license.customerId !== id) ?? null)
     }
 
     const updateLicense: LicenseDataContextValue["updateLicense"] = (id, values) => {
@@ -139,11 +147,8 @@ export function LicenseDataProvider({ children, loadError, sessionError }: { chi
         }
         const applyPatch = (license: LicenseDashboardLicense) =>
             license.id === id ? { ...license, ...patch, ...(values.subscriptionStatus ? { status: deriveLicenseStatus(values.subscriptionStatus, Boolean(license.licenseId)) } : {}) } : license
-        setData((current) => ({
-            ...current,
-            licenses: current.licenses.map(applyPatch),
-            navigationLicenses: current.navigationLicenses?.map(applyPatch),
-        }))
+        setData((current) => ({ ...current, licenses: current.licenses.map(applyPatch) }))
+        setNavigationLicenses((current) => current?.map(applyPatch) ?? null)
     }
 
     useEffect(() => {
@@ -176,7 +181,10 @@ export function LicenseDataProvider({ children, loadError, sessionError }: { chi
             window.history.replaceState(window.history.state, "", sanitizedUrl.toString())
         }
 
-        void fetchLicenseDashboard(dataKey, { origin: currentUrl.origin, signal: controller.signal })
+        const navigationVersion = requestedNavigationVersionRef.current
+        const includeNavigation = loadedNavigationVersionRef.current !== navigationVersion
+
+        void fetchLicenseDashboard(dataKey, { includeNavigation, origin: currentUrl.origin, signal: controller.signal })
             .then(({ data: nextData, status }) => {
                 if (status === 401 || status === 403) {
                     setNeedsLogin(true)
@@ -195,7 +203,12 @@ export function LicenseDataProvider({ children, loadError, sessionError }: { chi
                 }
                 if (!nextData) throw new Error(loadError)
                 setNeedsLogin(false)
-                setData(nextData)
+                const { navigationLicenses: nextNavigationLicenses, ...nextViewData } = nextData
+                setData(nextViewData)
+                if (includeNavigation && nextNavigationLicenses) {
+                    setNavigationLicenses(nextNavigationLicenses)
+                    loadedNavigationVersionRef.current = navigationVersion
+                }
                 setHasLoadedOnce(true)
                 loadedDataKeyRef.current = dataKey
             })
@@ -244,7 +257,6 @@ export function LicenseDataProvider({ children, loadError, sessionError }: { chi
                 setData((current) => ({
                     customers: mergeById(current.customers, nextData.customers),
                     licenses: mergeLicensePages(current.licenses, nextData.licenses),
-                    navigationLicenses: mergeLicensePages(current.navigationLicenses ?? [], nextData.navigationLicenses ?? []),
                     pagination: { ...current.pagination, ...nextData.pagination },
                 }))
             } catch (error) {
@@ -301,7 +313,8 @@ export function LicenseDataProvider({ children, loadError, sessionError }: { chi
                 notice,
                 reload,
                 removeCustomer,
-                sidebarLicenses: data.navigationLicenses ? mergeLicensePages(data.navigationLicenses, data.licenses) : data.licenses,
+                navigationLicenses: navigationLicenses ?? undefined,
+                sidebarLicenses: navigationLicenses ? mergeLicensePages(navigationLicenses, data.licenses) : data.licenses,
                 updateCustomer,
                 updateLicense,
             }}

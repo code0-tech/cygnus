@@ -5,9 +5,11 @@ import { installDomTestEnvironment } from "../helpers/domTestEnvironment"
 
 installDomTestEnvironment("https://code0.example/en/licenses?token=legacy-secret")
 
+let pathname = "/en/licenses"
+
 mock.module("next/navigation", {
     namedExports: {
-        usePathname: () => "/en/licenses",
+        usePathname: () => pathname,
     },
 })
 
@@ -55,7 +57,52 @@ afterEach(() => {
     cleanup()
     globalThis.fetch = originalFetch
     Date.now = originalDateNow
+    pathname = "/en/licenses"
     window.history.replaceState({}, "", "/en/licenses?token=legacy-secret")
+})
+
+function SidebarState() {
+    const { isLoading, isRefreshing, reload, sidebarLicenses } = useLicenseData()
+    return (
+        <div>
+            <span>{isLoading || isRefreshing ? "busy" : `sidebar: ${sidebarLicenses.map((license) => license.id).join(",")}`}</span>
+            <button type="button" onClick={reload}>
+                Reload
+            </button>
+        </div>
+    )
+}
+
+test("keeps the sidebar navigation across route changes and requests it again only on reload", async () => {
+    const requests: URL[] = []
+    globalThis.fetch = (async (input) => {
+        const url = new URL(String(input))
+        requests.push(url)
+        const withNavigation = url.searchParams.get("includeNavigation") !== "false"
+        const navigationLicenses = [{ id: `navigation-${requests.length}`, customerId: "gid://crater/Customer/1", invoices: [] }]
+        return new Response(JSON.stringify({ customers: [], licenses: [], ...(withNavigation ? { navigationLicenses } : {}) }), { status: 200 })
+    }) as typeof fetch
+    const tree = () => (
+        <LicenseDataProvider loadError="Could not load licenses." sessionError="Session unavailable">
+            <SidebarState />
+        </LicenseDataProvider>
+    )
+
+    const { rerender } = render(tree())
+    assert.ok(await screen.findByText("sidebar: navigation-1"))
+    assert.equal(requests[0].searchParams.has("includeNavigation"), false)
+
+    pathname = "/en/licenses/customer/1"
+    rerender(tree())
+    await waitFor(() => assert.equal(requests.length, 2))
+    assert.equal(requests[1].searchParams.get("view"), "customer")
+    assert.equal(requests[1].searchParams.get("includeNavigation"), "false")
+    assert.ok(await screen.findByText("sidebar: navigation-1"))
+
+    fireEvent.click(screen.getByRole("button", { name: "Reload" }))
+    assert.ok(await screen.findByText("sidebar: navigation-3"))
+    assert.equal(requests[2].searchParams.get("view"), "customer")
+    assert.equal(requests[2].searchParams.has("includeNavigation"), false)
 })
 
 test("loads licenses through the HttpOnly cookie without exposing a session token to JavaScript", async () => {

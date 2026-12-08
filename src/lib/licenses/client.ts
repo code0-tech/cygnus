@@ -44,21 +44,29 @@ export function createLicenseDashboardDataKey(pathname: string) {
     return params.toString()
 }
 
-function createLicenseDashboardUrl(dataKey: string, origin: string, pagination?: LicenseDashboardRequest) {
+interface LicenseDashboardFetchOptions {
+    /** Whether the sidebar navigation (every license of the customer) is requested. Never sent with a pagination request. */
+    includeNavigation?: boolean
+    origin: string
+    pagination?: LicenseDashboardRequest
+    signal?: AbortSignal
+}
+
+function createLicenseDashboardUrl(dataKey: string, { includeNavigation = true, origin, pagination }: LicenseDashboardFetchOptions) {
     const dataUrl = new URL("/api/crater/licenses", origin)
     dataUrl.search = dataKey
 
     if (pagination) {
         const cursorName = pagination.resource === "customers" ? "customerAfter" : pagination.resource === "licenses" ? "licenseAfter" : "invoiceAfter"
         dataUrl.searchParams.set(cursorName, pagination.cursor)
-        dataUrl.searchParams.set("includeNavigation", "false")
     }
+    if (pagination || !includeNavigation) dataUrl.searchParams.set("includeNavigation", "false")
 
     return dataUrl
 }
 
-export async function fetchLicenseDashboard(dataKey: string, options: { origin: string; pagination?: LicenseDashboardRequest; signal?: AbortSignal }) {
-    const response = await fetch(createLicenseDashboardUrl(dataKey, options.origin, options.pagination), {
+export async function fetchLicenseDashboard(dataKey: string, options: LicenseDashboardFetchOptions) {
+    const response = await fetch(createLicenseDashboardUrl(dataKey, options), {
         cache: "no-store",
         credentials: "same-origin",
         signal: options.signal,
