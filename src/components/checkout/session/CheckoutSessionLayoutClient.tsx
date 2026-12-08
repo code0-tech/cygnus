@@ -6,7 +6,7 @@ import { Container } from "@code0-tech/pictor"
 import { IconLock } from "@tabler/icons-react"
 import Image from "next/image"
 import Link from "next/link"
-import { useSearchParams } from "next/navigation"
+import { usePathname, useSearchParams } from "next/navigation"
 import type { ReactNode } from "react"
 import type { ErrorsContent } from "@/lib/cms"
 
@@ -18,6 +18,7 @@ interface CheckoutSessionLayoutClientProps {
 
 export function CheckoutSessionLayoutClient({ children, errors, secureCheckoutLabel }: CheckoutSessionLayoutClientProps) {
     const guestCheckout = useSearchParams().get("guestCheckout")
+    const isSuccessPage = usePathname()?.endsWith("/checkout/success") ?? false
     return (
         <>
             <div className="shrink-0 border-b border-white/10 bg-primary/50 py-3 backdrop-blur-sm">
@@ -25,7 +26,7 @@ export function CheckoutSessionLayoutClient({ children, errors, secureCheckoutLa
                     <Link href="/" className="inline-flex shrink-0">
                         <Image src="/code0_text_logo_white.png" alt="code0" width={100} height={100} className="h-7 w-28 sm:h-8 sm:w-32" loading="eager" />
                     </Link>
-                    {secureCheckoutLabel && (
+                    {secureCheckoutLabel && !isSuccessPage && (
                         <span className="flex items-center gap-1.5 text-sm text-secondary">
                             <IconLock aria-hidden="true" size={16} />
                             <span className="max-sm:sr-only">{secureCheckoutLabel}</span>
