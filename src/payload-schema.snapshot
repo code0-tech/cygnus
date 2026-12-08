@@ -2571,6 +2571,8 @@ export const checkout_locales = pgTable('checkout_locales', {
   success_paymentMethodLabel: varchar('success_payment_method_label').notNull(),
   success_receiptEmailLabel: varchar('success_receipt_email_label').notNull(),
   success_nextBillingDateLabel: varchar('success_next_billing_date_label').notNull(),
+  success_supportText: varchar('success_support_text').notNull(),
+  success_supportEmail: varchar('success_support_email').notNull(),
   success_guestAccountHint: varchar('success_guest_account_hint').notNull(),
   success_failedHeading: varchar('success_failed_heading').notNull().default("Payment failed"),
   success_failedDescription: varchar('success_failed_description').notNull().default("Stripe could not process your payment. You have not been charged and no subscription was created."),

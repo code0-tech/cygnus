@@ -3183,6 +3183,14 @@ export interface Checkout {
      */
     nextBillingDateLabel: string;
     /**
+     * Lead-in of the support line shown below the actions once the payment is confirmed.
+     */
+    supportText: string;
+    /**
+     * Support address linked in the support line.
+     */
+    supportEmail: string;
+    /**
      * Shown after payment confirmation for guest checkouts only.
      */
     guestAccountHint: string;
@@ -4018,6 +4026,8 @@ export interface CheckoutSelect<T extends boolean = true> {
         paymentMethodLabel?: T;
         receiptEmailLabel?: T;
         nextBillingDateLabel?: T;
+        supportText?: T;
+        supportEmail?: T;
         guestAccountHint?: T;
         failedHeading?: T;
         failedDescription?: T;

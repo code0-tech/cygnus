@@ -106,6 +106,18 @@ function CheckoutReceiptDetails({ content, locale, receipt }: { content: Success
     )
 }
 
+/** "Questions? support@…" */
+function CheckoutSupportLine({ content }: { content: SuccessContent }) {
+    return (
+        <p className="flex flex-wrap items-center justify-center gap-x-2 gap-y-1 text-sm text-tertiary">
+            <span>{content.supportText}</span>
+            <a href={`mailto:${content.supportEmail}`} className="text-secondary underline underline-offset-2 transition-colors hover:text-brand">
+                {content.supportEmail}
+            </a>
+        </p>
+    )
+}
+
 // LinkButton draws its hover underline as a background on the label; a link styled as a button must not get it.
 const LINK_BUTTON_CLASS_NAME = "button button--secondary button--xs [&>span]:bg-none!"
 
@@ -454,6 +466,11 @@ function CheckoutSuccessStatusView({
                             )}
                         </AnimatePresence>
                     </motion.div>
+                    {fulfillmentConfirmed || status === "DELAYED" || status === "ERROR" ? (
+                        <motion.div variants={reveal} custom={3} className="mt-4">
+                            <CheckoutSupportLine content={content} />
+                        </motion.div>
+                    ) : null}
                 </motion.div>
             </AnimatePresence>
         </>

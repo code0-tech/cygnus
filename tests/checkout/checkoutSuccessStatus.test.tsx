@@ -72,6 +72,8 @@ const content: CheckoutData["success"] = {
     paymentMethodLabel: "Payment method",
     receiptEmailLabel: "Receipt sent to",
     nextBillingDateLabel: "Next billing date",
+    supportText: "Questions?",
+    supportEmail: "support@codezero.build",
     guestAccountHint: "You will receive an email with a link to create your account. Complete your account setup using that link to continue.",
     failedHeading: "Payment failed",
     failedDescription: "Stripe could not process your payment.",
@@ -404,6 +406,31 @@ test("shows no receipt block when the receipt is unavailable", async () => {
     await screen.findByRole("link", { name: content.licenseDashboardLabel })
     assert.equal(screen.queryByText(content.invoiceNumberLabel), null)
     assert.equal(screen.queryByText(content.paymentMethodLabel), null)
+})
+
+test("offers support by email once the payment is confirmed", async () => {
+    respondWith({ state: "READY", customerId: "gid://crater/Customer/1", licenseId: "gid://crater/License/2" })
+    render(<CheckoutSuccessStatus {...sharedProps} checkoutSearchParams={checkoutSearchParams} content={content} errorMessage={errorMessage} locale="en" sessionId="cs_test" />)
+
+    await screen.findByRole("link", { name: content.licenseDashboardLabel })
+    assert.ok(screen.getByText(content.supportText))
+    assert.equal(screen.getByRole("link", { name: content.supportEmail }).getAttribute("href"), "mailto:support@codezero.build")
+})
+
+test("keeps the support contact visible when the status check fails", async () => {
+    respondWith({ error: "Temporarily unavailable" }, 502)
+    render(<CheckoutSuccessStatus {...sharedProps} checkoutSearchParams={checkoutSearchParams} content={content} errorMessage={errorMessage} locale="en" sessionId="cs_test" />)
+
+    await screen.findByText(errorMessage)
+    assert.ok(screen.getByRole("link", { name: content.supportEmail }))
+})
+
+test("does not show the support contact for a declined payment", async () => {
+    respondWith({ state: "FAILED", customerId: "gid://crater/Customer/1", licenseId: null })
+    render(<CheckoutSuccessStatus {...sharedProps} checkoutSearchParams={checkoutSearchParams} content={content} errorMessage={errorMessage} locale="en" sessionId="cs_test" />)
+
+    await screen.findByText(content.failedHeading)
+    assert.equal(screen.queryByRole("link", { name: content.supportEmail }), null)
 })
 
 test("downloads the Crater license next to the dashboard for self-hosted", async () => {

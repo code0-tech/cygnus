@@ -219,6 +219,8 @@ export const Checkout: GlobalConfig = {
                 localizedText("paymentMethodLabel", "Payment method", "Zahlungsart", { description: "Receipt detail shown once the license is ready." }),
                 localizedText("receiptEmailLabel", "Receipt sent to", "Beleg geht an", { description: "Receipt detail shown once the license is ready." }),
                 localizedText("nextBillingDateLabel", "Next billing date", "Nächste Abrechnung", { description: "Receipt detail shown once the license is ready." }),
+                localizedText("supportText", "Questions?", "Fragen?", { description: "Lead-in of the support line shown below the actions once the payment is confirmed." }),
+                localizedText("supportEmail", "support@codezero.build", "support@codezero.build", { description: "Support address linked in the support line." }),
                 localizedText(
                     "guestAccountHint",
                     "You will receive an email with a link to create your account. Complete your account setup using that link to continue.",

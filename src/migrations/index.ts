@@ -246,6 +246,7 @@ import * as migration_20261207_090000_action_preview_block from './20261207_0900
 import * as migration_20261208_120000_checkout_period_change_tooltip from './20261208_120000_checkout_period_change_tooltip';
 import * as migration_20261208_140000_checkout_consent_copy from './20261208_140000_checkout_consent_copy';
 import * as migration_20261208_160000_checkout_success_receipt_labels from './20261208_160000_checkout_success_receipt_labels';
+import * as migration_20261208_180000_checkout_success_support from './20261208_180000_checkout_success_support';
 
 export const migrations = [
   {
@@ -1482,5 +1483,10 @@ export const migrations = [
     up: migration_20261208_160000_checkout_success_receipt_labels.up,
     down: migration_20261208_160000_checkout_success_receipt_labels.down,
     name: '20261208_160000_checkout_success_receipt_labels',
+  },
+  {
+    up: migration_20261208_180000_checkout_success_support.up,
+    down: migration_20261208_180000_checkout_success_support.down,
+    name: '20261208_180000_checkout_success_support',
   },
 ];
