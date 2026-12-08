@@ -34,7 +34,7 @@ export function CheckoutNewCustomerForm({ onSubmit, sendOffer }: CheckoutNewCust
         >
             <section className="w-full space-y-4">
                 <h3 className="text-lg text-white">{content.contactHeading}</h3>
-                <div>
+                <div className={guestEmail ? "checkout-locked-input" : undefined}>
                     <CheckoutFieldLabel htmlFor={emailInputId}>{content.emailLabel}</CheckoutFieldLabel>
                     <EmailInput
                         id={emailInputId}

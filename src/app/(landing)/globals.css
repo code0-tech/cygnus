@@ -130,22 +130,15 @@
     }
 
     /*
-     * A value the visitor cannot change but that should read like the surrounding fields. The control stays disabled;
-     * only the disabled look (pictor's dimming and the rule above) is undone, matching Stripe's .Input in
-     * src/lib/stripeAppearance.ts. Everything is !important: pictor's unlayered rules and the important rule above
-     * would otherwise win over this layer.
+     * A value the visitor cannot change, such as the account or guest email. It keeps the disabled look of the rule
+     * above (darker surface, no highlight, not-allowed cursor) and mutes the text, so it does not read like an editable
+     * field. Only the font size is aligned with Stripe's .Input in src/lib/stripeAppearance.ts. The !important flags
+     * are needed because pictor's unlayered rules would otherwise win over this layer.
      */
-    .checkout-locked-input .input-wrapper:has(.input-wrapper__control:disabled) {
-        cursor: default !important;
-        opacity: 1 !important;
-        background: #272532 !important;
-        box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.1) !important;
-    }
-
     .checkout-locked-input .input-wrapper__control:disabled {
-        color: #ffffff !important;
-        -webkit-text-fill-color: #ffffff;
-        opacity: 1 !important;
+        cursor: not-allowed !important;
+        color: rgba(255, 255, 255, 0.45) !important;
+        -webkit-text-fill-color: rgba(255, 255, 255, 0.45);
         font-size: 13px !important;
     }
 
