@@ -2,6 +2,7 @@
 
 import { getStripePricingFromSession, getTaxQuoteFromSession, type CheckoutTaxIdDraft } from "@/lib/checkout/stripeCheckout"
 import { CheckoutSubmissionError, recordCheckoutConsent } from "@/lib/checkout/client"
+import { saveCheckoutReturnQuery } from "@/lib/checkout/checkoutReturn"
 import { AcceptTermsCheckbox } from "@/components/forms/AcceptTermsCheckbox"
 import { useCheckoutStage } from "@/components/checkout/state/CheckoutStageProvider"
 import { ButtonLoader } from "@/components/ui/Loader"
@@ -10,7 +11,7 @@ import { Alert, Button, EmailInput } from "@code0-tech/pictor"
 import { IconArrowLeft, IconLock } from "@tabler/icons-react"
 import { BillingAddressElement, ContactDetailsElement, PaymentElement, TaxIdElement, useCheckoutElements } from "@stripe/react-stripe-js/checkout"
 import type { StripeAddressElement } from "@stripe/stripe-js"
-import { useParams } from "next/navigation"
+import { useParams, useSearchParams } from "next/navigation"
 import { useCallback, useEffect, useId, useRef, useState } from "react"
 import { CheckoutBillingSummary } from "./CheckoutBillingSummary"
 import { CheckoutFieldLabel } from "./CheckoutFieldLabel"
@@ -58,10 +59,12 @@ export function CheckoutPaymentFields({
     onSessionReady,
     sessionId,
     sessionKey,
+    termsVersion,
 }: Omit<CheckoutPaymentFormProps, "session"> & { sessionId: string | null; sessionKey: string }) {
     const checkoutState = useCheckoutElements()
     const { stage: activeStep, setStage } = useCheckoutStage()
     const params = useParams<{ locale?: string }>()
+    const searchParams = useSearchParams()
     const locale = params?.locale === "de" ? "de" : "en"
 
     const paymentFormId = useId()
@@ -261,10 +264,9 @@ export function CheckoutPaymentFields({
         const errorCode = error instanceof CheckoutSubmissionError ? error.errorCode : null
         if (errorCode === "MISSING_CHECKOUT_CONSENT") {
             // Crater decides what this customer must consent to. Point at what is unticked, or at every shown consent
-            // when the form considered them complete.
+            // when the form considered them complete. Each highlighted checkbox carries its own message.
             const unticked = { terms: !acceptedTerms, withdrawal: requiresWithdrawalConsent && !acceptedWithdrawalConsent }
             setConsentHighlights(unticked.terms || unticked.withdrawal ? unticked : { terms: true, withdrawal: requiresWithdrawalConsent })
-            setErrorMessage(errors.checkoutConsentMissing)
             return
         }
         if (errorCode === "INVALID_CHECKOUT_CONSENT_SESSION") {
@@ -282,7 +284,15 @@ export function CheckoutPaymentFields({
 
     const handleSubmit = async (event: React.SubmitEvent<HTMLFormElement>) => {
         event.preventDefault()
-        if (checkoutState.type !== "success" || isConfirmingRef.current || !isPaymentElementReady || !hasRequiredConsents || isTaxIdIncomplete) return
+        if (checkoutState.type !== "success" || isConfirmingRef.current || !isPaymentElementReady || isTaxIdIncomplete) return
+        // The pay button stays enabled without the consents, so a click marks each missing one with its own message
+        // instead of a greyed-out button that does not say why it is locked.
+        if (!hasRequiredConsents) {
+            setConsentHighlights({ terms: !acceptedTerms, withdrawal: requiresWithdrawalConsent && !acceptedWithdrawalConsent })
+            setErrorMessage(null)
+            setCanRestartCheckout(false)
+            return
+        }
 
         isConfirmingRef.current = true
         setIsConfirming(true)
@@ -304,7 +314,7 @@ export function CheckoutPaymentFields({
 
         // The consent must be stored for this session before Stripe confirms; Crater refunds a checkout without one.
         try {
-            await recordCheckoutConsent({ sessionId, consents: { terms: acceptedTerms, ...(requiresWithdrawalConsent ? { withdrawal: acceptedWithdrawalConsent } : {}) } })
+            await recordCheckoutConsent({ sessionId, consents: { terms: acceptedTerms, ...(requiresWithdrawalConsent ? { withdrawal: acceptedWithdrawalConsent } : {}) }, termsVersion })
         } catch (error) {
             stopConfirming()
             showConsentError(error)
@@ -312,6 +322,8 @@ export function CheckoutPaymentFields({
         }
 
         try {
+            // Stripe returns with the session ID only; a failed or abandoned payment finds its way back through this.
+            saveCheckoutReturnQuery(sessionId, new URLSearchParams(searchParams.toString()))
             const result = await checkoutState.checkout.confirm({ redirect: "always" })
 
             if (result.type === "error") {
@@ -493,19 +505,24 @@ export function CheckoutPaymentFields({
                     )}
 
                     <div className="space-y-3">
-                        <AcceptTermsCheckbox locale={locale} initialValue={false} disabled={isConfirming} formValidation={{ setValue: setTermsConsent, valid: !consentHighlights.terms }} />
+                        <AcceptTermsCheckbox
+                            locale={locale}
+                            initialValue={false}
+                            disabled={isConfirming}
+                            formValidation={{ setValue: setTermsConsent, valid: !consentHighlights.terms, notValidMessage: content.consentRequiredMessage }}
+                        />
                         {requiresWithdrawalConsent && (
                             <WithdrawalConsentCheckbox
                                 text={content.withdrawalConsentText}
                                 disabled={isConfirming}
-                                formValidation={{ setValue: setWithdrawalConsent, valid: !consentHighlights.withdrawal }}
+                                formValidation={{ setValue: setWithdrawalConsent, valid: !consentHighlights.withdrawal, notValidMessage: content.consentRequiredMessage }}
                             />
                         )}
                         <Button
                             type="submit"
                             form={paymentFormId}
                             variant="normal"
-                            disabled={isConfirming || isUpdatingBilling || !isPaymentElementReady || !isPaymentDetailsComplete || !hasRequiredConsents || isTaxIdIncomplete}
+                            disabled={isConfirming || isUpdatingBilling || !isPaymentElementReady || !isPaymentDetailsComplete || isTaxIdIncomplete}
                             className="h-12! w-full! whitespace-nowrap lg:h-10! bg-white! px-8! text-sm! text-primary! ring-1! ring-white/20! hover:bg-white/90!"
                         >
                             {isConfirming ? <ButtonLoader label={content.processingLabel} /> : content.payNowLabel}

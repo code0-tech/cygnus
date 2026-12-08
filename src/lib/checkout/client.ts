@@ -38,7 +38,16 @@ export async function createGuestCheckout(email: string) {
         body: JSON.stringify({ email }),
         referrerPolicy: "no-referrer",
     })
-    if (!response.ok) throw new Error("Could not create a guest checkout.")
+    if (!response.ok) {
+        const body: unknown = await response.json().catch(() => null)
+        const payload = body && typeof body === "object" ? (body as Record<string, unknown>) : null
+        const error = new Error(typeof payload?.error === "string" ? payload.error : "Could not create a guest checkout.")
+        Object.assign(error, {
+            status: response.status,
+            errorCode: typeof payload?.errorCode === "string" ? payload.errorCode : null,
+        })
+        throw error
+    }
 
     const result: unknown = await response.json()
     if (!result || typeof result !== "object" || !("checkoutId" in result) || typeof result.checkoutId !== "string" || !result.checkoutId) {

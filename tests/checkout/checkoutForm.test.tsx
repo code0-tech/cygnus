@@ -178,6 +178,10 @@ mock.module("@code0-tech/pictor", {
         DialogPortal: TestDialogPortal,
         DialogTitle: ({ children }: { children: React.ReactNode }) => <h2>{children}</h2>,
         DialogTrigger: TestDialogTrigger,
+        Tooltip: ({ children }: { children: React.ReactNode }) => <>{children}</>,
+        TooltipContent: ({ children }: { children: React.ReactNode }) => <>{children}</>,
+        TooltipPortal: ({ children }: { children: React.ReactNode }) => <>{children}</>,
+        TooltipTrigger: ({ children }: { children: React.ReactNode }) => <>{children}</>,
         EmailInput: TestInput,
         TextInput: TestInput,
         CheckboxInput: TestCheckbox,
@@ -316,6 +320,7 @@ const { CheckoutForm } = await import("../../src/components/checkout/form/Checko
 const { getStripePricingFromSession } = await import("../../src/lib/checkout/stripeCheckout")
 const { CheckoutFormProvider, useCheckoutFormState } = await import("../../src/components/checkout/form/CheckoutFormProvider")
 const { clearCheckoutContactDraft, readCheckoutContactDraft, saveCheckoutContactDraft } = await import("../../src/lib/checkout/checkoutDraft")
+const { readCheckoutReturnQuery } = await import("../../src/lib/checkout/checkoutReturn")
 
 class CheckoutErrorBoundary extends React.Component<{ children: React.ReactNode }, { failed: boolean }> {
     state = { failed: false }
@@ -396,6 +401,7 @@ const content = {
     continueLabel: "Continue to payment",
     backToBillingLabel: "Back",
     payNowLabel: "Pay now",
+    consentRequiredMessage: "Please confirm to continue.",
     withdrawalConsentText: "I expressly request that Code0 begins providing the service before the withdrawal period ends.",
     sendOfferPrompt: "Need an invoice or a quote first?",
     sendOfferLabel: "Send offer",
@@ -630,11 +636,11 @@ test("creates a customer with contact details only when continuing to payment", 
     assert.equal((screen.getByRole("button", { name: content.payNowLabel }) as HTMLButtonElement).disabled, true)
     act(() => paymentElementOnReady?.())
     act(() => paymentElementOnChange?.({ complete: true }))
-    assert.equal((screen.getByRole("button", { name: content.payNowLabel }) as HTMLButtonElement).disabled, true)
+    // The consents do not lock the pay button; a click without them points at what is missing instead.
+    assert.equal((screen.getByRole("button", { name: content.payNowLabel }) as HTMLButtonElement).disabled, false)
     const withdrawalConsent = screen.getByRole("checkbox", { name: content.withdrawalConsentText })
     assert.equal(withdrawalConsent.getAttribute("aria-checked"), "false")
     await user.click(screen.getByRole("checkbox", { name: /Terms and Conditions/ }))
-    assert.equal((screen.getByRole("button", { name: content.payNowLabel }) as HTMLButtonElement).disabled, true)
     await user.click(withdrawalConsent)
     assert.equal(withdrawalConsent.getAttribute("aria-checked"), "true")
     assert.equal((screen.getByRole("button", { name: content.payNowLabel }) as HTMLButtonElement).disabled, false)
@@ -651,7 +657,7 @@ test("creates a customer with contact details only when continuing to payment", 
     // A consent Crater refuses to record stops the payment before Stripe is asked to confirm it.
     consentStatus = 422
     await user.click(screen.getByRole("button", { name: content.payNowLabel }))
-    await screen.findByText(errors.checkoutConsentMissing)
+    await waitFor(() => assert.equal(screen.getAllByText(content.consentRequiredMessage).length, 2))
     assert.equal(stripeConfirmCalls, 0)
     consentStatus = 200
     stripeConfirmErrorMessage = "Your payment could not be confirmed."
@@ -718,14 +724,14 @@ test("records the consent for the current checkout session before confirming the
     // Personal customers see and need the withdrawal consent.
     const withdrawal = screen.getByRole("checkbox", { name: content.withdrawalConsentText })
     await user.click(screen.getByRole("checkbox", { name: /Terms and Conditions/ }))
-    assert.equal(payButton().disabled, true)
     await user.click(withdrawal)
-    assert.equal(payButton().disabled, false)
 
     await user.click(payButton())
     await waitFor(() => assert.equal(stripeConfirmCalls, 1))
     assert.deepEqual(consentBodies, [{ sessionId: "cs_test_consent", consents: { terms: true, withdrawal: true } }])
     assert.deepEqual(checkoutEvents, ["consent", "confirm"])
+    // Stripe returns with the session ID only, so the configuration to return to is saved for this session.
+    assert.equal(readCheckoutReturnQuery("cs_test_consent", false), checkoutSearchParams.toString())
     assert.deepEqual(stripeConfirmOptions, [{ redirect: "always" }])
 })
 
@@ -736,6 +742,31 @@ test("business customers record the terms alone and see no withdrawal consent", 
     await user.click(payButton())
     await waitFor(() => assert.equal(stripeConfirmCalls, 1))
     assert.deepEqual(consentBodies, [{ sessionId: "cs_test_consent", consents: { terms: true } }])
+})
+
+test("a click on pay without the consents highlights the missing ones and sends nothing", async () => {
+    const { consentBodies, payButton, user } = await renderPaymentStep({ customerType: "personal", onConsent: recordedConsent })
+    const terms = screen.getByRole("checkbox", { name: /Terms and Conditions/ })
+    const withdrawal = screen.getByRole("checkbox", { name: content.withdrawalConsentText })
+    await user.click(terms)
+    assert.equal(payButton().disabled, false)
+
+    await user.click(payButton())
+    // Only the missing consent is marked, with its own message and no alert.
+    await waitFor(() => assert.ok(withdrawal.closest(".input--not-valid")))
+    assert.equal(terms.closest(".input--not-valid"), null)
+    assert.equal(screen.getAllByText(content.consentRequiredMessage).length, 1)
+    assert.equal(screen.queryByRole("alert"), null)
+    assert.deepEqual(consentBodies, [])
+    assert.equal(stripeConfirmCalls, 0)
+
+    // Ticking the missing consent clears its highlight and message, and the payment goes through.
+    await user.click(withdrawal)
+    assert.equal(withdrawal.closest(".input--not-valid"), null)
+    assert.equal(screen.queryByText(content.consentRequiredMessage), null)
+    await user.click(payButton())
+    await waitFor(() => assert.equal(stripeConfirmCalls, 1))
+    assert.deepEqual(consentBodies, [{ sessionId: "cs_test_consent", consents: { terms: true, withdrawal: true } }])
 })
 
 test("highlights the consents when Crater reports one missing and never confirms", async () => {
@@ -749,7 +780,8 @@ test("highlights the consents when Crater reports one missing and never confirms
     await user.click(withdrawal)
     await user.click(payButton())
 
-    await screen.findByText(errors.checkoutConsentMissing)
+    await waitFor(() => assert.equal(screen.getAllByText(content.consentRequiredMessage).length, 2))
+    assert.equal(screen.queryByRole("alert"), null)
     assert.equal(stripeConfirmCalls, 0)
     assert.ok(terms.closest(".input--not-valid"))
     assert.ok(withdrawal.closest(".input--not-valid"))

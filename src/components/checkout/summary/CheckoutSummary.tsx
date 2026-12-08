@@ -12,7 +12,7 @@ import type { CheckoutData, ErrorsContent, SubscriptionConfigData } from "@/lib/
 import type { CheckoutPromotionCodeSdk } from "@/lib/checkout/stripeCheckout"
 import type { SubscriptionPriceCatalog } from "@/lib/subscription/prices"
 import type { CheckoutPackages } from "@/lib/subscription/usagePackages"
-import { Alert, Button, Dialog, DialogTrigger, SegmentedControl, SegmentedControlItem, TextInput } from "@code0-tech/pictor"
+import { Alert, Button, Dialog, DialogTrigger, SegmentedControl, SegmentedControlItem, TextInput, Tooltip, TooltipContent, TooltipPortal, TooltipTrigger } from "@code0-tech/pictor"
 import type { StripeCheckoutSession } from "@stripe/stripe-js"
 import { IconCircleCheck } from "@tabler/icons-react"
 import { useParams, usePathname, useSearchParams } from "next/navigation"
@@ -24,11 +24,12 @@ interface CheckoutSummaryProps {
     content?: CheckoutData["summary"] | null
     errors?: ErrorsContent | null
     nextSteps?: CheckoutData["nextSteps"] | null
+    paymentPeriodLockedTooltip?: string
     subscriptionConfig?: SubscriptionConfigData | null
-    subscriptionPrices: SubscriptionPriceCatalog
+    subscriptionPrices: SubscriptionPriceCatalog | null
 }
 
-export function CheckoutSummary({ checkoutPackages, content, errors, nextSteps, subscriptionConfig, subscriptionPrices }: CheckoutSummaryProps) {
+export function CheckoutSummary({ checkoutPackages, content, errors, nextSteps, paymentPeriodLockedTooltip, subscriptionConfig, subscriptionPrices }: CheckoutSummaryProps) {
     const params = useParams<{ locale?: string }>()
     const locale = params?.locale === "de" ? "de" : "en"
     const { stage } = useCheckoutStage()
@@ -43,6 +44,36 @@ export function CheckoutSummary({ checkoutPackages, content, errors, nextSteps, 
               { title: nextSteps.step3Title, description: nextSteps.step3Description },
           ]
         : []
+    const periodSelector = (
+        <SegmentedControl
+            type="single"
+            color="secondary"
+            disabled={stage === "payment"}
+            aria-label={subscriptionConfig.paymentPeriod.label}
+            className="mb-4 grid! w-full grid-cols-3! disabled:opacity-60 data-disabled:opacity-60 [&>span]:min-w-0"
+            value={pricing.paymentPeriod}
+            onValueChange={(value) => {
+                const option = pricing.periodOptions.find((option) => option.period === value)
+                if (option) pricing.setPaymentPeriod(option.period)
+            }}
+        >
+            {pricing.periodOptions.map((option) => (
+                <SegmentedControlItem key={option.period} value={option.period} className="w-full! min-w-0! justify-start! px-3! py-2! text-left! text-xs! sm:text-sm!">
+                    <span className="flex w-full min-w-0 flex-col items-start gap-0.5">
+                        <span className="flex min-w-0 max-w-full items-center justify-start gap-2">
+                            <span className="truncate text-white">{option.label}</span>
+                            {option.discountBadge && (
+                                <StableBadge color="info" border className="shrink-0">
+                                    {option.discountBadge}
+                                </StableBadge>
+                            )}
+                        </span>
+                        <span className="max-w-full truncate text-xs font-normal tabular-nums text-tertiary">{option.monthlyPriceLabel}</span>
+                    </span>
+                </SegmentedControlItem>
+            ))}
+        </SegmentedControl>
+    )
 
     return (
         <div className="flex-[1.34]">
@@ -53,43 +84,37 @@ export function CheckoutSummary({ checkoutPackages, content, errors, nextSteps, 
                 <p className="mt-3 text-sm leading-6 text-secondary max-lg:hidden">{content.description}</p>
             </div>
 
-            <SegmentedControl
-                type="single"
-                color="secondary"
-                disabled={stage === "payment"}
-                aria-label={subscriptionConfig.paymentPeriod.label}
-                className="mb-4 grid! w-full grid-cols-3! disabled:opacity-60 data-disabled:opacity-60 [&>span]:min-w-0"
-                value={pricing.paymentPeriod}
-                onValueChange={(value) => {
-                    const option = pricing.periodOptions.find((option) => option.period === value)
-                    if (option) pricing.setPaymentPeriod(option.period)
-                }}
-            >
-                {pricing.periodOptions.map((option) => (
-                    <SegmentedControlItem key={option.period} value={option.period} className="w-full! min-w-0! justify-start! px-3! py-2! text-left! text-xs! sm:text-sm!">
-                        <span className="flex w-full min-w-0 flex-col items-start gap-0.5">
-                            <span className="flex min-w-0 max-w-full items-center justify-start gap-2">
-                                <span className="truncate text-white">{option.label}</span>
-                                {option.discountBadge && (
-                                    <StableBadge color="info" border className="shrink-0">
-                                        {option.discountBadge}
-                                    </StableBadge>
-                                )}
-                            </span>
-                            <span className="max-w-full truncate text-xs font-normal tabular-nums text-tertiary">{option.monthlyPriceLabel}</span>
-                        </span>
-                    </SegmentedControlItem>
-                ))}
-            </SegmentedControl>
+            {stage === "payment" ? (
+                <Tooltip>
+                    <TooltipTrigger asChild>
+                        <div tabIndex={0} aria-label={subscriptionConfig.paymentPeriod.label} className="w-full rounded-lg outline-none focus-visible:ring-2 focus-visible:ring-white/40">
+                            {periodSelector}
+                        </div>
+                    </TooltipTrigger>
+                    <TooltipPortal>
+                        <TooltipContent color="secondary" side="top" sideOffset={8} className="text-xs!">
+                            {paymentPeriodLockedTooltip}
+                        </TooltipContent>
+                    </TooltipPortal>
+                </Tooltip>
+            ) : (
+                periodSelector
+            )}
 
-            <CheckoutPricingOverview {...pricing.overview} content={content} locale={locale} subscriptionConfig={subscriptionConfig} />
+            <CheckoutPricingOverview
+                {...pricing.overview}
+                content={content}
+                locale={locale}
+                pricingPending={checkoutFormState?.isPricingConfigurationPending}
+                subscriptionConfig={subscriptionConfig}
+            />
 
             <div className="mt-3 flex flex-wrap items-center justify-between gap-x-4 gap-y-2 text-sm">
                 <p className="text-tertiary">{pricing.nextChargeText}</p>
                 {errors && (
                     <CheckoutDiscount
                         key={checkoutFormState?.checkoutSession?.clientSecret ?? "checkout-discount"}
-                        appliedAmount={pricing.discountAmount > 0 ? pricing.formattedDiscountAmount : null}
+                        appliedAmount={!checkoutFormState?.isPricingConfigurationPending && pricing.discountAmount > 0 ? pricing.formattedDiscountAmount : null}
                         appliedContainerId="checkout-applied-discount"
                         buttonLabel={content.pricing.discountButtonLabel}
                         discountSessionRequiredError={errors.discountSessionRequired}

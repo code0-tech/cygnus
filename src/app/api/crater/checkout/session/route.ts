@@ -78,15 +78,9 @@ export const POST = withCraterSession({ log: "Crater checkout session error", er
     }
 
     const siteUrl = resolveSiteUrl()
+    // The order shown on return is read from Crater by session ID, so the URL carries no configuration that could be
+    // mistaken for it. Only the guest checkout ID stays: it addresses the guest's Crater session.
     const returnUrl = new URL(`/${locale}/checkout/success`, siteUrl)
-    returnUrl.searchParams.set("plan", plan)
-    if (customerType === "b2b" || customerType === "b2c") returnUrl.searchParams.set("customerType", customerType)
-    returnUrl.searchParams.set("deploymentType", deploymentType)
-    returnUrl.searchParams.set("paymentPeriod", paymentPeriod)
-    if (plan === "custom") {
-        if (aiTokens !== undefined) returnUrl.searchParams.set("aiTokens", String(aiTokens))
-        if (workflowExecutions !== undefined) returnUrl.searchParams.set("workflowExecutions", String(workflowExecutions))
-    }
     const guestId = guestCheckoutId(request)
     if (guestId) returnUrl.searchParams.set("guestCheckout", guestId)
     const input: CheckoutCreateSessionVariables["input"] = {

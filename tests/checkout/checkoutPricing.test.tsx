@@ -36,7 +36,7 @@ mock.module("@/lib/subscription/calculator", {
 })
 
 const { cleanup, render } = await import("@testing-library/react")
-const { useCheckoutPricing } = await import("../../src/components/checkout/summary/useCheckoutPricing")
+const { addMonthsClamped, useCheckoutPricing } = await import("../../src/components/checkout/summary/useCheckoutPricing")
 
 const content = { nextChargeText: "Next charge on {date}", pricing: { perMonthSuffix: "/ month" } } as CheckoutData["summary"]
 const subscriptionConfig = {
@@ -60,6 +60,12 @@ function readPricing(overrides: { content?: CheckoutData["summary"] | null } = {
 afterEach(() => {
     cleanup()
     formState = null
+})
+
+test("clamps the next billing date to the last day of the target month", () => {
+    assert.equal(addMonthsClamped(new Date(2025, 0, 31), 1).getTime(), new Date(2025, 1, 28).getTime())
+    assert.equal(addMonthsClamped(new Date(2024, 0, 31), 1).getTime(), new Date(2024, 1, 29).getTime())
+    assert.equal(addMonthsClamped(new Date(2025, 0, 31), 2).getTime(), new Date(2025, 2, 31).getTime())
 })
 
 test("uses the configured plan price until Stripe or a tax quote refines it", () => {

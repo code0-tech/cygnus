@@ -26,6 +26,16 @@ interface CheckoutPeriodOption {
     period: PaymentPeriod
 }
 
+export function addMonthsClamped(date: Date, months: number): Date {
+    const result = new Date(date)
+    const dayOfMonth = result.getDate()
+    result.setDate(1)
+    result.setMonth(result.getMonth() + months)
+    const lastDayOfMonth = new Date(result.getFullYear(), result.getMonth() + 1, 0).getDate()
+    result.setDate(Math.min(dayOfMonth, lastDayOfMonth))
+    return result
+}
+
 /**
  * Derives the checkout pricing from the URL configuration, refined by Stripe's session pricing or the tax quote once
  * the checkout form has them. Shared by the summary and the mobile checkout bar so both always show the same total.
@@ -71,9 +81,8 @@ export function useCheckoutPricing({ checkoutPackages, content, locale, subscrip
     const customerTypeTitle = customerType === "b2b" || customerType === "b2c" ? subscriptionConfig.customerType[customerType].title : null
     const lineItemDetails = [deploymentTitle, customerTypeTitle].filter(Boolean).join(", ")
     const periodStart = new Date()
-    const periodEnd = new Date(periodStart)
-    periodEnd.setMonth(periodEnd.getMonth() + getPaymentPeriodMonths(paymentPeriod))
-    const taxStatus: CheckoutTaxStatus = stripePricing || taxQuote ? "ready" : formState?.checkoutSession && !formState.stripeCheckoutReady ? "loading" : "unknown"
+    const periodEnd = addMonthsClamped(periodStart, getPaymentPeriodMonths(paymentPeriod))
+    const taxStatus: CheckoutTaxStatus = stripePricing || taxQuote ? "ready" : formState?.checkoutSession ? "loading" : "unknown"
     const dateFormatter = new Intl.DateTimeFormat(locale === "de" ? "de-DE" : "en-GB", { day: "numeric", month: "short", year: "numeric" })
     const monthlyPeriodSuffix = subscriptionConfig.paymentPeriod.monthlyPeriodSuffix ?? content.pricing.perMonthSuffix
 
@@ -91,6 +100,7 @@ export function useCheckoutPricing({ checkoutPackages, content, locale, subscrip
     })
 
     const setPaymentPeriod = (period: PaymentPeriod) => {
+        if (formState?.checkoutSession) formState.setIsPricingConfigurationPending(true)
         const nextParams = new URLSearchParams(searchParams.toString())
         nextParams.set("paymentPeriod", period)
         router.replace(`${pathname}?${nextParams.toString()}`, { scroll: false })

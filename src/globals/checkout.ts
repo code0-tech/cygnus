@@ -32,6 +32,9 @@ export const Checkout: GlobalConfig = {
                     defaultValue: "Complete your subscription checkout without signing in.",
                 },
                 { name: "guestLabel", type: "text", required: true, localized: true, defaultValue: "Continue as guest" },
+                localizedText("invalidEmailMessage", "Please enter a valid email address.", "Bitte gib eine gültige E-Mail-Adresse ein."),
+                localizedText("guestCreationErrorMessage", "Your guest account could not be created. Please try again later.", "Dein Gastkonto konnte nicht erstellt werden. Bitte versuche es später erneut."),
+                localizedText("rateLimitErrorMessage", "Too many attempts. Please wait a moment and try again.", "Zu viele Versuche. Bitte warte einen Moment und versuche es erneut."),
             ],
         },
         {
@@ -86,9 +89,23 @@ export const Checkout: GlobalConfig = {
             name: "form",
             type: "group",
             fields: [
+                {
+                    name: "termsVersion",
+                    label: "Terms version",
+                    type: "text",
+                    required: true,
+                    defaultValue: "2026-11-01",
+                    admin: { description: "Version identifier stored with each checkout consent. Update this whenever the terms change; this value is shared across locales." },
+                },
                 localizedText("secureCheckoutLabel", "Secure checkout", "Sicherer Checkout", { description: "Shown with a lock icon in the checkout header." }),
                 localizedText("contactHeading", "Contact", "Kontakt", { description: "Heading above the customer selection and email." }),
                 localizedText("billingHeading", "Billing address", "Rechnungsadresse", { description: "Heading above the billing address." }),
+                localizedText(
+                    "paymentPeriodLockedTooltip",
+                    "Return to Billing to change the period.",
+                    "Zurück zu Billing, um den Zeitraum zu ändern.",
+                    { description: "Tooltip shown when the payment period selector is disabled in the payment step." }
+                ),
                 { name: "continueLabel", type: "text", required: true, localized: true, defaultValue: "Continue to Payment" },
                 localizedText("notChargedYetText", "You won't be charged yet.", "Es wird noch nichts abgebucht.", { description: "Shown below the continue to payment button." }),
                 { name: "backToBillingLabel", type: "text", required: true, localized: true, defaultValue: "Back to Billing" },
@@ -100,13 +117,16 @@ export const Checkout: GlobalConfig = {
                 }),
                 localizedText(
                     "withdrawalConsentText",
-                    "I expressly request that Code0 begins providing the service before the withdrawal period ends. I acknowledge that if I withdraw, I must pay a pro-rata amount for the service provided up to that point.",
-                    "Ich verlange ausdrücklich, dass Code0 vor Ablauf der Widerrufsfrist mit der Leistung beginnt. Mir ist bekannt, dass ich bei einem Widerruf für die bis dahin erbrachte Leistung einen anteiligen Betrag zahlen muss.",
+                    "I want Code0 to start right away. If I withdraw, I pay pro rata for the service provided until then.",
+                    "Code0 soll sofort starten. Bei einem Widerruf zahle ich anteilig für die bis dahin erbrachte Leistung.",
                     {
                         type: "textarea",
                         description: "Legal consent checkbox in the payment step, shown for personal (B2C) customers only. Required before paying; never pre-checked.",
                     }
                 ),
+                localizedText("consentRequiredMessage", "Please confirm to continue.", "Bitte bestätige, um fortzufahren.", {
+                    description: "Error shown below each required consent checkbox in the payment step that is not ticked when paying.",
+                }),
                 localizedText("sendOfferPrompt", "Need an invoice or a quote first?", "Benötigst du zuerst eine Rechnung oder ein Angebot?"),
                 {
                     name: "sendOfferLabel",
@@ -205,6 +225,13 @@ export const Checkout: GlobalConfig = {
                     defaultValue: "Stripe sends the receipt to your email address.",
                     admin: { description: "Shown once the payment is confirmed. The exact amount is on the Stripe receipt, not on this page." },
                 },
+                localizedText("invoiceNumberLabel", "Invoice number", "Rechnungsnummer", { description: "Receipt detail shown once the license is ready." }),
+                localizedText("purchaseDateLabel", "Date", "Datum", { description: "Receipt detail shown once the license is ready." }),
+                localizedText("paymentMethodLabel", "Payment method", "Zahlungsart", { description: "Receipt detail shown once the license is ready." }),
+                localizedText("receiptEmailLabel", "Receipt sent to", "Beleg geht an", { description: "Receipt detail shown once the license is ready." }),
+                localizedText("nextBillingDateLabel", "Next billing date", "Nächste Abrechnung", { description: "Receipt detail shown once the license is ready." }),
+                localizedText("supportText", "Questions?", "Fragen?", { description: "Lead-in of the support line shown below the actions once the payment is confirmed." }),
+                localizedText("supportEmail", "support@codezero.build", "support@codezero.build", { description: "Support address linked in the support line." }),
                 localizedText(
                     "guestAccountHint",
                     "You will receive an email with a link to create your account. Complete your account setup using that link to continue.",

@@ -65,6 +65,7 @@ export function useCheckoutForm(content: CheckoutFormContent, errors: ErrorsCont
     const [taxQuote, setTaxQuote] = useState<CheckoutTaxQuoteData | null>(null)
     const [stripePricing, setStripePricing] = useState<CheckoutStripePricingData | null>(null)
     const [stripeCheckoutReady, setStripeCheckoutReady] = useState(false)
+    const [isPricingConfigurationPending, setIsPricingConfigurationPending] = useState(false)
     const [isRefreshingSession, setIsRefreshingSession] = useState(false)
     const [isConfirmingPayment, setIsConfirmingPayment] = useState(false)
     const [stripeBillingAddress, setStripeBillingAddressState] = useState<StripeCheckoutContact | null>(null)
@@ -248,6 +249,7 @@ export function useCheckoutForm(content: CheckoutFormContent, errors: ErrorsCont
     }, [searchParamsString])
 
     const markCheckoutSessionReady = useCallback(() => {
+        setIsPricingConfigurationPending(false)
         expiredRefreshAttemptsRef.current = 0
         try {
             window.sessionStorage.removeItem(CHECKOUT_LOAD_RECOVERY_KEY)
@@ -487,11 +489,13 @@ export function useCheckoutForm(content: CheckoutFormContent, errors: ErrorsCont
         guestEmail,
         isCreatingCustomer,
         isLoading: isLoading || isLeavingForLogin,
+        isPricingConfigurationPending,
         isConfirmingPayment,
         isRefreshingSession,
         isSessionLoading,
         retryCheckout,
         markCheckoutSessionReady,
+        setIsPricingConfigurationPending,
         stripeCheckoutReady,
         refreshCheckoutSession,
         refreshExpiredCheckoutSession,

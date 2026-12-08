@@ -50,6 +50,7 @@ mock.module("@/lib/licenses/client", {
 const { cleanup, render, screen, waitFor } = await import("@testing-library/react")
 const userEvent = (await import("@testing-library/user-event")).default
 const { CheckoutSuccessStatus } = await import("../../src/components/checkout/success/CheckoutSuccessStatus")
+const { readCheckoutReturnQuery, saveCheckoutReturnQuery } = await import("../../src/lib/checkout/checkoutReturn")
 const originalFetch = globalThis.fetch
 const originalDateNow = Date.now
 
@@ -66,6 +67,13 @@ const content: CheckoutData["success"] = {
     delayedConfirmedDescription: "CMS message for confirmed payments awaiting a license.",
     delayedPendingDescription: "CMS message for checkouts awaiting payment confirmation.",
     receiptHint: "Stripe sends the receipt to your email address.",
+    invoiceNumberLabel: "Invoice number",
+    purchaseDateLabel: "Date",
+    paymentMethodLabel: "Payment method",
+    receiptEmailLabel: "Receipt sent to",
+    nextBillingDateLabel: "Next billing date",
+    supportText: "Questions?",
+    supportEmail: "support@codezero.build",
     guestAccountHint: "You will receive an email with a link to create your account. Complete your account setup using that link to continue.",
     failedHeading: "Payment failed",
     failedDescription: "Stripe could not process your payment.",
@@ -75,7 +83,9 @@ const content: CheckoutData["success"] = {
 }
 
 const errorMessage = "Could not confirm the license."
-const checkoutSearchParams = new URLSearchParams({ session_id: "cs_test", plan: "pro", customerType: "b2b", paymentPeriod: "monthly" }).toString()
+// Stripe returns with the session ID only; the configuration to return to was saved by the checkout before confirming.
+const checkoutSearchParams = new URLSearchParams({ session_id: "cs_test" }).toString()
+const checkoutConfiguration = "plan=pro&customerType=b2b&paymentPeriod=monthly"
 const pricingContent = {
     pricing: {
         baseLabel: "AI Tokens",
@@ -155,6 +165,8 @@ afterEach(() => {
     Date.now = originalDateNow
     routerReplaceCalls = []
     downloadedLicenseIds = []
+    window.localStorage.clear()
+    window.sessionStorage.clear()
 })
 
 test("pauses slow fulfillment without showing a payment error and can resume to READY", async () => {
@@ -206,6 +218,7 @@ test("sends an abandoned checkout (session still open on return) back into check
         requests += 1
         return Response.json({ state: "CHECKOUT_PENDING", customerId: "gid://crater/Customer/1", licenseId: null, configuration: null, pricing: null })
     }) as typeof fetch
+    saveCheckoutReturnQuery("cs_test", new URLSearchParams(checkoutConfiguration))
     render(<CheckoutSuccessStatus {...sharedProps} checkoutSearchParams={checkoutSearchParams} content={content} errorMessage={errorMessage} locale="en" sessionId="cs_test" />)
 
     // A possibly cancelled payment must not announce a license.
@@ -250,12 +263,13 @@ test("transport failures still offer an error and a status retry", async () => {
 
 test("explains a declined payment and redirects back into checkout with the failure flagged", async () => {
     respondWith({ state: "FAILED", customerId: "gid://crater/Customer/1", licenseId: null })
+    saveCheckoutReturnQuery("cs_test", new URLSearchParams(`${checkoutConfiguration}&paymentFailed=1&session_id=cs_old`))
 
     render(<CheckoutSuccessStatus {...sharedProps} checkoutSearchParams={checkoutSearchParams} content={content} errorMessage={errorMessage} locale="en" sessionId="cs_test" />)
 
     assert.ok(await screen.findByText(content.failedHeading))
     assert.ok(screen.getByText(content.failedDescription))
-    assert.equal(screen.getByRole("link", { name: content.checkoutRetryLabel }).getAttribute("href"), "/en/checkout")
+    assert.equal(screen.getByRole("link", { name: content.checkoutRetryLabel }).getAttribute("href"), `/en/checkout?${checkoutConfiguration}`)
     assert.equal(screen.queryByText(content.heading), null)
     assert.equal(screen.queryByText(content.receiptHint), null)
     await waitFor(() => {
@@ -270,7 +284,7 @@ test("explains a checkout session that cannot be verified", async () => {
 
     assert.ok(await screen.findByText(content.invalidHeading))
     assert.ok(screen.getByText(content.invalidDescription))
-    assert.equal(screen.getByRole("link", { name: content.checkoutRetryLabel }).getAttribute("href"), "/de/checkout")
+    assert.equal(screen.getByRole("link", { name: content.checkoutRetryLabel }).getAttribute("href"), "/de/subscription")
     assert.deepEqual(routerReplaceCalls, [])
 })
 
@@ -346,6 +360,79 @@ test("offers Sculptor next to the license dashboard for a cloud license", async 
     assert.equal(screen.queryByRole("button", { name: content.sculptorLabel }), null)
 })
 
+test("shows the invoice number, date, payment method, receipt email, and next billing date once READY", async () => {
+    respondWith({
+        state: "READY",
+        customerId: "gid://crater/Customer/1",
+        licenseId: "gid://crater/License/2",
+        receipt: {
+            invoiceNumber: "C0-2026-0042",
+            purchasedAt: "2026-12-08T10:15:00Z",
+            paymentMethod: { brand: "visa", last4: "4242", type: "card" },
+            receiptEmail: "billing@example.com",
+            nextBillingAt: "2027-01-08T10:15:00Z",
+        },
+    })
+    render(<CheckoutSuccessStatus {...sharedProps} checkoutSearchParams={checkoutSearchParams} content={content} errorMessage={errorMessage} locale="en" sessionId="cs_test" />)
+
+    await screen.findByText("C0-2026-0042")
+    const valueOf = (label: string) => screen.getByText(label).nextElementSibling?.textContent
+    assert.equal(valueOf(content.invoiceNumberLabel), "C0-2026-0042")
+    assert.equal(valueOf(content.purchaseDateLabel), "December 8, 2026")
+    assert.equal(valueOf(content.paymentMethodLabel), "Visa •••• 4242")
+    assert.equal(valueOf(content.receiptEmailLabel), "billing@example.com")
+    assert.equal(valueOf(content.nextBillingDateLabel), "January 8, 2027")
+})
+
+test("leaves out receipt details Crater could not provide", async () => {
+    respondWith({
+        state: "READY",
+        customerId: "gid://crater/Customer/1",
+        licenseId: "gid://crater/License/2",
+        receipt: { invoiceNumber: null, purchasedAt: null, paymentMethod: { brand: null, last4: "3000", type: "sepa_debit" }, receiptEmail: null, nextBillingAt: null },
+    })
+    render(<CheckoutSuccessStatus {...sharedProps} checkoutSearchParams={checkoutSearchParams} content={content} errorMessage={errorMessage} locale="en" sessionId="cs_test" />)
+
+    assert.equal((await screen.findByText(content.paymentMethodLabel)).nextElementSibling?.textContent, "sepa debit •••• 3000")
+    for (const label of [content.invoiceNumberLabel, content.purchaseDateLabel, content.receiptEmailLabel, content.nextBillingDateLabel]) {
+        assert.equal(screen.queryByText(label), null)
+    }
+})
+
+test("shows no receipt block when the receipt is unavailable", async () => {
+    respondWith({ state: "READY", customerId: "gid://crater/Customer/1", licenseId: "gid://crater/License/2", receipt: null })
+    render(<CheckoutSuccessStatus {...sharedProps} checkoutSearchParams={checkoutSearchParams} content={content} errorMessage={errorMessage} locale="en" sessionId="cs_test" />)
+
+    await screen.findByRole("link", { name: content.licenseDashboardLabel })
+    assert.equal(screen.queryByText(content.invoiceNumberLabel), null)
+    assert.equal(screen.queryByText(content.paymentMethodLabel), null)
+})
+
+test("offers support by email once the payment is confirmed", async () => {
+    respondWith({ state: "READY", customerId: "gid://crater/Customer/1", licenseId: "gid://crater/License/2" })
+    render(<CheckoutSuccessStatus {...sharedProps} checkoutSearchParams={checkoutSearchParams} content={content} errorMessage={errorMessage} locale="en" sessionId="cs_test" />)
+
+    await screen.findByRole("link", { name: content.licenseDashboardLabel })
+    assert.ok(screen.getByText(content.supportText))
+    assert.equal(screen.getByRole("link", { name: content.supportEmail }).getAttribute("href"), "mailto:support@codezero.build")
+})
+
+test("keeps the support contact visible when the status check fails", async () => {
+    respondWith({ error: "Temporarily unavailable" }, 502)
+    render(<CheckoutSuccessStatus {...sharedProps} checkoutSearchParams={checkoutSearchParams} content={content} errorMessage={errorMessage} locale="en" sessionId="cs_test" />)
+
+    await screen.findByText(errorMessage)
+    assert.ok(screen.getByRole("link", { name: content.supportEmail }))
+})
+
+test("does not show the support contact for a declined payment", async () => {
+    respondWith({ state: "FAILED", customerId: "gid://crater/Customer/1", licenseId: null })
+    render(<CheckoutSuccessStatus {...sharedProps} checkoutSearchParams={checkoutSearchParams} content={content} errorMessage={errorMessage} locale="en" sessionId="cs_test" />)
+
+    await screen.findByText(content.failedHeading)
+    assert.equal(screen.queryByRole("link", { name: content.supportEmail }), null)
+})
+
 test("downloads the Crater license next to the dashboard for self-hosted", async () => {
     respondWith({ state: "READY", customerId: "gid://crater/Customer/1", licenseId: "gid://crater/License/2" })
 
@@ -386,6 +473,9 @@ test("guest confirmation accepts serialized query parameters and offers only the
 
 test("failed guest checkout returns to the checkout with the guest session and configuration", async () => {
     respondWith({ state: "FAILED", customerId: "gid://crater/Customer/1", licenseId: null })
+    saveCheckoutReturnQuery("cs_test", new URLSearchParams(`${checkoutConfiguration}&guestCheckout=purchase-one`))
+    // A guest's selection is never persisted browser-wide.
+    assert.equal(window.localStorage.length, 0)
     render(
         <CheckoutSuccessStatus
             {...sharedProps}
@@ -399,4 +489,53 @@ test("failed guest checkout returns to the checkout with the guest session and c
     await screen.findByText(content.failedHeading)
     assert.equal(screen.queryByText(content.guestAccountHint), null)
     assert.deepEqual(routerReplaceCalls, ["/en/checkout?plan=pro&customerType=b2b&paymentPeriod=monthly&guestCheckout=purchase-one&paymentFailed=1"])
+})
+
+test("a failed checkout without a saved configuration returns to the plan selection", async () => {
+    respondWith({ state: "FAILED", customerId: "gid://crater/Customer/1", licenseId: null })
+    // A configuration saved for another session must not be used for this one.
+    saveCheckoutReturnQuery("cs_other", new URLSearchParams(checkoutConfiguration))
+
+    render(<CheckoutSuccessStatus {...sharedProps} checkoutSearchParams={checkoutSearchParams} content={content} errorMessage={errorMessage} locale="en" sessionId="cs_test" />)
+
+    await screen.findByText(content.failedHeading)
+    assert.equal(screen.getByRole("link", { name: content.checkoutRetryLabel }).getAttribute("href"), "/en/subscription")
+    await waitFor(() => assert.deepEqual(routerReplaceCalls, ["/en/subscription"]))
+})
+
+test("the shown order ignores configuration in the URL and the saved return configuration is cleared once settled", async () => {
+    respondWith({ state: "READY", customerId: "gid://crater/Customer/1", licenseId: "gid://crater/License/2" })
+    saveCheckoutReturnQuery("cs_test", new URLSearchParams(checkoutConfiguration))
+
+    render(
+        <CheckoutSuccessStatus
+            {...sharedProps}
+            checkoutSearchParams={`${checkoutSearchParams}&plan=max&paymentPeriod=yearly&aiTokens=999999999`}
+            content={content}
+            errorMessage={errorMessage}
+            locale="en"
+            sessionId="cs_test"
+        />
+    )
+
+    await screen.findByRole("link", { name: content.licenseDashboardLabel })
+    // The overview follows Crater's confirmed configuration (Pro, monthly), not the edited URL.
+    assert.ok(screen.getByText("Pro"))
+    assert.equal(screen.queryByText("Max"), null)
+    assert.equal(readCheckoutReturnQuery("cs_test", false), null)
+})
+
+test("plays the confetti once per purchase and not again after a reload", async () => {
+    respondWith({ state: "READY", customerId: "gid://crater/Customer/1", licenseId: "gid://crater/License/2" })
+    const props = { ...sharedProps, checkoutSearchParams, content, errorMessage, locale: "en" as const, sessionId: "cs_test" }
+
+    const first = render(<CheckoutSuccessStatus {...props} />)
+    await screen.findByRole("link", { name: content.licenseDashboardLabel })
+    assert.ok(screen.getByTestId("checkout-confetti"))
+    first.unmount()
+
+    // A reload shows the confirmed purchase without celebrating it again.
+    render(<CheckoutSuccessStatus {...props} />)
+    await screen.findByRole("link", { name: content.licenseDashboardLabel })
+    assert.equal(screen.queryByTestId("checkout-confetti"), null)
 })

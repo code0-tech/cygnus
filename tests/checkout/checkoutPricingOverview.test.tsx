@@ -192,8 +192,9 @@ test("omits usage tiles and the billing period when the confirmed purchase has n
 test("reserves the tax row with a loading placeholder while Stripe loads the session", () => {
     const { container, getByTestId } = render(<CheckoutPricingOverview {...previewProps} taxAmount={0} taxPercentage={null} taxStatus="loading" totalPrice={100} />)
 
-    assert.match(container.textContent ?? "", /Total excluding tax€100\.00Tax…/)
-    assert.ok(getByTestId("checkout-tax-placeholder").className.includes("animate-pulse"))
+    assert.match(container.textContent ?? "", /Total excluding taxTaxTotal due today/)
+    assert.doesNotMatch(container.textContent ?? "", /€100\.00/)
+    assert.ok(getByTestId("checkout-tax-placeholder").querySelector(".animate-pulse"))
     assert.doesNotMatch(container.textContent ?? "", /incl\. VAT/)
 })
 

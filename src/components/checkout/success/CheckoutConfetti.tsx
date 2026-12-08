@@ -35,7 +35,7 @@ const PIECES = Array.from({ length: PIECE_COUNT }, (_, index) => {
 
 export function CheckoutConfetti() {
     return (
-        <div aria-hidden="true" className="pointer-events-none fixed inset-0 z-50 overflow-hidden">
+        <div aria-hidden="true" data-testid="checkout-confetti" className="pointer-events-none fixed inset-0 z-50 overflow-hidden">
             {PIECES.map((piece, index) => (
                 <motion.span
                     key={index}

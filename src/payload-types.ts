@@ -3017,6 +3017,9 @@ export interface Checkout {
     guestHeading: string;
     guestDescription: string;
     guestLabel: string;
+    invalidEmailMessage: string;
+    guestCreationErrorMessage: string;
+    rateLimitErrorMessage: string;
   };
   summary: {
     eyebrow: string;
@@ -3060,6 +3063,10 @@ export interface Checkout {
   };
   form: {
     /**
+     * Version identifier stored with each checkout consent. Update this whenever the terms change; this value is shared across locales.
+     */
+    termsVersion: string;
+    /**
      * Shown with a lock icon in the checkout header.
      */
     secureCheckoutLabel: string;
@@ -3071,6 +3078,10 @@ export interface Checkout {
      * Heading above the billing address.
      */
     billingHeading: string;
+    /**
+     * Tooltip shown when the payment period selector is disabled in the payment step.
+     */
+    paymentPeriodLockedTooltip: string;
     continueLabel: string;
     /**
      * Shown below the continue to payment button.
@@ -3094,6 +3105,10 @@ export interface Checkout {
      * Legal consent checkbox in the payment step, shown for personal (B2C) customers only. Required before paying; never pre-checked.
      */
     withdrawalConsentText: string;
+    /**
+     * Error shown below each required consent checkbox in the payment step that is not ticked when paying.
+     */
+    consentRequiredMessage: string;
     sendOfferPrompt: string;
     /**
      * Shown below the primary billing button for business customers only.
@@ -3154,6 +3169,34 @@ export interface Checkout {
      * Shown once the payment is confirmed. The exact amount is on the Stripe receipt, not on this page.
      */
     receiptHint: string;
+    /**
+     * Receipt detail shown once the license is ready.
+     */
+    invoiceNumberLabel: string;
+    /**
+     * Receipt detail shown once the license is ready.
+     */
+    purchaseDateLabel: string;
+    /**
+     * Receipt detail shown once the license is ready.
+     */
+    paymentMethodLabel: string;
+    /**
+     * Receipt detail shown once the license is ready.
+     */
+    receiptEmailLabel: string;
+    /**
+     * Receipt detail shown once the license is ready.
+     */
+    nextBillingDateLabel: string;
+    /**
+     * Lead-in of the support line shown below the actions once the payment is confirmed.
+     */
+    supportText: string;
+    /**
+     * Support address linked in the support line.
+     */
+    supportEmail: string;
     /**
      * Shown after payment confirmation for guest checkouts only.
      */
@@ -3893,6 +3936,9 @@ export interface CheckoutSelect<T extends boolean = true> {
         guestHeading?: T;
         guestDescription?: T;
         guestLabel?: T;
+        invalidEmailMessage?: T;
+        guestCreationErrorMessage?: T;
+        rateLimitErrorMessage?: T;
       };
   summary?:
     | T
@@ -3926,9 +3972,11 @@ export interface CheckoutSelect<T extends boolean = true> {
   form?:
     | T
     | {
+        termsVersion?: T;
         secureCheckoutLabel?: T;
         contactHeading?: T;
         billingHeading?: T;
+        paymentPeriodLockedTooltip?: T;
         continueLabel?: T;
         notChargedYetText?: T;
         backToBillingLabel?: T;
@@ -3937,6 +3985,7 @@ export interface CheckoutSelect<T extends boolean = true> {
         payNowLabel?: T;
         securePaymentText?: T;
         withdrawalConsentText?: T;
+        consentRequiredMessage?: T;
         sendOfferPrompt?: T;
         sendOfferLabel?: T;
         sendOfferTitle?: T;
@@ -3983,6 +4032,13 @@ export interface CheckoutSelect<T extends boolean = true> {
         delayedConfirmedDescription?: T;
         delayedPendingDescription?: T;
         receiptHint?: T;
+        invoiceNumberLabel?: T;
+        purchaseDateLabel?: T;
+        paymentMethodLabel?: T;
+        receiptEmailLabel?: T;
+        nextBillingDateLabel?: T;
+        supportText?: T;
+        supportEmail?: T;
         guestAccountHint?: T;
         failedHeading?: T;
         failedDescription?: T;
