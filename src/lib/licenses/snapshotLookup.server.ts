@@ -210,8 +210,13 @@ export async function findCustomerForSubscription(sessionToken: string, subscrip
     }
 }
 
-/** The `after` cursor that makes `subscriptions(first: 1, after:)` select exactly the given subscription. */
-async function locateSubscriptionCursor(client: ReturnType<typeof createLookupClient>, customerId: string, subscriptionId: string) {
+type QueryClient = Pick<ReturnType<typeof createApolloClient>, "query">
+
+/**
+ * The `after` cursor that makes `subscriptions(first: 1, after:)` select exactly the given subscription. Pages only
+ * through ids and cursors, so callers can then request the heavy fields for that one subscription alone.
+ */
+export async function locateSubscriptionCursor(client: QueryClient, customerId: string, subscriptionId: string) {
     const subscriptionCursors = new Set<string>()
     let subscriptionPageAfter: string | undefined
     while (true) {

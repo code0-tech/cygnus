@@ -3,7 +3,7 @@ import { gql, type TypedDocumentNode } from "@apollo/client"
 import { SUBSCRIPTION_USAGE_FIELDS } from "@/lib/crater/subscriptionFragments"
 
 type LicenseDashboardQuery = Pick<Query, "currentUser">
-type LicenseDetailVariables = { invoiceAfter?: string | null; licenseAfter?: string | null }
+type LicenseDetailVariables = { licenseAfter?: string | null }
 
 const PAGE_SIZE = 25
 const RECENT_LICENSES = 5
@@ -157,10 +157,14 @@ export const CUSTOMER_LICENSE_PAGE: TypedDocumentNode<LicenseDashboardQuery, Lic
     }
 `
 
-export const LICENSE_NAVIGATION_PAGE: TypedDocumentNode<LicenseDashboardQuery, LicenseDetailVariables> = gql`
+type LicenseDetailSubscriptionVariables = { invoiceAfter?: string; subscriptionAfter?: string }
+
+// Selects exactly one subscription: the caller resolves `subscriptionAfter` with an id-only lookup first, so usage
+// (read live from Sagittarius) and invoices are only requested for the subscription that is actually displayed.
+export const LICENSE_DETAIL_SUBSCRIPTION: TypedDocumentNode<LicenseDashboardQuery, LicenseDetailSubscriptionVariables> = gql`
     ${SUBSCRIPTION_FIELDS}
     ${SUBSCRIPTION_USAGE_FIELDS}
-    query LicenseNavigationPage($licenseAfter: String, $invoiceAfter: String) {
+    query LicenseDetailSubscription($subscriptionAfter: String, $invoiceAfter: String) {
         currentUser {
             customer {
                 id
@@ -172,48 +176,41 @@ export const LICENSE_NAVIGATION_PAGE: TypedDocumentNode<LicenseDashboardQuery, L
                 name
                 email
                 updatedAt
-                subscriptions(after: $licenseAfter, first: ${PAGE_SIZE}) {
+                subscriptions(after: $subscriptionAfter, first: 1) {
                     count
-                    edges {
-                        cursor
-                        node {
-                            ...LicenseDashboardSubscriptionFields
-                            usage {
-                                ...SubscriptionUsageFields
-                            }
-                            currentLicense {
-                                endDate
-                                id
-                                startDate
-                                invoices(after: $invoiceAfter, first: ${PAGE_SIZE}) {
-                                    count
-                                    nodes {
-                                        createdAt
-                                        currency
-                                        id
-                                        invoiceNumber
-                                        status
-                                        stripePdfUrl
-                                        net
-                                        tax
-                                        lineItems {
-                                            amount
-                                            description
-                                            quantity
-                                        }
-                                        total
+                    nodes {
+                        ...LicenseDashboardSubscriptionFields
+                        usage {
+                            ...SubscriptionUsageFields
+                        }
+                        currentLicense {
+                            endDate
+                            id
+                            startDate
+                            invoices(after: $invoiceAfter, first: ${PAGE_SIZE}) {
+                                count
+                                nodes {
+                                    createdAt
+                                    currency
+                                    id
+                                    invoiceNumber
+                                    status
+                                    stripePdfUrl
+                                    net
+                                    tax
+                                    lineItems {
+                                        amount
+                                        description
+                                        quantity
                                     }
-                                    pageInfo {
-                                        endCursor
-                                        hasNextPage
-                                    }
+                                    total
+                                }
+                                pageInfo {
+                                    endCursor
+                                    hasNextPage
                                 }
                             }
                         }
-                    }
-                    pageInfo {
-                        endCursor
-                        hasNextPage
                     }
                 }
             }
