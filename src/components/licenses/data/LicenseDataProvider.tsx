@@ -1,6 +1,6 @@
 "use client"
 
-import { fetchLicenseDashboard } from "@/lib/licenses/client"
+import { createLicenseDashboardDataKey, fetchLicenseDashboard } from "@/lib/licenses/client"
 import { createLicenseDashboardLoginPath } from "@/lib/licenses/routes"
 import { EMPTY_LICENSE_DASHBOARD_DATA, type LicenseDashboardCustomerAddress, type LicenseDashboardData, type LicenseDashboardLicense } from "@/lib/licenses/types"
 import { deriveLicenseStatus } from "@/lib/licenses/dashboardMapper"
@@ -75,8 +75,8 @@ function createDashboardLoginPath() {
 }
 
 export function LicenseDataProvider({ children, loadError, sessionError }: { children: ReactNode; loadError: string; sessionError: string }) {
-    const pathname = usePathname()
-    const loadedPathRef = useRef<string | null>(null)
+    const dataKey = createLicenseDashboardDataKey(usePathname())
+    const loadedDataKeyRef = useRef<string | null>(null)
     const lastRequestStartedAtRef = useRef(0)
     const requestIdRef = useRef(0)
     const requestInFlightRef = useRef(false)
@@ -151,10 +151,10 @@ export function LicenseDataProvider({ children, loadError, sessionError }: { chi
         const requestId = ++requestIdRef.current
         requestInFlightRef.current = true
         lastRequestStartedAtRef.current = Date.now()
-        const isInitialPathLoad = loadedPathRef.current !== pathname
+        const isInitialDataLoad = loadedDataKeyRef.current !== dataKey
         setError(null)
         setIsNotFound(false)
-        if (isInitialPathLoad) setIsLoading(true)
+        if (isInitialDataLoad) setIsLoading(true)
         else setIsRefreshing(true)
         const currentUrl = new URL(window.location.href)
         const loginFailed = currentUrl.searchParams.get("authError") === "session"
@@ -176,7 +176,7 @@ export function LicenseDataProvider({ children, loadError, sessionError }: { chi
             window.history.replaceState(window.history.state, "", sanitizedUrl.toString())
         }
 
-        void fetchLicenseDashboard(pathname, { origin: currentUrl.origin, signal: controller.signal })
+        void fetchLicenseDashboard(dataKey, { origin: currentUrl.origin, signal: controller.signal })
             .then(({ data: nextData, status }) => {
                 if (status === 401 || status === 403) {
                     setNeedsLogin(true)
@@ -197,14 +197,14 @@ export function LicenseDataProvider({ children, loadError, sessionError }: { chi
                 setNeedsLogin(false)
                 setData(nextData)
                 setHasLoadedOnce(true)
-                loadedPathRef.current = pathname
+                loadedDataKeyRef.current = dataKey
             })
             .catch((error: unknown) => {
                 if (error instanceof DOMException && error.name === "AbortError") return
                 console.error(loadError, error)
                 // A failed refresh of the route that is already on screen keeps its data; only a route without data
                 // is replaced by the error.
-                if (loadedPathRef.current === pathname) reportNotice(loadError)
+                if (loadedDataKeyRef.current === dataKey) reportNotice(loadError)
                 else setError(loadError)
             })
             .finally(() => {
@@ -222,7 +222,7 @@ export function LicenseDataProvider({ children, loadError, sessionError }: { chi
             })
 
         return () => controller.abort()
-    }, [loadError, pathname, reloadKey, reportNotice, sessionError])
+    }, [dataKey, loadError, reloadKey, reportNotice, sessionError])
 
     const loadMore = useCallback(
         async (resource: PaginatedResource) => {
@@ -231,7 +231,7 @@ export function LicenseDataProvider({ children, loadError, sessionError }: { chi
 
             setLoadingMore(resource)
             try {
-                const { data: nextData, status } = await fetchLicenseDashboard(pathname, {
+                const { data: nextData, status } = await fetchLicenseDashboard(dataKey, {
                     origin: window.location.origin,
                     pagination: { cursor: pageInfo.endCursor, resource },
                 })
@@ -254,7 +254,7 @@ export function LicenseDataProvider({ children, loadError, sessionError }: { chi
                 setLoadingMore(null)
             }
         },
-        [data.pagination, loadError, loadingMore, pathname, reportNotice]
+        [data.pagination, dataKey, loadError, loadingMore, reportNotice]
     )
 
     useEffect(() => {
