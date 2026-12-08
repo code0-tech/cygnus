@@ -2518,6 +2518,7 @@ export const checkout_locales = pgTable('checkout_locales', {
   form_secureCheckoutLabel: varchar('form_secure_checkout_label').notNull(),
   form_contactHeading: varchar('form_contact_heading').notNull(),
   form_billingHeading: varchar('form_billing_heading').notNull(),
+  form_paymentPeriodLockedTooltip: varchar('form_payment_period_locked_tooltip').notNull(),
   form_continueLabel: varchar('form_continue_label').notNull().default("Continue to Payment"),
   form_notChargedYetText: varchar('form_not_charged_yet_text').notNull(),
   form_backToBillingLabel: varchar('form_back_to_billing_label').notNull().default("Back to Billing"),

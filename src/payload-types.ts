@@ -3071,6 +3071,10 @@ export interface Checkout {
      * Heading above the billing address.
      */
     billingHeading: string;
+    /**
+     * Tooltip shown when the payment period selector is disabled in the payment step.
+     */
+    paymentPeriodLockedTooltip: string;
     continueLabel: string;
     /**
      * Shown below the continue to payment button.
@@ -3929,6 +3933,7 @@ export interface CheckoutSelect<T extends boolean = true> {
         secureCheckoutLabel?: T;
         contactHeading?: T;
         billingHeading?: T;
+        paymentPeriodLockedTooltip?: T;
         continueLabel?: T;
         notChargedYetText?: T;
         backToBillingLabel?: T;

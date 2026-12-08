@@ -89,6 +89,12 @@ export const Checkout: GlobalConfig = {
                 localizedText("secureCheckoutLabel", "Secure checkout", "Sicherer Checkout", { description: "Shown with a lock icon in the checkout header." }),
                 localizedText("contactHeading", "Contact", "Kontakt", { description: "Heading above the customer selection and email." }),
                 localizedText("billingHeading", "Billing address", "Rechnungsadresse", { description: "Heading above the billing address." }),
+                localizedText(
+                    "paymentPeriodLockedTooltip",
+                    "Return to Billing to change the period.",
+                    "Zurück zu Billing, um den Zeitraum zu ändern.",
+                    { description: "Tooltip shown when the payment period selector is disabled in the payment step." }
+                ),
                 { name: "continueLabel", type: "text", required: true, localized: true, defaultValue: "Continue to Payment" },
                 localizedText("notChargedYetText", "You won't be charged yet.", "Es wird noch nichts abgebucht.", { description: "Shown below the continue to payment button." }),
                 { name: "backToBillingLabel", type: "text", required: true, localized: true, defaultValue: "Back to Billing" },

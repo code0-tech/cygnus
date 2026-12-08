@@ -35,7 +35,7 @@ interface CheckoutPageContentProps {
 
 export function CheckoutPageContent({ checkoutPackages, currentYear, errors, footer, form, locale, nextSteps, subscriptionConfig, subscriptionPrices, summary }: CheckoutPageContentProps) {
     const legalFooter = <CheckoutLegalFooter className="justify-center pt-10 lg:pt-12" currentYear={currentYear} footer={footer ?? null} locale={locale} />
-    const summaryProps = { checkoutPackages, content: summary, nextSteps, subscriptionConfig, subscriptionPrices }
+    const summaryProps = { checkoutPackages, content: summary, nextSteps, paymentPeriodLockedTooltip: form?.paymentPeriodLockedTooltip, subscriptionConfig, subscriptionPrices }
 
     if (!form || !errors) {
         return (
