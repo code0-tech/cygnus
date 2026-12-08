@@ -2,6 +2,7 @@
 
 import { getStripePricingFromSession, getTaxQuoteFromSession, type CheckoutTaxIdDraft } from "@/lib/checkout/stripeCheckout"
 import { CheckoutSubmissionError, recordCheckoutConsent } from "@/lib/checkout/client"
+import { saveCheckoutReturnQuery } from "@/lib/checkout/checkoutReturn"
 import { AcceptTermsCheckbox } from "@/components/forms/AcceptTermsCheckbox"
 import { useCheckoutStage } from "@/components/checkout/state/CheckoutStageProvider"
 import { ButtonLoader } from "@/components/ui/Loader"
@@ -10,7 +11,7 @@ import { Alert, Button, EmailInput } from "@code0-tech/pictor"
 import { IconArrowLeft, IconLock } from "@tabler/icons-react"
 import { BillingAddressElement, ContactDetailsElement, PaymentElement, TaxIdElement, useCheckoutElements } from "@stripe/react-stripe-js/checkout"
 import type { StripeAddressElement } from "@stripe/stripe-js"
-import { useParams } from "next/navigation"
+import { useParams, useSearchParams } from "next/navigation"
 import { useCallback, useEffect, useId, useRef, useState } from "react"
 import { CheckoutBillingSummary } from "./CheckoutBillingSummary"
 import { CheckoutFieldLabel } from "./CheckoutFieldLabel"
@@ -62,6 +63,7 @@ export function CheckoutPaymentFields({
     const checkoutState = useCheckoutElements()
     const { stage: activeStep, setStage } = useCheckoutStage()
     const params = useParams<{ locale?: string }>()
+    const searchParams = useSearchParams()
     const locale = params?.locale === "de" ? "de" : "en"
 
     const paymentFormId = useId()
@@ -319,6 +321,8 @@ export function CheckoutPaymentFields({
         }
 
         try {
+            // Stripe returns with the session ID only; a failed or abandoned payment finds its way back through this.
+            saveCheckoutReturnQuery(sessionId, new URLSearchParams(searchParams.toString()))
             const result = await checkoutState.checkout.confirm({ redirect: "always" })
 
             if (result.type === "error") {

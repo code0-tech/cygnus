@@ -320,6 +320,7 @@ const { CheckoutForm } = await import("../../src/components/checkout/form/Checko
 const { getStripePricingFromSession } = await import("../../src/lib/checkout/stripeCheckout")
 const { CheckoutFormProvider, useCheckoutFormState } = await import("../../src/components/checkout/form/CheckoutFormProvider")
 const { clearCheckoutContactDraft, readCheckoutContactDraft, saveCheckoutContactDraft } = await import("../../src/lib/checkout/checkoutDraft")
+const { readCheckoutReturnQuery } = await import("../../src/lib/checkout/checkoutReturn")
 
 class CheckoutErrorBoundary extends React.Component<{ children: React.ReactNode }, { failed: boolean }> {
     state = { failed: false }
@@ -729,6 +730,8 @@ test("records the consent for the current checkout session before confirming the
     await waitFor(() => assert.equal(stripeConfirmCalls, 1))
     assert.deepEqual(consentBodies, [{ sessionId: "cs_test_consent", consents: { terms: true, withdrawal: true } }])
     assert.deepEqual(checkoutEvents, ["consent", "confirm"])
+    // Stripe returns with the session ID only, so the configuration to return to is saved for this session.
+    assert.equal(readCheckoutReturnQuery("cs_test_consent", false), checkoutSearchParams.toString())
     assert.deepEqual(stripeConfirmOptions, [{ redirect: "always" }])
 })
 

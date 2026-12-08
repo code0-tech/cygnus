@@ -256,7 +256,7 @@ test("accepts quarterly and rejects removed weekly periods even when sent direct
                     deploymentType: "SELF_HOSTED",
                     paymentPeriod: "QUARTERLY",
                     plan: "PRO",
-                    returnUrl: "https://code0.example/en/checkout/success?plan=pro&customerType=b2b&deploymentType=self_hosted&paymentPeriod=quarterly&session_id={CHECKOUT_SESSION_ID}",
+                    returnUrl: "https://code0.example/en/checkout/success?session_id={CHECKOUT_SESSION_ID}",
                 },
             })
             assert.equal(graphQLServer.requests.length, 1)
@@ -371,7 +371,7 @@ test("creates regular and custom checkout sessions with the expected Crater inpu
                     deploymentType: "SELF_HOSTED",
                     paymentPeriod: "MONTHLY",
                     plan: "PRO",
-                    returnUrl: "https://code0.example/de/checkout/success?plan=pro&deploymentType=self_hosted&paymentPeriod=monthly&session_id={CHECKOUT_SESSION_ID}",
+                    returnUrl: "https://code0.example/de/checkout/success?session_id={CHECKOUT_SESSION_ID}",
                 },
             })
             assert.equal(graphQLServer.requests[1].authorization, "Session custom-token")
@@ -380,7 +380,7 @@ test("creates regular and custom checkout sessions with the expected Crater inpu
                     plan: "MAX",
                     deploymentType: "CLOUD",
                     paymentPeriod: "MONTHLY",
-                    returnUrl: "https://code0.example/en/checkout/success?plan=max&deploymentType=cloud&paymentPeriod=monthly&session_id={CHECKOUT_SESSION_ID}",
+                    returnUrl: "https://code0.example/en/checkout/success?session_id={CHECKOUT_SESSION_ID}",
                 },
             })
             assert.equal(graphQLServer.requests[2].authorization, "Session dynamic-custom-token")
@@ -392,7 +392,7 @@ test("creates regular and custom checkout sessions with the expected Crater inpu
                     paymentPeriod: "QUARTERLY",
                     plan: "CUSTOM",
                     returnUrl:
-                        "https://code0.example/en/checkout/success?plan=custom&customerType=b2c&deploymentType=cloud&paymentPeriod=quarterly&aiTokens=30000&workflowExecutions=200&session_id={CHECKOUT_SESSION_ID}",
+                        "https://code0.example/en/checkout/success?session_id={CHECKOUT_SESSION_ID}",
                     workflowExecutions: 200,
                 },
             })

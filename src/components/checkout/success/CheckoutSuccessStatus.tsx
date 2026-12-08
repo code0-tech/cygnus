@@ -7,6 +7,7 @@ import { ButtonLoader, Loader } from "@/components/ui/Loader"
 import { CheckoutPricingOverview } from "@/components/checkout/summary/CheckoutPricingOverview"
 import { CheckoutConfetti } from "@/components/checkout/success/CheckoutConfetti"
 import { clearCheckoutContactDraft } from "@/lib/checkout/checkoutDraft"
+import { clearCheckoutReturnQuery, readCheckoutReturnQuery } from "@/lib/checkout/checkoutReturn"
 import type { CheckoutData, SubscriptionConfigData } from "@/lib/cms"
 import { type AppLocale, getIntlLocale } from "@/lib/i18n"
 import { downloadLicenseFile } from "@/lib/licenses/client"
@@ -35,6 +36,7 @@ interface CheckoutSuccessStatusProps {
 
 interface CheckoutSuccessStatusViewProps extends Omit<CheckoutSuccessStatusProps, "checkoutSearchParams" | "sessionId"> {
     status: CheckoutStatus
+    checkoutRetryHref: string
     completion: CheckoutCompletionStatus | null
     isGuestCheckout: boolean
     isDownloadingLicense: boolean
@@ -62,6 +64,10 @@ export function CheckoutSuccessStatus({ checkoutSearchParams, content, errorMess
     const checkoutPendingChecksRef = useRef(0)
     const pollingStartedAtRef = useRef(Date.now())
     const pollTimeoutRef = useRef<number | null>(null)
+    // The return URL carries no configuration; the checkout saved it for this session before confirming. Storage only
+    // exists in the browser, so it is read after mounting.
+    const [checkoutReturnQuery, setCheckoutReturnQuery] = useState<string | null>(null)
+    useEffect(() => setCheckoutReturnQuery(readCheckoutReturnQuery(sessionId, isGuestCheckout)), [isGuestCheckout, sessionId])
 
     const checkStatus = useCallback(
         async (signal: AbortSignal) => {
@@ -81,7 +87,10 @@ export function CheckoutSuccessStatus({ checkoutSearchParams, content, errorMess
 
             setCompletion(nextCompletion)
             setStatus(nextCompletion.state)
-            if (SETTLED_STATES.has(nextCompletion.state)) clearCheckoutContactDraft()
+            if (SETTLED_STATES.has(nextCompletion.state)) {
+                clearCheckoutContactDraft()
+                clearCheckoutReturnQuery(isGuestCheckout)
+            }
 
             if (nextCompletion.state === "CHECKOUT_PENDING") {
                 checkoutPendingChecksRef.current += 1
@@ -102,7 +111,7 @@ export function CheckoutSuccessStatus({ checkoutSearchParams, content, errorMess
                 pollTimeoutRef.current = window.setTimeout(() => setAttempt((current) => current + 1), delay)
             }
         },
-        [sessionId]
+        [isGuestCheckout, sessionId]
     )
 
     useEffect(() => {
@@ -123,11 +132,16 @@ export function CheckoutSuccessStatus({ checkoutSearchParams, content, errorMess
     useEffect(() => {
         if (status !== "FAILED" && status !== "ABANDONED") return
 
-        const nextParams = new URLSearchParams(checkoutSearchParams)
-        nextParams.delete("session_id")
+        // Without the saved configuration (another tab, cleared storage) the plan has to be chosen again.
+        const returnQuery = readCheckoutReturnQuery(sessionId, isGuestCheckout)
+        if (returnQuery === null) {
+            router.replace(`/${locale}/subscription`)
+            return
+        }
+        const nextParams = new URLSearchParams(returnQuery)
         if (status === "FAILED") nextParams.set("paymentFailed", "1")
         router.replace(`/${locale}/checkout?${nextParams.toString()}`)
-    }, [checkoutSearchParams, locale, router, status])
+    }, [isGuestCheckout, locale, router, sessionId, status])
 
     const downloadSelfHostedLicense = async () => {
         if (!completion?.licenseId || isDownloadingLicense) return
@@ -145,6 +159,7 @@ export function CheckoutSuccessStatus({ checkoutSearchParams, content, errorMess
 
     return (
         <CheckoutSuccessStatusView
+            checkoutRetryHref={checkoutReturnQuery === null ? `/${locale}/subscription` : `/${locale}/checkout${checkoutReturnQuery ? `?${checkoutReturnQuery}` : ""}`}
             completion={completion}
             content={content}
             errorMessage={errorMessage}
@@ -170,6 +185,7 @@ export function CheckoutSuccessStatus({ checkoutSearchParams, content, errorMess
 }
 
 function CheckoutSuccessStatusView({
+    checkoutRetryHref,
     completion,
     content,
     errorMessage,
@@ -349,7 +365,7 @@ function CheckoutSuccessStatusView({
                                 </motion.div>
                             ) : statusFailed ? (
                                 <motion.div key="failed" initial={{ opacity: 0 }} animate={{ opacity: 1 }}>
-                                    <LinkButton href={`/${locale}/checkout`} showArrow={false} className="border-b-0">
+                                    <LinkButton href={checkoutRetryHref} showArrow={false} className="border-b-0">
                                         {content.checkoutRetryLabel}
                                     </LinkButton>
                                 </motion.div>
