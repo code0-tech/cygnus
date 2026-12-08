@@ -26,7 +26,7 @@ interface CheckoutSummaryProps {
     nextSteps?: CheckoutData["nextSteps"] | null
     paymentPeriodLockedTooltip?: string
     subscriptionConfig?: SubscriptionConfigData | null
-    subscriptionPrices: SubscriptionPriceCatalog
+    subscriptionPrices: SubscriptionPriceCatalog | null
 }
 
 export function CheckoutSummary({ checkoutPackages, content, errors, nextSteps, paymentPeriodLockedTooltip, subscriptionConfig, subscriptionPrices }: CheckoutSummaryProps) {

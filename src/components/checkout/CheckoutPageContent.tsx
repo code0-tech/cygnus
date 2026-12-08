@@ -29,7 +29,7 @@ interface CheckoutPageContentProps {
     locale: AppLocale
     nextSteps?: CheckoutData["nextSteps"] | null
     subscriptionConfig?: SubscriptionConfigData | null
-    subscriptionPrices: SubscriptionPriceCatalog
+    subscriptionPrices: SubscriptionPriceCatalog | null
     summary?: CheckoutData["summary"] | null
 }
 

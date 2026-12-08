@@ -36,7 +36,7 @@ export default async function CheckoutPage({ params, searchParams }: CheckoutPag
     const [checkoutContent, subscriptionConfig, subscriptionPrices, checkoutPackages, footer, errors, requestHeaders] = await Promise.all([
         getGlobal("checkout", locale),
         getGlobal("subscriptionConfig", locale),
-        getCraterSubscriptionPrices(),
+        getCraterSubscriptionPrices().catch(() => null),
         getCraterCheckoutPackages(),
         getFooter(locale),
         getGlobal("errors", locale),
