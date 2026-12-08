@@ -99,6 +99,7 @@ function CheckoutFormContent() {
         billingAddressComplete: stripeBillingAddressComplete,
         collectTaxId: customerType === "business",
         content,
+        termsVersion: content.termsVersion,
         errors,
         customerEmail,
         customerId: selectedCustomerId,

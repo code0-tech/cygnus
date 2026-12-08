@@ -86,6 +86,14 @@ export const Checkout: GlobalConfig = {
             name: "form",
             type: "group",
             fields: [
+                {
+                    name: "termsVersion",
+                    label: "Terms version",
+                    type: "text",
+                    required: true,
+                    defaultValue: "2026-11-01",
+                    admin: { description: "Version identifier stored with each checkout consent. Update this whenever the terms change; this value is shared across locales." },
+                },
                 localizedText("secureCheckoutLabel", "Secure checkout", "Sicherer Checkout", { description: "Shown with a lock icon in the checkout header." }),
                 localizedText("contactHeading", "Contact", "Kontakt", { description: "Heading above the customer selection and email." }),
                 localizedText("billingHeading", "Billing address", "Rechnungsadresse", { description: "Heading above the billing address." }),

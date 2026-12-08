@@ -33,4 +33,5 @@ export interface CheckoutPaymentFormProps {
     onSessionLoadErrorChange: (error: string | null) => void
     onSessionReady: () => void
     session: CheckoutSessionData
+    termsVersion: string
 }

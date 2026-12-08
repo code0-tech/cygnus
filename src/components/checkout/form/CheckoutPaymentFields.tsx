@@ -59,6 +59,7 @@ export function CheckoutPaymentFields({
     onSessionReady,
     sessionId,
     sessionKey,
+    termsVersion,
 }: Omit<CheckoutPaymentFormProps, "session"> & { sessionId: string | null; sessionKey: string }) {
     const checkoutState = useCheckoutElements()
     const { stage: activeStep, setStage } = useCheckoutStage()
@@ -313,7 +314,7 @@ export function CheckoutPaymentFields({
 
         // The consent must be stored for this session before Stripe confirms; Crater refunds a checkout without one.
         try {
-            await recordCheckoutConsent({ sessionId, consents: { terms: acceptedTerms, ...(requiresWithdrawalConsent ? { withdrawal: acceptedWithdrawalConsent } : {}) } })
+            await recordCheckoutConsent({ sessionId, consents: { terms: acceptedTerms, ...(requiresWithdrawalConsent ? { withdrawal: acceptedWithdrawalConsent } : {}) }, termsVersion })
         } catch (error) {
             stopConfirming()
             showConsentError(error)
