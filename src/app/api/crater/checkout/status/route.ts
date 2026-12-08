@@ -1,3 +1,4 @@
+import { readCheckoutReceipt } from "@/lib/checkout/checkoutReceipt.server"
 import { parseCheckoutCompletionStatus } from "@/lib/checkout/completionStatus"
 import { completeGuestCheckoutSession } from "@/lib/checkout/guestCheckoutSession"
 import { createApolloClient } from "@/lib/apolloClient"
@@ -82,9 +83,11 @@ export async function GET(request: Request) {
             return craterJson({ error: "Could not check the checkout completion status." }, 502)
         }
 
-        const response = craterJson(completion)
-        if (completion.state === "READY" && completion.licenseId) return completeGuestCheckoutSession(response, request, sessionId, completion.licenseId)
-        return response
+        if (completion.state !== "READY" || !completion.licenseId) return craterJson(completion)
+
+        // Polling stops at READY, so the receipt is read once. It is best effort and never fails the status.
+        const receipt = await readCheckoutReceipt(session.token, completion.customerId, completion.licenseId)
+        return completeGuestCheckoutSession(craterJson({ ...completion, receipt }), request, sessionId, completion.licenseId)
     } catch (error) {
         const transportResponse = craterTransportErrorResponse(error, request)
         if (transportResponse) return transportResponse

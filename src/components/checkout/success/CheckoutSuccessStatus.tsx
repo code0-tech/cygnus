@@ -1,6 +1,7 @@
 "use client"
 
-import { parseCheckoutCompletionStatus, type CheckoutCompletionStatus } from "@/lib/checkout/completionStatus"
+import { parseCheckoutCompletionStatus, type CheckoutCompletionStatus, type CheckoutReceipt } from "@/lib/checkout/completionStatus"
+import { formatLongDate } from "@/lib/formatters"
 import { checkoutFetch, getCheckoutCompletionStatus, getCheckoutStatusPollDelay, hasCheckoutStatusPollingExpired } from "@/lib/checkout/client"
 import { LinkButton } from "@/components/ui/LinkButton"
 import { ButtonLoader, Loader } from "@/components/ui/Loader"
@@ -14,7 +15,7 @@ import { type AppLocale, getIntlLocale } from "@/lib/i18n"
 import { downloadLicenseFile } from "@/lib/licenses/client"
 import type { SubscriptionPlan } from "@/lib/subscription/types"
 import type { CheckoutPackages } from "@/lib/subscription/usagePackages"
-import { Alert, Button } from "@code0-tech/pictor"
+import { Alert, Button, Card } from "@code0-tech/pictor"
 import { IconCloud, IconDownload, IconX } from "@tabler/icons-react"
 import { AnimatePresence, m as motion, useReducedMotion, type Variants } from "motion/react"
 import { useRouter } from "next/navigation"
@@ -65,6 +66,43 @@ function DrawnCheck({ reducedMotion }: { reducedMotion: boolean }) {
                 transition={{ delay: reducedMotion ? 0 : 0.2, duration: reducedMotion ? 0 : 0.4, ease: [0.65, 0, 0.35, 1] }}
             />
         </svg>
+    )
+}
+
+/** "Visa •••• 4242"; non-card methods without a brand fall back to their Stripe type ("sepa debit •••• 3000"). */
+function formatReceiptPaymentMethod(method: NonNullable<CheckoutReceipt["paymentMethod"]>) {
+    const brand = method.brand ? method.brand.charAt(0).toUpperCase() + method.brand.slice(1) : null
+    const label = brand ?? method.type?.replaceAll("_", " ") ?? null
+    return [label, method.last4 ? `•••• ${method.last4}` : null].filter(Boolean).join(" ") || null
+}
+
+function formatReceiptDate(value: string | null, locale: AppLocale) {
+    if (!value) return null
+    const date = new Date(value)
+    return Number.isNaN(date.getTime()) ? null : formatLongDate(date, locale)
+}
+
+function CheckoutReceiptDetails({ content, locale, receipt }: { content: SuccessContent; locale: AppLocale; receipt: CheckoutReceipt }) {
+    const rows = [
+        { label: content.invoiceNumberLabel, value: receipt.invoiceNumber },
+        { label: content.purchaseDateLabel, value: formatReceiptDate(receipt.purchasedAt, locale) },
+        { label: content.paymentMethodLabel, value: receipt.paymentMethod ? formatReceiptPaymentMethod(receipt.paymentMethod) : null },
+        { label: content.receiptEmailLabel, value: receipt.receiptEmail },
+        { label: content.nextBillingDateLabel, value: formatReceiptDate(receipt.nextBillingAt, locale) },
+    ].filter((row): row is { label: string; value: string } => Boolean(row.value))
+    if (rows.length === 0) return null
+
+    return (
+        <Card className="bg-light! p-4!">
+            <dl className="flex flex-col gap-2">
+                {rows.map((row) => (
+                    <div key={row.label} className="flex items-start justify-between gap-4 text-sm">
+                        <dt className="min-w-0 text-secondary">{row.label}</dt>
+                        <dd className="min-w-0 break-all text-right tabular-nums text-white">{row.value}</dd>
+                    </div>
+                ))}
+            </dl>
+        </Card>
     )
 }
 
@@ -337,6 +375,11 @@ function CheckoutSuccessStatusView({
                                 locale={locale}
                                 subscriptionConfig={subscriptionConfig}
                             />
+                        </motion.div>
+                    ) : null}
+                    {status === "READY" && completion?.receipt ? (
+                        <motion.div variants={reveal} custom={2} className="mb-2 w-full text-left">
+                            <CheckoutReceiptDetails content={content} locale={locale} receipt={completion.receipt} />
                         </motion.div>
                     ) : null}
                     {fulfillmentConfirmed && (

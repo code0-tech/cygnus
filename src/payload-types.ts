@@ -3163,6 +3163,26 @@ export interface Checkout {
      */
     receiptHint: string;
     /**
+     * Receipt detail shown once the license is ready.
+     */
+    invoiceNumberLabel: string;
+    /**
+     * Receipt detail shown once the license is ready.
+     */
+    purchaseDateLabel: string;
+    /**
+     * Receipt detail shown once the license is ready.
+     */
+    paymentMethodLabel: string;
+    /**
+     * Receipt detail shown once the license is ready.
+     */
+    receiptEmailLabel: string;
+    /**
+     * Receipt detail shown once the license is ready.
+     */
+    nextBillingDateLabel: string;
+    /**
      * Shown after payment confirmation for guest checkouts only.
      */
     guestAccountHint: string;
@@ -3993,6 +4013,11 @@ export interface CheckoutSelect<T extends boolean = true> {
         delayedConfirmedDescription?: T;
         delayedPendingDescription?: T;
         receiptHint?: T;
+        invoiceNumberLabel?: T;
+        purchaseDateLabel?: T;
+        paymentMethodLabel?: T;
+        receiptEmailLabel?: T;
+        nextBillingDateLabel?: T;
         guestAccountHint?: T;
         failedHeading?: T;
         failedDescription?: T;

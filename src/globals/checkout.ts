@@ -214,6 +214,11 @@ export const Checkout: GlobalConfig = {
                     defaultValue: "Stripe sends the receipt to your email address.",
                     admin: { description: "Shown once the payment is confirmed. The exact amount is on the Stripe receipt, not on this page." },
                 },
+                localizedText("invoiceNumberLabel", "Invoice number", "Rechnungsnummer", { description: "Receipt detail shown once the license is ready." }),
+                localizedText("purchaseDateLabel", "Date", "Datum", { description: "Receipt detail shown once the license is ready." }),
+                localizedText("paymentMethodLabel", "Payment method", "Zahlungsart", { description: "Receipt detail shown once the license is ready." }),
+                localizedText("receiptEmailLabel", "Receipt sent to", "Beleg geht an", { description: "Receipt detail shown once the license is ready." }),
+                localizedText("nextBillingDateLabel", "Next billing date", "Nächste Abrechnung", { description: "Receipt detail shown once the license is ready." }),
                 localizedText(
                     "guestAccountHint",
                     "You will receive an email with a link to create your account. Complete your account setup using that link to continue.",

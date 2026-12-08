@@ -67,6 +67,11 @@ const content: CheckoutData["success"] = {
     delayedConfirmedDescription: "CMS message for confirmed payments awaiting a license.",
     delayedPendingDescription: "CMS message for checkouts awaiting payment confirmation.",
     receiptHint: "Stripe sends the receipt to your email address.",
+    invoiceNumberLabel: "Invoice number",
+    purchaseDateLabel: "Date",
+    paymentMethodLabel: "Payment method",
+    receiptEmailLabel: "Receipt sent to",
+    nextBillingDateLabel: "Next billing date",
     guestAccountHint: "You will receive an email with a link to create your account. Complete your account setup using that link to continue.",
     failedHeading: "Payment failed",
     failedDescription: "Stripe could not process your payment.",
@@ -351,6 +356,54 @@ test("offers Sculptor next to the license dashboard for a cloud license", async 
     }
     assert.equal(screen.queryByRole("button", { name: content.licenseDashboardLabel }), null)
     assert.equal(screen.queryByRole("button", { name: content.sculptorLabel }), null)
+})
+
+test("shows the invoice number, date, payment method, receipt email, and next billing date once READY", async () => {
+    respondWith({
+        state: "READY",
+        customerId: "gid://crater/Customer/1",
+        licenseId: "gid://crater/License/2",
+        receipt: {
+            invoiceNumber: "C0-2026-0042",
+            purchasedAt: "2026-12-08T10:15:00Z",
+            paymentMethod: { brand: "visa", last4: "4242", type: "card" },
+            receiptEmail: "billing@example.com",
+            nextBillingAt: "2027-01-08T10:15:00Z",
+        },
+    })
+    render(<CheckoutSuccessStatus {...sharedProps} checkoutSearchParams={checkoutSearchParams} content={content} errorMessage={errorMessage} locale="en" sessionId="cs_test" />)
+
+    await screen.findByText("C0-2026-0042")
+    const valueOf = (label: string) => screen.getByText(label).nextElementSibling?.textContent
+    assert.equal(valueOf(content.invoiceNumberLabel), "C0-2026-0042")
+    assert.equal(valueOf(content.purchaseDateLabel), "December 8, 2026")
+    assert.equal(valueOf(content.paymentMethodLabel), "Visa •••• 4242")
+    assert.equal(valueOf(content.receiptEmailLabel), "billing@example.com")
+    assert.equal(valueOf(content.nextBillingDateLabel), "January 8, 2027")
+})
+
+test("leaves out receipt details Crater could not provide", async () => {
+    respondWith({
+        state: "READY",
+        customerId: "gid://crater/Customer/1",
+        licenseId: "gid://crater/License/2",
+        receipt: { invoiceNumber: null, purchasedAt: null, paymentMethod: { brand: null, last4: "3000", type: "sepa_debit" }, receiptEmail: null, nextBillingAt: null },
+    })
+    render(<CheckoutSuccessStatus {...sharedProps} checkoutSearchParams={checkoutSearchParams} content={content} errorMessage={errorMessage} locale="en" sessionId="cs_test" />)
+
+    assert.equal((await screen.findByText(content.paymentMethodLabel)).nextElementSibling?.textContent, "sepa debit •••• 3000")
+    for (const label of [content.invoiceNumberLabel, content.purchaseDateLabel, content.receiptEmailLabel, content.nextBillingDateLabel]) {
+        assert.equal(screen.queryByText(label), null)
+    }
+})
+
+test("shows no receipt block when the receipt is unavailable", async () => {
+    respondWith({ state: "READY", customerId: "gid://crater/Customer/1", licenseId: "gid://crater/License/2", receipt: null })
+    render(<CheckoutSuccessStatus {...sharedProps} checkoutSearchParams={checkoutSearchParams} content={content} errorMessage={errorMessage} locale="en" sessionId="cs_test" />)
+
+    await screen.findByRole("link", { name: content.licenseDashboardLabel })
+    assert.equal(screen.queryByText(content.invoiceNumberLabel), null)
+    assert.equal(screen.queryByText(content.paymentMethodLabel), null)
 })
 
 test("downloads the Crater license next to the dashboard for self-hosted", async () => {
