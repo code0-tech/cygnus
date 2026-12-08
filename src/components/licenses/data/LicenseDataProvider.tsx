@@ -7,7 +7,7 @@ import { deriveLicenseStatus } from "@/lib/licenses/dashboardMapper"
 import { type AwaitedPayment, getPaymentPollDelay, isAwaitedPaymentSettled, PAYMENT_POLL_MAX_DURATION_MS } from "@/lib/licenses/paymentConfirmation"
 import type { DashboardSubscriptionStatus, SubscriptionPendingUpdate } from "@/lib/licenses/types"
 import { usePathname } from "next/navigation"
-import { createContext, type ReactNode, useCallback, useContext, useEffect, useRef, useState } from "react"
+import { createContext, type ReactNode, useCallback, useContext, useEffect, useMemo, useRef, useState } from "react"
 
 const FOCUS_REFRESH_STALE_MS = 5 * 60_000
 
@@ -118,7 +118,7 @@ export function LicenseDataProvider({ children, loadError, sessionError }: { chi
         [reload]
     )
 
-    const updateCustomer: LicenseDataContextValue["updateCustomer"] = (id, values) => {
+    const updateCustomer = useCallback<LicenseDataContextValue["updateCustomer"]>((id, values) => {
         const renameLicense = (license: LicenseDashboardLicense) => (license.customerId === id ? { ...license, customerName: values.name || values.email || id } : license)
         setData((current) => ({
             ...current,
@@ -126,19 +126,19 @@ export function LicenseDataProvider({ children, loadError, sessionError }: { chi
             licenses: current.licenses.map(renameLicense),
         }))
         setNavigationLicenses((current) => current?.map(renameLicense) ?? null)
-    }
+    }, [])
 
     // Drops a deleted customer at once, so pages that forward to the first customer do not lead back to it.
-    const removeCustomer: LicenseDataContextValue["removeCustomer"] = (id) => {
+    const removeCustomer = useCallback<LicenseDataContextValue["removeCustomer"]>((id) => {
         setData((current) => ({
             ...current,
             customers: current.customers.filter((customer) => customer.id !== id),
             licenses: current.licenses.filter((license) => license.customerId !== id),
         }))
         setNavigationLicenses((current) => current?.filter((license) => license.customerId !== id) ?? null)
-    }
+    }, [])
 
-    const updateLicense: LicenseDataContextValue["updateLicense"] = (id, values) => {
+    const updateLicense = useCallback<LicenseDataContextValue["updateLicense"]>((id, values) => {
         const { canceledAt, cancelAt, ...rest } = values
         const patch: Partial<LicenseDashboardLicense> = {
             ...rest,
@@ -149,7 +149,7 @@ export function LicenseDataProvider({ children, loadError, sessionError }: { chi
             license.id === id ? { ...license, ...patch, ...(values.subscriptionStatus ? { status: deriveLicenseStatus(values.subscriptionStatus, Boolean(license.licenseId)) } : {}) } : license
         setData((current) => ({ ...current, licenses: current.licenses.map(applyPatch) }))
         setNavigationLicenses((current) => current?.map(applyPatch) ?? null)
-    }
+    }, [])
 
     useEffect(() => {
         const controller = new AbortController()
@@ -297,31 +297,52 @@ export function LicenseDataProvider({ children, loadError, sessionError }: { chi
         }
     }, [reload])
 
-    return (
-        <LicenseDataContext.Provider
-            value={{
-                ...data,
-                awaitPayment,
-                awaitingPayment: paymentPoll?.payment ?? null,
-                error,
-                isLoading,
-                isNotFound,
-                isRefreshing,
-                isSidebarLoading: (isLoading || needsLogin) && !hasLoadedOnce,
-                loadingMore,
-                loadMore,
-                notice,
-                reload,
-                removeCustomer,
-                navigationLicenses: navigationLicenses ?? undefined,
-                sidebarLicenses: navigationLicenses ? mergeLicensePages(navigationLicenses, data.licenses) : data.licenses,
-                updateCustomer,
-                updateLicense,
-            }}
-        >
-            {children}
-        </LicenseDataContext.Provider>
+    const sidebarLicenses = useMemo(() => (navigationLicenses ? mergeLicensePages(navigationLicenses, data.licenses) : data.licenses), [data.licenses, navigationLicenses])
+    const awaitingPayment = paymentPoll?.payment ?? null
+    const isSidebarLoading = (isLoading || needsLogin) && !hasLoadedOnce
+
+    const value = useMemo<LicenseDataContextValue>(
+        () => ({
+            ...data,
+            awaitPayment,
+            awaitingPayment,
+            error,
+            isLoading,
+            isNotFound,
+            isRefreshing,
+            isSidebarLoading,
+            loadingMore,
+            loadMore,
+            notice,
+            reload,
+            removeCustomer,
+            navigationLicenses: navigationLicenses ?? undefined,
+            sidebarLicenses,
+            updateCustomer,
+            updateLicense,
+        }),
+        [
+            awaitPayment,
+            awaitingPayment,
+            data,
+            error,
+            isLoading,
+            isNotFound,
+            isRefreshing,
+            isSidebarLoading,
+            loadMore,
+            loadingMore,
+            navigationLicenses,
+            notice,
+            reload,
+            removeCustomer,
+            sidebarLicenses,
+            updateCustomer,
+            updateLicense,
+        ]
     )
+
+    return <LicenseDataContext.Provider value={value}>{children}</LicenseDataContext.Provider>
 }
 
 export function useLicenseData() {
