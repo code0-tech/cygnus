@@ -3060,6 +3060,10 @@ export interface Checkout {
   };
   form: {
     /**
+     * Version identifier stored with each checkout consent. Update this whenever the terms change; this value is shared across locales.
+     */
+    termsVersion: string;
+    /**
      * Shown with a lock icon in the checkout header.
      */
     secureCheckoutLabel: string;
@@ -3962,6 +3966,7 @@ export interface CheckoutSelect<T extends boolean = true> {
   form?:
     | T
     | {
+        termsVersion?: T;
         secureCheckoutLabel?: T;
         contactHeading?: T;
         billingHeading?: T;

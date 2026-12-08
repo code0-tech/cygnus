@@ -23,7 +23,11 @@ export default async function CheckoutPage({ params, searchParams }: CheckoutPag
     if (!isSupportedLocale(locale)) notFound()
     const checkoutParameters = new URLSearchParams(createCheckoutQuery(query))
     if (!hasCheckoutConfiguration(checkoutParameters)) redirect(`/${locale}/subscription`)
-    assertCheckoutParameters(checkoutParameters)
+    try {
+        assertCheckoutParameters(checkoutParameters)
+    } catch {
+        redirect(`/${locale}/subscription?${checkoutParameters.toString()}`)
+    }
     // The session cookie is scoped to /api/crater and never reaches this page; the token-free marker does.
     const hasAccountLogin = (await cookies()).get(CRATER_USER_LOGIN_COOKIE_NAME)?.value === CRATER_USER_LOGIN_COOKIE_VALUE
     const loginRedirect = resolveCheckoutLoginRedirect(locale, query, hasAccountLogin)

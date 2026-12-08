@@ -18,7 +18,7 @@ import { isSupportedLocale } from "@/lib/i18n"
 import { resolveSiteUrl } from "@/lib/siteConfig"
 import type { Metadata } from "next"
 import { cookies } from "next/headers"
-import { notFound } from "next/navigation"
+import { notFound, redirect } from "next/navigation"
 import Image from "next/image"
 import Link from "next/link"
 
@@ -34,7 +34,12 @@ export default async function CheckoutLoginPage({ params, searchParams }: Checko
     if (!isSupportedLocale(locale)) notFound()
 
     const query = createCheckoutQuery(resolvedSearchParams)
-    assertCheckoutParameters(new URLSearchParams(query))
+    const checkoutParameters = new URLSearchParams(query)
+    try {
+        assertCheckoutParameters(checkoutParameters)
+    } catch {
+        redirect(`/${locale}/subscription?${checkoutParameters.toString()}`)
+    }
 
     const [content, errors, footer] = await Promise.all([getGlobal("checkout", locale), getGlobal("errors", locale), getFooter(locale)])
     if (!content?.login || !content.form || !errors) notFound()
