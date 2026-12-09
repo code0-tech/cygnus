@@ -1,7 +1,11 @@
 import assert from "node:assert/strict"
 import test from "node:test"
-import { PATCH as updateCustomer, POST as createCustomer } from "../../src/app/api/crater/customer/route"
+import { GET as listCustomers, PATCH as updateCustomer, POST as createCustomer } from "../../src/app/api/crater/customer/route"
 import { POST as createPaymentMethodSetup } from "../../src/app/api/crater/customer/payment-method-setup/route"
+import { GET as listPaymentMethods } from "../../src/app/api/crater/customer/payment-methods/route"
+import { GET as loadLicenseDashboard } from "../../src/app/api/crater/licenses/route"
+import { GET as openLicenseAccess } from "../../src/app/api/crater/licenses/access/route"
+import { POST as exportLicense } from "../../src/app/api/crater/licenses/export/route"
 import { GET as previewInvoice } from "../../src/app/api/crater/invoices/preview/route"
 import { PATCH as updateSubscription } from "../../src/app/api/crater/subscriptions/route"
 import { POST as cancelSubscription } from "../../src/app/api/crater/subscriptions/cancel/route"
@@ -22,6 +26,9 @@ const limitedRoutes: Array<{ name: string; envPrefix: string; handler: RouteHand
     { name: "extraordinary termination", envPrefix: "CRATER_SUBSCRIPTION", handler: requestExtraordinaryTermination, method: "POST", path: "/api/crater/subscriptions/extraordinary-termination" },
     { name: "subscription preview", envPrefix: "CRATER_SUBSCRIPTION_PREVIEW", handler: previewSubscription, method: "POST", path: "/api/crater/subscriptions/preview" },
     { name: "invoice preview", envPrefix: "CRATER_INVOICE_PREVIEW", handler: previewInvoice, method: "GET", path: "/api/crater/invoices/preview" },
+    { name: "license dashboard", envPrefix: "CRATER_DASHBOARD", handler: loadLicenseDashboard, method: "GET", path: "/api/crater/licenses?view=unknown" },
+    { name: "customer payment methods", envPrefix: "CRATER_DASHBOARD", handler: listPaymentMethods, method: "GET", path: "/api/crater/customer/payment-methods" },
+    { name: "license export", envPrefix: "CRATER_DASHBOARD", handler: exportLicense, method: "POST", path: "/api/crater/licenses/export" },
 ]
 
 function withRateLimitEnvironment(envPrefix: string, run: () => Promise<void>) {
@@ -106,5 +113,48 @@ test("payment method setup is limited per address and per session", async () => 
             assert.equal((await createPaymentMethodSetup(routeRequest(route, { address: nextAddress(), sessionToken: `${sessionToken}-fresh` }))).status, 201)
             assert.equal(server.requests.length, 2)
         })
+    })
+})
+
+// The customer list takes no input either, so its first request reaches Crater; a session without a user answers 401.
+test("customer list is limited per address and per session", async () => {
+    const route = { method: "GET", path: "/api/crater/customer" } as (typeof limitedRoutes)[number]
+    const noUser = { data: { currentUser: null } }
+    await withRateLimitEnvironment("CRATER_DASHBOARD", async () => {
+        await withGraphQLServer([noUser, noUser], async (server) => {
+            const sessionToken = "route-limit-customer-list"
+            const address = nextAddress()
+
+            assert.equal((await listCustomers(routeRequest(route, { address }))).status, 403)
+            assert.equal((await listCustomers(routeRequest(route, { address, sessionToken }))).status, 401)
+
+            const sameAddress = await listCustomers(routeRequest(route, { address, sessionToken: `${sessionToken}-other` }))
+            assert.equal(sameAddress.status, 429)
+            assert.equal(sameAddress.headers.get("retry-after"), "90")
+            assert.equal((await listCustomers(routeRequest(route, { address: nextAddress(), sessionToken }))).status, 429)
+
+            assert.equal((await listCustomers(routeRequest(route, { address: nextAddress(), sessionToken: `${sessionToken}-fresh` }))).status, 401)
+            assert.equal(server.requests.length, 2)
+        })
+    })
+})
+
+// The access route redirects to the login without a session; a malformed snapshot id is refused before any Crater lookup.
+test("license access links are limited per address and per session before the snapshot lookup", async () => {
+    const route = { method: "GET", path: "/api/crater/licenses/access?locale=en&customerId=invalid&licenseId=invalid" } as (typeof limitedRoutes)[number]
+    await withRateLimitEnvironment("CRATER_DASHBOARD", async () => {
+        const sessionToken = "route-limit-license-access"
+        const address = nextAddress()
+
+        // Without a session the request is sent to the login and does not consume the budget.
+        assert.equal((await openLicenseAccess(routeRequest(route, { address }))).status, 307)
+        assert.equal((await openLicenseAccess(routeRequest(route, { address, sessionToken }))).status, 400)
+
+        const sameAddress = await openLicenseAccess(routeRequest(route, { address, sessionToken: `${sessionToken}-other` }))
+        assert.equal(sameAddress.status, 429)
+        assert.equal(sameAddress.headers.get("retry-after"), "90")
+        assert.equal((await openLicenseAccess(routeRequest(route, { address: nextAddress(), sessionToken }))).status, 429)
+
+        assert.equal((await openLicenseAccess(routeRequest(route, { address: nextAddress(), sessionToken: `${sessionToken}-fresh` }))).status, 400)
     })
 })

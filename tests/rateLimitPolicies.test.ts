@@ -7,6 +7,8 @@ test("defines separate defaults for sensitive Crater routes", () => {
     assert.deepEqual(getRateLimitPolicy("checkout", {}), { max: 50, windowSeconds: 300 })
     assert.deepEqual(getRateLimitPolicy("checkoutStatus", {}), { max: 200, windowSeconds: 60 })
     assert.deepEqual(getRateLimitPolicy("guest", {}), { max: 20, windowSeconds: 300 })
+    assert.deepEqual(getRateLimitPolicy("dashboard", {}), { max: 120, windowSeconds: 300 })
+    assert.deepEqual(getRateLimitPolicy("dashboard", { CRATER_DASHBOARD_RATE_LIMIT_MAX: "30", CRATER_DASHBOARD_RATE_LIMIT_WINDOW_SECONDS: "60" }), { max: 30, windowSeconds: 60 })
 })
 
 test("accepts positive integer overrides and rejects unsafe values", () => {

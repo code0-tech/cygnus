@@ -24,7 +24,7 @@ function licenseFileName(id: string) {
     return `code0-license-${id.split("/").at(-1)}.czlc`
 }
 
-export const POST = withCraterSession({ log: "Crater license export error", error: "Could not export the Crater license." }, async (request, token) => {
+export const POST = withCraterSession({ log: "Crater license export error", error: "Could not export the Crater license.", rateLimit: "dashboard" }, async (request, token) => {
     const body = await readJsonObject(request)
     const id = optionalString(body?.id)
     if (!id || !isLicenseId(id)) {

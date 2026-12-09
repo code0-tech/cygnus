@@ -91,7 +91,7 @@ async function resolvePaymentMethods(client: ReturnType<typeof createApolloClien
     }
 }
 
-export const GET = withCraterSession({ log: "Crater customer payment methods error", error: "Could not load the customer's payment methods." }, async (request, token) => {
+export const GET = withCraterSession({ log: "Crater customer payment methods error", error: "Could not load the customer's payment methods.", rateLimit: "dashboard" }, async (request, token) => {
     const searchParams = new URL(request.url).searchParams
     const customerId = searchParams.get("customerId")?.trim() ?? ""
     const subscriptionId = searchParams.get("subscriptionId")?.trim()

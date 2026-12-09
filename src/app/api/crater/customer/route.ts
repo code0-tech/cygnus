@@ -59,7 +59,7 @@ const CUSTOMERS_DELETE: TypedDocumentNode<CustomersDeleteData, CustomersDeleteVa
     ${CRATER_ERROR_FIELDS}
 `
 
-export const GET = withCraterSession({ log: "Crater customer list error", error: "Could not load Crater customers." }, async (_request, token) => {
+export const GET = withCraterSession({ log: "Crater customer list error", error: "Could not load Crater customers.", rateLimit: "dashboard" }, async (_request, token) => {
     const current = await loadCurrentCustomer(token)
     if (!current) return craterJson({ error: "The Crater session has no authenticated user." }, 401)
     return craterJson({ customers: current.customer ? [current.customer] : [] })

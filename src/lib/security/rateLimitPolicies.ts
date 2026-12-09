@@ -10,6 +10,7 @@ export type RateLimitPolicyName =
     | "invoicePreview"
     | "invoicePayment"
     | "offer"
+    | "dashboard"
     | "contact"
     | "jobApplication"
 
@@ -94,6 +95,15 @@ const policyDefinitions = {
         maxEnvKey: "CRATER_OFFER_RATE_LIMIT_MAX",
         defaultMax: 20,
         windowEnvKey: "CRATER_OFFER_RATE_LIMIT_WINDOW_SECONDS",
+        defaultWindowSeconds: 5 * 60,
+    },
+    // The reading license dashboard routes (dashboard data, customer, payment methods, license export and access links)
+    // fan out to Crater, Sagittarius and Stripe; a license access lookup alone may page through hundreds of Crater
+    // queries. They share one budget because a single page view already hits several of them.
+    dashboard: {
+        maxEnvKey: "CRATER_DASHBOARD_RATE_LIMIT_MAX",
+        defaultMax: 120,
+        windowEnvKey: "CRATER_DASHBOARD_RATE_LIMIT_WINDOW_SECONDS",
         defaultWindowSeconds: 5 * 60,
     },
     contact: {
