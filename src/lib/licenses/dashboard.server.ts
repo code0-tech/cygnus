@@ -137,15 +137,9 @@ export async function loadLicenseDashboardData(requestUrl: URL, sessionToken: st
 
     const client = createApolloClient(sessionToken)
 
-    // The sidebar and the view do not depend on each other, so they share one Crater round trip. allSettled keeps the
-    // sidebar's 401/404 ahead of a view failure: for a foreign customerId the view lookup may fail for that same reason.
-    const [navigationOutcome, viewOutcome] = await Promise.allSettled([
-        includeNavigation ? collectNavigationLicenses(client) : Promise.resolve(null),
-        requestView(client, view, { customerId, licenseId, licenseAfter, invoiceAfter }),
-    ])
-
-    if (navigationOutcome.status === "rejected") throw navigationOutcome.reason
-    const navigationLookup = navigationOutcome.value
+    // Resolve the authenticated customer's sidebar first. Its paginated requests must complete before the view query,
+    // and a foreign customer ID must be rejected before issuing any detail query for it.
+    const navigationLookup = includeNavigation ? await collectNavigationLicenses(client) : null
     let navigationLicenses: LicenseDashboardLicense[] | undefined
 
     if (navigationLookup) {
@@ -154,8 +148,7 @@ export async function loadLicenseDashboardData(requestUrl: URL, sessionToken: st
         if (view !== "dashboard" && navigationLookup.customerId !== customerId) return { error: "The requested customer was not found.", status: 404 }
     }
 
-    if (viewOutcome.status === "rejected") throw viewOutcome.reason
-    const viewData = viewOutcome.value
+    const viewData = await requestView(client, view, { customerId, licenseId, licenseAfter, invoiceAfter })
 
     if (viewData.view === "dashboard") {
         const currentUser = viewData.currentUser
