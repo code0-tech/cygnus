@@ -4,7 +4,6 @@ import { NextResponse } from "next/server"
 import {
     clearCraterSessionCookie,
     craterSessionCookieMaxAge,
-    hasCraterSessionCookie,
     readCraterSessionAuthorization,
     setCraterSessionCookie,
     setCraterUserLoginCookie,
@@ -76,8 +75,6 @@ test("only accepts the prefixed session cookie in production", () => {
 
         assert.deepEqual(readCraterSessionAuthorization(prefixed), { status: "authenticated", token: "secure-token" })
         assert.deepEqual(readCraterSessionAuthorization(legacy), { status: "missing" })
-        assert.equal(hasCraterSessionCookie(prefixed), true)
-        assert.equal(hasCraterSessionCookie(legacy), false)
     })
 })
 

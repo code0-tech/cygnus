@@ -101,11 +101,6 @@ export function readCraterSessionAuthorization(request: Request, authorizationHe
     }
 }
 
-/** Whether the request already carries the account session cookie (as opposed to an Authorization header). */
-export function hasCraterSessionCookie(request: Request) {
-    return readCookie(request, craterSessionCookieName()) !== null
-}
-
 // The secure deployment used to write an unprefixed cookie. It is never read there any more, because
 // accepting it would let a planted unprefixed cookie bypass the __Secure- guarantee; it is only expired.
 function expireLegacyCraterSessionCookie(response: NextResponse) {

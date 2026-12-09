@@ -323,7 +323,7 @@ test("license dashboard loads from the HttpOnly Crater session cookie", async ()
         assert.equal(response.status, 200)
         assert.equal(graphQLServer.requests[0].authorization, "Session persisted-token")
         // The existing cookie keeps the Max-Age it got at login instead of being rewritten without one.
-        assert.doesNotMatch(response.headers.get("set-cookie") ?? "", /crater_session=/)
+        assert.deepEqual(response.headers.getSetCookie(), [])
         assert.equal(graphQLServer.requests[0].body.operationName, "CustomerNavigationPage")
         assert.equal(graphQLServer.requests[1].body.operationName, "LicenseDashboard")
         assert.doesNotMatch(graphQLServer.requests[1].body.query ?? "", /usage \{/)
@@ -789,6 +789,32 @@ test("paginates licenses on a customer detail page", async () => {
             body.licenses.map((license: { id: string }) => license.id),
             ["gid://crater/Subscription/26"]
         )
+    })
+})
+
+test("license dashboard does not turn an Authorization header token into a session cookie", async () => {
+    await withGraphQLServer([
+        {
+            data: {
+                currentUser: {
+                    customer: {
+                        customerType: "personal",
+                        id: "gid://crater/Customer/1",
+                        subscriptions: { count: 0, nodes: [], pageInfo: { endCursor: null, hasNextPage: false } },
+                    },
+                },
+            },
+        },
+    ], async (graphQLServer) => {
+        const response = await getLicenseDashboard(
+            new Request("https://example.com/api/crater/licenses?view=customer&customerId=gid%3A%2F%2Fcrater%2FCustomer%2F1&includeNavigation=false", {
+                headers: sessionHeaders,
+            })
+        )
+
+        assert.equal(response.status, 200)
+        assert.equal(graphQLServer.requests[0].authorization, "Session c_ust_example")
+        assert.deepEqual(response.headers.getSetCookie(), [])
     })
 })
 
