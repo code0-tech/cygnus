@@ -78,7 +78,7 @@ test("skips the sidebar lookup when navigation is not requested", async () => {
     assert.equal("navigationLicenses" in result.data, false)
 })
 
-test("reports a foreign customer as not found even when the parallel view lookup fails", async () => {
+test("reports a foreign customer before requesting the view", async () => {
     handleQuery = async (operationName) => {
         if (operationName === "CustomerNavigationPage") return { data: navigationData }
         throw new Error("Crater rejected the customer detail lookup.")

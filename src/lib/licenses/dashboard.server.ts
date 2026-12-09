@@ -137,9 +137,27 @@ export async function loadLicenseDashboardData(requestUrl: URL, sessionToken: st
 
     const client = createApolloClient(sessionToken)
 
-    // Resolve the authenticated customer's sidebar first. Its paginated requests must complete before the view query,
-    // and a foreign customer ID must be rejected before issuing any detail query for it.
-    const navigationLookup = includeNavigation ? await collectNavigationLicenses(client) : null
+    let navigationLookup: Awaited<ReturnType<typeof collectNavigationLicenses>> | null = null
+    let viewData: Awaited<ReturnType<typeof requestView>>
+
+    if (view === "dashboard") {
+        // The dashboard and sidebar are independent. Start them together; pagination within the sidebar remains
+        // sequential because each Crater page supplies the next cursor.
+        const [dashboardNavigation, dashboardView] = await Promise.all([
+            includeNavigation ? collectNavigationLicenses(client) : Promise.resolve(null),
+            requestView(client, view, { customerId, licenseId, licenseAfter, invoiceAfter }),
+        ])
+        navigationLookup = dashboardNavigation
+        viewData = dashboardView
+    } else {
+        // For customer and license views, authenticate and authorize against the user's own customer before issuing
+        // any detail query for the requested ID.
+        navigationLookup = includeNavigation ? await collectNavigationLicenses(client) : null
+        if (navigationLookup?.status === "unauthenticated") return { error: "The Crater session has no authenticated user.", status: 401 }
+        if (navigationLookup && navigationLookup.customerId !== customerId) return { error: "The requested customer was not found.", status: 404 }
+        viewData = await requestView(client, view, { customerId, licenseId, licenseAfter, invoiceAfter })
+    }
+
     let navigationLicenses: LicenseDashboardLicense[] | undefined
 
     if (navigationLookup) {
@@ -147,8 +165,6 @@ export async function loadLicenseDashboardData(requestUrl: URL, sessionToken: st
         navigationLicenses = navigationLookup.navigationLicenses
         if (view !== "dashboard" && navigationLookup.customerId !== customerId) return { error: "The requested customer was not found.", status: 404 }
     }
-
-    const viewData = await requestView(client, view, { customerId, licenseId, licenseAfter, invoiceAfter })
 
     if (viewData.view === "dashboard") {
         const currentUser = viewData.currentUser

@@ -460,13 +460,7 @@ test("license dashboard navigation includes licenses beyond a customer's first C
                         name: "All Licenses",
                         subscriptions: {
                             count: 26,
-                            edges: [
-                                {
-                                    cursor: "license-26",
-                                    node: { id: "gid://crater/Subscription/26", plan: "MAX", updatedAt: "2026-08-11T10:00:00Z" },
-                                },
-                            ],
-                            pageInfo: { endCursor: "license-26", hasNextPage: false },
+                            nodes: [{ id: "gid://crater/Subscription/26", plan: "MAX", updatedAt: "2026-08-11T10:00:00Z" }],
                         },
                     },
                 },
@@ -481,7 +475,13 @@ test("license dashboard navigation includes licenses beyond a customer's first C
                         name: "All Licenses",
                         subscriptions: {
                             count: 26,
-                            nodes: [{ id: "gid://crater/Subscription/26", plan: "MAX", updatedAt: "2026-08-11T10:00:00Z" }],
+                            edges: [
+                                {
+                                    cursor: "license-26",
+                                    node: { id: "gid://crater/Subscription/26", plan: "MAX", updatedAt: "2026-08-11T10:00:00Z" },
+                                },
+                            ],
+                            pageInfo: { endCursor: "license-26", hasNextPage: false },
                         },
                     },
                 },
@@ -493,9 +493,9 @@ test("license dashboard navigation includes licenses beyond a customer's first C
 
         assert.equal(response.status, 200)
         assert.equal(graphQLServer.requests[0].body.operationName, "CustomerNavigationPage")
-        assert.equal(graphQLServer.requests[1].body.operationName, "CustomerLicensePage")
-        assert.deepEqual(graphQLServer.requests[1].body.variables, { licenseAfter: "license-25" })
-        assert.equal(graphQLServer.requests[2].body.operationName, "LicenseDashboard")
+        assert.equal(graphQLServer.requests[1].body.operationName, "LicenseDashboard")
+        assert.equal(graphQLServer.requests[2].body.operationName, "CustomerLicensePage")
+        assert.deepEqual(graphQLServer.requests[2].body.variables, { licenseAfter: "license-25" })
         assert.deepEqual(
             body.navigationLicenses.map((license: { id: string }) => license.id),
             ["gid://crater/Subscription/26", "gid://crater/Subscription/25"]
