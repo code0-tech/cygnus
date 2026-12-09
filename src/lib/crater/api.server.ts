@@ -90,7 +90,8 @@ export function withCraterSession(options: CraterRouteOptions, handler: (request
             if (transportResponse) return transportResponse
 
             const errorCode = craterExecutionErrorCode(error)
-            console.error(`${options.log}:`, errorCode ?? (error instanceof Error ? `${error.name}: ${error.message}` : "Unknown error"))
+            // Only the error code or class name: Apollo error messages can echo parts of the Crater response.
+            console.error(`${options.log}:`, errorCode ?? (error instanceof Error ? error.name : "Unknown error"))
             if (!errorCode) return craterJson({ error: options.error }, 502)
             // *_UNAVAILABLE means Stripe or Sagittarius was unreachable, which the client may retry.
             return craterJson({ error: options.error, errorCode }, errorCode.endsWith("_UNAVAILABLE") ? 503 : 502)

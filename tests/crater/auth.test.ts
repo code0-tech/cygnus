@@ -301,6 +301,26 @@ test("server-side login callback logs why Crater rejected the login without leak
     }
 })
 
+test("session routes log only the error class of unexpected Crater failures, never the response message", async () => {
+    const originalConsoleError = console.error
+    const loggedArguments: unknown[][] = []
+    console.error = (...args: unknown[]) => {
+        loggedArguments.push(args)
+    }
+
+    try {
+        await withGraphQLServer([{ errors: [{ message: "Customer jane@example.com card 4242 lookup failed" }] }], async () => {
+            const response = await getSessionStatus(new Request("https://example.com/api/crater/auth/session", { headers: sessionHeaders }))
+
+            assert.equal(response.status, 502)
+            assert.deepEqual(await response.json(), { error: "Could not validate Crater session." })
+        })
+        assert.deepEqual(loggedArguments, [["Crater session status error:", "CombinedGraphQLErrors"]])
+    } finally {
+        console.error = originalConsoleError
+    }
+})
+
 test("server-side login callback rejects external return paths and never forwards the token", async () => {
     for (const returnPath of ["https://evil.example/collect", "//evil.example/de/checkout", "//0.0.0.0:3000/de/checkout", "/de/subscription"]) {
         const response = await completeCraterLogin(
