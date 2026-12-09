@@ -27,31 +27,46 @@ export interface LicenseCustomerUpdate {
     removePaymentMethodId?: string
 }
 
-function createLicenseDashboardUrl(pathname: string, origin: string, pagination?: LicenseDashboardRequest) {
-    const dataUrl = new URL("/api/crater/licenses", origin)
+export function createLicenseDashboardDataKey(pathname: string) {
+    const params = new URLSearchParams()
     const pathSegments = pathname.split("/").filter(Boolean)
     const customerSegmentIndex = pathSegments.indexOf("customer")
     const licenseSegmentIndex = pathSegments.indexOf("license")
 
     if (customerSegmentIndex >= 0 && pathSegments[customerSegmentIndex + 1]) {
-        dataUrl.searchParams.set("view", licenseSegmentIndex >= 0 ? "license" : "customer")
-        dataUrl.searchParams.set("customerId", resolveCustomerRouteId(pathSegments[customerSegmentIndex + 1]))
+        params.set("view", licenseSegmentIndex >= 0 ? "license" : "customer")
+        params.set("customerId", resolveCustomerRouteId(pathSegments[customerSegmentIndex + 1]))
         if (licenseSegmentIndex >= 0 && pathSegments[licenseSegmentIndex + 1]) {
-            dataUrl.searchParams.set("licenseId", resolveSubscriptionRouteId(pathSegments[licenseSegmentIndex + 1]))
+            params.set("licenseId", resolveSubscriptionRouteId(pathSegments[licenseSegmentIndex + 1]))
         }
     }
+
+    return params.toString()
+}
+
+interface LicenseDashboardFetchOptions {
+    /** Whether the sidebar navigation (every license of the customer) is requested. Never sent with a pagination request. */
+    includeNavigation?: boolean
+    origin: string
+    pagination?: LicenseDashboardRequest
+    signal?: AbortSignal
+}
+
+function createLicenseDashboardUrl(dataKey: string, { includeNavigation = true, origin, pagination }: LicenseDashboardFetchOptions) {
+    const dataUrl = new URL("/api/crater/licenses", origin)
+    dataUrl.search = dataKey
 
     if (pagination) {
         const cursorName = pagination.resource === "customers" ? "customerAfter" : pagination.resource === "licenses" ? "licenseAfter" : "invoiceAfter"
         dataUrl.searchParams.set(cursorName, pagination.cursor)
-        dataUrl.searchParams.set("includeNavigation", "false")
     }
+    if (pagination || !includeNavigation) dataUrl.searchParams.set("includeNavigation", "false")
 
     return dataUrl
 }
 
-export async function fetchLicenseDashboard(pathname: string, options: { origin: string; pagination?: LicenseDashboardRequest; signal?: AbortSignal }) {
-    const response = await fetch(createLicenseDashboardUrl(pathname, options.origin, options.pagination), {
+export async function fetchLicenseDashboard(dataKey: string, options: LicenseDashboardFetchOptions) {
+    const response = await fetch(createLicenseDashboardUrl(dataKey, options), {
         cache: "no-store",
         credentials: "same-origin",
         signal: options.signal,

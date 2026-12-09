@@ -1,13 +1,13 @@
 "use client"
 
-import { fetchLicenseDashboard } from "@/lib/licenses/client"
+import { createLicenseDashboardDataKey, fetchLicenseDashboard } from "@/lib/licenses/client"
 import { createLicenseDashboardLoginPath } from "@/lib/licenses/routes"
 import { EMPTY_LICENSE_DASHBOARD_DATA, type LicenseDashboardCustomerAddress, type LicenseDashboardData, type LicenseDashboardLicense } from "@/lib/licenses/types"
 import { deriveLicenseStatus } from "@/lib/licenses/dashboardMapper"
 import { type AwaitedPayment, getPaymentPollDelay, isAwaitedPaymentSettled, PAYMENT_POLL_MAX_DURATION_MS } from "@/lib/licenses/paymentConfirmation"
 import type { DashboardSubscriptionStatus, SubscriptionPendingUpdate } from "@/lib/licenses/types"
 import { usePathname } from "next/navigation"
-import { createContext, type ReactNode, useCallback, useContext, useEffect, useRef, useState } from "react"
+import { createContext, type ReactNode, useCallback, useContext, useEffect, useMemo, useRef, useState } from "react"
 
 const FOCUS_REFRESH_STALE_MS = 5 * 60_000
 
@@ -75,12 +75,18 @@ function createDashboardLoginPath() {
 }
 
 export function LicenseDataProvider({ children, loadError, sessionError }: { children: ReactNode; loadError: string; sessionError: string }) {
-    const pathname = usePathname()
-    const loadedPathRef = useRef<string | null>(null)
+    const dataKey = createLicenseDashboardDataKey(usePathname())
+    const loadedDataKeyRef = useRef<string | null>(null)
     const lastRequestStartedAtRef = useRef(0)
     const requestIdRef = useRef(0)
     const requestInFlightRef = useRef(false)
     const queuedReloadRef = useRef(false)
+    // The sidebar navigation pages through every subscription of the customer on the server, so it is loaded once and
+    // kept across route changes. reload() bumps the requested version; the navigation is requested again until a
+    // response for that version arrives, which also covers aborted requests and reloads queued behind a running one.
+    const requestedNavigationVersionRef = useRef(0)
+    const loadedNavigationVersionRef = useRef<number | null>(null)
+    const [navigationLicenses, setNavigationLicenses] = useState<LicenseDashboardLicense[] | null>(null)
     const [data, setData] = useState<LicenseDashboardData>(EMPTY_LICENSE_DASHBOARD_DATA)
     const [hasLoadedOnce, setHasLoadedOnce] = useState(false)
     const [isLoading, setIsLoading] = useState(true)
@@ -95,6 +101,7 @@ export function LicenseDataProvider({ children, loadError, sessionError }: { chi
     const [reloadKey, setReloadKey] = useState(0)
     const [paymentPoll, setPaymentPoll] = useState<{ attempt: number; payment: AwaitedPayment; startedAt: number } | null>(null)
     const reload = useCallback(() => {
+        requestedNavigationVersionRef.current += 1
         if (requestInFlightRef.current) {
             queuedReloadRef.current = true
             return
@@ -111,26 +118,27 @@ export function LicenseDataProvider({ children, loadError, sessionError }: { chi
         [reload]
     )
 
-    const updateCustomer: LicenseDataContextValue["updateCustomer"] = (id, values) => {
+    const updateCustomer = useCallback<LicenseDataContextValue["updateCustomer"]>((id, values) => {
+        const renameLicense = (license: LicenseDashboardLicense) => (license.customerId === id ? { ...license, customerName: values.name || values.email || id } : license)
         setData((current) => ({
             ...current,
             customers: current.customers.map((customer) => (customer.id === id ? { ...customer, ...values } : customer)),
-            licenses: current.licenses.map((license) => (license.customerId === id ? { ...license, customerName: values.name || values.email || id } : license)),
-            navigationLicenses: current.navigationLicenses?.map((license) => (license.customerId === id ? { ...license, customerName: values.name || values.email || id } : license)),
+            licenses: current.licenses.map(renameLicense),
         }))
-    }
+        setNavigationLicenses((current) => current?.map(renameLicense) ?? null)
+    }, [])
 
     // Drops a deleted customer at once, so pages that forward to the first customer do not lead back to it.
-    const removeCustomer: LicenseDataContextValue["removeCustomer"] = (id) => {
+    const removeCustomer = useCallback<LicenseDataContextValue["removeCustomer"]>((id) => {
         setData((current) => ({
             ...current,
             customers: current.customers.filter((customer) => customer.id !== id),
             licenses: current.licenses.filter((license) => license.customerId !== id),
-            navigationLicenses: current.navigationLicenses?.filter((license) => license.customerId !== id),
         }))
-    }
+        setNavigationLicenses((current) => current?.filter((license) => license.customerId !== id) ?? null)
+    }, [])
 
-    const updateLicense: LicenseDataContextValue["updateLicense"] = (id, values) => {
+    const updateLicense = useCallback<LicenseDataContextValue["updateLicense"]>((id, values) => {
         const { canceledAt, cancelAt, ...rest } = values
         const patch: Partial<LicenseDashboardLicense> = {
             ...rest,
@@ -139,22 +147,19 @@ export function LicenseDataProvider({ children, loadError, sessionError }: { chi
         }
         const applyPatch = (license: LicenseDashboardLicense) =>
             license.id === id ? { ...license, ...patch, ...(values.subscriptionStatus ? { status: deriveLicenseStatus(values.subscriptionStatus, Boolean(license.licenseId)) } : {}) } : license
-        setData((current) => ({
-            ...current,
-            licenses: current.licenses.map(applyPatch),
-            navigationLicenses: current.navigationLicenses?.map(applyPatch),
-        }))
-    }
+        setData((current) => ({ ...current, licenses: current.licenses.map(applyPatch) }))
+        setNavigationLicenses((current) => current?.map(applyPatch) ?? null)
+    }, [])
 
     useEffect(() => {
         const controller = new AbortController()
         const requestId = ++requestIdRef.current
         requestInFlightRef.current = true
         lastRequestStartedAtRef.current = Date.now()
-        const isInitialPathLoad = loadedPathRef.current !== pathname
+        const isInitialDataLoad = loadedDataKeyRef.current !== dataKey
         setError(null)
         setIsNotFound(false)
-        if (isInitialPathLoad) setIsLoading(true)
+        if (isInitialDataLoad) setIsLoading(true)
         else setIsRefreshing(true)
         const currentUrl = new URL(window.location.href)
         const loginFailed = currentUrl.searchParams.get("authError") === "session"
@@ -176,7 +181,10 @@ export function LicenseDataProvider({ children, loadError, sessionError }: { chi
             window.history.replaceState(window.history.state, "", sanitizedUrl.toString())
         }
 
-        void fetchLicenseDashboard(pathname, { origin: currentUrl.origin, signal: controller.signal })
+        const navigationVersion = requestedNavigationVersionRef.current
+        const includeNavigation = loadedNavigationVersionRef.current !== navigationVersion
+
+        void fetchLicenseDashboard(dataKey, { includeNavigation, origin: currentUrl.origin, signal: controller.signal })
             .then(({ data: nextData, status }) => {
                 if (status === 401 || status === 403) {
                     setNeedsLogin(true)
@@ -195,16 +203,21 @@ export function LicenseDataProvider({ children, loadError, sessionError }: { chi
                 }
                 if (!nextData) throw new Error(loadError)
                 setNeedsLogin(false)
-                setData(nextData)
+                const { navigationLicenses: nextNavigationLicenses, ...nextViewData } = nextData
+                setData(nextViewData)
+                if (includeNavigation && nextNavigationLicenses) {
+                    setNavigationLicenses(nextNavigationLicenses)
+                    loadedNavigationVersionRef.current = navigationVersion
+                }
                 setHasLoadedOnce(true)
-                loadedPathRef.current = pathname
+                loadedDataKeyRef.current = dataKey
             })
             .catch((error: unknown) => {
                 if (error instanceof DOMException && error.name === "AbortError") return
                 console.error(loadError, error)
                 // A failed refresh of the route that is already on screen keeps its data; only a route without data
                 // is replaced by the error.
-                if (loadedPathRef.current === pathname) reportNotice(loadError)
+                if (loadedDataKeyRef.current === dataKey) reportNotice(loadError)
                 else setError(loadError)
             })
             .finally(() => {
@@ -222,7 +235,7 @@ export function LicenseDataProvider({ children, loadError, sessionError }: { chi
             })
 
         return () => controller.abort()
-    }, [loadError, pathname, reloadKey, reportNotice, sessionError])
+    }, [dataKey, loadError, reloadKey, reportNotice, sessionError])
 
     const loadMore = useCallback(
         async (resource: PaginatedResource) => {
@@ -231,7 +244,7 @@ export function LicenseDataProvider({ children, loadError, sessionError }: { chi
 
             setLoadingMore(resource)
             try {
-                const { data: nextData, status } = await fetchLicenseDashboard(pathname, {
+                const { data: nextData, status } = await fetchLicenseDashboard(dataKey, {
                     origin: window.location.origin,
                     pagination: { cursor: pageInfo.endCursor, resource },
                 })
@@ -244,7 +257,6 @@ export function LicenseDataProvider({ children, loadError, sessionError }: { chi
                 setData((current) => ({
                     customers: mergeById(current.customers, nextData.customers),
                     licenses: mergeLicensePages(current.licenses, nextData.licenses),
-                    navigationLicenses: mergeLicensePages(current.navigationLicenses ?? [], nextData.navigationLicenses ?? []),
                     pagination: { ...current.pagination, ...nextData.pagination },
                 }))
             } catch (error) {
@@ -254,7 +266,7 @@ export function LicenseDataProvider({ children, loadError, sessionError }: { chi
                 setLoadingMore(null)
             }
         },
-        [data.pagination, loadError, loadingMore, pathname, reportNotice]
+        [data.pagination, dataKey, loadError, loadingMore, reportNotice]
     )
 
     useEffect(() => {
@@ -285,30 +297,52 @@ export function LicenseDataProvider({ children, loadError, sessionError }: { chi
         }
     }, [reload])
 
-    return (
-        <LicenseDataContext.Provider
-            value={{
-                ...data,
-                awaitPayment,
-                awaitingPayment: paymentPoll?.payment ?? null,
-                error,
-                isLoading,
-                isNotFound,
-                isRefreshing,
-                isSidebarLoading: (isLoading || needsLogin) && !hasLoadedOnce,
-                loadingMore,
-                loadMore,
-                notice,
-                reload,
-                removeCustomer,
-                sidebarLicenses: data.navigationLicenses ? mergeLicensePages(data.navigationLicenses, data.licenses) : data.licenses,
-                updateCustomer,
-                updateLicense,
-            }}
-        >
-            {children}
-        </LicenseDataContext.Provider>
+    const sidebarLicenses = useMemo(() => (navigationLicenses ? mergeLicensePages(navigationLicenses, data.licenses) : data.licenses), [data.licenses, navigationLicenses])
+    const awaitingPayment = paymentPoll?.payment ?? null
+    const isSidebarLoading = (isLoading || needsLogin) && !hasLoadedOnce
+
+    const value = useMemo<LicenseDataContextValue>(
+        () => ({
+            ...data,
+            awaitPayment,
+            awaitingPayment,
+            error,
+            isLoading,
+            isNotFound,
+            isRefreshing,
+            isSidebarLoading,
+            loadingMore,
+            loadMore,
+            notice,
+            reload,
+            removeCustomer,
+            navigationLicenses: navigationLicenses ?? undefined,
+            sidebarLicenses,
+            updateCustomer,
+            updateLicense,
+        }),
+        [
+            awaitPayment,
+            awaitingPayment,
+            data,
+            error,
+            isLoading,
+            isNotFound,
+            isRefreshing,
+            isSidebarLoading,
+            loadMore,
+            loadingMore,
+            navigationLicenses,
+            notice,
+            reload,
+            removeCustomer,
+            sidebarLicenses,
+            updateCustomer,
+            updateLicense,
+        ]
     )
+
+    return <LicenseDataContext.Provider value={value}>{children}</LicenseDataContext.Provider>
 }
 
 export function useLicenseData() {

@@ -1,6 +1,6 @@
 import { readGuestCheckoutSession } from "@/lib/checkout/guestCheckoutSession"
 import { createApolloClient } from "@/lib/apolloClient"
-import { craterJson, runCraterMutation, withCraterSession } from "@/lib/crater/api.server"
+import { craterJson, rejectCrossOriginMutation, runCraterMutation, withCraterSession } from "@/lib/crater/api.server"
 import { CRATER_SESSION_LOGOUT } from "@/lib/crater/logout.server"
 import { clearCraterSessionCookie } from "@/lib/crater/session.server"
 import type { Query } from "@code0-tech/crater-graphql-types"
@@ -39,6 +39,10 @@ const revokeSession = withCraterSession({ log: "Crater session logout error", er
 })
 
 export async function DELETE(request: Request) {
+    // Checked here as well: the cookie is cleared below regardless of the revocation result.
+    const crossOriginResponse = rejectCrossOriginMutation(request)
+    if (crossOriginResponse) return crossOriginResponse
+
     const response = await revokeSession(request)
     return clearCraterSessionCookie(craterJson({ ...(await response.json()), authenticated: false }, response.status), request)
 }

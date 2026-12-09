@@ -4,6 +4,7 @@ import { findCustomerForSubscription, findSubscriptionForLicenseSnapshot } from 
 import { createLicenseActionPath, createLicenseDashboardLoginPath, createLicensePath, isLicenseDashboardAction, resolveSubscriptionRouteId } from "@/lib/licenses/routes"
 import { clearCraterSessionCookie, readCraterSessionAuthorization } from "@/lib/crater/session.server"
 import { isSupportedLocale, type AppLocale } from "@/lib/i18n"
+import { enforceSessionRateLimit } from "@/lib/security/rateLimiter"
 import { resolveSiteUrl } from "@/lib/siteConfig"
 import { ServerError } from "@apollo/client/errors"
 import { NextResponse } from "next/server"
@@ -77,6 +78,10 @@ export async function GET(request: Request) {
     // state-protected callback may exchange a Sagittarius token and set a session.
     if (session.status !== "authenticated") return startLogin(session.status === "invalid")
     const sessionToken = session.token
+
+    // Checked before the snapshot lookup, which may spend its whole Crater query budget on one request.
+    const rateLimited = enforceSessionRateLimit("dashboard", request, sessionToken)
+    if (rateLimited) return rateLimited
 
     const resolveWith = async (token: string) => {
         try {

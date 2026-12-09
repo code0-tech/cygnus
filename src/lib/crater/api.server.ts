@@ -1,6 +1,7 @@
 import { createApolloClient } from "@/lib/apolloClient"
 import { describeCraterError } from "@/lib/crater/errors"
 import { clearCraterSessionCookie, readCraterSessionAuthorization } from "@/lib/crater/session.server"
+import { isCrossOriginMutation } from "@/lib/security/crossOriginProtection"
 import { enforceSessionRateLimit } from "@/lib/security/rateLimiter"
 import type { RateLimitPolicyName } from "@/lib/security/rateLimitPolicies"
 import type { Error } from "@code0-tech/crater-graphql-types"
@@ -64,8 +65,16 @@ type CraterRouteOptions = {
     rateLimit?: RateLimitPolicyName
 }
 
+export function rejectCrossOriginMutation(request: Request) {
+    return isCrossOriginMutation(request) ? craterJson({ error: "Cross-origin requests are not allowed." }, 403) : null
+}
+
 export function withCraterSession(options: CraterRouteOptions, handler: (request: Request, token: string) => Promise<Response>) {
     return async (request: Request): Promise<Response> => {
+        // Before the session check, so a foreign request cannot even clear the session cookie via the 401 path.
+        const crossOriginResponse = rejectCrossOriginMutation(request)
+        if (crossOriginResponse) return crossOriginResponse
+
         const session = requireCraterSession(request)
         if (session.response) return session.response
 
@@ -81,7 +90,8 @@ export function withCraterSession(options: CraterRouteOptions, handler: (request
             if (transportResponse) return transportResponse
 
             const errorCode = craterExecutionErrorCode(error)
-            console.error(`${options.log}:`, errorCode ?? (error instanceof Error ? `${error.name}: ${error.message}` : "Unknown error"))
+            // Only the error code or class name: Apollo error messages can echo parts of the Crater response.
+            console.error(`${options.log}:`, errorCode ?? (error instanceof Error ? error.name : "Unknown error"))
             if (!errorCode) return craterJson({ error: options.error }, 502)
             // *_UNAVAILABLE means Stripe or Sagittarius was unreachable, which the client may retry.
             return craterJson({ error: options.error, errorCode }, errorCode.endsWith("_UNAVAILABLE") ? 503 : 502)
