@@ -322,7 +322,8 @@ test("license dashboard loads from the HttpOnly Crater session cookie", async ()
 
         assert.equal(response.status, 200)
         assert.equal(graphQLServer.requests[0].authorization, "Session persisted-token")
-        assert.match(response.headers.get("set-cookie") ?? "", /crater_session=persisted-token/)
+        // The existing cookie keeps the Max-Age it got at login instead of being rewritten without one.
+        assert.doesNotMatch(response.headers.get("set-cookie") ?? "", /crater_session=/)
         assert.equal(graphQLServer.requests[0].body.operationName, "CustomerNavigationPage")
         assert.equal(graphQLServer.requests[1].body.operationName, "LicenseDashboard")
         assert.doesNotMatch(graphQLServer.requests[1].body.query ?? "", /usage \{/)

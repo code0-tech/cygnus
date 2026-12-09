@@ -49,7 +49,7 @@ export async function GET(request: Request) {
             return redirect(returnUrl)
         }
 
-        return await replaceCraterLoginSession(request, redirect(returnUrl), payload.userSession.token)
+        return await replaceCraterLoginSession(request, redirect(returnUrl), payload.userSession.token, payload.userSession.expiresAt)
     } catch (error) {
         console.error("Crater server-side login callback error:", error instanceof Error ? error.name : "Unknown error")
         returnUrl.searchParams.set("authError", "session")

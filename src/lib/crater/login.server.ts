@@ -13,6 +13,7 @@ const USERS_LOGIN: TypedDocumentNode<UsersLoginData, MutationUsersLoginArgs> = g
             userSession {
                 active
                 createdAt
+                expiresAt
                 id
                 token
                 updatedAt

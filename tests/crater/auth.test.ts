@@ -192,6 +192,7 @@ test("server-side login callback redirects from the container to the configured 
                     userSession: {
                         active: true,
                         createdAt: "2026-08-15T10:00:00Z",
+                        expiresAt: new Date(Date.now() + 7 * 24 * 60 * 60 * 1000).toISOString(),
                         id: "gid://crater/UserSession/1",
                         token: "crater-callback-session",
                         updatedAt: "2026-08-15T10:00:00Z",
@@ -212,6 +213,12 @@ test("server-side login callback redirects from the container to the configured 
         const loginMarker = setCookies.find((cookie) => cookie.startsWith("crater_user_login=")) ?? ""
         assert.match(sessionCookie, /crater_session=crater-callback-session/)
         assert.match(sessionCookie, /HttpOnly/i)
+        // Both cookies expire with the Crater session instead of living as long as the browser session.
+        for (const cookie of [sessionCookie, loginMarker]) {
+            const maxAge = Number(/Max-Age=(\d+)/i.exec(cookie)?.[1])
+            assert.ok(maxAge > 7 * 24 * 60 * 60 - 60 && maxAge <= 7 * 24 * 60 * 60, cookie)
+        }
+        assert.match(graphQLServer.requests[0].body.query ?? "", /expiresAt/)
         // The marker says "this browser completed the Sagittarius login" so an expired account session
         // returns to the login choice instead of silently falling back to the shared checkout session.
         // It holds no token, is readable by the checkout, and covers the whole site.
