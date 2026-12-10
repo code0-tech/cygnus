@@ -983,7 +983,7 @@ export interface Page {
             showImageBorder?: boolean | null;
             mask?: ('top' | 'right' | 'bottom' | 'left')[] | null;
             /**
-             * Gradient colors of the image frame. Defaults to #6ee7a0, #3b5bdb and #5b3fd6 when left empty.
+             * Grainient colors of the image frame. Defaults to #6ee7a0, #3b5bdb and #5b3fd6 when left empty.
              */
             colors?: {
               color1?: string | null;

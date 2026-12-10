@@ -69,7 +69,7 @@ export const WideHeroBlock: Block = {
             label: "Colors",
             type: "group",
             admin: {
-                description: "Gradient colors of the image frame. Defaults to #6ee7a0, #3b5bdb and #5b3fd6 when left empty.",
+                description: "Grainient colors of the image frame. Defaults to #6ee7a0, #3b5bdb and #5b3fd6 when left empty.",
             },
             fields: [
                 colorField({

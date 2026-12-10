@@ -69,3 +69,33 @@ test("section pricing resolves plan prices, period discounts and suffixes", () =
     assert.equal(getPeriodSuffix("quarterly"), "per quarter")
     assert.equal(getPeriodSuffix("yearly"), "per year")
 })
+
+test("custom section pricing starts at the smallest usage packages and reports its period discount", () => {
+    const checkoutPackages = {
+        quantitySteps: {
+            b2c: { aiTokens: [1_000_000, 5_000_000], workflowExecutions: [10_000, 50_000] },
+            b2b: { aiTokens: [5_000_000], workflowExecutions: [50_000] },
+        },
+        planQuantities: {
+            pro: { aiTokens: 2_000_000, workflowExecutions: 20_000 },
+            max: { aiTokens: 10_000_000, workflowExecutions: 100_000 },
+        },
+    }
+    const discountedPrices = {
+        ...subscriptionPrices,
+        custom_ai_tokens_selfhosted_personal_quarterly: { ...subscriptionPrices.custom_ai_tokens_selfhosted_personal_quarterly, unitAmountDecimal: "0.0027" },
+        custom_workflow_executions_selfhosted_personal_quarterly: { ...subscriptionPrices.custom_workflow_executions_selfhosted_personal_quarterly, unitAmountDecimal: "2.7" },
+    }
+    const { getCustomPricing } = createSectionPricing({ subscriptionConfig, subscriptionPrices: discountedPrices, customerType: "b2c", checkoutPackages })
+
+    // Monthly: 1,000,000 × 0.001 ct + 10,000 × 1 ct = 110 €.
+    const monthly = getCustomPricing("monthly")
+    assert.equal(monthly.totalPrice, 110)
+    assert.equal(getDiscountRate(monthly), 0)
+
+    // Quarterly: 2,700 ct + 27,000 ct = 297 € instead of 3 × 110 € = 330 €.
+    const quarterly = getCustomPricing("quarterly")
+    assert.equal(quarterly.totalPrice, 297)
+    assert.equal(quarterly.totalBeforeDiscount, 330)
+    assert.ok(Math.abs(getDiscountRate(quarterly) - 0.1) < 1e-9)
+})

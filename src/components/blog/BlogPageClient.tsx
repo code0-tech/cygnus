@@ -1,14 +1,10 @@
 "use client"
 
 import { Reveal } from "@/components/animations/Reveal"
-import { INSTANT_TRANSITION, usePrefersReducedMotion } from "@/components/animations/reducedMotion"
-import { dur, ease } from "@/lib/motion"
-import { m as motion } from "motion/react"
 import { BlogCard } from "@/components/cards/BlogCard"
 import { FirstBlogCard } from "@/components/cards/FirstBlogCard"
-import { CategoryNav } from "@/components/ui/CategoryNav"
 import type { BlogCategoryItem, BlogLayoutBlock, BlogPostItem } from "@/lib/cms"
-import { Alert, Button } from "@code0-tech/pictor"
+import { Alert, Button, SegmentedControl, SegmentedControlItem } from "@code0-tech/pictor"
 import { useCategoryParam } from "@/hooks/useCategoryParam"
 import { useEffect, useState, useTransition } from "react"
 import { PictorCard } from "@/components/ui/PictorCard"
@@ -37,21 +33,6 @@ interface BlogPostsResponse {
     posts?: BlogPostItem[]
     hasNextPage?: boolean
     nextPage?: number | null
-}
-
-/** Divider that draws itself from the left once in view (transform only). */
-function RevealDivider() {
-    const reduced = usePrefersReducedMotion()
-
-    return (
-        <motion.hr
-            className="h-px origin-left border-0 bg-white/10"
-            initial={{ scaleX: 0 }}
-            whileInView={{ scaleX: 1 }}
-            viewport={{ once: true, margin: "0px 0px -10% 0px" }}
-            transition={reduced ? INSTANT_TRANSITION : { duration: dur.reveal, ease, delay: 0.2 }}
-        />
-    )
 }
 
 function BlogCardSkeleton() {
@@ -150,12 +131,28 @@ export function BlogPageClient({ heading, initialPosts, initialHasNextPage, init
             {featuredPost && (
                 <>
                     <FirstBlogCard post={featuredPost} locale={locale} readingTimeLabel={readingTimeLabel} />
-                    <RevealDivider />
                     <section className="flex flex-col gap-8">
                         <Reveal className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
                             <h2 className="typo-title shrink-0">{content?.recentPostsLabel}</h2>
                             {categories.length > 0 && (
-                                <CategoryNav label={allCategoriesLabel} options={categoryOptions} selected={selectedCategory} onSelect={handleSelectCategory} className="min-w-0" />
+                                <div className="-mx-4 min-w-0 overflow-x-auto px-4 scrollbar-none md:mx-0 md:px-0">
+                                    <SegmentedControl
+                                        type="single"
+                                        color="secondary"
+                                        aria-label={allCategoriesLabel}
+                                        value={selectedCategory}
+                                        onValueChange={(value) => {
+                                            // Clicking the selected item emits an empty value; keep the current category then.
+                                            if (value) handleSelectCategory(value)
+                                        }}
+                                    >
+                                        {categoryOptions.map((option) => (
+                                            <SegmentedControlItem key={option.value} value={option.value} className="shrink-0 px-4! py-2! text-sm! whitespace-nowrap capitalize">
+                                                {option.label}
+                                            </SegmentedControlItem>
+                                        ))}
+                                    </SegmentedControl>
+                                </div>
                             )}
                         </Reveal>
                         {feed && !isLoading && gridPosts.length === 0 ? (

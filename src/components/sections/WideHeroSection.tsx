@@ -3,6 +3,7 @@ import { StaggerContainer, StaggerItem } from "@/components/animations/Stagger"
 import { Section } from "@/components/ui/Section"
 import { StableBadge } from "@/components/ui/StableBadge"
 import { HapticButtonLink } from "@/components/ui/HapticButtonLink"
+import { LazyGrainient } from "@/components/ui/LazyGrainient"
 import type { WideHeroLayoutBlock } from "@/lib/cms"
 import { getMediaUrl } from "@/lib/media"
 import { cn } from "@/lib/utils"
@@ -39,12 +40,17 @@ export function WideHeroSection({ content }: WideHeroSectionProps) {
         return value ? [value] : []
     })
     const colors = configuredColors.length > 0 ? configuredColors : DEFAULT_COLORS
-    const frameBackground = colors.length === 1 ? colors[0] : `linear-gradient(90deg, ${colors.map((color, index) => `${color} ${(index / (colors.length - 1)) * 100}%`).join(", ")})`
+    // The frame's Grainient takes the configured colors in order; missing ones repeat the last configured color.
+    const grainientColors = {
+        color1: colors[0],
+        color2: colors[1] ?? colors[0],
+        color3: colors[2] ?? colors[1] ?? colors[0],
+    }
 
     return (
-        <Section showFunnel={false} animation={{ preset: "none" }} className="-mt-16 w-dvw max-w-none self-center overflow-hidden lg:-mt-20">
+        <Section showFunnel={false} animation={{ preset: "none" }} className="-mt-16 overflow-hidden lg:-mt-20">
             <div className="relative isolate w-full bg-primary">
-                <StaggerContainer className="relative z-20 mx-auto flex w-full max-w-348 flex-col items-center px-6 pt-28 text-center sm:px-8 sm:pt-32 md:px-12 lg:pt-40">
+                <StaggerContainer className="relative z-20 mx-auto flex w-full flex-col items-center pt-28 text-center sm:pt-32 lg:pt-40">
                     <div className="flex w-full max-w-3xl flex-col items-center">
                         {content.badge && (
                             <StaggerItem>
@@ -92,14 +98,12 @@ export function WideHeroSection({ content }: WideHeroSectionProps) {
                         )}
                     </div>
 
-                    <StaggerItem className="relative mt-16 w-full max-w-6xl lg:mt-20">
+                    <StaggerItem className="relative mt-16 w-full lg:mt-20">
                         <div className="relative isolate overflow-hidden rounded-t-3xl px-3 pt-3 sm:px-6 sm:pt-6 lg:rounded-t-[2.5rem] lg:px-14 lg:pt-14">
-                            {/* Gradient glow frame: strongest along the top edge, fading out towards the bottom */}
-                            <div
-                                aria-hidden="true"
-                                className="pointer-events-none absolute inset-0 -z-10 opacity-70 mask-[linear-gradient(to_bottom,black,transparent_85%)]"
-                                style={{ background: frameBackground }}
-                            />
+                            {/* Grainient glow frame: strongest along the top edge, fading out towards the bottom */}
+                            <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10 overflow-hidden rounded-t-[inherit] opacity-70 mask-[linear-gradient(to_bottom,black,transparent_85%)]">
+                                <LazyGrainient {...grainientColors} />
+                            </div>
                             <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10 rounded-t-[inherit] border border-b-0 border-white/10" />
 
                             <div className={cn("relative overflow-hidden rounded-t-xl bg-primary lg:rounded-t-2xl", (content.showImageBorder ?? true) && "border border-b-0 border-white/10")}>
@@ -110,7 +114,7 @@ export function WideHeroSection({ content }: WideHeroSectionProps) {
                                     height={imageHeight}
                                     priority
                                     fetchPriority="high"
-                                    sizes="(min-width: 1152px) 72rem, 100vw"
+                                    sizes="(min-width: 1400px) 1288px, 100vw"
                                     className="block h-auto w-full"
                                 />
                                 {content.mask?.map((side) => (

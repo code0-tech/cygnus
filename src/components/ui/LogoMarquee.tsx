@@ -1,5 +1,6 @@
 "use client"
 
+import { getLogoDisplayHeight } from "@/lib/logoSize"
 import { getMediaUrl } from "@/lib/media"
 import { cn } from "@/lib/utils"
 import type { Media } from "@/payload-types"
@@ -16,7 +17,6 @@ interface LogoMarqueeProps {
 
 /** Below this many logos one set is repeated so the band never shows a gap. */
 const MIN_LOGOS = 6
-const LOGO_HEIGHT = 28
 
 /**
  * Endless logo band. Two identical copies of the set scroll left with node-marquee-left (0 → -50%); after one cycle
@@ -119,16 +119,20 @@ function MarqueeLogo({ logo: logoValue, decorative, className }: { logo: number 
     const src = getMediaUrl(logo.url)
     if (!src) return null
 
-    // Uniform 28px height with the logo's own width. brightness-0 + invert renders every logo as white monochrome:
-    // plain grayscale would leave dark logos (e.g. Notion's black mark) invisible on the dark background.
+    // Every logo gets about the same visual area instead of the same height (see getLogoDisplayHeight), with its own
+    // width. brightness-0 + invert renders every logo as white monochrome: plain grayscale would leave dark logos
+    // (e.g. Notion's black mark) invisible on the dark background.
+    const displayHeight = getLogoDisplayHeight(logo.width, logo.height)
+    const displayWidth = logo.width && logo.height ? Math.round((displayHeight * logo.width) / logo.height) : displayHeight * 4
     const image = (
         <Image
             src={src}
             alt={decorative ? "" : logo.alt}
-            width={LOGO_HEIGHT * 4}
-            height={LOGO_HEIGHT}
+            width={displayWidth}
+            height={displayHeight}
             unoptimized
-            className="h-7 w-auto max-w-none brightness-0 invert"
+            style={{ height: displayHeight }}
+            className="w-auto max-w-none brightness-0 invert"
         />
     )
     const itemClassName = cn("block shrink-0 opacity-60 transition-opacity duration-(--dur-fast) ease-out-expo hover:opacity-100", className)
