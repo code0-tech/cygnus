@@ -11,7 +11,6 @@ import { createSectionPricing, getDiscountRate } from "@/lib/subscription/sectio
 import type { SubscriptionPriceCatalog } from "@/lib/subscription/prices"
 import type { CheckoutPackages } from "@/lib/subscription/usagePackages"
 import { BUILD_UP_HIGHLIGHT_DURATION, getBuildUpTimeline } from "@/lib/tableBuildUp"
-import { cn } from "@/lib/utils"
 import NumberFlow from "@number-flow/react"
 
 interface SmallPricingSectionProps {
@@ -19,25 +18,27 @@ interface SmallPricingSectionProps {
     locale: AppLocale
     subscriptionConfig: SubscriptionConfigData
     subscriptionPrices: SubscriptionPriceCatalog
-    checkoutPackages?: CheckoutPackages | null
+    checkoutPackages: CheckoutPackages
 }
 
 export function SmallPricingSection({ content, locale, subscriptionConfig, subscriptionPrices, checkoutPackages }: SmallPricingSectionProps) {
     if (!content || !subscriptionConfig || !subscriptionPrices) return null
     const selectedPeriod = content.pricingPeriod
-    const { getPricing, getPeriodDiscount, getPeriodSuffix } = createSectionPricing({
+    const { getPricing, getCustomPricing, getPeriodDiscount, getPeriodSuffix } = createSectionPricing({
         subscriptionConfig,
         subscriptionPrices,
         customerType: content.pricingCustomerType ?? "b2c",
+        checkoutPackages,
     })
 
     const periodSuffix = getPeriodSuffix(selectedPeriod)
     const proPricing = getPricing("pro", selectedPeriod)
     const maxPricing = getPricing("max", selectedPeriod)
+    const customPricing = getCustomPricing(selectedPeriod)
     const pricingPackages = [
         { key: "pro", title: subscriptionConfig.plan.pro.title, description: subscriptionConfig.plan.pro.description, price: proPricing.totalPrice, discount: getDiscountRate(proPricing) },
         { key: "max", title: subscriptionConfig.plan.max.title, description: subscriptionConfig.plan.max.description, price: maxPricing.totalPrice, discount: getDiscountRate(maxPricing) },
-        { key: "custom", title: subscriptionConfig.plan.custom.title, description: subscriptionConfig.plan.custom.description, price: null, discount: 0 },
+        { key: "custom", title: subscriptionConfig.plan.custom.title, description: subscriptionConfig.plan.custom.description, price: customPricing.totalPrice, discount: getDiscountRate(customPricing) },
     ] as const
     const formatQuantity = (value: number) => new Intl.NumberFormat(getIntlLocale(locale), { notation: "compact", maximumFractionDigits: 1 }).format(value)
     const copy = content.copy
@@ -58,16 +59,13 @@ export function SmallPricingSection({ content, locale, subscriptionConfig, subsc
                     {pricingPackages.map((pricingPackage, index) => {
                         const highlighted = pricingPackage.key === "max"
                         const discount = pricingPackage.discount
-                        const quantities = pricingPackage.key !== "custom" ? checkoutPackages?.planQuantities[pricingPackage.key] : null
+                        const quantities = pricingPackage.key !== "custom" ? checkoutPackages.planQuantities[pricingPackage.key] : null
                         return (
                             <Reveal
                                 key={pricingPackage.key}
                                 blur={false}
                                 {...timeline.row(index)}
-                                className={cn(
-                                    "relative isolate flex min-h-[220px] min-w-0 flex-col rounded-2xl p-5 sm:p-6",
-                                    !highlighted && "transition-colors duration-(--dur-fast) ease-out hover:bg-white/[0.03] motion-reduce:transition-none"
-                                )}
+                                className="relative isolate flex min-h-[220px] min-w-0 flex-col rounded-2xl p-5 sm:p-6"
                             >
                                 {highlighted && (
                                     <FadeInView
@@ -78,16 +76,19 @@ export function SmallPricingSection({ content, locale, subscriptionConfig, subsc
                                 )}
                                 <div className="flex items-start justify-between gap-2">
                                     <h3 className="typo-card-title text-white">{pricingPackage.title}</h3>
-                                    {highlighted && <PopularBadge label={copy?.popularLabel} />}
+                                    {(discount > 0 || highlighted) && (
+                                        <div className="flex shrink-0 items-center gap-2">
+                                            {discount > 0 && <span className="text-xs whitespace-nowrap text-brand">{copy?.discountPrefix ?? ""}{formatDiscountBadge(discount, locale)}</span>}
+                                            {highlighted && <PopularBadge label={copy?.popularLabel} />}
+                                        </div>
+                                    )}
                                 </div>
                                 {pricingPackage.description && <p className="mt-1 text-sm leading-5 text-secondary">{pricingPackage.description}</p>}
                                 <div className="mt-auto pt-6">
                                     <div className="flex flex-wrap items-baseline gap-x-1.5 gap-y-1">
-                                        {pricingPackage.price !== null ? (
-                                            <NumberFlow value={pricingPackage.price} locales={getIntlLocale(locale)} format={{ style: "currency", currency: "EUR", trailingZeroDisplay: "stripIfInteger" }} className="text-3xl font-semibold text-white" />
-                                        ) : <><span className="text-sm text-secondary">{copy?.customPricePrefix ?? ""}</span><NumberFlow value={copy?.customPriceFrom ?? 0} locales={getIntlLocale(locale)} format={{ style: "currency", currency: "EUR", minimumFractionDigits: 2 }} className="text-3xl font-semibold text-white" /></>}
+                                        {pricingPackage.key === "custom" && <span className="text-sm text-secondary">{copy?.customPricePrefix ?? ""}</span>}
+                                        <NumberFlow value={pricingPackage.price} locales={getIntlLocale(locale)} format={{ style: "currency", currency: "EUR", trailingZeroDisplay: "stripIfInteger" }} className="text-3xl font-semibold text-white" />
                                         <span className="text-sm text-tertiary">{periodSuffix}</span>
-                                        {discount > 0 && <span className="text-xs text-brand">{copy?.discountPrefix ?? ""}{formatDiscountBadge(discount, locale)}</span>}
                                     </div>
                                     {quantities && <p className="mt-4 text-sm text-secondary">{formatQuantity(quantities.workflowExecutions)} {copy?.workflowUnitLabel ?? ""} {copy?.usageSeparator ?? ""} {formatQuantity(quantities.aiTokens)} {copy?.aiTokensUnitLabel ?? ""}</p>}
                                     {pricingPackage.key === "custom" && <p className="mt-4 text-sm text-secondary">{copy?.customUsageText ?? ""}</p>}

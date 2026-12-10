@@ -2,6 +2,7 @@ import type { SubscriptionConfigData } from "@/lib/cms"
 import { getPaymentPeriodSuffix, resolveCheckoutPricing } from "@/lib/subscription/calculator"
 import type { SubscriptionPriceCatalog } from "@/lib/subscription/prices"
 import type { PaymentPeriod, SubscriptionCustomerType } from "@/lib/subscription/types"
+import type { CheckoutPackages } from "@/lib/subscription/usagePackages"
 
 type PlanWithPrice = "pro" | "max"
 
@@ -19,10 +20,12 @@ export function createSectionPricing({
     subscriptionConfig,
     subscriptionPrices,
     customerType,
+    checkoutPackages,
 }: {
     subscriptionConfig: SubscriptionConfigData
     subscriptionPrices: SubscriptionPriceCatalog
     customerType: SubscriptionCustomerType
+    checkoutPackages?: CheckoutPackages | null
 }) {
     const getPricing = (plan: PlanWithPrice, period: PaymentPeriod) =>
         resolveCheckoutPricing({
@@ -36,8 +39,26 @@ export function createSectionPricing({
             workflowExecutionsParam: null,
         }).pricing
 
+    /** Entry price of the custom plan: the smallest AI token and workflow execution packages of the customer type. */
+    const getCustomPricing = (period: PaymentPeriod) => {
+        const minimumQuantities = checkoutPackages?.quantitySteps[customerType]
+        return resolveCheckoutPricing({
+            aiTokensParam: String(minimumQuantities?.aiTokens[0] ?? 0),
+            checkoutPackages,
+            customerTypeParam: customerType,
+            deploymentTypeParam: subscriptionConfig.defaults.deployment,
+            fallbackPeriodSuffix: subscriptionConfig.paymentPeriod.monthlyPeriodSuffix,
+            paymentPeriodParam: period,
+            planParam: "custom",
+            subscriptionConfig,
+            subscriptionPrices,
+            workflowExecutionsParam: String(minimumQuantities?.workflowExecutions[0] ?? 0),
+        }).pricing
+    }
+
     return {
         getPricing,
+        getCustomPricing,
         /** Discount of the given period, measured on the Pro plan. */
         getPeriodDiscount: (period: PaymentPeriod) => getDiscountRate(getPricing("pro", period)),
         getPeriodSuffix: (period: PaymentPeriod) => getPaymentPeriodSuffix(period, subscriptionConfig.paymentPeriod),

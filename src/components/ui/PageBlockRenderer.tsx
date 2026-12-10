@@ -169,14 +169,16 @@ const pageBlockRenderers: Partial<Record<PageBlock["blockType"], BlockRenderer>>
     pricing: (block, options) => {
         const config = options.subscriptionConfig
         const subscriptionPrices = options.subscriptionPrices
-        if (!config || !subscriptionPrices) return null
+        const checkoutPackages = options.checkoutPackages
+        if (!config || !subscriptionPrices || !checkoutPackages) return null
 
-        return <PricingSection content={block as Extract<PageBlock, { blockType: "pricing" }>} locale={options.locale ?? "en"} subscriptionConfig={config} subscriptionPrices={subscriptionPrices} />
+        return <PricingSection content={block as Extract<PageBlock, { blockType: "pricing" }>} locale={options.locale ?? "en"} subscriptionConfig={config} subscriptionPrices={subscriptionPrices} checkoutPackages={checkoutPackages} />
     },
     smallPricing: (block, options) => {
         const config = options.subscriptionConfig
         const subscriptionPrices = options.subscriptionPrices
-        if (!config || !subscriptionPrices) return null
+        const checkoutPackages = options.checkoutPackages
+        if (!config || !subscriptionPrices || !checkoutPackages) return null
 
         return (
             <SmallPricingSection
@@ -184,7 +186,7 @@ const pageBlockRenderers: Partial<Record<PageBlock["blockType"], BlockRenderer>>
                 locale={options.locale ?? "en"}
                 subscriptionConfig={config}
                 subscriptionPrices={subscriptionPrices}
-                checkoutPackages={options.checkoutPackages}
+                checkoutPackages={checkoutPackages}
             />
         )
     },
