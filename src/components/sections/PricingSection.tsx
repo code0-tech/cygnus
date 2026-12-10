@@ -103,6 +103,57 @@ export function PricingSection({ content, locale, subscriptionConfig, subscripti
     const highlightClassName = cn("transition-[background-color] ease-out motion-reduce:transition-none", tableInView ? "bg-white/[0.06]" : "bg-transparent")
     const highlightCell = (key: string) => (key === "max" ? { className: highlightClassName, style: highlightStyle } : { className: undefined, style: undefined })
 
+    type PricingPackage = (typeof pricingPackages)[number]
+    const renderPlanHeader = (pricingPackage: PricingPackage) => {
+        const highlighted = pricingPackage.key === "max"
+        const discount = pricingPackage.discount
+        const button = pricingPackage.content?.button
+        const buttonLabel = button?.label?.trim()
+        const buttonUrl = button?.url?.trim()
+        return (
+            <>
+                <div className="flex min-h-7 items-center justify-between gap-2">
+                    <span className="text-lg font-semibold text-white">{pricingPackage.title}</span>
+                    {(discount > 0 || highlighted) && (
+                        <div className="flex shrink-0 items-center gap-2">
+                            {discount > 0 && (
+                                <span className="text-xs font-normal whitespace-nowrap text-brand">
+                                    {content.discountPrefix}
+                                    {formatDiscountBadge(discount, locale)}
+                                </span>
+                            )}
+                            {highlighted && <PopularBadge label={content.popularLabel} />}
+                        </div>
+                    )}
+                </div>
+                <div className="mt-3 flex items-baseline gap-2 whitespace-nowrap">
+                    {pricingPackage.key === "custom" && <span className="shrink-0 text-sm font-normal text-secondary">{content.customPricePrefix}</span>}
+                    <NumberFlow
+                        value={pricingPackage.price}
+                        locales={getIntlLocale(locale)}
+                        format={{ style: "currency", currency: "EUR", trailingZeroDisplay: "stripIfInteger" }}
+                        className="text-3xl font-semibold text-white"
+                    />
+                    <span className="text-xs font-normal text-tertiary">{periodSuffix}</span>
+                </div>
+                {pricingPackage.description && <p className="mt-1 text-sm font-normal text-secondary">{pricingPackage.description}</p>}
+                {buttonLabel && buttonUrl && (
+                    <HapticButtonLink href={buttonUrl} variant={highlighted ? "white" : (button?.variant ?? "normal")} className="mt-4 w-full whitespace-nowrap">
+                        {buttonLabel}
+                    </HapticButtonLink>
+                )}
+            </>
+        )
+    }
+    const renderValue = (value: string | null | undefined, markDelay?: number) =>
+        value === "\u2713" ? (
+            <PopIn delay={markDelay} className="inline-flex align-middle">
+                <IconCheck aria-label={content.includedAriaLabel ?? ""} size={17} className="text-brand" />
+            </PopIn>
+        ) : (
+            <span className="text-white">{value || content.emptyValue}</span>
+        )
+
     const periodControl = (
         <SegmentedControl
             type="single"
@@ -113,7 +164,7 @@ export function PricingSection({ content, locale, subscriptionConfig, subscripti
                 const option = periodOptions.find((option) => option.value === value)
                 if (option) setSelectedPeriod(option.value)
             }}
-            className="grid! w-full max-w-full shrink-0 grid-cols-3! md:w-auto [&>span]:min-w-0"
+            className="grid! w-full max-w-full shrink-0 grid-cols-3! lg:w-auto [&>span]:min-w-0"
         >
             {periodOptions.map((option) => (
                 <SegmentedControlItem key={option.value} value={option.value} className="w-full! min-w-0! px-3! py-2! text-xs! sm:min-w-40! sm:text-sm!">
@@ -131,61 +182,109 @@ export function PricingSection({ content, locale, subscriptionConfig, subscripti
     )
 
     return (
-        <Section heading={content.sectionHeading} funnelType="left" headerAction={periodControl} animation={{ preset: "none" }} className="overflow-visible!">
+        <Section heading={content.sectionHeading} funnelType="left" headerAction={periodControl} headerActionBreakpoint="lg" animation={{ preset: "none" }} className="overflow-visible!">
             {/* overflow-y-hidden: with overflow-x auto the y axis would become auto too, and rows rising in from 8px below
                 would briefly show a vertical scrollbar. */}
-            <PictorCard className="w-full overflow-x-auto overflow-y-hidden p-0!">
-                <table ref={tableRef} className="w-full min-w-[850px] border-collapse text-left">
-                    <thead>
-                        <Reveal as="tr" blur={false} {...nextRow()} className="border-b border-white/10">
-                            <th scope="col" className="w-[32%] px-6 py-6 align-bottom text-lg font-semibold text-white">{content.comparisonHeading}{content.comparisonIntro && <p className="mt-1 text-sm font-normal text-secondary">{content.comparisonIntro}</p>}</th>
-                            {pricingPackages.map((pricingPackage) => {
-                                const highlighted = pricingPackage.key === "max"
-                                const discount = pricingPackage.discount
-                                return (
-                                    <th key={pricingPackage.key} scope="col" className={cn("w-[22.6%] px-5 py-6 align-top font-normal", highlightCell(pricingPackage.key).className)} style={highlightCell(pricingPackage.key).style}>
-                                        <div className="flex min-h-7 items-center justify-between gap-2">
-                                            <span className="text-lg font-semibold text-white">{pricingPackage.title}</span>
-                                            {(discount > 0 || highlighted) && (
-                                                <div className="flex shrink-0 items-center gap-2">
-                                                    {discount > 0 && <span className="text-xs font-normal whitespace-nowrap text-brand">{content.discountPrefix}{formatDiscountBadge(discount, locale)}</span>}
-                                                    {highlighted && <PopularBadge label={content.popularLabel} />}
-                                                </div>
-                                            )}
-                                        </div>
-                                        <div className="mt-3 flex items-baseline gap-2 whitespace-nowrap">
-                                            {pricingPackage.key === "custom" && <span className="shrink-0 text-sm font-normal text-secondary">{content.customPricePrefix}</span>}
-                                            <NumberFlow value={pricingPackage.price} locales={getIntlLocale(locale)} format={{ style: "currency", currency: "EUR", trailingZeroDisplay: "stripIfInteger" }} className="text-3xl font-semibold text-white" />
-                                            <span className="text-xs font-normal text-tertiary">{periodSuffix}</span>
-                                        </div>
-                                        {pricingPackage.description && <p className="mt-1 text-sm font-normal text-secondary">{pricingPackage.description}</p>}
-                                        {pricingPackage.content?.button?.label?.trim() && pricingPackage.content.button.url?.trim() && <HapticButtonLink href={pricingPackage.content.button.url.trim()} variant={highlighted ? "white" : (pricingPackage.content.button.variant ?? "normal")} className="mt-4 w-full whitespace-nowrap">{pricingPackage.content.button.label.trim()}</HapticButtonLink>}
+            <div className="hidden w-full lg:block">
+                <PictorCard className="w-full overflow-x-auto overflow-y-hidden p-0!">
+                    <table ref={tableRef} className="w-full min-w-[850px] border-collapse text-left">
+                        <thead>
+                            <Reveal as="tr" blur={false} {...nextRow()} className="border-b border-white/10">
+                                <th scope="col" className="w-[32%] px-6 py-6 align-bottom text-lg font-semibold text-white">
+                                    {content.comparisonHeading}
+                                    {content.comparisonIntro && <p className="mt-1 text-sm font-normal text-secondary">{content.comparisonIntro}</p>}
+                                </th>
+                                {pricingPackages.map((pricingPackage) => (
+                                    <th
+                                        key={pricingPackage.key}
+                                        scope="col"
+                                        className={cn("w-[22.6%] px-5 py-6 align-top font-normal", highlightCell(pricingPackage.key).className)}
+                                        style={highlightCell(pricingPackage.key).style}
+                                    >
+                                        {renderPlanHeader(pricingPackage)}
                                     </th>
-                                )
-                            })}
-                        </Reveal>
-                    </thead>
-                    <tbody>
-                        {comparisonCategories.map((category, categoryIndex) => <Fragment key={category.id ?? category.title}>
-                            <Reveal as="tr" blur={false} {...nextRow()}>
-                                <th scope="rowgroup" className="px-6 pt-5 pb-2 text-sm font-semibold text-white">{category.title}</th>
-                                {pricingPackages.map((pricingPackage) => <td key={pricingPackage.key} className={cn("pt-5 pb-2", highlightCell(pricingPackage.key).className)} style={highlightCell(pricingPackage.key).style} />)}
+                                ))}
                             </Reveal>
-                            {category.rows?.map((row, indexInCategory) => {
-                                const rowMotion = nextRow()
-                                const markDelay = timeline.markDelay(rowMotion.i)
-                                return <Reveal key={row.id ?? row.label} as="tr" blur={false} {...rowMotion} className={cn(BUILD_UP_ROW_HOVER, indexInCategory === (category.rows?.length ?? 0) - 1 && categoryIndex < comparisonCategories.length - 1 && "border-b border-white/[0.07]")}>
-                                <th scope="row" className="px-6 py-3.5 text-sm font-normal text-secondary">{row.label}</th>
-                                {pricingPackages.map((pricingPackage) => {
-                                    const value = row[pricingPackage.key as "pro" | "max" | "custom"]
-                                    return <td key={pricingPackage.key} className={cn("px-5 py-3.5 text-sm", highlightCell(pricingPackage.key).className)} style={highlightCell(pricingPackage.key).style}>{value === "\u2713" ? <PopIn delay={markDelay} className="inline-flex align-middle"><IconCheck aria-label={content.includedAriaLabel ?? ""} size={17} className="text-brand" /></PopIn> : <span className="text-white">{value || content.emptyValue}</span>}</td>
-                                })}
-                            </Reveal>
-                            })}
-                        </Fragment>)}
-                    </tbody>
-                </table>
-            </PictorCard>
+                        </thead>
+                        <tbody>
+                            {comparisonCategories.map((category, categoryIndex) => (
+                                <Fragment key={category.id ?? category.title}>
+                                    <Reveal as="tr" blur={false} {...nextRow()}>
+                                        <th scope="rowgroup" className="px-6 pt-5 pb-2 text-sm font-semibold text-white">
+                                            {category.title}
+                                        </th>
+                                        {pricingPackages.map((pricingPackage) => (
+                                            <td key={pricingPackage.key} className={cn("pt-5 pb-2", highlightCell(pricingPackage.key).className)} style={highlightCell(pricingPackage.key).style} />
+                                        ))}
+                                    </Reveal>
+                                    {category.rows?.map((row, indexInCategory) => {
+                                        const rowMotion = nextRow()
+                                        const markDelay = timeline.markDelay(rowMotion.i)
+                                        return (
+                                            <Reveal
+                                                key={row.id ?? row.label}
+                                                as="tr"
+                                                blur={false}
+                                                {...rowMotion}
+                                                className={cn(
+                                                    BUILD_UP_ROW_HOVER,
+                                                    indexInCategory === (category.rows?.length ?? 0) - 1 && categoryIndex < comparisonCategories.length - 1 && "border-b border-white/[0.07]"
+                                                )}
+                                            >
+                                                <th scope="row" className="px-6 py-3.5 text-sm font-normal text-secondary">
+                                                    {row.label}
+                                                </th>
+                                                {pricingPackages.map((pricingPackage) => {
+                                                    const value = row[pricingPackage.key as "pro" | "max" | "custom"]
+                                                    return (
+                                                        <td
+                                                            key={pricingPackage.key}
+                                                            className={cn("px-5 py-3.5 text-sm", highlightCell(pricingPackage.key).className)}
+                                                            style={highlightCell(pricingPackage.key).style}
+                                                        >
+                                                            {renderValue(value, markDelay)}
+                                                        </td>
+                                                    )
+                                                })}
+                                            </Reveal>
+                                        )
+                                    })}
+                                </Fragment>
+                            ))}
+                        </tbody>
+                    </table>
+                </PictorCard>
+            </div>
+
+            {/* Below lg the table would need horizontal scrolling: each plan becomes a card with its own comparison list. */}
+            <div className="grid w-full gap-4 md:grid-cols-2 lg:hidden">
+                {pricingPackages.map((pricingPackage, index) => (
+                    <Reveal key={pricingPackage.key} blur={false} i={index} className="min-w-0">
+                        <PictorCard className={cn("h-full p-5!", pricingPackage.key === "max" && "bg-white/[0.06]!")}>
+                            <div className="relative z-10">
+                                {renderPlanHeader(pricingPackage)}
+                                {comparisonCategories.length > 0 && (
+                                    <div className="mt-6 flex flex-col gap-5 border-t border-white/10 pt-5">
+                                        {comparisonCategories.map((category) => (
+                                            <div key={category.id ?? category.title}>
+                                                <h3 className="text-sm font-semibold text-white">{category.title}</h3>
+                                                <dl className="mt-2 flex flex-col">
+                                                    {category.rows?.map((row) => (
+                                                        <div key={row.id ?? row.label} className="flex items-center justify-between gap-4 py-2 text-sm">
+                                                            <dt className="min-w-0 text-secondary">{row.label}</dt>
+                                                            <dd className="shrink-0 text-right">{renderValue(row[pricingPackage.key as "pro" | "max" | "custom"])}</dd>
+                                                        </div>
+                                                    ))}
+                                                </dl>
+                                            </div>
+                                        ))}
+                                    </div>
+                                )}
+                            </div>
+                        </PictorCard>
+                    </Reveal>
+                ))}
+            </div>
         </Section>
     )
 }
