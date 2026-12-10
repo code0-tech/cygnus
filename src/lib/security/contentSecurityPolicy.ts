@@ -1,8 +1,11 @@
+// Hosts the consent-gated Google Analytics 4 tag sends its hits to (fetch/sendBeacon), as listed in Google's CSP guide.
+const GOOGLE_ANALYTICS_CONNECT_SOURCES = "https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com"
+
 function createPolicy(scriptSources: string, development: boolean) {
     return [
         "default-src 'self'",
         "base-uri 'self'",
-        `connect-src 'self'${development ? " ws: wss:" : ""} https://*.stripe.com https://*.stripe.network https://*.link.com`,
+        `connect-src 'self'${development ? " ws: wss:" : ""} https://*.stripe.com https://*.stripe.network https://*.link.com ${GOOGLE_ANALYTICS_CONNECT_SOURCES}`,
         "font-src 'self' data: https:",
         "form-action 'self'",
         "frame-ancestors 'self'",

@@ -54,6 +54,15 @@ test("production CSP permits Stripe Elements and only nonce-authorized inline sc
     assert.doesNotMatch(policy, /unsafe-eval/)
 })
 
+test("CSP lets the Google Analytics tag send its hits", () => {
+    for (const policy of [createContentSecurityPolicy("test-nonce", false), createPublicContentSecurityPolicy(false)]) {
+        const connectSources = policy.match(/connect-src ([^;]*)/)?.[1].split(" ") ?? []
+        for (const host of ["https://*.google-analytics.com", "https://*.analytics.google.com", "https://*.googletagmanager.com"]) {
+            assert.ok(connectSources.includes(host), host)
+        }
+    }
+})
+
 test("development CSP permits Next.js hot reload without weakening production", () => {
     const policy = createContentSecurityPolicy("test-nonce", true)
 
