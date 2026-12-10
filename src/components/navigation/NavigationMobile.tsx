@@ -1,4 +1,5 @@
 "use client"
+import { NavigationLogo } from "./NavigationLogo"
 
 import { dur, ease } from "@/lib/motion"
 import { cn } from "@/lib/utils"
@@ -8,7 +9,6 @@ import type { NavButton, NavItem, NavigationLogoData } from "@/lib/navigation"
 import { Container } from "@code0-tech/pictor"
 import { IconMenu2, IconX } from "@tabler/icons-react"
 import { m as motion } from "motion/react"
-import Image from "next/image"
 import Link from "next/link"
 import React, { useEffect, useId, useLayoutEffect, useReducer, useRef, useState } from "react"
 import { useWebHaptics } from "web-haptics/react"
@@ -185,19 +185,14 @@ const NavigationMobile: React.FC<NavigationMobileProps> = ({ homeHref, items: na
         <header className="site-header fixed z-50 w-full overflow-hidden pt-3" ref={menuRef}>
             <Container>
                 <div ref={rootRef} className="relative my-6">
+                    <motion.div className={GLASS_LAYER_CLASS_NAME} initial={false} animate={{ left: shellInset, right: shellInset, opacity: showShell ? 1 : 0 }} transition={SHELL_TRANSITION} />
+                    <motion.div className={BORDER_LAYER_CLASS_NAME} initial={false} animate={{ left: shellInset, right: shellInset, opacity: showShell ? 1 : 0 }} transition={SHELL_TRANSITION} />
+                    {/* Clips only while the menu is open or closing (its height animates). Closed, the header has no inline
+                        padding at the top of the page, and the rounded corner would cut into the logo. */}
                     <motion.div
-                        className={GLASS_LAYER_CLASS_NAME}
+                        className={cn("relative z-10 flex max-h-[calc(100dvh-3.75rem)] flex-col rounded-[1.375rem] py-1.5", isShellExpanded && "overflow-hidden")}
                         initial={false}
-                        animate={{ left: shellInset, right: shellInset, opacity: showShell ? 1 : 0 }}
-                        transition={SHELL_TRANSITION}
-                    />
-                    <motion.div
-                        className={BORDER_LAYER_CLASS_NAME}
-                        initial={false}
-                        animate={{ left: shellInset, right: shellInset, opacity: showShell ? 1 : 0 }}
-                        transition={SHELL_TRANSITION}
-                    />
-                    <motion.div className="relative z-10 flex max-h-[calc(100dvh-3.75rem)] flex-col overflow-hidden rounded-[1.375rem] py-1.5" initial={false}>
+                    >
                         <motion.div
                             className={"w-full flex shrink-0 items-center justify-between gap-2"}
                             initial={false}
@@ -290,11 +285,3 @@ const NavigationMobile: React.FC<NavigationMobileProps> = ({ homeHref, items: na
 }
 
 export { NavigationMobile }
-
-function NavigationLogo({ logo }: { logo?: NavigationLogoData }) {
-    if (logo && typeof logo !== "number" && logo.url) {
-        return <Image src={logo.url} width={32} height={32} alt={logo.alt ?? "Code0 Logo"} loading="eager" className="size-8 object-contain" />
-    }
-
-    return <Image src="/code0_logo_white.svg" width={32} height={32} alt="Code0 Logo" loading="eager" />
-}

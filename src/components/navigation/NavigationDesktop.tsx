@@ -1,4 +1,5 @@
 "use client"
+import { NavigationLogo } from "./NavigationLogo"
 
 import { dur, ease } from "@/lib/motion"
 import { cn } from "@/lib/utils"
@@ -7,7 +8,6 @@ import type { NavButton, NavItem, NavigationLogoData } from "@/lib/navigation"
 import { NavigationMenu, NavigationMenuContent, NavigationMenuItem, NavigationMenuLink, NavigationMenuList, NavigationMenuTrigger } from "@/components/ui/NavigationMenu"
 import { Container } from "@code0-tech/pictor"
 import { m as motion } from "motion/react"
-import Image from "next/image"
 import Link from "next/link"
 import React, { useLayoutEffect, useRef, useState } from "react"
 import { BORDER_LAYER_CLASS_NAME, GLASS_LAYER_CLASS_NAME } from "./headerShell"
@@ -217,11 +217,3 @@ const NavigationDesktop: React.FC<NavigationDesktopProps> = ({ homeHref, items: 
 }
 
 export { NavigationDesktop }
-
-function NavigationLogo({ logo }: { logo?: NavigationLogoData }) {
-    if (logo && typeof logo !== "number" && logo.url) {
-        return <Image src={logo.url} width={32} height={32} alt={logo.alt ?? "Code0 Logo"} loading="eager" className="size-8 object-contain" />
-    }
-
-    return <Image src="/code0_logo_white.svg" width={32} height={32} alt="Code0 Logo" loading="eager" />
-}
