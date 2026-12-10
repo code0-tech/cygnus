@@ -14,7 +14,7 @@ export function BlogCard({ locale, post, readingTimeLabel }: { locale: string; p
         <Link href={`/${locale}/blog/${post.slug}`} onClick={() => trigger("medium")} className={cn("group group/card block h-full rounded-2xl", BLOG_CARD_FOCUS)}>
             <PictorCard className="h-full p-2!">
                 <div className="relative z-10 flex h-full flex-col gap-4">
-                    <BlogPostMedia post={post} sizes="(min-width: 1400px) 640px, (min-width: 768px) 50vw, 100vw" />
+                    <BlogPostMedia post={post} sizes="(min-width: 1400px) 427px, (min-width: 1280px) 33vw, (min-width: 768px) 50vw, 100vw" />
 
                     <div className="flex flex-1 flex-col gap-2 px-2 pb-2">
                         <BlogReadingTime post={post} label={readingTimeLabel} />
