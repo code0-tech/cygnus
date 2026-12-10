@@ -55,7 +55,7 @@ export function SmallPricingSection({ content, locale, subscriptionConfig, subsc
             animation={{ preset: "none" }}
         >
             <PictorCard className="relative mx-auto w-full max-w-6xl overflow-hidden p-2!">
-                <div className="grid grid-cols-1 gap-0 md:grid-cols-2 xl:grid-cols-4">
+                <div className="grid grid-cols-1 gap-0 xl:grid-cols-4">
                     {pricingPackages.map((pricingPackage, index) => {
                         const highlighted = pricingPackage.key === "max"
                         const discount = pricingPackage.discount

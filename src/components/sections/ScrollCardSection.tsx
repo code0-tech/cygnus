@@ -46,7 +46,14 @@ export function ScrollCardSection({ content }: ScrollCardSectionProps) {
     if (items.length === 0) return null
 
     return (
-        <Section heading={content?.sectionHeading} description={content?.sectionDescription} linkButton={content?.sectionLinkButton} funnelType="left" animation={{ preset: "none" }} className="gap-12">
+        <Section
+            heading={content?.sectionHeading}
+            description={content?.sectionDescription}
+            linkButton={content?.sectionLinkButton}
+            funnelType="left"
+            animation={{ preset: "none" }}
+            className="gap-12"
+        >
             <ScrollCardPinning itemCount={items.length}>
                 {items.map((item, index) => {
                     const image = getMediaObject<Media>(item.image)
@@ -67,9 +74,10 @@ export function ScrollCardSection({ content }: ScrollCardSectionProps) {
                                 zIndex: index + 1,
                             }}
                         >
-                            {/* The text sits left and the media always right; on small screens the media moves below the text.
-                                Pictor's .card sets display: block, so the grid needs !important to apply. */}
-                            <PictorCard className="grid! h-full w-full gap-3 overflow-x-hidden overflow-y-auto p-3! md:grid-cols-2 md:overflow-hidden">
+                            {/* The text sits left and the media always right; on small screens the media moves below the text
+                                and fills the rest of the card down to its bottom edge, so the media keeps the same inset on the
+                                left, right and bottom. Pictor's .card sets display: block, so the grid needs !important to apply. */}
+                            <PictorCard className="grid! h-full w-full grid-rows-[auto_1fr] gap-3 overflow-x-hidden overflow-y-auto p-3! md:grid-cols-2 md:grid-rows-1 md:overflow-hidden">
                                 <div className="flex flex-col justify-center p-5 sm:p-8 md:p-12">
                                     <ScrollCardContent item={item} />
                                 </div>
@@ -77,7 +85,7 @@ export function ScrollCardSection({ content }: ScrollCardSectionProps) {
                                 {fitsImage ? (
                                     // "Fit" keeps the aspect ratio: the image grows until it touches the width or the height of the area,
                                     // so no empty frame shows around it. cqw/cqh refer to the size of this container.
-                                    <div className="relative flex min-h-64 w-full min-w-0 items-center justify-center [container-type:size] md:h-full md:min-h-0">
+                                    <div className="relative flex min-h-64 w-full min-w-0 items-end justify-center @container-size md:h-full md:min-h-0 md:items-center">
                                         <div
                                             className={cn("relative overflow-hidden rounded-xl", showImageBorder && "border border-white/10")}
                                             style={{ aspectRatio: `${image?.width} / ${image?.height}`, width: `min(100cqw, 100cqh * ${image?.width} / ${image?.height})` }}

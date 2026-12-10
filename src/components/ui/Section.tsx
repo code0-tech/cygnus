@@ -28,6 +28,8 @@ interface SectionProps {
     linkButton?: SectionLink | null
     /** Element shown to the right of a left-aligned heading block, e.g. a link or a toggle. */
     headerAction?: ReactNode
+    /** From this breakpoint on the header action sits beside the heading block; below it, underneath. */
+    headerActionBreakpoint?: "md" | "lg"
     showFunnel?: boolean
     showLinkButton?: boolean
     fullHeight?: boolean
@@ -40,6 +42,7 @@ export function Section({
     description,
     linkButton,
     headerAction,
+    headerActionBreakpoint = "md",
     children,
     className,
     funnelType = "center",
@@ -96,7 +99,7 @@ export function Section({
         <SectionMotion animation={animation} className={className} fullHeight={fullHeight}>
             {shouldShowFunnel &&
                 (hasHeaderAction ? (
-                    <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
+                    <div className={cn("flex flex-col gap-6", headerActionBreakpoint === "lg" ? "lg:flex-row lg:items-end lg:justify-between" : "md:flex-row md:items-end md:justify-between")}>
                         {funnel}
                         <div className="shrink-0">{headerAction}</div>
                     </div>
