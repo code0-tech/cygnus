@@ -20,8 +20,8 @@ interface BlogPageClientProps {
 }
 
 const ALL_CATEGORIES = "__all__"
-// Cards reveal row by row: the grid has two columns, so each row's second card follows its first by one stagger step.
-const GRID_COLUMNS = 2
+// Cards reveal row by row: the grid has up to three columns, so each card in a row follows the previous one by one stagger step.
+const GRID_COLUMNS = 3
 
 interface BlogFeed {
     posts: BlogPostItem[]
@@ -158,13 +158,13 @@ export function BlogPageClient({ heading, initialPosts, initialHasNextPage, init
                         {feed && !isLoading && gridPosts.length === 0 ? (
                             <p className="text-tertiary">{content?.noPostsLabel}</p>
                         ) : (
-                            <div className="grid grid-cols-1 gap-8 md:grid-cols-2">
+                            <div className="grid grid-cols-1 gap-8 md:grid-cols-2 xl:grid-cols-3">
                                 {gridPosts.map((post, index) => (
                                     <Reveal key={post.id} i={index % GRID_COLUMNS} className="h-full">
                                         <BlogCard post={post} locale={locale} readingTimeLabel={readingTimeLabel} />
                                     </Reveal>
                                 ))}
-                                {isLoading && Array.from({ length: 2 }).map((_, index) => <BlogCardSkeleton key={`loading-blog-${index}`} />)}
+                                {isLoading && Array.from({ length: GRID_COLUMNS }).map((_, index) => <BlogCardSkeleton key={`loading-blog-${index}`} />)}
                             </div>
                         )}
                         {feed?.hasNextPage && (
