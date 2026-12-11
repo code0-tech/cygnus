@@ -24,7 +24,7 @@ import { normalizeUsagePackages, type CheckoutPackages } from "@/lib/subscriptio
 import { cn } from "@/lib/utils"
 import { Text } from "@code0-tech/pictor"
 import NumberFlow from "@number-flow/react"
-import { usePathname, useSearchParams } from "next/navigation"
+import { usePathname } from "next/navigation"
 import { useEffect, useRef, useState } from "react"
 import { LinkButton } from "../ui/LinkButton"
 
@@ -55,14 +55,15 @@ interface SubscriptionConfiguratorProps {
     onActiveImageChangeAction?: (key: SubscriptionOptionImageKey) => void
     subscriptionPrices: SubscriptionPriceCatalog
     checkoutPackages: CheckoutPackages
+    // Only read on mount to seed the initial selection.
+    searchParams: URLSearchParams
 }
 
-export function SubscriptionConfigurator({ locale, content, onActiveImageChangeAction, subscriptionPrices, checkoutPackages }: SubscriptionConfiguratorProps) {
+export function SubscriptionConfigurator({ locale, content, onActiveImageChangeAction, subscriptionPrices, checkoutPackages, searchParams }: SubscriptionConfiguratorProps) {
     const workflowExecutions = content.workflowExecutions
     const aiTokens = content.aiTokens
     const catalog = getSubscriptionCatalog(content, subscriptionPrices, checkoutPackages, content.selectionDefaults ?? undefined)
     const pathname = usePathname()
-    const searchParams = useSearchParams()
     const configuratorRef = useRef<HTMLDivElement>(null)
     const configuratorEndRef = useRef<HTMLDivElement>(null)
 
