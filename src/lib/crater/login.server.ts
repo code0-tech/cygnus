@@ -1,6 +1,6 @@
 import { createApolloClient } from "@/lib/apolloClient"
 import { CRATER_ERROR_FIELDS } from "@/lib/crater/api.server"
-import type { Mutation, MutationUsersCreateGuestUserArgs, MutationUsersLoginArgs } from "@code0-tech/crater-graphql-types"
+import type { CaptchaInput, Mutation,MutationUsersCreateGuestUserArgs, MutationUsersLoginArgs } from "@code0-tech/crater-graphql-types"
 import { gql, type TypedDocumentNode } from "@apollo/client"
 
 type UsersLoginData = Pick<Mutation, "usersLogin">
@@ -40,13 +40,15 @@ const USERS_CREATE_GUEST_USER: TypedDocumentNode<UsersCreateGuestUserData, Mutat
     }
 `
 
-export async function createCraterGuestUser(email: string, clientMutationId?: string) {
+/** `captcha` is passed through Crater to Sagittarius, which verifies it; a Turnstile response is valid only once. */
+export async function createCraterGuestUser(email: string, clientMutationId?: string, captcha?: CaptchaInput) {
     const result = await createApolloClient().mutate({
         mutation: USERS_CREATE_GUEST_USER,
         variables: {
             input: {
                 email,
                 ...(clientMutationId ? { clientMutationId } : {}),
+                ...(captcha ? { captcha } : {}),
             },
         },
     })

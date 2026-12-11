@@ -1,5 +1,5 @@
 import { craterJson, craterMutationErrorResponse } from "@/lib/crater/api.server"
-import { isValidEmail, optionalString, readJsonObject } from "@/lib/crater/request"
+import { isValidEmail, optionalString, readCaptchaInput, readJsonObject } from "@/lib/crater/request"
 import { describeCraterError } from "@/lib/crater/errors"
 import { createCraterGuestUser } from "@/lib/crater/login.server"
 import { createGuestCheckoutSession, pruneGuestCheckoutSessions } from "@/lib/checkout/guestCheckoutSession"
@@ -13,6 +13,7 @@ export async function POST(request: Request) {
     const body = await readJsonObject(request)
     const email = optionalString(body?.email)
     const clientMutationId = optionalString(body?.clientMutationId)
+    const captcha = readCaptchaInput(body?.captcha)
 
     const rateLimitResponse = enforceRateLimit("guest", request, email)
     if (rateLimitResponse) return rateLimitResponse
@@ -22,7 +23,7 @@ export async function POST(request: Request) {
     }
 
     try {
-        const payload = await createCraterGuestUser(email, clientMutationId)
+        const payload = await createCraterGuestUser(email, clientMutationId, captcha)
 
         const errorResponse = craterMutationErrorResponse(payload.errors, "Crater could not create a guest user.")
         if (errorResponse) {

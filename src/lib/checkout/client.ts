@@ -1,3 +1,4 @@
+import type { CaptchaInput } from "@code0-tech/crater-graphql-types"
 import type { StripeCheckoutContact } from "@stripe/stripe-js"
 import type { CraterCustomerType } from "@/lib/crater/values"
 import type { AppLocale } from "@/lib/i18n"
@@ -30,12 +31,12 @@ export async function revokeCheckoutSession() {
     }
 }
 
-export async function createGuestCheckout(email: string) {
+export async function createGuestCheckout(email: string, captcha?: CaptchaInput | null) {
     const response = await checkoutFetch("/api/crater/guest", {
         method: "POST",
         credentials: "same-origin",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ email }),
+        body: JSON.stringify(captcha ? { email, captcha } : { email }),
         referrerPolicy: "no-referrer",
     })
     if (!response.ok) {
