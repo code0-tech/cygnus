@@ -1,5 +1,5 @@
 import { parseCraterPaymentPeriod, parseCraterPlan } from "@/lib/crater/values"
-import type { CheckoutPaymentPeriod, CheckoutPlan, Scalars } from "@code0-tech/crater-graphql-types"
+import type { CaptchaInput, CheckoutPaymentPeriod, CheckoutPlan, Scalars } from "@code0-tech/crater-graphql-types"
 
 export type JsonObject = Record<string, unknown>
 
@@ -22,6 +22,22 @@ const EMAIL_PATTERN = /^[^\s@\p{Cc}]+@[^\s@\p{Cc}]+\.[^\s@\p{Cc}]+$/u
 
 export function isValidEmail(value: string) {
     return value.length <= EMAIL_MAX_LENGTH && value.indexOf("@") <= EMAIL_LOCAL_PART_MAX_LENGTH && EMAIL_PATTERN.test(value)
+}
+
+// Cloudflare documents Turnstile responses as at most 2048 characters.
+const CAPTCHA_RESPONSE_MAX_LENGTH = 2048
+
+/**
+ * Reads an optional captcha response for Crater's `CaptchaInput`. Anything that is not a usable response is dropped
+ * rather than rejected: whether a captcha is required is decided by Sagittarius, which then refuses the guest creation.
+ */
+export function readCaptchaInput(value: unknown): CaptchaInput | undefined {
+    if (!value || typeof value !== "object" || Array.isArray(value)) return undefined
+
+    const cloudflareTurnstileResponse = optionalString((value as JsonObject).cloudflareTurnstileResponse)
+    if (!cloudflareTurnstileResponse || cloudflareTurnstileResponse.length > CAPTCHA_RESPONSE_MAX_LENGTH) return undefined
+
+    return { cloudflareTurnstileResponse }
 }
 
 export function parseCheckoutQuantity(value: unknown): number | undefined {

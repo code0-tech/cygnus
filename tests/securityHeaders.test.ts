@@ -54,6 +54,13 @@ test("production CSP permits Stripe Elements and only nonce-authorized inline sc
     assert.doesNotMatch(policy, /unsafe-eval/)
 })
 
+test("only the nonce policy admits the Turnstile captcha of the guest checkout", () => {
+    const strict = createContentSecurityPolicy("test-nonce", false)
+    assert.match(strict, /script-src[^;]*https:\/\/challenges\.cloudflare\.com/)
+    assert.match(strict, /frame-src[^;]*https:\/\/challenges\.cloudflare\.com/)
+    assert.doesNotMatch(createPublicContentSecurityPolicy(false), /challenges\.cloudflare\.com/)
+})
+
 test("CSP lets the Google Analytics tag send its hits", () => {
     for (const policy of [createContentSecurityPolicy("test-nonce", false), createPublicContentSecurityPolicy(false)]) {
         const connectSources = policy.match(/connect-src ([^;]*)/)?.[1].split(" ") ?? []

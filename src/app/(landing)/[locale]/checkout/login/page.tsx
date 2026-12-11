@@ -15,9 +15,10 @@ import {
 import { assertCheckoutParameters } from "@/lib/checkout/checkoutParameters"
 import { CRATER_USER_LOGIN_COOKIE_NAME, CRATER_USER_LOGIN_COOKIE_VALUE } from "@/lib/crater/sessionCookies"
 import { isSupportedLocale } from "@/lib/i18n"
+import { getCaptchaProvider } from "@/lib/sagittarius/captchaProvider.server"
 import { resolveSiteUrl } from "@/lib/siteConfig"
 import type { Metadata } from "next"
-import { cookies } from "next/headers"
+import { cookies, headers } from "next/headers"
 import { notFound, redirect } from "next/navigation"
 import Image from "next/image"
 import Link from "next/link"
@@ -41,7 +42,13 @@ export default async function CheckoutLoginPage({ params, searchParams }: Checko
         redirect(`/${locale}/subscription?${checkoutParameters.toString()}`)
     }
 
-    const [content, errors, footer] = await Promise.all([getGlobal("checkout", locale), getGlobal("errors", locale), getFooter(locale)])
+    const [content, errors, footer, captchaProvider, requestHeaders] = await Promise.all([
+        getGlobal("checkout", locale),
+        getGlobal("errors", locale),
+        getFooter(locale),
+        getCaptchaProvider(),
+        headers(),
+    ])
     if (!content?.login || !content.form || !errors) notFound()
 
     const guestHref = `/${locale}/checkout${query ? `?${query}` : ""}`
@@ -100,6 +107,8 @@ export default async function CheckoutLoginPage({ params, searchParams }: Checko
                                 <p className="mt-3 max-w-sm flex-1 text-sm leading-6 text-secondary">{content.login.guestDescription}</p>
                                 <div className="mt-7 w-full">
                                     <CheckoutGuestForm
+                                        captchaProvider={captchaProvider}
+                                        nonce={requestHeaders.get("x-nonce") ?? undefined}
                                         emailLabel={content.form.emailLabel}
                                         emailPlaceholder={content.form.emailPlaceholder}
                                         errorMessage={errors.sessionUnavailable}

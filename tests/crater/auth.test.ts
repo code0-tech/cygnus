@@ -85,6 +85,38 @@ test("continuing as a guest creates a Sagittarius guest user for the entered ema
     }
 })
 
+test("guest creation passes the captcha response through to Crater and drops unusable ones", async () => {
+    const previousSecret = process.env.PAYLOAD_SECRET
+    process.env.PAYLOAD_SECRET = "test-only-checkout-cookie-secret"
+    const session = { errors: [], userSession: { id: "gid://crater/UserSession/9", token: "crater-guest-session" } }
+    const cases: [unknown, unknown][] = [
+        [{ cloudflareTurnstileResponse: " XXXX.DUMMY.TOKEN.XXXX " }, { email: "guest@example.com", captcha: { cloudflareTurnstileResponse: "XXXX.DUMMY.TOKEN.XXXX" } }],
+        [{ cloudflareTurnstileResponse: "" }, { email: "guest@example.com" }],
+        [{ cloudflareTurnstileResponse: "x".repeat(2049) }, { email: "guest@example.com" }],
+        [{ cloudflareTurnstileResponse: 42 }, { email: "guest@example.com" }],
+        ["XXXX.DUMMY.TOKEN.XXXX", { email: "guest@example.com" }],
+    ]
+
+    try {
+        await withGraphQLServer(cases.map(() => ({ data: { usersCreateGuestUser: session } })), async (graphQLServer) => {
+            for (const [captcha, input] of cases) {
+                const response = await createGuestUser(
+                    new Request("https://example.com/api/crater/guest", {
+                        method: "POST",
+                        headers: { "content-type": "application/json" },
+                        body: JSON.stringify({ email: "guest@example.com", captcha }),
+                    })
+                )
+                assert.equal(response.status, 200)
+            }
+            assert.deepEqual(graphQLServer.requests.map((request) => request.body.variables), cases.map(([, input]) => ({ input })))
+        })
+    } finally {
+        if (previousSecret === undefined) delete process.env.PAYLOAD_SECRET
+        else process.env.PAYLOAD_SECRET = previousSecret
+    }
+})
+
 test("guest creation refuses a blank, malformed or oversized email before reaching Crater", async () => {
     await withGraphQLServer([], async (graphQLServer) => {
         for (const email of [

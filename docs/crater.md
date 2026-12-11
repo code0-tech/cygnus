@@ -124,6 +124,12 @@ mutation CreateGuest($email: String!) {
 }
 ```
 
+##### Captcha
+
+`UsersCreateGuestUserInput` takes an optional `captcha: CaptchaInput` (`cloudflareTurnstileResponse: String`). Crater does not verify it: it forwards the response unchanged to Sagittarius's `usersCreateGuestUser`, which checks it against its configured provider. A missing or rejected captcha therefore surfaces as `GUEST_USER_CREATION_FAILED`. A Turnstile response is valid for a single request, so the client needs a new one after every attempt.
+
+Crater exposes no captcha configuration. As the one exception to talking only to Crater, Cygnus reads Sagittarius's public, anonymous `application { captchaProvider { enabled cloudflareTurnstile { sitekey } } }` directly from `SAGITTARIUS_GRAPHQL_URL` (`src/lib/sagittarius/captchaProvider.server.ts`), on the server, without any token. When the variable is unset, the provider is disabled, or Sagittarius cannot be read, the guest form shows no widget and sends no captcha.
+
 Guest creation returns `INVALID_EMAIL` for a blank email, `GUEST_USER_CREATION_FAILED` when Sagittarius rejects the request or cannot complete it, and `INVALID_USER` if the local user cannot be persisted. The Sagittarius client requests both message and ActiveModel validation details. Service authorization uses a signed `Crater <jwt>` with `sagittarius.jwt_secret` and a configurable lifetime; `Crater::Jwt.decode` rejects expired tokens and tokens without a usable `exp` claim.
 
 #### The session lifecycle
