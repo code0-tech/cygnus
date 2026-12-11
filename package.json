@@ -30,7 +30,7 @@
         "@apollo/client": "^4.3.8",
         "@base-ui/react": "^1.9.0",
         "@c15t/nextjs": "^2.4.1",
-        "@c15t/react": "^3.2.2",
+        "@c15t/react": "^3.3.0",
         "@c15t/scripts": "^2.3.0",
         "@code0-tech/crater-graphql-types": "0.0.0-experimental-3177087892-94f87ca31613859419a970060bd9cc25eda1f2e3",
         "@code0-tech/pictor": "^1.1.6",
