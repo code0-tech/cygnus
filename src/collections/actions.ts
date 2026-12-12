@@ -1,4 +1,20 @@
-import type { CollectionConfig } from "payload"
+import { actionSearchText, extractActionMetadata } from "@/lib/actionExtraction"
+import { readActionModuleFile } from "@/lib/actionModuleFile"
+import { type CollectionConfig, type Field, ValidationError } from "payload"
+
+const metadataFields = [
+    { name: "slug", type: "text", required: true, unique: true },
+    { name: "title", type: "text", required: true },
+    { name: "description", type: "textarea" },
+    { name: "author", type: "text" },
+    { name: "version", type: "text" },
+    { name: "icon", type: "text" },
+    { name: "brandColor1", type: "text" },
+    { name: "brandColor2", type: "text" },
+    { name: "functions", type: "json" },
+    { name: "events", type: "json" },
+    { name: "searchText", type: "textarea", required: true },
+] satisfies Field[]
 
 export const Actions: CollectionConfig = {
     slug: "actions",
@@ -11,6 +27,32 @@ export const Actions: CollectionConfig = {
         create: ({ req }) => Boolean(req.user),
         update: ({ req }) => Boolean(req.user),
         delete: ({ req }) => Boolean(req.user),
+    },
+    hooks: {
+        beforeValidate: [
+            async ({ data, originalDoc, req }) => {
+                if (!data) return data
+
+                const identifier = data.identifier ?? originalDoc?.identifier
+                const module = data.module === undefined ? originalDoc?.module : data.module
+                if (!identifier || !module) return data
+
+                const moduleId = typeof module === "object" ? module.id : module
+                let json: unknown
+                try {
+                    const media = await req.payload.findByID({ collection: "media", id: moduleId, depth: 0, req })
+                    json = await readActionModuleFile(media.filename)
+                } catch {
+                    throw new ValidationError({
+                        errors: [{ path: "module", message: "Select an uploaded module containing a valid JSON object." }],
+                    })
+                }
+
+                const metadata = extractActionMetadata(json, identifier)
+                const tags = data.tags === undefined ? originalDoc?.tags : data.tags
+                return { ...data, ...metadata, searchText: actionSearchText(metadata, identifier, Array.isArray(tags) ? tags : []) }
+            },
+        ],
     },
     fields: [
         {
@@ -53,5 +95,6 @@ export const Actions: CollectionConfig = {
             relationTo: "actions",
             hasMany: true,
         },
+        ...metadataFields.map((field) => ({ ...field, admin: { hidden: true } })),
     ],
 }

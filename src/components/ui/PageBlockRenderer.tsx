@@ -34,7 +34,7 @@ import { ContactSection } from "../sections/ContactSection"
 import { CompareApplicationSection } from "../sections/CompareApplicationSection"
 import { UseCaseSection } from "../sections/UseCaseSection"
 import { ActionPreviewSection } from "../sections/ActionPreviewSection"
-import { getGlobal, type ActionItem, type PaginatedActionsResult, type SubscriptionConfigData, type SubscriptionConfiguratorBlockData } from "@/lib/cms"
+import { getGlobal, type ActionDetailItem, type ActionItem, type PaginatedActionsResult, type SubscriptionConfigData, type SubscriptionConfiguratorBlockData } from "@/lib/cms"
 import { DEFAULT_LOCALE } from "@/lib/i18n"
 import { getCraterCheckoutPackages } from "@/lib/subscription/checkoutPackages.server"
 import type { SubscriptionPriceCatalog } from "@/lib/subscription/prices"
@@ -50,9 +50,7 @@ interface PageBlocksRendererProps {
     cardRowChildren?: ReactNode
     ctaFloating?: boolean
     locale?: AppLocale
-    action?: ActionItem
-    actionModuleJson?: unknown
-    actionReferences?: ActionItem[]
+    action?: ActionDetailItem
     blogPostImageTransitionIds?: number[]
 }
 
@@ -62,7 +60,7 @@ interface SubscriptionBlockData {
     checkoutPackages?: CheckoutPackages | null
 }
 
-type PageBlockRenderOptions = Pick<PageBlocksRendererProps, "actions" | "paginatedActions" | "cardRowChildren" | "ctaFloating" | "locale" | "action" | "actionModuleJson" | "actionReferences"> &
+type PageBlockRenderOptions = Pick<PageBlocksRendererProps, "actions" | "paginatedActions" | "cardRowChildren" | "ctaFloating" | "locale" | "action"> &
     SubscriptionBlockData & { blogPreviewImageTransition?: boolean }
 type BlockRenderer = (block: PageBlock, options: PageBlockRenderOptions) => ReactNode
 
@@ -99,7 +97,7 @@ const pageBlockRenderers: Partial<Record<PageBlock["blockType"], BlockRenderer>>
         const content = block as Extract<PageBlock, { blockType: "actionFunctions" }>
         return (
             <ActionFunctionsSection
-                moduleJson={options.actionModuleJson}
+                functionDefinitions={options.action.functions}
                 sectionHeading={content.sectionHeading}
                 sectionLayout={content.sectionLayout}
                 sectionDescription={content.sectionDescription}
@@ -115,7 +113,7 @@ const pageBlockRenderers: Partial<Record<PageBlock["blockType"], BlockRenderer>>
         const content = block as Extract<PageBlock, { blockType: "actionEvents" }>
         return (
             <ActionEventsSection
-                moduleJson={options.actionModuleJson}
+                events={options.action.events}
                 sectionHeading={content.sectionHeading}
                 sectionLayout={content.sectionLayout}
                 sectionDescription={content.sectionDescription}
@@ -127,7 +125,7 @@ const pageBlockRenderers: Partial<Record<PageBlock["blockType"], BlockRenderer>>
         )
     },
     actionReferences: (block, options) => {
-        const references = options.actionReferences ?? []
+        const references = options.action?.references ?? []
         if (references.length === 0) return null
 
         const content = block as Extract<PageBlock, { blockType: "actionReferences" }>
@@ -227,8 +225,6 @@ export async function PageBlocks({
     ctaFloating = false,
     locale,
     action,
-    actionModuleJson,
-    actionReferences,
     blogPostImageTransitionIds = [],
 }: PageBlocksRendererProps) {
     const { subscriptionConfig, subscriptionPrices, checkoutPackages } = await loadSubscriptionBlockData(blocks, locale ?? DEFAULT_LOCALE)
@@ -247,8 +243,6 @@ export async function PageBlocks({
                 ctaFloating,
                 locale,
                 action,
-                actionModuleJson,
-                actionReferences,
                 subscriptionConfig,
                 subscriptionPrices,
                 checkoutPackages,

@@ -1,9 +1,9 @@
 import { ActionDefinitionAccordion } from "@/components/actions/ActionDefinitionAccordion"
 import { Section } from "@/components/ui/Section"
-import { extractFunctionDefinitionsFromJson } from "@/lib/actionExtraction"
+import type { ExtractedFunctionDefinition } from "@/lib/actionExtraction"
 
 interface ActionFunctionsSectionProps {
-    moduleJson: unknown
+    functionDefinitions: ExtractedFunctionDefinition[]
     sectionHeading?: string | null
     sectionLayout?: "center" | "left" | null
     sectionDescription?: string | null
@@ -13,8 +13,7 @@ interface ActionFunctionsSectionProps {
     showLessLabel?: string | null
 }
 
-export function ActionFunctionsSection({ moduleJson, sectionHeading, sectionLayout, sectionDescription, sectionLinkButton, parametersLabel, showAllLabel, showLessLabel }: ActionFunctionsSectionProps) {
-    const functionDefinitions = extractFunctionDefinitionsFromJson(moduleJson)
+export function ActionFunctionsSection({ functionDefinitions, sectionHeading, sectionLayout, sectionDescription, sectionLinkButton, parametersLabel, showAllLabel, showLessLabel }: ActionFunctionsSectionProps) {
     if (!functionDefinitions.length) return null
 
     return (
