@@ -1,6 +1,7 @@
 import { ActionIcon } from "@/components/actions/ActionIcon"
 import { Reveal } from "@/components/animations/Reveal"
 import type { ExtractedFlowType, ExtractedFunctionDefinition } from "@/lib/actionExtraction"
+import { getActionIconSvg } from "@/lib/icons/actionIcons"
 import { cn } from "@/lib/utils"
 import { IconBolt, IconChevronDown } from "@tabler/icons-react"
 import { PlusMinusIcon } from "@/components/ui/PlusMinusIcon"
@@ -95,7 +96,9 @@ export function ActionDefinitionAccordion({
     )
 }
 
-function DefinitionRow({ item, name, entriesLabel }: { item: ActionDefinition; name: string; entriesLabel: string }) {
+/** Async server component: definition icons arrive as raw action icon values and are resolved to SVG markup here. */
+async function DefinitionRow({ item, name, entriesLabel }: { item: ActionDefinition; name: string; entriesLabel: string }) {
+    const iconSvg = await getActionIconSvg(item.displayIcon)
     const description = item.description || item.displayMessage
     const entries = item.kind === "flowType" ? item.settings : item.parameters
 
@@ -104,7 +107,7 @@ function DefinitionRow({ item, name, entriesLabel }: { item: ActionDefinition; n
         <details name={name} className={cn("group", DETAILS_ANIMATION, "transition-colors hover:bg-white/2")}>
             <summary className="flex cursor-pointer list-none items-center gap-4 px-5 py-4 [&::-webkit-details-marker]:hidden">
                 <div className={cn("flex size-10 shrink-0 items-center justify-center text-white", ICON_CARD)}>
-                    {item.displayIcon ? <ActionIcon icon={item.displayIcon} size={20} /> : <IconBolt size={20} />}
+                    {iconSvg ? <ActionIcon svg={iconSvg} size={20} /> : <IconBolt size={20} />}
                 </div>
                 <div className="flex min-w-0 flex-1 flex-col">
                     <span className="truncate text-base font-semibold text-white">{item.name || item.identifier}</span>

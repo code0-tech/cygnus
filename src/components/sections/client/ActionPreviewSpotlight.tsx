@@ -74,7 +74,7 @@ export function ActionPreviewSpotlight({ actions, locale, viewActionLabel, allAc
                                 }}
                             />
                             <div className="flex size-28 items-center justify-center rounded-[2rem] bg-white/5 shadow-[inset_0_1px_1px_#bfbfbf1a] sm:size-36">
-                                <ActionIcon icon={active.icon} size={72} />
+                                <ActionIcon svg={active.iconSvg} size={72} />
                             </div>
                             <div className="flex min-w-0 flex-col items-start gap-3">
                                 <h3 className="typo-card-title text-white">{active.title}</h3>
@@ -113,7 +113,7 @@ export function ActionPreviewSpotlight({ actions, locale, viewActionLabel, allAc
                             )}
                         >
                             <span aria-hidden className="absolute inset-0 -z-10" style={glow(accentOf(action), "50% 50%", 30)} />
-                            <ActionIcon icon={action.icon} size={24} />
+                            <ActionIcon svg={action.iconSvg} size={24} />
                         </button>
                     ))}
                     <Link

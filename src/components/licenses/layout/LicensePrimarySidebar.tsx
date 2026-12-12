@@ -6,7 +6,6 @@ import {
     Avatar,
     Button,
     getSize,
-    Icon,
     Menu,
     MenuContent,
     MenuItem,
@@ -19,6 +18,7 @@ import {
     TooltipPortal,
     TooltipTrigger,
 } from "@code0-tech/pictor"
+import { CodeZero } from "@code0-tech/pictor/dist/components/icon/codezero/index.js"
 import { IconApps, IconArrowAutofitLeft, IconUser } from "@tabler/icons-react"
 import type { ReactNode } from "react"
 
@@ -57,7 +57,7 @@ export function LicensePrimarySidebar({ content, isLoggingOut, onLogout, onOpenM
         <aside className="hidden h-full min-h-0 flex-col items-center gap-[0.7rem] bg-transparent pr-5.5 lg:flex" aria-label="Code0">
             <NavigationTooltip label={labels.home}>
                 <Button type="button" variant="none" style={buttonStyle} onClick={() => onOpenMainApplication("/", true)} aria-label={labels.home}>
-                    <Icon icon="codezero:codezero" color="#fff" size={16} aria-hidden="true" />
+                    <CodeZero className="inline-block shrink-0 align-middle" color="#fff" size={16} aria-hidden="true" />
                 </Button>
             </NavigationTooltip>
 

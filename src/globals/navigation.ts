@@ -1,5 +1,5 @@
 import { buttonVariantField } from "@/fields/options"
-import { iconField } from "@mvriu5/payload-icon-picker"
+import { iconField } from "@/fields/iconField"
 import type { GlobalConfig } from "payload"
 
 const pickerIconField = iconField({

@@ -32,7 +32,7 @@ mock.module("next/navigation", {
         }),
     },
 })
-// The real getIcon pulls in @mvriu5/payload-icon-picker, which imports a .css file Node's test runner cannot load.
+// The real getIcon returns an async server component, which the client-side test renderer cannot render.
 mock.module("@/components/ui/IconRenderer", {
     namedExports: {
         getIcon: (icon: string | null | undefined) => <span data-icon={icon ?? undefined} />,

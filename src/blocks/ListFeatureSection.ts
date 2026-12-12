@@ -1,4 +1,4 @@
-import { iconField } from "@mvriu5/payload-icon-picker"
+import { iconField } from "@/fields/iconField"
 import { sectionFields } from "@/fields/sectionFields"
 import { descriptionField, titleField } from "@/fields/textFields"
 import type { Block } from "payload"

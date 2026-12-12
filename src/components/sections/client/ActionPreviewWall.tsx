@@ -15,7 +15,8 @@ export interface ActionPreviewTileData {
     slug: string
     title: string
     description?: string | null
-    icon?: string
+    /** Server-rendered icon markup, see `getActionIconSvg`. */
+    iconSvg?: string
     brandColor?: string
     brandColor2?: string
 }
@@ -119,7 +120,7 @@ function ActionPreviewTile({ action, locale, decorative }: { action: ActionPrevi
                 className="absolute top-3 right-3 text-white opacity-0 transition-opacity duration-(--dur-fast) group-hover/tile:opacity-100 group-focus-visible/tile:opacity-100"
             />
             <div className="flex scale-75 items-center justify-center transition-transform duration-(--dur-fast) group-hover/tile:scale-[0.8] sm:scale-100 sm:group-hover/tile:scale-105">
-                {action.icon && <ActionIcon icon={action.icon} size={88} />}
+                <ActionIcon svg={action.iconSvg} size={88} />
             </div>
         </Link>
     )

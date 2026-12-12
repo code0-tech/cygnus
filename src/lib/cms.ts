@@ -7,6 +7,7 @@ import type { SubscriptionSelectionDefaults } from "@/lib/subscription/types"
 import { getPayloadClient } from "@/lib/payloadClient"
 import { getReadingTimeMinutes } from "@/lib/readingTime"
 import { cacheCmsQuery } from "@/lib/cmsCache"
+import { getActionIconSvg } from "@/lib/icons/actionIcons"
 import type { Action, Blog, BlogCategory, Checkout, Config, CookieBanner, Footer, Job, Media, Navigation, Page, SubscriptionConfig, TeamMember } from "@/payload-types"
 import { cache } from "react"
 
@@ -47,12 +48,15 @@ export type ActionPreviewLayoutBlock = Extract<PageLayoutBlock, { blockType: "ac
 /** What an action card in a list renders: no description, module media, references or definitions. */
 export type ActionCardItem = Pick<Action, "id" | "slug" | "title" | "tags"> & {
     icon?: string
+    /** Server-rendered SVG markup for `icon`, so clients never load icon libraries. */
+    iconSvg?: string
     brandColor1?: string
 }
 /** What the action preview tiles and the hub around an action hero render. */
 export type ActionPreviewItem = Pick<Action, "id" | "slug" | "title" | "createdAt"> & {
     description?: string
     icon?: string
+    iconSvg?: string
     brandColor1?: string
     brandColor2?: string
 }
@@ -67,6 +71,7 @@ export interface PaginatedActionsResult {
 export type ActionDetailItem = Pick<Action, "id" | "slug" | "title"> & {
     description?: string
     icon?: string
+    iconSvg?: string
     brandColor1?: string
     brandColor2?: string
     functions: ExtractedFunctionDefinition[]
@@ -390,18 +395,19 @@ function optional(value: string | null | undefined): string | undefined {
     return value || undefined
 }
 
-function toActionCardItem(action: ActionCardRow): ActionCardItem {
+async function toActionCardItem(action: ActionCardRow): Promise<ActionCardItem> {
     return {
         id: action.id,
         slug: action.slug,
         title: action.title,
         tags: action.tags,
         icon: optional(action.icon),
+        iconSvg: await getActionIconSvg(action.icon),
         brandColor1: optional(action.brandColor1),
     }
 }
 
-function toActionPreviewItem(action: ActionPreviewRow): ActionPreviewItem {
+async function toActionPreviewItem(action: ActionPreviewRow): Promise<ActionPreviewItem> {
     return {
         id: action.id,
         slug: action.slug,
@@ -409,6 +415,7 @@ function toActionPreviewItem(action: ActionPreviewRow): ActionPreviewItem {
         createdAt: action.createdAt,
         description: optional(action.description),
         icon: optional(action.icon),
+        iconSvg: await getActionIconSvg(action.icon),
         brandColor1: optional(action.brandColor1),
         brandColor2: optional(action.brandColor2),
     }
@@ -425,7 +432,7 @@ const getActionsCached = cache(
             select: actionPreviewSelect,
         })
 
-        return actions.map(toActionPreviewItem)
+        return Promise.all(actions.map(toActionPreviewItem))
     })
 )
 
@@ -447,7 +454,7 @@ async function queryActionPage(locale: AppLocale, page: number, limit: number, t
         })
 
         return {
-            actions: result.docs.map(toActionCardItem),
+            actions: await Promise.all(result.docs.map(toActionCardItem)),
             hasNextPage: result.hasNextPage,
             nextPage: result.nextPage ?? null,
             totalDocs: result.totalDocs,
@@ -499,9 +506,10 @@ const getActionBySlugCached = cache(async (slug: string, locale: AppLocale): Pro
         title: action.title,
         description: optional(action.description),
         icon: optional(action.icon),
+        iconSvg: await getActionIconSvg(action.icon),
         brandColor1: optional(action.brandColor1),
         brandColor2: optional(action.brandColor2),
-        references: (references ?? []).flatMap((reference) => (typeof reference === "number" ? [] : [toActionCardItem(reference)])),
+        references: await Promise.all((references ?? []).flatMap((reference) => (typeof reference === "number" ? [] : [toActionCardItem(reference)]))),
         functions: Array.isArray(functions) ? (functions as unknown as ExtractedFunctionDefinition[]) : [],
         events: Array.isArray(events) ? (events as unknown as ExtractedFlowType[]) : [],
     }

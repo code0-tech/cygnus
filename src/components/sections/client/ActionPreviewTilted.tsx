@@ -41,7 +41,7 @@ export function ActionPreviewTilted({ actions, locale }: ActionPreviewDisplayPro
                             >
                                 <span aria-hidden className="absolute inset-0 -z-10 opacity-60 transition-opacity group-hover/tilt:opacity-100" style={glow(accentOf(action), "50% 50%", 32)} />
                                 <span className="scale-75 sm:scale-100">
-                                    <ActionIcon icon={action.icon} size={48} />
+                                    <ActionIcon svg={action.iconSvg} size={48} />
                                 </span>
                             </Link>
                         )

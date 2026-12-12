@@ -6,11 +6,12 @@ import Image from "next/image"
 import { useId, type CSSProperties } from "react"
 
 interface ActionHubProps {
-    icon?: string
+    /** Server-rendered icon markup of the page's action, see `getActionIconSvg`. */
+    iconSvg?: string
     color1: string
     color2: string
     /** Icons of other actions shown around Code0; up to five are used, missing ones become empty glass tiles. */
-    satelliteIcons: string[]
+    satelliteIconSvgs: string[]
 }
 
 const SIZE = 352
@@ -31,7 +32,7 @@ const polar = (angle: number) => ({ x: Math.cos((angle * Math.PI) / 180) * RADIU
  * Code0 as the hub of the action catalog: other actions float around it as glass tiles with depth of field,
  * the action of the page is tinted in its brand colors and connected to Code0 by a light line.
  */
-export function ActionHub({ icon, color1, color2, satelliteIcons }: ActionHubProps) {
+export function ActionHub({ iconSvg, color1, color2, satelliteIconSvgs }: ActionHubProps) {
     const gradientId = useId()
     const reduceMotion = useReducedMotion()
     const half = SIZE / 2
@@ -39,7 +40,7 @@ export function ActionHub({ icon, color1, color2, satelliteIcons }: ActionHubPro
     const connection = `M0 0 L${action.x} ${action.y}`
     // Slots without another action stay as empty glass tiles so the hub keeps its shape.
     const satellites = SATELLITE_ANGLES.map((angle, index) => ({
-        icon: satelliteIcons[index],
+        iconSvg: satelliteIconSvgs[index],
         depth: SATELLITE_DEPTHS[index],
         ...polar(angle),
     }))
@@ -70,7 +71,7 @@ export function ActionHub({ icon, color1, color2, satelliteIcons }: ActionHubPro
                             className="flex items-center justify-center rounded-2xl border border-white/10 bg-white/5 text-white/60 shadow-[inset_0_1px_1px_#bfbfbf1a] backdrop-blur-md"
                             style={{ width: SATELLITE_SIZE, height: SATELLITE_SIZE, ...depthStyle }}
                         >
-                            <ActionIcon icon={satellite.icon} size={SATELLITE_SIZE * 0.45} />
+                            <ActionIcon svg={satellite.iconSvg} size={SATELLITE_SIZE * 0.45} />
                         </div>
                     </div>
                 )
@@ -87,7 +88,7 @@ export function ActionHub({ icon, color1, color2, satelliteIcons }: ActionHubPro
                         boxShadow: `0 0 0 4px ${mix(color1, 25)}, 0 0 40px ${mix(color1, 35)}`,
                     }}
                 >
-                    <ActionIcon icon={icon} size={ACTION_SIZE * 0.5} />
+                    <ActionIcon svg={iconSvg} size={ACTION_SIZE * 0.5} />
                 </div>
             </div>
 
