@@ -34,7 +34,7 @@ import { ContactSection } from "../sections/ContactSection"
 import { CompareApplicationSection } from "../sections/CompareApplicationSection"
 import { UseCaseSection } from "../sections/UseCaseSection"
 import { ActionPreviewSection } from "../sections/ActionPreviewSection"
-import { getGlobal, type ActionDetailItem, type ActionItem, type PaginatedActionsResult, type SubscriptionConfigData, type SubscriptionConfiguratorBlockData } from "@/lib/cms"
+import { getGlobal, type ActionCardItem, type ActionDetailItem, type PaginatedActionsResult, type SubscriptionConfigData, type SubscriptionConfiguratorBlockData } from "@/lib/cms"
 import { DEFAULT_LOCALE } from "@/lib/i18n"
 import { getCraterCheckoutPackages } from "@/lib/subscription/checkoutPackages.server"
 import type { SubscriptionPriceCatalog } from "@/lib/subscription/prices"
@@ -45,7 +45,7 @@ type PageBlock = NonNullable<Page["layout"]>[number]
 
 interface PageBlocksRendererProps {
     blocks?: PageBlock[] | null
-    actions?: ActionItem[]
+    actions?: ActionCardItem[]
     paginatedActions?: PaginatedActionsResult
     cardRowChildren?: ReactNode
     ctaFloating?: boolean

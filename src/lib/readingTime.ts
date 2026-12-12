@@ -23,3 +23,12 @@ function countLexicalWords(node: unknown): number {
 export function getReadingTimeMinutes(content: unknown): number {
     return Math.max(1, Math.ceil(countLexicalWords(content) / WORDS_PER_MINUTE))
 }
+
+/**
+ * Stores the reading time of the content being written, so lists can show it without loading the content.
+ * Writes that don't touch the content keep the stored value.
+ */
+export function withReadingTime<T extends { content?: unknown; readingTimeMinutes?: number | null }>(data: T): T & { readingTimeMinutes?: number | null } {
+    if (data.content === undefined) return data
+    return { ...data, readingTimeMinutes: getReadingTimeMinutes(data.content) }
+}

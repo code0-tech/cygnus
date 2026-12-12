@@ -1,6 +1,6 @@
 import { Reveal } from "@/components/animations/Reveal"
 import { Section } from "@/components/ui/Section"
-import { getBlogPostBySlug, type BlogPreviewLayoutBlock } from "@/lib/cms"
+import { getBlogPostSummaryBySlug, type BlogPostSummary, type BlogPreviewLayoutBlock } from "@/lib/cms"
 import { getBlogPostImageTransitionName } from "@/lib/blogTransitions"
 import { formatLongDate } from "@/lib/formatters"
 import type { AppLocale } from "@/lib/i18n"
@@ -9,7 +9,6 @@ import { getMediaObject, getMediaUrl } from "@/lib/media"
 import { stagger } from "@/lib/motion"
 import { CARD_HOVER_MEDIA } from "@/lib/interactions"
 import { cn } from "@/lib/utils"
-import type { Media } from "@/payload-types"
 import Image from "next/image"
 import { ImagePlaceholder } from "@/components/ui/ImagePlaceholder"
 import { PlaygroundThumbnail } from "@/components/blog/PlaygroundThumbnail"
@@ -43,9 +42,11 @@ export async function BlogPreviewSection({ content, locale = "en", imageTransiti
 
     if (!content || !referencedPost) return null
 
-    const post = typeof referencedPost.heroImage === "number" ? ((await getBlogPostBySlug(referencedPost.slug, locale)) ?? referencedPost) : referencedPost
+    // Only reload the teaser fields when the page was loaded too shallow to resolve the hero image.
+    const post: BlogPostSummary =
+        typeof referencedPost.heroImage === "number" ? ((await getBlogPostSummaryBySlug(referencedPost.slug, locale)) ?? referencedPost) : referencedPost
 
-    const heroImage = getMediaObject<Media>(post.heroImage)
+    const heroImage = getMediaObject(post.heroImage)
     const heroImageUrl = getMediaUrl(heroImage?.url)
     const authorName = post.author && typeof post.author === "object" ? post.author.name : null
     const publishedDate = formatLongDate(new Date(post.createdAt), locale)

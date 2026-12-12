@@ -1,6 +1,6 @@
 import { ActionCard } from "@/components/actions/ActionCard"
 import { Reveal } from "@/components/animations/Reveal"
-import type { ActionItem } from "@/lib/cms"
+import type { ActionCardItem } from "@/lib/cms"
 import type { AppLocale } from "@/lib/i18n"
 import { Section } from "@/components/ui/Section"
 
@@ -8,7 +8,7 @@ import { Section } from "@/components/ui/Section"
 const CARD_STAGGER_STEP = 0.04
 
 interface ActionReferencesSectionProps {
-    references: ActionItem[]
+    references: ActionCardItem[]
     locale: AppLocale
     sectionHeading?: string | null
     sectionLayout?: "center" | "left" | null

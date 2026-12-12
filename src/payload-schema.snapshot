@@ -1752,6 +1752,7 @@ export const blog = pgTable('blog', {
 export const blog_locales = pgTable('blog_locales', {
   title: varchar('title').notNull(),
   content: jsonb('content').notNull(),
+  readingTimeMinutes: numeric('reading_time_minutes', {mode: 'number'}),
   shortDescription: varchar('short_description'),
   meta_title: varchar('meta_title'),
   meta_description: varchar('meta_description'),

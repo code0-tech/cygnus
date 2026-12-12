@@ -1,6 +1,7 @@
 import { lexicalEditor } from "@payloadcms/richtext-lexical"
 import { sanitizeLexicalUploadValues } from "@/lib/sanitizeLexicalUploadValues"
 import { validatePlaygroundUrl } from "@/fields/playgroundMediaFields"
+import { withReadingTime } from "@/lib/readingTime"
 import type { CollectionConfig } from "payload"
 
 export const Blog: CollectionConfig = {
@@ -11,6 +12,9 @@ export const Blog: CollectionConfig = {
     },
     hooks: {
         beforeChange: [
+            // Lists only load the stored reading time, never the article content. The content is localized,
+            // so the value is stored per locale for the locale being written.
+            ({ data }) => (data ? withReadingTime(data) : data),
             async ({ data, operation, originalDoc, req }) => {
                 if (!data?.isPinned) {
                     return data
@@ -93,6 +97,18 @@ export const Blog: CollectionConfig = {
             hooks: {
                 afterRead: [({ value }) => sanitizeLexicalUploadValues(value)],
                 beforeChange: [({ value }) => sanitizeLexicalUploadValues(value)],
+            },
+        },
+        {
+            name: "readingTimeMinutes",
+            label: "Reading time (minutes)",
+            type: "number",
+            localized: true,
+            min: 1,
+            admin: {
+                position: "sidebar",
+                readOnly: true,
+                description: "Calculated from the content on save.",
             },
         },
         {

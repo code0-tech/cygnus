@@ -3,7 +3,7 @@ import { ActionHub } from "@/components/actions/ActionHub"
 import { StaggerContainer, StaggerItem } from "@/components/animations/Stagger"
 import { Section } from "@/components/ui/Section"
 import { HeroBadge, HeroButtons } from "@/components/ui/HeroContent"
-import { getActions, type ActionItem } from "@/lib/cms"
+import { getActions, type ActionDetailItem } from "@/lib/cms"
 import type { AppLocale } from "@/lib/i18n"
 import { SurfaceHighlight } from "@/components/ui/SurfaceHighlight"
 import { LazyGrainient } from "@/components/ui/LazyGrainient"
@@ -33,9 +33,8 @@ const ACTION_GRAINIENT_DEFAULTS = {
 const HUB_SATELLITE_COUNT = 5
 
 /** Icons for the hub around Code0: related actions first, then other actions; never the action itself or a repeated icon. */
-async function getHubSatelliteIcons(action: ActionItem, locale: AppLocale) {
-    const related = (action.references ?? []).filter((reference): reference is ActionItem => typeof reference === "object")
-    const candidates = [...related, ...(await getActions(locale))]
+async function getHubSatelliteIcons(action: ActionDetailItem, locale: AppLocale) {
+    const candidates = [...action.references, ...(await getActions(locale))]
     const icons = new Set<string>()
 
     for (const candidate of candidates) {
@@ -48,7 +47,7 @@ async function getHubSatelliteIcons(action: ActionItem, locale: AppLocale) {
     return [...icons]
 }
 
-export async function ActionHeroSection({ action, locale, content }: { action: ActionItem; locale: AppLocale; content?: ActionHeroContent | null }) {
+export async function ActionHeroSection({ action, locale, content }: { action: ActionDetailItem; locale: AppLocale; content?: ActionHeroContent | null }) {
     const configuredHeading = content?.heading?.trim()
     const heading = configuredHeading ? configuredHeading.replaceAll("{}", action.title) : action.title
     const description = content?.texts?.flatMap((text) => (text.text?.trim() ? [text.text.trim()] : [])).join("\n") || action.description

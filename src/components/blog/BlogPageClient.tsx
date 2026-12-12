@@ -3,7 +3,7 @@
 import { Reveal } from "@/components/animations/Reveal"
 import { BlogCard } from "@/components/cards/BlogCard"
 import { FirstBlogCard } from "@/components/cards/FirstBlogCard"
-import type { BlogCategoryItem, BlogLayoutBlock, BlogPostItem } from "@/lib/cms"
+import type { BlogCategoryItem, BlogLayoutBlock, BlogPostSummary } from "@/lib/cms"
 import { Alert, Button, SegmentedControl, SegmentedControlItem } from "@code0-tech/pictor"
 import { useCategoryParam } from "@/hooks/useCategoryParam"
 import { useEffect, useState, useTransition } from "react"
@@ -11,7 +11,7 @@ import { PictorCard } from "@/components/ui/PictorCard"
 
 interface BlogPageClientProps {
     heading: string
-    initialPosts: BlogPostItem[]
+    initialPosts: BlogPostSummary[]
     initialHasNextPage: boolean
     initialNextPage: number | null
     categories: BlogCategoryItem[]
@@ -24,13 +24,13 @@ const ALL_CATEGORIES = "__all__"
 const GRID_COLUMNS = 3
 
 interface BlogFeed {
-    posts: BlogPostItem[]
+    posts: BlogPostSummary[]
     hasNextPage: boolean
     nextPage: number | null
 }
 
 interface BlogPostsResponse {
-    posts?: BlogPostItem[]
+    posts?: BlogPostSummary[]
     hasNextPage?: boolean
     nextPage?: number | null
 }
