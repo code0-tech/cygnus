@@ -1404,6 +1404,33 @@ export interface Action {
       )[]
     | null;
   references?: (number | Action)[] | null;
+  slug: string;
+  title: string;
+  description?: string | null;
+  author?: string | null;
+  version?: string | null;
+  icon?: string | null;
+  brandColor1?: string | null;
+  brandColor2?: string | null;
+  functions?:
+    | {
+        [k: string]: unknown;
+      }
+    | unknown[]
+    | string
+    | number
+    | boolean
+    | null;
+  events?:
+    | {
+        [k: string]: unknown;
+      }
+    | unknown[]
+    | string
+    | number
+    | boolean
+    | null;
+  searchText: string;
   updatedAt: string;
   createdAt: string;
 }
@@ -2563,6 +2590,17 @@ export interface ActionsSelect<T extends boolean = true> {
   module?: T;
   tags?: T;
   references?: T;
+  slug?: T;
+  title?: T;
+  description?: T;
+  author?: T;
+  version?: T;
+  icon?: T;
+  brandColor1?: T;
+  brandColor2?: T;
+  functions?: T;
+  events?: T;
+  searchText?: T;
   updatedAt?: T;
   createdAt?: T;
 }

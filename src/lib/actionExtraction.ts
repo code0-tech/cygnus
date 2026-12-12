@@ -1,7 +1,3 @@
-import type { Media } from "@/payload-types"
-import { getMediaUrl } from "./media"
-import { resolveSiteUrl } from "./siteConfig"
-
 interface ActionTriggerTranslation {
     code: string
     content: string
@@ -244,16 +240,26 @@ export function extractFunctionDefinitionsFromJson(json: unknown): ExtractedFunc
     return functionDefinitions
 }
 
-export async function fetchMediaJson(media: Media | undefined): Promise<unknown> {
-    const url = getMediaUrl(media?.url).trim()
-    if (!url) return []
+export function extractActionMetadata(json: unknown, identifier: string) {
+    const info = extractActionModuleInfo(json)
+    const slug = info?.identifier || identifier
 
-    const requestUrl =
-        typeof window === "undefined" && url.startsWith("/")
-            ? new URL(url, resolveSiteUrl().origin).toString()
-            : url
-    const response = await fetch(requestUrl, { next: { revalidate: 300 } })
-    if (!response.ok) throw new Error(`Could not load media JSON from ${url}`)
+    return {
+        slug,
+        title: info?.title || slug,
+        description: info?.description || null,
+        author: info?.author || null,
+        version: info?.version || null,
+        icon: info?.icon ?? null,
+        brandColor1: info?.brandColor1 ?? null,
+        brandColor2: info?.brandColor2 ?? null,
+        functions: extractFunctionDefinitionsFromJson(json),
+        events: extractFlowTypesFromJson(json),
+    }
+}
 
-    return response.json()
+type ActionSearchFields = Pick<ReturnType<typeof extractActionMetadata>, "slug" | "title" | "description" | "author" | "version">
+
+export function actionSearchText(metadata: ActionSearchFields, identifier: string, tags?: readonly string[] | null): string {
+    return [metadata.title, metadata.description, ...(tags ?? []), identifier, metadata.slug, metadata.author, metadata.version].filter(Boolean).join(" ")
 }

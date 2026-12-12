@@ -1,6 +1,6 @@
 import "server-only"
 
-import { extractActionModuleInfo, fetchMediaJson } from "@/lib/actionExtraction"
+import type { ExtractedFlowType, ExtractedFunctionDefinition } from "@/lib/actionExtraction"
 import { DEFAULT_LOCALE, type AppLocale } from "@/lib/i18n"
 import type { NavigationData } from "@/lib/navigation"
 import type { SubscriptionSelectionDefaults } from "@/lib/subscription/types"
@@ -44,7 +44,8 @@ export type CompareApplicationLayoutBlock = Extract<PageLayoutBlock, { blockType
 export type UseCaseLayoutBlock = Extract<PageLayoutBlock, { blockType: "useCase" }>
 export type ActionPreviewLayoutBlock = Extract<PageLayoutBlock, { blockType: "actionPreview" }>
 
-export type ActionItem = Pick<Action, "id" | "identifier" | "module" | "tags" | "createdAt"> & {
+export type ActionItem = Pick<Action, "id" | "identifier" | "tags" | "createdAt"> & {
+    module?: Action["module"]
     slug: string
     title: string
     shortDescription?: string | null
@@ -63,7 +64,11 @@ export interface PaginatedActionsResult {
     nextPage: number | null
     totalDocs: number
 }
-type ActionDetailItem = ActionItem
+export type ActionDetailItem = ActionItem & {
+    functions: ExtractedFunctionDefinition[]
+    events: ExtractedFlowType[]
+    references: ActionItem[]
+}
 
 export type JobItem = Pick<Job, "id" | "title" | "slug" | "category" | "type" | "location" | "description" | "order">
 type JobDetailItem = Pick<Job, "id" | "title" | "slug" | "category" | "type" | "location" | "description" | "order" | "content">
@@ -311,131 +316,80 @@ const getJobsCached = cache(
     })
 )
 
-async function enrichAction(action: Action): Promise<ActionItem> {
-    const module = typeof action.module === "number" ? undefined : action.module
-    const moduleJson = await fetchMediaJson(module).catch(() => null)
-    const moduleInfo = extractActionModuleInfo(moduleJson)
-    const slug = moduleInfo?.identifier || action.identifier || `action-${action.id}`
-    const title = moduleInfo?.title || slug
+const actionItemSelect = {
+    identifier: true,
+    tags: true,
+    createdAt: true,
+    slug: true,
+    title: true,
+    description: true,
+    icon: true,
+    brandColor1: true,
+    brandColor2: true,
+} as const
 
+type ActionSummary = Pick<Action, "id" | keyof typeof actionItemSelect> & Pick<ActionItem, "module">
+
+function toActionItem(action: ActionSummary): ActionItem {
     return {
-        id: action.id,
-        identifier: action.identifier,
-        module: action.module,
-        createdAt: action.createdAt,
-        slug,
-        title,
-        shortDescription: moduleInfo?.description || null,
-        description: moduleInfo?.description || null,
-        icon: moduleInfo?.icon,
-        brandColor1: moduleInfo?.brandColor1,
-        brandColor2: moduleInfo?.brandColor2,
-        documentation: moduleInfo?.documentation || null,
-        tags: action.tags,
-        references: action.references?.map((reference) => (typeof reference === "number" ? reference : reference.id)) ?? null,
-    }
-}
-
-async function enrichActions(actions: Action[], sortByTitle = true): Promise<ActionItem[]> {
-    const enrichedActions = await Promise.all(actions.map((action) => enrichAction(action)))
-    const enrichedActionsById = new Map(enrichedActions.map((action) => [action.id, action]))
-
-    const resolvedActions = enrichedActions.map((action) => ({
         ...action,
-        references:
-            action.references
-                ?.map((reference) => enrichedActionsById.get(typeof reference === "number" ? reference : reference.id))
-                .filter((reference): reference is ActionItem => Boolean(reference)) ?? null,
-    }))
-
-    return sortByTitle ? resolvedActions.sort((a, b) => a.title.localeCompare(b.title)) : resolvedActions
+        shortDescription: action.description,
+        documentation: action.description,
+        icon: action.icon ?? undefined,
+        brandColor1: action.brandColor1 ?? undefined,
+        brandColor2: action.brandColor2 ?? undefined,
+    }
 }
 
 const getActionsCached = cache(
     cacheCmsQuery("getActions", async (locale: AppLocale): Promise<ActionItem[]> => {
-        const actions = await cmsFindMany(`getActions(${locale})`, [], {
+        const actions = await cmsFindMany<ActionSummary>(`getActions(${locale})`, [], {
             collection: "actions",
             locale,
-            fallbackLocale: DEFAULT_LOCALE,
-            sort: "createdAt",
+            sort: ["title", "id"],
             pagination: false,
-            depth: 1,
-            select: {
-                module: true,
-                identifier: true,
-                tags: true,
-                references: true,
-                createdAt: true,
-            },
+            depth: 0,
+            select: actionItemSelect,
         })
 
-        return enrichActions(actions)
+        return actions.map(toActionItem)
     })
 )
 
-const getPaginatedActionsCached = cache(async (locale: AppLocale, page: number, limit: number, search: string, tag: ActionTag | null, sortOrder: ActionSortOrder): Promise<PaginatedActionsResult> => {
-    const normalizedSearch = search.trim().toLowerCase()
-
-    if (normalizedSearch) {
-        const matchingActions = (await getActionsCached(locale))
-            .filter((action) => {
-                const searchable = [action.title, action.shortDescription, action.description, ...(action.tags ?? [])].filter(Boolean).join(" ").toLowerCase()
-                return searchable.includes(normalizedSearch) && (!tag || action.tags?.includes(tag))
-            })
-            .toSorted((left, right) => {
-                const difference = new Date(right.createdAt).getTime() - new Date(left.createdAt).getTime()
-                return sortOrder === "newest" ? difference : -difference
-            })
-        const offset = (page - 1) * limit
-        const actions = matchingActions.slice(offset, offset + limit)
-        const nextPage = offset + actions.length < matchingActions.length ? page + 1 : null
+async function queryActionPage(locale: AppLocale, page: number, limit: number, tag: ActionTag | null, sortOrder: ActionSortOrder, search = ""): Promise<PaginatedActionsResult> {
+    return withCmsFallback(`getPaginatedActions(${locale}, ${page}, ${limit})`, { actions: [], hasNextPage: false, nextPage: null, totalDocs: 0 }, async () => {
+        const payload = await getPayloadClient()
+        const result = await payload.find({
+            collection: "actions",
+            locale,
+            sort: sortOrder === "newest" ? ["-createdAt", "-id"] : ["createdAt", "id"],
+            page,
+            limit,
+            depth: 0,
+            where: {
+                ...(tag ? { tags: { contains: tag } } : {}),
+                ...(search ? { searchText: { contains: search.replace(/[\\%_]/g, "\\$&") } } : {}),
+            },
+            select: { ...actionItemSelect, module: true },
+        })
 
         return {
-            actions,
-            hasNextPage: nextPage !== null,
-            nextPage,
-            totalDocs: matchingActions.length,
+            actions: result.docs.map(toActionItem),
+            hasNextPage: result.hasNextPage,
+            nextPage: result.nextPage ?? null,
+            totalDocs: result.totalDocs,
         }
-    }
+    })
+}
 
-    return getPaginatedActionsPage(locale, page, limit, tag, sortOrder)
+const getPaginatedActionsPage = cacheCmsQuery("getPaginatedActionsPage", queryActionPage)
+
+const getPaginatedActionsCached = cache((locale: AppLocale, page: number, limit: number, search: string, tag: ActionTag | null, sortOrder: ActionSortOrder) => {
+    const normalizedSearch = search.trim()
+    return normalizedSearch
+        ? queryActionPage(locale, page, limit, tag, sortOrder, normalizedSearch)
+        : getPaginatedActionsPage(locale, page, limit, tag, sortOrder)
 })
-
-// Only the database branch is cached; searches filter the cached action list in memory, so arbitrary search strings
-// never become cache keys.
-const getPaginatedActionsPage = cacheCmsQuery(
-    "getPaginatedActionsPage",
-    async (locale: AppLocale, page: number, limit: number, tag: ActionTag | null, sortOrder: ActionSortOrder): Promise<PaginatedActionsResult> => {
-        return withCmsFallback(`getPaginatedActions(${locale}, ${page}, ${limit}, ${tag ?? "all"}, ${sortOrder})`, { actions: [], hasNextPage: false, nextPage: null, totalDocs: 0 }, async () => {
-            const payload = await getPayloadClient()
-            const result = await payload.find({
-                collection: "actions",
-                locale,
-                fallbackLocale: DEFAULT_LOCALE,
-                sort: sortOrder === "newest" ? "-createdAt" : "createdAt",
-                page,
-                limit,
-                pagination: true,
-                depth: 1,
-                where: tag ? { tags: { contains: tag } } : undefined,
-                select: {
-                    module: true,
-                    identifier: true,
-                    tags: true,
-                    references: true,
-                    createdAt: true,
-                },
-            })
-
-            return {
-                actions: await enrichActions(result.docs as Action[], false),
-                hasNextPage: result.hasNextPage,
-                nextPage: result.nextPage ?? null,
-                totalDocs: result.totalDocs,
-            }
-        })
-    }
-)
 
 const getJobBySlugCached = cache(
     cacheCmsQuery("getJobBySlug", async (slug: string, locale: AppLocale): Promise<JobDetailItem | null> => {
@@ -452,8 +406,26 @@ const getJobBySlugCached = cache(
 )
 
 const getActionBySlugCached = cache(async (slug: string, locale: AppLocale): Promise<ActionDetailItem | null> => {
-    const actions = await getActionsCached(locale)
-    return actions.find((action) => action.slug === slug) ?? null
+    const action = await cmsFindOne<Action>(`getActionBySlug(${locale})`, null, {
+        collection: "actions",
+        locale,
+        where: { slug: { equals: slug } },
+        limit: 1,
+        depth: 1,
+        pagination: false,
+        select: { ...actionItemSelect, functions: true, events: true, references: true },
+        populate: { actions: actionItemSelect },
+    })
+
+    if (!action) return null
+
+    const { references, functions, events, ...summary } = action
+    return {
+        ...toActionItem(summary),
+        references: (references ?? []).flatMap((reference) => (typeof reference === "number" ? [] : [toActionItem(reference)])),
+        functions: Array.isArray(functions) ? (functions as unknown as ExtractedFunctionDefinition[]) : [],
+        events: Array.isArray(events) ? (events as unknown as ExtractedFlowType[]) : [],
+    }
 })
 
 const getTeamMembersCached = cache(
@@ -484,8 +456,15 @@ const getJobSlugsCached = cache(
 )
 
 const getActionSlugsCached = cache(
-    cacheCmsQuery("getActionSlugs", async (locale: AppLocale): Promise<string[]> => {
-        return cmsFindSlugs(`getActionSlugs(${locale})`, locale, "actions")
+    cacheCmsQuery("getActionSlugs", async (): Promise<string[]> => {
+        const actions = await cmsFindMany<Pick<Action, "slug">>("getActionSlugs", [], {
+            collection: "actions",
+            locale: DEFAULT_LOCALE,
+            pagination: false,
+            depth: 0,
+            select: { slug: true },
+        })
+        return actions.map(({ slug }) => slug)
     })
 )
 
@@ -653,8 +632,8 @@ export async function getJobSlugs(locale: AppLocale = DEFAULT_LOCALE): Promise<s
     return getJobSlugsCached(locale)
 }
 
-export async function getActionSlugs(locale: AppLocale = DEFAULT_LOCALE): Promise<string[]> {
-    return getActionSlugsCached(locale)
+export async function getActionSlugs(): Promise<string[]> {
+    return getActionSlugsCached()
 }
 
 export async function getBlogPostBySlug(slug: string, locale: AppLocale = DEFAULT_LOCALE): Promise<BlogPostItem | null> {
