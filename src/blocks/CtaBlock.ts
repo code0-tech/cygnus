@@ -1,5 +1,6 @@
 import { glowColorsField } from "@/fields/glowColorsField"
 import { linkField } from "@/fields/linkField"
+import { headingField, subheadingField } from "@/fields/textFields"
 import type { Block } from "payload"
 
 export const CtaBlock: Block = {
@@ -9,18 +10,8 @@ export const CtaBlock: Block = {
         plural: "CTA Blocks",
     },
     fields: [
-        {
-            name: "heading",
-            type: "text",
-            required: true,
-            localized: true,
-        },
-        {
-            name: "subheading",
-            type: "text",
-            required: true,
-            localized: true,
-        },
+        headingField({ required: true }),
+        subheadingField({ required: true }),
         linkField({ name: "ctaLink", label: "CTA Link", required: true }),
         glowColorsField({ defaultColor: "pink" }),
     ],

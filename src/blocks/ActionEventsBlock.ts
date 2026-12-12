@@ -1,13 +1,9 @@
 import { sectionFields } from "@/fields/sectionFields"
+import { SHOW_MORE_LABEL_DEFAULTS, uiLabelFields } from "@/fields/textFields"
 import type { Block } from "payload"
 
 export const ActionEventsBlock: Block = {
     slug: "actionEvents",
     labels: { singular: "Action Events", plural: "Action Events Blocks" },
-    fields: [
-        sectionFields({ layoutDefaultValue: "left" }),
-        { name: "settingsLabel", type: "text", required: true, localized: true, defaultValue: "Settings" },
-        { name: "showAllLabel", type: "text", required: true, localized: true, defaultValue: "Show all" },
-        { name: "showLessLabel", type: "text", required: true, localized: true, defaultValue: "Show less" },
-    ],
+    fields: [sectionFields({ layoutDefaultValue: "left" }), ...uiLabelFields({ settingsLabel: "Settings", ...SHOW_MORE_LABEL_DEFAULTS })],
 }

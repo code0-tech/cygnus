@@ -1,3 +1,4 @@
+import { uiLabelField } from "@/fields/textFields"
 import type { Block } from "payload"
 
 export const BlogBlock: Block = {
@@ -7,56 +8,14 @@ export const BlogBlock: Block = {
         plural: "Blog Blocks",
     },
     fields: [
-        {
-            name: "allCategoriesLabel",
-            label: "All categories label",
-            type: "text",
-            required: true,
-            localized: true,
-            defaultValue: "All",
-        },
-        {
-            name: "recentPostsLabel",
-            label: "Recent posts label",
-            type: "text",
-            required: true,
-            localized: true,
-            defaultValue: "Recent posts",
-        },
-        {
-            name: "readingTimeLabel",
+        uiLabelField("allCategoriesLabel", "All", { label: "All categories label" }),
+        uiLabelField("recentPostsLabel", "Recent posts", { label: "Recent posts label" }),
+        uiLabelField("readingTimeLabel", "{minutes} min read", {
             label: "Reading time label",
-            type: "text",
-            required: true,
-            localized: true,
-            defaultValue: "{minutes} min read",
-            admin: {
-                description: "{minutes} is replaced with the estimated reading time.",
-            },
-        },
-        {
-            name: "noPostsLabel",
-            label: "No posts label",
-            type: "text",
-            required: true,
-            localized: true,
-            defaultValue: "No blog posts available.",
-        },
-        {
-            name: "loadMoreLabel",
-            label: "Load more label",
-            type: "text",
-            required: true,
-            localized: true,
-            defaultValue: "Load more",
-        },
-        {
-            name: "loadingLabel",
-            label: "Loading label",
-            type: "text",
-            required: true,
-            localized: true,
-            defaultValue: "Loading...",
-        },
+            description: "{minutes} is replaced with the estimated reading time.",
+        }),
+        uiLabelField("noPostsLabel", "No blog posts available.", { label: "No posts label" }),
+        uiLabelField("loadMoreLabel", "Load more", { label: "Load more label" }),
+        uiLabelField("loadingLabel", "Loading...", { label: "Loading label" }),
     ],
 }

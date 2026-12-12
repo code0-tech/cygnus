@@ -1,3 +1,4 @@
+import { buttonVariantField } from "@/fields/options"
 import type { ArrayField } from "payload"
 
 interface ButtonFieldOptions {
@@ -25,18 +26,7 @@ export function buttonField(maxRows: number, { label = "Buttons", name = "button
                 type: "text",
                 required: true,
             },
-            {
-                name: "variant",
-                type: "select",
-                required: false,
-                defaultValue: "normal",
-                options: [
-                    { label: "None", value: "none" },
-                    { label: "Normal", value: "normal" },
-                    { label: "Outlined", value: "outlined" },
-                    { label: "Filled", value: "filled" },
-                ],
-            },
+            buttonVariantField(),
         ],
     }
 }

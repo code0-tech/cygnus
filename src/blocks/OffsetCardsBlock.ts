@@ -1,6 +1,9 @@
+import { cardContentFields } from "@/fields/cardFields"
+import { imageMaskField, showImageBorderField } from "@/fields/imageFields"
 import { linkField } from "@/fields/linkField"
 import { playgroundMediaFields } from "@/fields/playgroundMediaFields"
 import { sectionFields } from "@/fields/sectionFields"
+import { bulletPointsField } from "@/fields/textFields"
 import type { Block } from "payload"
 
 export const OffsetCardsBlock: Block = {
@@ -38,58 +41,11 @@ export const OffsetCardsBlock: Block = {
                     required: true,
                     localized: true,
                 },
-                {
-                    name: "title",
-                    type: "text",
-                    required: true,
-                    localized: true,
-                },
-                {
-                    name: "description",
-                    type: "textarea",
-                    required: true,
-                    localized: true,
-                },
+                ...cardContentFields({ descriptionRequired: true }),
                 ...playgroundMediaFields(),
-                {
-                    name: "showImageBorder",
-                    label: "Show Image Border",
-                    type: "checkbox",
-                    defaultValue: true,
-                },
-                {
-                    name: "mask",
-                    label: "Image Mask",
-                    type: "select",
-                    hasMany: true,
-                    required: false,
-                    options: [
-                        {
-                            label: "Top",
-                            value: "top",
-                        },
-                        {
-                            label: "Right",
-                            value: "right",
-                        },
-                        {
-                            label: "Bottom",
-                            value: "bottom",
-                        },
-                        {
-                            label: "Left",
-                            value: "left",
-                        },
-                    ],
-                },
-                {
-                    name: "bulletPoints",
-                    label: "Bullet Points",
-                    type: "text",
-                    required: false,
-                    hasMany: true,
-                    localized: true,
-                },
+                showImageBorderField(),
+                imageMaskField("mask"),
+                bulletPointsField(),
                 linkField(),
             ],
         },

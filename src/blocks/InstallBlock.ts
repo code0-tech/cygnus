@@ -1,3 +1,4 @@
+import { headingField, subheadingField } from "@/fields/textFields"
 import type { Block } from "payload"
 import { bundledLanguagesInfo } from "shiki"
 
@@ -15,18 +16,8 @@ export const InstallBlock: Block = {
         plural: "Install Blocks",
     },
     fields: [
-        {
-            name: "heading",
-            type: "text",
-            required: true,
-            localized: true,
-        },
-        {
-            name: "subheading",
-            type: "textarea",
-            required: true,
-            localized: true,
-        },
+        headingField({ required: true }),
+        subheadingField({ type: "textarea", required: true }),
         {
             name: "label",
             type: "text",

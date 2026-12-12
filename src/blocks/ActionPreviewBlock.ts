@@ -1,4 +1,5 @@
 import { sectionFields } from "@/fields/sectionFields"
+import { uiLabelFields } from "@/fields/textFields"
 import type { Block } from "payload"
 
 export const ActionPreviewBlock: Block = {
@@ -55,8 +56,7 @@ export const ActionPreviewBlock: Block = {
                 condition: (_, siblingData) => siblingData?.display === "spotlight",
             },
             fields: [
-                { name: "viewActionLabel", type: "text", required: true, localized: true, defaultValue: "View action" },
-                { name: "allActionsLabel", type: "text", required: true, localized: true, defaultValue: "All actions" },
+                ...uiLabelFields({ viewActionLabel: "View action", allActionsLabel: "All actions" }),
             ],
         },
     ],
