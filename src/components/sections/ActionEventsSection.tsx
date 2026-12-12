@@ -1,9 +1,9 @@
 import { ActionDefinitionAccordion } from "@/components/actions/ActionDefinitionAccordion"
 import { Section } from "@/components/ui/Section"
-import { extractFlowTypesFromJson } from "@/lib/actionExtraction"
+import type { ExtractedFlowType } from "@/lib/actionExtraction"
 
 interface ActionEventsSectionProps {
-    moduleJson: unknown
+    events: ExtractedFlowType[]
     sectionHeading?: string | null
     sectionLayout?: "center" | "left" | null
     sectionDescription?: string | null
@@ -13,8 +13,7 @@ interface ActionEventsSectionProps {
     showLessLabel?: string | null
 }
 
-export function ActionEventsSection({ moduleJson, sectionHeading, sectionLayout, sectionDescription, sectionLinkButton, settingsLabel, showAllLabel, showLessLabel }: ActionEventsSectionProps) {
-    const events = extractFlowTypesFromJson(moduleJson)
+export function ActionEventsSection({ events, sectionHeading, sectionLayout, sectionDescription, sectionLinkButton, settingsLabel, showAllLabel, showLessLabel }: ActionEventsSectionProps) {
     if (!events.length) return null
 
     return (

@@ -1655,10 +1655,21 @@ export const actions = pgTable('actions', {
   module: integer('module_id').notNull().references(() => media.id, {
       onDelete: 'set null'
   }),
+  slug: varchar('slug').notNull(),
+  title: varchar('title').notNull(),
+  description: varchar('description'),
+  author: varchar('author'),
+  version: varchar('version'),
+  icon: varchar('icon'),
+  brandColor1: varchar('brand_color1'),
+  brandColor2: varchar('brand_color2'),
+  functions: jsonb('functions'),
+  events: jsonb('events'),
+  searchText: varchar('search_text').notNull(),
   updatedAt: timestamp('updated_at', {mode: 'string',withTimezone: true,precision: 3}).defaultNow().notNull(),
   createdAt: timestamp('created_at', {mode: 'string',withTimezone: true,precision: 3}).defaultNow().notNull(),
 }, (columns) => [
-    uniqueIndex('actions_identifier_idx').on(columns.identifier), index('actions_module_idx').on(columns.module), index('actions_updated_at_idx').on(columns.updatedAt), index('actions_created_at_idx').on(columns.createdAt),
+    uniqueIndex('actions_identifier_idx').on(columns.identifier), index('actions_module_idx').on(columns.module), uniqueIndex('actions_slug_idx').on(columns.slug), index('actions_updated_at_idx').on(columns.updatedAt), index('actions_created_at_idx').on(columns.createdAt),
 ]
 )
 

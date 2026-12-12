@@ -1,4 +1,4 @@
-import { extractActionModuleInfo } from "@/lib/actionExtraction"
+import { actionSearchText, extractActionModuleInfo } from "@/lib/actionExtraction"
 import { getPayloadClient } from "@/lib/payloadClient"
 import type { Action } from "@/payload-types"
 import { createHmac, timingSafeEqual } from "node:crypto"
@@ -102,7 +102,12 @@ export async function POST(request: Request) {
           })
         : await payload.create({
               collection: "actions",
-              data: actionData,
+              data: {
+                  ...actionData,
+                  slug: moduleInfo.identifier,
+                  title: moduleInfo.title,
+                  searchText: actionSearchText({ ...moduleInfo, slug: moduleInfo.identifier }, moduleInfo.identifier),
+              },
               overrideAccess: true,
           })
 

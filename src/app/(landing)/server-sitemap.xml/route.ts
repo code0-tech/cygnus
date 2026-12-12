@@ -41,13 +41,14 @@ function renderSitemap(urls: SitemapUrl[]) {
 export async function GET() {
     const siteUrl = resolveSiteUrl()
     const lastmod = new Date().toISOString()
+    const actionSlugsPromise = getActionSlugs()
 
     const localizedUrls = await Promise.all(
         SUPPORTED_LOCALES.map(async (locale) => {
             const [blogSlugs, jobSlugs, actionSlugs, customPageSlugs] = await Promise.all([
                 getBlogSlugs(locale),
                 getJobSlugs(locale),
-                getActionSlugs(locale),
+                actionSlugsPromise,
                 getCustomLandingPageSlugs(locale),
             ])
 

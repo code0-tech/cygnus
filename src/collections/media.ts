@@ -1,4 +1,5 @@
-import type { CollectionConfig } from "payload"
+import { type CollectionConfig, ValidationError } from "payload"
+import { MEDIA_UPLOAD_DIRECTORY } from "@/lib/actionModuleFile"
 
 export const Media: CollectionConfig = {
     slug: "media",
@@ -24,5 +25,26 @@ export const Media: CollectionConfig = {
             required: false,
         },
     ],
-    upload: true,
+    upload: { staticDir: MEDIA_UPLOAD_DIRECTORY },
+    hooks: {
+        afterChange: [
+            async ({ doc, operation, req }) => {
+                if (operation === "update" && req.file) {
+                    const { errors } = await req.payload.update({
+                        collection: "actions",
+                        where: { module: { equals: doc.id } },
+                        data: { module: doc.id },
+                        depth: 0,
+                        req,
+                    })
+                    if (errors.length) {
+                        throw new ValidationError({
+                            errors: [{ path: "file", message: `Could not refresh the linked action metadata. ${errors[0].message}` }],
+                        })
+                    }
+                }
+                return doc
+            },
+        ],
+    },
 }

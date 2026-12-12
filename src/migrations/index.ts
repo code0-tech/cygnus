@@ -249,6 +249,7 @@ import * as migration_20261208_160000_checkout_success_receipt_labels from './20
 import * as migration_20261208_180000_checkout_success_support from './20261208_180000_checkout_success_support';
 import * as migration_20261208_200000_checkout_terms_version from './20261208_200000_checkout_terms_version';
 import * as migration_20261208_220000_checkout_guest_errors from './20261208_220000_checkout_guest_errors';
+import * as migration_20261212_120000_action_metadata from './20261212_120000_action_metadata';
 
 export const migrations = [
   {
@@ -1500,5 +1501,10 @@ export const migrations = [
     up: migration_20261208_220000_checkout_guest_errors.up,
     down: migration_20261208_220000_checkout_guest_errors.down,
     name: '20261208_220000_checkout_guest_errors',
+  },
+  {
+    up: migration_20261212_120000_action_metadata.up,
+    down: migration_20261212_120000_action_metadata.down,
+    name: '20261212_120000_action_metadata',
   },
 ];

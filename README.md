@@ -29,6 +29,8 @@ Notes:
 - `npm run dev` can be more forgiving during development, but `npm run standalone` expects the Payload tables to exist.
 - `/admin` requires the Payload auth tables such as `users` to exist.
 - Run migrations against the same database that is configured in `DATABASE_URL`.
+- The action metadata migration reads existing module uploads from `media`, with `.next/standalone/media` as a fallback for Docker.
+- Restore any missing module uploads and resolve duplicate module identifiers before retrying a failed action metadata migration.
 
 ## 1) Build
 
