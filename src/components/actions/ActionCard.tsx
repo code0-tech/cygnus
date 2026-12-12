@@ -1,7 +1,7 @@
 "use client"
 
 import { ActionIcon } from "@/components/actions/ActionIcon"
-import type { ActionItem } from "@/lib/cms"
+import type { ActionCardItem } from "@/lib/cms"
 import type { AppLocale } from "@/lib/i18n"
 import { IconArrowUpRight } from "@tabler/icons-react"
 import Link from "next/link"
@@ -13,7 +13,7 @@ const NEUTRAL_ACCENT = "var(--color-secondary)"
  * Square action tile in the house card style (light surface + 1px inset highlight).
  * The action's brand colour only shows as a soft glow in the top-left corner.
  */
-export function ActionCard({ action, locale, categoryLabel }: { action: ActionItem; locale: AppLocale | string; categoryLabel?: string | null }) {
+export function ActionCard({ action, locale, categoryLabel }: { action: ActionCardItem; locale: AppLocale | string; categoryLabel?: string | null }) {
     const accent = action.brandColor1?.trim() || NEUTRAL_ACCENT
 
     return (

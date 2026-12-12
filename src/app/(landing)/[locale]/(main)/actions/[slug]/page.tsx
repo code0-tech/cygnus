@@ -35,6 +35,6 @@ export async function generateMetadata({ params }: { params: LocaleSlugPageParam
 
     return createMetadata({
         title: action.title,
-        description: action.shortDescription ?? action.description ?? undefined,
+        description: action.description,
     })
 }

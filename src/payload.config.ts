@@ -27,6 +27,7 @@ import { Users } from "./collections/users"
 import { GraphLexicalBlock, PlaygroundLexicalBlock, TriggerLexicalBlock } from "./lib/richText/customLexicalBlocks"
 import { DEFAULT_SITE_URL, resolveSiteUrl } from "./lib/siteConfig"
 import { withCmsRevalidation, withGlobalCmsRevalidation } from "./lib/cmsCache"
+import { backfillBlogReadingTimes } from "./lib/blogReadingTimeBackfill"
 import { payloadAiPlugin } from "@mvriu5/payload-ai"
 import { payloadColorPlugin } from "@mvriu5/payload-color-picker"
 import { payloadIconPlugin } from "@mvriu5/payload-icon-picker"
@@ -126,6 +127,16 @@ export default buildConfig({
         },
     }),
     sharp,
+    onInit: async (payload) => {
+        // Fills reading times the migration could not, e.g. when the development schema was pushed instead of migrated.
+        try {
+            const filled = await backfillBlogReadingTimes(payload.db.drizzle)
+            if (filled > 0) payload.logger.info(`Stored the reading time of ${filled} blog post locale(s).`)
+        } catch (error) {
+            // The column is missing until the migration ran (e.g. while `payload migrate` itself starts up).
+            payload.logger.warn({ err: error }, "Blog reading time backfill skipped.")
+        }
+    },
     plugins: [
         payloadColorPlugin({
             suggestedColors: ["#030014", "#0f0c1f", "#b8b5ca", "#9695a0", "#7af69a", "#5e9a00", "#f2a700", "#d30046", "#72f896", "#f8f172", "#72c9f8", "#7472f8", "#f872e2"],

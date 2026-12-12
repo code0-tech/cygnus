@@ -1332,6 +1332,10 @@ export interface Blog {
     };
     [k: string]: unknown;
   };
+  /**
+   * Calculated from the content on save.
+   */
+  readingTimeMinutes?: number | null;
   shortDescription?: string | null;
   heroImage?: (number | null) | Media;
   heroMediaType?: ('image' | 'playground') | null;
@@ -2631,6 +2635,7 @@ export interface BlogSelect<T extends boolean = true> {
   category?: T;
   author?: T;
   content?: T;
+  readingTimeMinutes?: T;
   shortDescription?: T;
   heroImage?: T;
   heroMediaType?: T;

@@ -3,13 +3,12 @@
 import { PlaygroundThumbnail } from "@/components/blog/PlaygroundThumbnail"
 import { ImagePlaceholder } from "@/components/ui/ImagePlaceholder"
 import { StableBadge } from "@/components/ui/StableBadge"
-import type { BlogPostItem } from "@/lib/cms"
+import type { BlogPostSummary } from "@/lib/cms"
 import { formatLongDate, formatReadingTime } from "@/lib/formatters"
 import { getBlogPostImageTransitionName } from "@/lib/blogTransitions"
-import { getMediaUrl } from "@/lib/media"
+import { getMediaObject, getMediaUrl } from "@/lib/media"
 import { CARD_HOVER_MEDIA } from "@/lib/interactions"
 import { cn } from "@/lib/utils"
-import type { Media } from "@/payload-types"
 import { IconClock } from "@tabler/icons-react"
 import Image from "next/image"
 import { ViewTransition } from "react"
@@ -19,7 +18,7 @@ import { ViewTransition } from "react"
 export const BLOG_CARD_DESCRIPTION = "typo-body text-white/80"
 export const BLOG_CARD_FOCUS = "focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white/60"
 
-export function BlogReadingTime({ post, label }: { post: BlogPostItem; label: string }) {
+export function BlogReadingTime({ post, label }: { post: BlogPostSummary; label: string }) {
     return (
         <p className="flex items-center gap-1.5 text-xs font-medium tracking-wide text-secondary uppercase">
             <IconClock size={14} aria-hidden />
@@ -28,7 +27,7 @@ export function BlogReadingTime({ post, label }: { post: BlogPostItem; label: st
     )
 }
 
-export function BlogCardFooter({ post, locale, className }: { post: BlogPostItem; locale: string; className?: string }) {
+export function BlogCardFooter({ post, locale, className }: { post: BlogPostSummary; locale: string; className?: string }) {
     const author = typeof post.author === "object" ? post.author.name : null
     const category = post.category && typeof post.category === "object" ? post.category.title : null
     const meta = [author, formatLongDate(new Date(post.createdAt), locale)].filter(Boolean).join(" · ")
@@ -48,8 +47,8 @@ export function BlogCardFooter({ post, locale, className }: { post: BlogPostItem
     )
 }
 
-export function BlogPostMedia({ post, sizes, priority, className }: { post: BlogPostItem; sizes: string; priority?: boolean; className?: string }) {
-    const heroImage = post.heroImage as Media | null | undefined
+export function BlogPostMedia({ post, sizes, priority, className }: { post: BlogPostSummary; sizes: string; priority?: boolean; className?: string }) {
+    const heroImage = getMediaObject(post.heroImage)
     const heroImageUrl = getMediaUrl(heroImage?.url)
 
     return (

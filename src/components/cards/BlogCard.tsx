@@ -2,12 +2,12 @@
 
 import { BLOG_CARD_DESCRIPTION, BLOG_CARD_FOCUS, BlogCardFooter, BlogPostMedia, BlogReadingTime } from "@/components/blog/BlogCardParts"
 import { PictorCard } from "@/components/ui/PictorCard"
-import type { BlogPostItem } from "@/lib/cms"
+import type { BlogPostSummary } from "@/lib/cms"
 import { cn } from "@/lib/utils"
 import Link from "next/link"
 import { useWebHaptics } from "web-haptics/react"
 
-export function BlogCard({ locale, post, readingTimeLabel }: { locale: string; post: BlogPostItem; readingTimeLabel: string }) {
+export function BlogCard({ locale, post, readingTimeLabel }: { locale: string; post: BlogPostSummary; readingTimeLabel: string }) {
     const { trigger } = useWebHaptics()
 
     return (

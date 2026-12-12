@@ -21,12 +21,12 @@ export async function ActionPreviewSection({ content, locale }: ActionPreviewSec
 
     if (actions.length === 0) return null
 
-    // Only what a tile renders goes to the client, not the module media or the resolved references.
-    const tiles: ActionPreviewTileData[] = actions.map(({ id, slug, title, shortDescription, icon, brandColor1, brandColor2 }) => ({
+    // Only what a tile renders goes to the client.
+    const tiles: ActionPreviewTileData[] = actions.map(({ id, slug, title, description, icon, brandColor1, brandColor2 }) => ({
         id,
         slug,
         title,
-        description: shortDescription,
+        description,
         icon,
         brandColor: brandColor1,
         brandColor2,

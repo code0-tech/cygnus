@@ -44,55 +44,90 @@ export type CompareApplicationLayoutBlock = Extract<PageLayoutBlock, { blockType
 export type UseCaseLayoutBlock = Extract<PageLayoutBlock, { blockType: "useCase" }>
 export type ActionPreviewLayoutBlock = Extract<PageLayoutBlock, { blockType: "actionPreview" }>
 
-export type ActionItem = Pick<Action, "id" | "identifier" | "tags" | "createdAt"> & {
-    module?: Action["module"]
-    slug: string
-    title: string
-    shortDescription?: string | null
-    description?: string | null
+/** What an action card in a list renders: no description, module media, references or definitions. */
+export type ActionCardItem = Pick<Action, "id" | "slug" | "title" | "tags"> & {
+    icon?: string
+    brandColor1?: string
+}
+/** What the action preview tiles and the hub around an action hero render. */
+export type ActionPreviewItem = Pick<Action, "id" | "slug" | "title" | "createdAt"> & {
+    description?: string
     icon?: string
     brandColor1?: string
     brandColor2?: string
-    documentation?: string | null
-    references?: Array<number | ActionItem> | null
 }
 export type ActionTag = NonNullable<Action["tags"]>[number]
 export type ActionSortOrder = "newest" | "oldest"
 export interface PaginatedActionsResult {
-    actions: ActionItem[]
+    actions: ActionCardItem[]
     hasNextPage: boolean
     nextPage: number | null
     totalDocs: number
 }
-export type ActionDetailItem = ActionItem & {
+export type ActionDetailItem = Pick<Action, "id" | "slug" | "title"> & {
+    description?: string
+    icon?: string
+    brandColor1?: string
+    brandColor2?: string
     functions: ExtractedFunctionDefinition[]
     events: ExtractedFlowType[]
-    references: ActionItem[]
+    references: ActionCardItem[]
 }
 
 export type JobItem = Pick<Job, "id" | "title" | "slug" | "category" | "type" | "location" | "description" | "order">
 type JobDetailItem = Pick<Job, "id" | "title" | "slug" | "category" | "type" | "location" | "description" | "order" | "content">
 export type TeamMemberItem = Pick<TeamMember, "id" | "name" | "image" | "shortDescription" | "about" | "role" | "joinedAt">
+export type BlogCategoryItem = Pick<BlogCategory, "id" | "title" | "slug">
+type BlogMediaSummary = Pick<Media, "id" | "url" | "alt">
+type BlogAuthorSummary = Pick<TeamMember, "id" | "name">
+/** A blog post as lists, cards and previews render it: without the article content, SEO meta or full relations. */
+export type BlogPostSummary = Pick<Blog, "id" | "title" | "slug" | "createdAt" | "shortDescription" | "isPinned" | "heroMediaType" | "heroPlaygroundUrl"> & {
+    heroImage?: (number | null) | BlogMediaSummary
+    author: number | BlogAuthorSummary
+    category?: (number | null) | BlogCategoryItem
+    readingTimeMinutes?: number | null
+}
+/** A blog post with everything its detail page needs. */
 export type BlogPostItem = Pick<Blog, "id" | "title" | "slug" | "content" | "createdAt" | "updatedAt" | "shortDescription" | "isPinned" | "heroMediaType" | "heroPlaygroundUrl"> & {
     heroImage?: (number | null) | Media
     meta?: Blog["meta"]
     author: number | Pick<TeamMember, "name" | "image" | "role">
     category?: (number | null) | BlogCategoryItem
-    readingTimeMinutes?: number
+    readingTimeMinutes: number
 }
-export type BlogCategoryItem = Pick<BlogCategory, "id" | "title" | "slug">
+
+const blogPostSummarySelect = {
+    title: true,
+    slug: true,
+    isPinned: true,
+    shortDescription: true,
+    createdAt: true,
+    heroImage: true,
+    heroMediaType: true,
+    heroPlaygroundUrl: true,
+    author: true,
+    category: true,
+    readingTimeMinutes: true,
+} as const
+
+/** Relations of a blog summary only carry what the cards render; the media URL is derived from its filename. */
+const blogPostSummaryPopulate = {
+    media: { url: true, filename: true, alt: true },
+    "team-members": { name: true },
+    "blog-categories": { title: true, slug: true },
+} as const
 
 /** Page size shared by the initial server render and "load more", so pages line up without gaps. */
 export const BLOG_PAGE_SIZE = 11
 
 interface PaginatedBlogPostsResult {
-    posts: BlogPostItem[]
+    posts: BlogPostSummary[]
     hasNextPage: boolean
     nextPage: number | null
     totalDocs: number
 }
 
-function sortBlogPosts(posts: BlogPostItem[]): BlogPostItem[] {
+function sortBlogPosts(posts: BlogPostSummary[]): BlogPostSummary[] {
     return posts.toSorted((left, right) => {
         const pinOrder = Number(Boolean(right.isPinned)) - Number(Boolean(left.isPinned))
         if (pinOrder !== 0) return pinOrder
@@ -214,6 +249,17 @@ async function cmsFindSlugs(operation: string, locale: AppLocale, collection: st
     return slugs
 }
 
+/**
+ * Blocks only reference blog posts (blog preview) and actions (action preview) to render a teaser or pick tiles,
+ * so neither the article content nor the action definitions are loaded with a page.
+ */
+const landingPagePopulate = {
+    blog: blogPostSummarySelect,
+    "team-members": blogPostSummaryPopulate["team-members"],
+    "blog-categories": blogPostSummaryPopulate["blog-categories"],
+    actions: { slug: true },
+} as const
+
 const getLandingPageCached = cache(
     cacheCmsQuery("getLandingPage", async (cachedSlug: string, cachedLocale: AppLocale): Promise<Page | null> => {
         return cmsFindOne(`getLandingPage(${cachedSlug}, ${cachedLocale})`, null, {
@@ -224,6 +270,7 @@ const getLandingPageCached = cache(
             limit: 1,
             depth: 2,
             pagination: false,
+            populate: landingPagePopulate,
         })
     })
 )
@@ -240,6 +287,7 @@ const getCustomLandingPageCached = cache(
             limit: 1,
             depth: 2,
             pagination: false,
+            populate: landingPagePopulate,
         })
     })
 )
@@ -316,43 +364,68 @@ const getJobsCached = cache(
     })
 )
 
-const actionItemSelect = {
-    identifier: true,
+const actionCardSelect = {
+    slug: true,
+    title: true,
     tags: true,
-    createdAt: true,
+    icon: true,
+    brandColor1: true,
+} as const
+
+const actionPreviewSelect = {
     slug: true,
     title: true,
     description: true,
     icon: true,
     brandColor1: true,
     brandColor2: true,
+    createdAt: true,
 } as const
 
-type ActionSummary = Pick<Action, "id" | keyof typeof actionItemSelect> & Pick<ActionItem, "module">
+type ActionCardRow = Pick<Action, "id" | keyof typeof actionCardSelect>
+type ActionPreviewRow = Pick<Action, "id" | keyof typeof actionPreviewSelect>
 
-function toActionItem(action: ActionSummary): ActionItem {
+/** Empty values are left out instead of being sent as null. */
+function optional(value: string | null | undefined): string | undefined {
+    return value || undefined
+}
+
+function toActionCardItem(action: ActionCardRow): ActionCardItem {
     return {
-        ...action,
-        shortDescription: action.description,
-        documentation: action.description,
-        icon: action.icon ?? undefined,
-        brandColor1: action.brandColor1 ?? undefined,
-        brandColor2: action.brandColor2 ?? undefined,
+        id: action.id,
+        slug: action.slug,
+        title: action.title,
+        tags: action.tags,
+        icon: optional(action.icon),
+        brandColor1: optional(action.brandColor1),
+    }
+}
+
+function toActionPreviewItem(action: ActionPreviewRow): ActionPreviewItem {
+    return {
+        id: action.id,
+        slug: action.slug,
+        title: action.title,
+        createdAt: action.createdAt,
+        description: optional(action.description),
+        icon: optional(action.icon),
+        brandColor1: optional(action.brandColor1),
+        brandColor2: optional(action.brandColor2),
     }
 }
 
 const getActionsCached = cache(
-    cacheCmsQuery("getActions", async (locale: AppLocale): Promise<ActionItem[]> => {
-        const actions = await cmsFindMany<ActionSummary>(`getActions(${locale})`, [], {
+    cacheCmsQuery("getActions", async (locale: AppLocale): Promise<ActionPreviewItem[]> => {
+        const actions = await cmsFindMany<ActionPreviewRow>(`getActions(${locale})`, [], {
             collection: "actions",
             locale,
             sort: ["title", "id"],
             pagination: false,
             depth: 0,
-            select: actionItemSelect,
+            select: actionPreviewSelect,
         })
 
-        return actions.map(toActionItem)
+        return actions.map(toActionPreviewItem)
     })
 )
 
@@ -370,11 +443,11 @@ async function queryActionPage(locale: AppLocale, page: number, limit: number, t
                 ...(tag ? { tags: { contains: tag } } : {}),
                 ...(search ? { searchText: { contains: search.replace(/[\\%_]/g, "\\$&") } } : {}),
             },
-            select: { ...actionItemSelect, module: true },
+            select: actionCardSelect,
         })
 
         return {
-            actions: result.docs.map(toActionItem),
+            actions: result.docs.map(toActionCardItem),
             hasNextPage: result.hasNextPage,
             nextPage: result.nextPage ?? null,
             totalDocs: result.totalDocs,
@@ -413,16 +486,22 @@ const getActionBySlugCached = cache(async (slug: string, locale: AppLocale): Pro
         limit: 1,
         depth: 1,
         pagination: false,
-        select: { ...actionItemSelect, functions: true, events: true, references: true },
-        populate: { actions: actionItemSelect },
+        select: { slug: true, title: true, description: true, icon: true, brandColor1: true, brandColor2: true, functions: true, events: true, references: true },
+        populate: { actions: actionCardSelect },
     })
 
     if (!action) return null
 
-    const { references, functions, events, ...summary } = action
+    const { references, functions, events } = action
     return {
-        ...toActionItem(summary),
-        references: (references ?? []).flatMap((reference) => (typeof reference === "number" ? [] : [toActionItem(reference)])),
+        id: action.id,
+        slug: action.slug,
+        title: action.title,
+        description: optional(action.description),
+        icon: optional(action.icon),
+        brandColor1: optional(action.brandColor1),
+        brandColor2: optional(action.brandColor2),
+        references: (references ?? []).flatMap((reference) => (typeof reference === "number" ? [] : [toActionCardItem(reference)])),
         functions: Array.isArray(functions) ? (functions as unknown as ExtractedFunctionDefinition[]) : [],
         events: Array.isArray(events) ? (events as unknown as ExtractedFlowType[]) : [],
     }
@@ -470,7 +549,7 @@ const getActionSlugsCached = cache(
 
 const getBlogPostBySlugCached = cache(
     cacheCmsQuery("getBlogPostBySlug", async (slug: string, locale: AppLocale): Promise<BlogPostItem | null> => {
-        const post = await cmsFindOne<BlogPostItem>(`getBlogPostBySlug(${slug}, ${locale})`, null, {
+        const post = await cmsFindOne<Omit<BlogPostItem, "readingTimeMinutes"> & { readingTimeMinutes?: number | null }>(`getBlogPostBySlug(${slug}, ${locale})`, null, {
             collection: "blog",
             locale,
             fallbackLocale: DEFAULT_LOCALE,
@@ -480,7 +559,49 @@ const getBlogPostBySlugCached = cache(
             pagination: false,
         })
 
-        return post ? { ...post, readingTimeMinutes: getReadingTimeMinutes(post.content) } : null
+        // Posts saved before the reading time was stored fall back to calculating it from the content that is loaded anyway.
+        return post ? { ...post, readingTimeMinutes: post.readingTimeMinutes ?? getReadingTimeMinutes(post.content) } : null
+    })
+)
+
+/**
+ * Posts without a stored reading time (not yet backfilled) get it calculated from their content; only those posts'
+ * content is loaded.
+ */
+async function withMissingReadingTimes(posts: BlogPostSummary[], locale: AppLocale): Promise<BlogPostSummary[]> {
+    const missingIds = posts.flatMap((post) => (post.readingTimeMinutes == null ? [post.id] : []))
+    if (missingIds.length === 0) return posts
+
+    const payload = await getPayloadClient()
+    const { docs } = await payload.find({
+        collection: "blog",
+        locale,
+        fallbackLocale: DEFAULT_LOCALE,
+        depth: 0,
+        pagination: false,
+        where: { id: { in: missingIds } },
+        select: { content: true },
+    })
+    const minutesById = new Map(docs.map((doc) => [doc.id, getReadingTimeMinutes(doc.content)]))
+
+    return posts.map((post) => (post.readingTimeMinutes == null ? { ...post, readingTimeMinutes: minutesById.get(post.id) ?? null } : post))
+}
+
+const getBlogPostSummaryBySlugCached = cache(
+    cacheCmsQuery("getBlogPostSummaryBySlug", async (slug: string, locale: AppLocale): Promise<BlogPostSummary | null> => {
+        const post = await cmsFindOne<BlogPostSummary>(`getBlogPostSummaryBySlug(${slug}, ${locale})`, null, {
+            collection: "blog",
+            locale,
+            fallbackLocale: DEFAULT_LOCALE,
+            depth: 1,
+            where: { slug: { equals: slug } },
+            limit: 1,
+            pagination: false,
+            select: blogPostSummarySelect,
+            populate: blogPostSummaryPopulate,
+        })
+
+        return post ? ((await withMissingReadingTimes([post], locale))[0] ?? post) : null
     })
 )
 
@@ -506,26 +627,12 @@ const getBlogPostsCached = cache(
                     page,
                     limit,
                     pagination: true,
-                    select: {
-                        title: true,
-                        slug: true,
-                        isPinned: true,
-                        content: true,
-                        shortDescription: true,
-                        createdAt: true,
-                        heroImage: true,
-                        heroMediaType: true,
-                        heroPlaygroundUrl: true,
-                        author: true,
-                        category: true,
-                    },
-                    populate: {
-                        "blog-categories": { title: true, slug: true },
-                    },
+                    select: blogPostSummarySelect,
+                    populate: blogPostSummaryPopulate,
                 })
 
                 return {
-                    posts: sortBlogPosts(((result.docs as BlogPostItem[]) ?? []).map((post) => ({ ...post, readingTimeMinutes: getReadingTimeMinutes(post.content) }))),
+                    posts: sortBlogPosts(await withMissingReadingTimes((result.docs as BlogPostSummary[]) ?? [], locale)),
                     hasNextPage: result.hasNextPage,
                     nextPage: result.nextPage ?? null,
                     totalDocs: result.totalDocs,
@@ -605,7 +712,7 @@ export async function getJobs(locale: AppLocale = DEFAULT_LOCALE): Promise<JobIt
     return getJobsCached(locale)
 }
 
-export async function getActions(locale: AppLocale = DEFAULT_LOCALE): Promise<ActionItem[]> {
+export async function getActions(locale: AppLocale = DEFAULT_LOCALE): Promise<ActionPreviewItem[]> {
     return getActionsCached(locale)
 }
 
@@ -638,6 +745,10 @@ export async function getActionSlugs(): Promise<string[]> {
 
 export async function getBlogPostBySlug(slug: string, locale: AppLocale = DEFAULT_LOCALE): Promise<BlogPostItem | null> {
     return getBlogPostBySlugCached(slug, locale)
+}
+
+export async function getBlogPostSummaryBySlug(slug: string, locale: AppLocale = DEFAULT_LOCALE): Promise<BlogPostSummary | null> {
+    return getBlogPostSummaryBySlugCached(slug, locale)
 }
 
 export async function getBlogPosts(locale: AppLocale = DEFAULT_LOCALE, options?: { page?: number; limit?: number; category?: string | null }): Promise<PaginatedBlogPostsResult> {
