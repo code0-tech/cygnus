@@ -1,3 +1,4 @@
+import { imageField } from "@/fields/imageFields"
 import type { Field } from "payload"
 
 function selectedMediaType(siblingData: unknown) {
@@ -34,11 +35,7 @@ export function playgroundMediaFields(): Field[] {
             ],
         },
         {
-            name: "image",
-            label: "Image",
-            type: "upload",
-            relationTo: "media",
-            required: false,
+            ...imageField(),
             admin: {
                 condition: (_, siblingData) => selectedMediaType(siblingData) === "image",
             },

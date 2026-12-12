@@ -1,5 +1,7 @@
 import { buttonField } from "@/fields/buttonField"
+import { imageMaskField, showImageBorderField } from "@/fields/imageFields"
 import { playgroundMediaFields } from "@/fields/playgroundMediaFields"
+import { textsField, titleField } from "@/fields/textFields"
 import type { Block } from "payload"
 
 export const CTAImageBlock: Block = {
@@ -9,26 +11,8 @@ export const CTAImageBlock: Block = {
         plural: "CTA Image Blocks",
     },
     fields: [
-        {
-            name: "title",
-            type: "text",
-            required: true,
-            localized: true,
-        },
-        {
-            name: "texts",
-            label: "Texts",
-            type: "array",
-            required: false,
-            fields: [
-                {
-                    name: "text",
-                    type: "text",
-                    required: true,
-                    localized: true,
-                },
-            ],
-        },
+        titleField(),
+        textsField(),
         buttonField(3),
         ...playgroundMediaFields(),
         {
@@ -37,36 +21,7 @@ export const CTAImageBlock: Block = {
             type: "checkbox",
             defaultValue: true,
         },
-        {
-            name: "showImageBorder",
-            label: "Show Image Border",
-            type: "checkbox",
-            defaultValue: true,
-        },
-        {
-            name: "imageMask",
-            label: "Image Mask",
-            type: "select",
-            hasMany: true,
-            required: false,
-            options: [
-                {
-                    label: "Top",
-                    value: "top",
-                },
-                {
-                    label: "Right",
-                    value: "right",
-                },
-                {
-                    label: "Bottom",
-                    value: "bottom",
-                },
-                {
-                    label: "Left",
-                    value: "left",
-                },
-            ],
-        },
+        showImageBorderField(),
+        imageMaskField("imageMask"),
     ],
 }

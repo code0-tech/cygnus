@@ -1,4 +1,17 @@
-import type { Block } from "payload"
+import { DEFAULT_PAYMENT_PERIOD, DEFAULT_PRICING_CUSTOMER_TYPE, PAYMENT_PERIOD_OPTIONS, PRICING_CUSTOMER_TYPE_OPTIONS } from "@/fields/options"
+import type { Block, GroupField } from "payload"
+
+function usageDefaultsField(name: "usageB2C" | "usageB2B", label: string): GroupField {
+    return {
+        name,
+        label,
+        type: "group",
+        fields: [
+            { name: "workflowExecutions", label: "Workflow Executions", type: "number", min: 1 },
+            { name: "aiTokens", label: "AI Tokens", type: "number", min: 1 },
+        ],
+    }
+}
 
 export const SubscriptionConfiguratorBlock: Block = {
     slug: "subscriptionConfigurator",
@@ -18,11 +31,8 @@ export const SubscriptionConfiguratorBlock: Block = {
                     label: "Customer Type",
                     type: "select",
                     enumName: "subscription_config_customer_type_default",
-                    defaultValue: "b2c",
-                    options: [
-                        { label: "Personal (B2C)", value: "b2c" },
-                        { label: "Business (B2B)", value: "b2b" },
-                    ],
+                    defaultValue: DEFAULT_PRICING_CUSTOMER_TYPE,
+                    options: PRICING_CUSTOMER_TYPE_OPTIONS,
                 },
                 {
                     name: "plan",
@@ -52,43 +62,19 @@ export const SubscriptionConfiguratorBlock: Block = {
                     label: "Personal Payment Period",
                     type: "select",
                     enumName: "subscription_config_period_b2c_default",
-                    defaultValue: "monthly",
-                    options: [
-                        { label: "Monthly", value: "monthly" },
-                        { label: "Quarterly", value: "quarterly" },
-                        { label: "Yearly", value: "yearly" },
-                    ],
+                    defaultValue: DEFAULT_PAYMENT_PERIOD,
+                    options: PAYMENT_PERIOD_OPTIONS,
                 },
                 {
                     name: "paymentPeriodB2B",
                     label: "Business Payment Period",
                     type: "select",
                     enumName: "subscription_config_period_b2b_default",
-                    defaultValue: "monthly",
-                    options: [
-                        { label: "Monthly", value: "monthly" },
-                        { label: "Quarterly", value: "quarterly" },
-                        { label: "Yearly", value: "yearly" },
-                    ],
+                    defaultValue: DEFAULT_PAYMENT_PERIOD,
+                    options: PAYMENT_PERIOD_OPTIONS,
                 },
-                {
-                    name: "usageB2C",
-                    label: "Personal Usage Defaults",
-                    type: "group",
-                    fields: [
-                        { name: "workflowExecutions", label: "Workflow Executions", type: "number", min: 1 },
-                        { name: "aiTokens", label: "AI Tokens", type: "number", min: 1 },
-                    ],
-                },
-                {
-                    name: "usageB2B",
-                    label: "Business Usage Defaults",
-                    type: "group",
-                    fields: [
-                        { name: "workflowExecutions", label: "Workflow Executions", type: "number", min: 1 },
-                        { name: "aiTokens", label: "AI Tokens", type: "number", min: 1 },
-                    ],
-                },
+                usageDefaultsField("usageB2C", "Personal Usage Defaults"),
+                usageDefaultsField("usageB2B", "Business Usage Defaults"),
             ],
         },
         {

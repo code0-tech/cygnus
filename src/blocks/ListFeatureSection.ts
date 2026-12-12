@@ -1,5 +1,6 @@
 import { iconField } from "@mvriu5/payload-icon-picker"
 import { sectionFields } from "@/fields/sectionFields"
+import { descriptionField, titleField } from "@/fields/textFields"
 import type { Block } from "payload"
 
 export const ListFeatureSection: Block = {
@@ -28,20 +29,8 @@ export const ListFeatureSection: Block = {
                         position: "sidebar",
                     },
                 }),
-                {
-                    name: "title",
-                    label: "Title",
-                    type: "text",
-                    required: true,
-                    localized: true,
-                },
-                {
-                    name: "description",
-                    label: "Description",
-                    type: "textarea",
-                    required: false,
-                    localized: true,
-                },
+                titleField({ label: "Title" }),
+                descriptionField({ label: "Description" }),
             ],
         },
     ],

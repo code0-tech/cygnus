@@ -1,3 +1,4 @@
+import { PAYMENT_PERIOD_OPTIONS } from "@/fields/options"
 import type { Field, GlobalConfig } from "payload"
 import { localizedText } from "@/fields/localizedText"
 
@@ -11,12 +12,6 @@ const accentColorOptions = [
     { label: "Blue", value: "blue" },
     { label: "Lime", value: "lime" },
     { label: "Magenta", value: "magenta" },
-]
-
-const paymentPeriodOptions = [
-    { label: "Monthly", value: "monthly" },
-    { label: "Quarterly", value: "quarterly" },
-    { label: "Yearly", value: "yearly" },
 ]
 
 const colorField = {
@@ -94,8 +89,8 @@ export const SubscriptionCollection: GlobalConfig = {
                                     label: "Payment Period",
                                     type: "group",
                                     fields: [
-                                        { name: "b2b", label: "B2B", type: "select", required: true, defaultValue: "monthly", options: paymentPeriodOptions },
-                                        { name: "b2c", label: "B2C", type: "select", required: true, defaultValue: "monthly", options: paymentPeriodOptions },
+                                        { name: "b2b", label: "B2B", type: "select", required: true, defaultValue: "monthly", options: PAYMENT_PERIOD_OPTIONS },
+                                        { name: "b2c", label: "B2C", type: "select", required: true, defaultValue: "monthly", options: PAYMENT_PERIOD_OPTIONS },
                                     ],
                                 },
                             ],

@@ -1,6 +1,7 @@
 import { linkField } from "@/fields/linkField"
 import { playgroundMediaFields } from "@/fields/playgroundMediaFields"
 import { sectionFields } from "@/fields/sectionFields"
+import { descriptionField, titleField } from "@/fields/textFields"
 import type { Block } from "payload"
 
 /** The use case tabs show at most this many items; the admin does not allow more. */
@@ -31,20 +32,12 @@ export const UseCaseBlock: Block = {
             maxRows: USE_CASE_MAX_ITEMS,
             fields: [
                 {
-                    name: "title",
-                    type: "text",
-                    required: true,
-                    localized: true,
+                    ...titleField({ description: `Max. ${USE_CASE_TITLE_MAX_LENGTH} characters (shown on up to 2 lines).` }),
                     maxLength: USE_CASE_TITLE_MAX_LENGTH,
-                    admin: { description: `Max. ${USE_CASE_TITLE_MAX_LENGTH} characters (shown on up to 2 lines).` },
                 },
                 {
-                    name: "description",
-                    type: "textarea",
-                    required: false,
-                    localized: true,
+                    ...descriptionField({ description: `Max. ${USE_CASE_DESCRIPTION_MAX_LENGTH} characters (shown on up to 3 lines, only for the selected use case).` }),
                     maxLength: USE_CASE_DESCRIPTION_MAX_LENGTH,
-                    admin: { description: `Max. ${USE_CASE_DESCRIPTION_MAX_LENGTH} characters (shown on up to 3 lines, only for the selected use case).` },
                 },
                 ...playgroundMediaFields(),
                 linkField(),

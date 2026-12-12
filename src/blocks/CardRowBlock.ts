@@ -1,3 +1,4 @@
+import { cardContentFields } from "@/fields/cardFields"
 import { linkField } from "@/fields/linkField"
 import { playgroundMediaFields } from "@/fields/playgroundMediaFields"
 import { sectionFields } from "@/fields/sectionFields"
@@ -16,22 +17,7 @@ export const CardRowBlock: Block = {
             label: "Cards",
             type: "array",
             required: false,
-            fields: [
-                {
-                    name: "title",
-                    type: "text",
-                    required: true,
-                    localized: true,
-                },
-                {
-                    name: "description",
-                    type: "textarea",
-                    required: false,
-                    localized: true,
-                },
-                linkField(),
-                ...playgroundMediaFields(),
-            ],
+            fields: [...cardContentFields(), linkField(), ...playgroundMediaFields()],
         },
     ],
 }

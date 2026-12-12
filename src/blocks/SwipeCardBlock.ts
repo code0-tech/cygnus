@@ -1,5 +1,8 @@
-import type { Block } from "payload"
+import { cardContentFields } from "@/fields/cardFields"
+import { linkField } from "@/fields/linkField"
 import { playgroundMediaFields } from "@/fields/playgroundMediaFields"
+import { headingField, subheadingField } from "@/fields/textFields"
+import type { Block } from "payload"
 
 export const SwipeCardBlock: Block = {
     slug: "swipeCards",
@@ -8,56 +11,14 @@ export const SwipeCardBlock: Block = {
         plural: "Swipe Cards Blocks",
     },
     fields: [
-        {
-            name: "heading",
-            type: "text",
-            required: false,
-            localized: true,
-        },
-        {
-            name: "subheading",
-            type: "textarea",
-            required: false,
-            localized: true,
-        },
+        headingField(),
+        subheadingField({ type: "textarea" }),
         {
             name: "cards",
             label: "Cards",
             type: "array",
             required: true,
-            fields: [
-                {
-                    name: "title",
-                    type: "text",
-                    required: true,
-                    localized: true,
-                },
-                {
-                    name: "description",
-                    type: "textarea",
-                    required: true,
-                    localized: true,
-                },
-                ...playgroundMediaFields(),
-                {
-                    name: "link",
-                    label: "Link",
-                    type: "group",
-                    fields: [
-                        {
-                            name: "label",
-                            type: "text",
-                            required: false,
-                            localized: true,
-                        },
-                        {
-                            name: "url",
-                            type: "text",
-                            required: false,
-                        },
-                    ],
-                },
-            ],
+            fields: [...cardContentFields({ descriptionRequired: true }), ...playgroundMediaFields(), linkField()],
         },
     ],
 }

@@ -1,3 +1,4 @@
+import { buttonVariantField } from "@/fields/options"
 import { iconField } from "@mvriu5/payload-icon-picker"
 import type { GlobalConfig } from "payload"
 
@@ -175,18 +176,7 @@ export const Navigation: GlobalConfig = {
                             type: "checkbox",
                             defaultValue: false,
                         },
-                        {
-                            name: "variant",
-                            type: "select",
-                            required: true,
-                            defaultValue: "normal",
-                            options: [
-                                { label: "None", value: "none" },
-                                { label: "Normal", value: "normal" },
-                                { label: "Outlined", value: "outlined" },
-                                { label: "Filled", value: "filled" },
-                            ],
-                        },
+                        buttonVariantField({ required: true }),
                     ],
                 },
             ],
