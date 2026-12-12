@@ -14,6 +14,9 @@ const nextConfig: NextConfig = {
     experimental: {
         // The landing root layout sits in the dynamic `[locale]` segment; see src/app/global-not-found.tsx.
         globalNotFound: true,
+        // Pictor's barrel re-exports its dynamic `Icon`, which namespace-imports entire icon libraries. Without this,
+        // any named import from the barrel keeps those libraries in the client bundle.
+        optimizePackageImports: ["@code0-tech/pictor"],
     },
     async headers() {
         return securityHeaderRoutes()

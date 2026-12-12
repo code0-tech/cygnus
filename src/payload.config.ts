@@ -28,13 +28,9 @@ import { GraphLexicalBlock, PlaygroundLexicalBlock, TriggerLexicalBlock } from "
 import { DEFAULT_SITE_URL, resolveSiteUrl } from "./lib/siteConfig"
 import { withCmsRevalidation, withGlobalCmsRevalidation } from "./lib/cmsCache"
 import { backfillBlogReadingTimes } from "./lib/blogReadingTimeBackfill"
+import { iconPickerEndpoints } from "./lib/icons/iconPickerEndpoints"
 import { payloadAiPlugin } from "@mvriu5/payload-ai"
 import { payloadColorPlugin } from "@mvriu5/payload-color-picker"
-import { payloadIconPlugin } from "@mvriu5/payload-icon-picker"
-import * as SimpleIcons from "@icons-pack/react-simple-icons"
-import * as TablerIcons from "@tabler/icons-react"
-import { simpleIconsAdapter } from "@mvriu5/payload-icon-picker/adapters/simple-icons"
-import { tablerIconAdapter } from "@mvriu5/payload-icon-picker/adapters/tabler"
 import { payloadPortablePlugin } from "@mvriu5/payload-portable-plugin"
 
 const filename = fileURLToPath(import.meta.url)
@@ -59,6 +55,7 @@ export default buildConfig({
     serverURL: payloadServerURL,
     cors: allowedOrigins,
     csrf: allowedOrigins,
+    endpoints: iconPickerEndpoints,
     admin: {
         user: Users.slug,
         importMap: {
@@ -164,17 +161,6 @@ export default buildConfig({
 
                 return ""
             },
-        }),
-        payloadIconPlugin({
-            icons: [
-                ...tablerIconAdapter(TablerIcons, {
-                    label: ({ defaultLabel, prefix }) => `${prefix}:${defaultLabel.replace(/^Icon/, "")}`,
-                    prefix: "tabler",
-                }),
-                ...simpleIconsAdapter(SimpleIcons, {
-                    prefix: "si",
-                }),
-            ],
         }),
         payloadAiPlugin({
             media: {

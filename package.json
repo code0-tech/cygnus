@@ -39,7 +39,6 @@
         "@marsidev/react-turnstile": "^1.7.0",
         "@mvriu5/payload-ai": "^1.6.4",
         "@mvriu5/payload-color-picker": "^1.0.2",
-        "@mvriu5/payload-icon-picker": "^1.1.1",
         "@mvriu5/payload-portable-plugin": "^0.8.5",
         "@number-flow/react": "^0.6.2",
         "@openrouter/ai-sdk-provider": "^3.1.0",

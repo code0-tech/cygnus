@@ -22,12 +22,12 @@ export async function ActionPreviewSection({ content, locale }: ActionPreviewSec
     if (actions.length === 0) return null
 
     // Only what a tile renders goes to the client.
-    const tiles: ActionPreviewTileData[] = actions.map(({ id, slug, title, description, icon, brandColor1, brandColor2 }) => ({
+    const tiles: ActionPreviewTileData[] = actions.map(({ id, slug, title, description, iconSvg, brandColor1, brandColor2 }) => ({
         id,
         slug,
         title,
         description,
-        icon,
+        iconSvg,
         brandColor: brandColor1,
         brandColor2,
     }))

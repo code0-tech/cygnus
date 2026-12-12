@@ -27,7 +27,7 @@ export function ActionCard({ action, locale, categoryLabel }: { action: ActionCa
                 style={{ background: `radial-gradient(circle at 0% 0%, color-mix(in oklab, ${accent} 22%, transparent), transparent 55%)` }}
             />
             <IconArrowUpRight size={18} className="absolute top-4 right-4 text-white opacity-0 transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100" />
-            <div className="flex flex-1 items-center justify-center">{action.icon && <ActionIcon icon={action.icon} size={80} />}</div>
+            <div className="flex flex-1 items-center justify-center"><ActionIcon svg={action.iconSvg} size={80} /></div>
             <div className="flex min-w-0 flex-col items-center gap-1.5 text-center">
                 <h3 className="typo-body max-w-full truncate text-white">{action.title}</h3>
                 {categoryLabel && <span className="w-fit rounded-full bg-white/5 px-2 py-0.5 text-[10px] text-secondary">{categoryLabel}</span>}

@@ -35,16 +35,16 @@ const HUB_SATELLITE_COUNT = 5
 /** Icons for the hub around Code0: related actions first, then other actions; never the action itself or a repeated icon. */
 async function getHubSatelliteIcons(action: ActionDetailItem, locale: AppLocale) {
     const candidates = [...action.references, ...(await getActions(locale))]
-    const icons = new Set<string>()
+    const icons = new Map<string, string>()
 
     for (const candidate of candidates) {
         const icon = candidate.icon?.trim()
-        if (!icon || candidate.id === action.id || icon === action.icon) continue
-        icons.add(icon)
+        if (!icon || !candidate.iconSvg || candidate.id === action.id || icon === action.icon || icons.has(icon)) continue
+        icons.set(icon, candidate.iconSvg)
         if (icons.size === HUB_SATELLITE_COUNT) break
     }
 
-    return [...icons]
+    return [...icons.values()]
 }
 
 export async function ActionHeroSection({ action, locale, content }: { action: ActionDetailItem; locale: AppLocale; content?: ActionHeroContent | null }) {
@@ -80,7 +80,7 @@ export async function ActionHeroSection({ action, locale, content }: { action: A
                     <StaggerItem className="flex w-full items-center justify-center lg:w-1/2">
                         <div className="relative size-66 sm:size-80 lg:size-88">
                             <div className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 scale-75 sm:scale-[0.91] lg:scale-100">
-                                <ActionHub icon={action.icon} color1={grainientColors.color1} color2={grainientColors.color2} satelliteIcons={satelliteIcons} />
+                                <ActionHub iconSvg={action.iconSvg} color1={grainientColors.color1} color2={grainientColors.color2} satelliteIconSvgs={satelliteIcons} />
                             </div>
                         </div>
                     </StaggerItem>
