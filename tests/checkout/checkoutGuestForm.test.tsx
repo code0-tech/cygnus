@@ -119,6 +119,10 @@ test("a failed guest request remounts the widget, since its token cannot be used
     fireEvent.click(submit)
 
     await screen.findByText("Guest creation failed")
-    assert.equal(turnstileMounts.length, 2)
-    assert.equal(submit.disabled, true)
+    // The remount is recorded in a passive effect, which may run after the error is already in the DOM.
+    await waitFor(() => {
+        assert.equal(turnstileMounts.length, 2)
+        assert.equal(submit.disabled, true)
+    })
+    assert.deepEqual(guestRequests.map(({ captcha }) => captcha), [{ cloudflareTurnstileResponse: "token-1" }])
 })
