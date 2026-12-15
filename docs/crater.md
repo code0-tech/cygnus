@@ -124,12 +124,6 @@ mutation CreateGuest($email: String!) {
 }
 ```
 
-##### Captcha
-
-`UsersCreateGuestUserInput` takes an optional `captcha: CaptchaInput` (`cloudflareTurnstileResponse: String`). Crater does not verify it: it forwards the response unchanged to Sagittarius's `usersCreateGuestUser`, which checks it against its configured provider. A missing or rejected captcha therefore surfaces as `GUEST_USER_CREATION_FAILED`. A Turnstile response is valid for a single request, so the client needs a new one after every attempt.
-
-Crater exposes no captcha configuration. As the one exception to talking only to Crater, Cygnus reads Sagittarius's public, anonymous `application { captchaProvider { enabled cloudflareTurnstile { sitekey } } }` directly from `SAGITTARIUS_GRAPHQL_URL` (`src/lib/sagittarius/captchaProvider.server.ts`), on the server, without any token. When the variable is unset, the provider is disabled, or Sagittarius cannot be read, the guest form shows no widget and sends no captcha.
-
 Guest creation returns `INVALID_EMAIL` for a blank email, `GUEST_USER_CREATION_FAILED` when Sagittarius rejects the request or cannot complete it, and `INVALID_USER` if the local user cannot be persisted. The Sagittarius client requests both message and ActiveModel validation details. Service authorization uses a signed `Crater <jwt>` with `sagittarius.jwt_secret` and a configurable lifetime; `Crater::Jwt.decode` rejects expired tokens and tokens without a usable `exp` claim.
 
 #### The session lifecycle
@@ -805,8 +799,15 @@ All queries start at the root `Query` type. The currently documented query field
 | `checkoutPackages`         | none                       | `CheckoutPackages!`         | Returns configured custom quantity steps for both customer types and fixed Pro/Max quantities; anonymous.       |
 | `checkoutCompletionStatus` | `sessionId: String!`       | `CheckoutCompletionStatus!` | Reports how far one Stripe Checkout Session has progressed towards licensed access. Requires an active session. |
 | `paymentMethod`            | `paymentMethodId: String!` | `PaymentMethodSummary`      | Reads authorized cached payment method display details, fetching Stripe on a cache miss.                        |
+| `subscription`             | `id: SubscriptionID!`      | `Subscription`              | Reads one subscription.                                                                                         |
+| `license`                  | `id: LicenseID!`           | `License`                   | Reads a current or historical snapshot.                                                                         |
+| `invoice`                  | `id: InvoiceID!`           | `Invoice`                   | Reads one invoice.                                                                                              |
 
-There are no root `license`, `customer`, `subscription`, or `checkoutLimits` lookup fields. `checkoutPackages` is the customer-independent catalogue query; resource reads start from `currentUser` and its customer/subscription connections.
+#### Direct lookups
+
+Missing or inaccessible records return `null` without errors, including for admins. Anonymous requests return `null` and a GraphQL error with `extensions.errorCode: UNAUTHENTICATED` for each lookup. An ID of the wrong type causes a GraphQL error with `data: null`.
+
+Select customer fields through `currentUser.customer` in the same request. For checkout receipts, verify that `license.subscription.currentLicense.id` still matches the requested license ID. Read `subscription.paymentMethodId` separately when a Stripe outage must leave other data available.
 
 #### Checkout packages
 

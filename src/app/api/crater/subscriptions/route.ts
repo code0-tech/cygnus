@@ -67,10 +67,10 @@ export const PATCH = withCraterSession({ log: "Crater subscription update error"
     // A plan or usage change is a new purchase and needs the terms and, for personal customers, the withdrawal
     // consent. Switching only the billing period or the payment method does not.
     if (fields.plan || fields.aiTokens || fields.workflowExecutions) {
-        const owner = await findCustomerForSubscription(token, id)
-        if (owner.status === "unauthenticated") return craterJson({ error: "The Crater session has no authenticated user." }, 401)
-        if (owner.status === "missing") return craterJson({ error: "The subscription was not found." }, 404)
-        const rejection = consentRejection(body, owner.customerType)
+        const lookup = await findCustomerForSubscription(token, id)
+        if (lookup.status === "unauthenticated") return craterJson({ error: "The Crater session has no authenticated user." }, 401)
+        if (lookup.status === "missing") return craterJson({ error: "The subscription was not found." }, 404)
+        const rejection = consentRejection(body, lookup.customer.customerType)
         if (rejection) return rejection
     }
 

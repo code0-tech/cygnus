@@ -166,7 +166,7 @@ export function LicenseDetailPage({ content, errors, customerId, licenseId, loca
 
     const selectedInvoiceNumber = selectedInvoice ? formatInvoiceNumber(selectedInvoice.invoiceNumber, content.invoices) : null
     const selectedInvoicePreviewUrl = selectedInvoice?.stripePdfUrl
-        ? `/api/crater/invoices/preview?${new URLSearchParams({ customerId: resolvedCustomerId, subscriptionId: resolvedSubscriptionId, invoiceId: selectedInvoice.id })}`
+        ? `/api/crater/invoices/preview?${new URLSearchParams({ customerId: resolvedCustomerId, invoiceId: selectedInvoice.id })}`
         : null
 
     const invoiceTableHeader = (

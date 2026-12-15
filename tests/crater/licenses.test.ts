@@ -3,7 +3,7 @@ import test from "node:test"
 import { registerHooks } from "node:module"
 import { GET as getLicenseDashboard } from "../../src/app/api/crater/licenses/route"
 import { GET as selectLicenseNamespace } from "../../src/app/api/crater/licenses/namespace/callback/route"
-import { withGraphQLServer } from "../helpers/graphqlTestServer"
+import { anonymousLookup, withGraphQLServer } from "../helpers/graphqlTestServer"
 
 const sessionHeaders = {
     authorization: "Session c_ust_example",
@@ -133,11 +133,7 @@ test("license access never exchanges tokens from links, even with a login-state 
 })
 
 const subscriptionCustomer = {
-    data: {
-        currentUser: {
-            customer: { id: "gid://crater/Customer/3", subscriptions: { nodes: [{ id: "gid://crater/Subscription/666" }], pageInfo: { hasNextPage: false } } },
-        },
-    },
+    data: { currentUser: { customer: { id: "gid://crater/Customer/3", customerType: "PERSONAL" } }, subscription: { id: "gid://crater/Subscription/666" } },
 }
 const noCustomers = { data: { currentUser: { customer: null } } }
 const linkHeaders: Array<Record<string, string>> = [
@@ -503,7 +499,7 @@ test("license dashboard navigation includes licenses beyond a customer's first C
     })
 })
 
-test("license detail locates the subscription by id first and loads heavy fields for it alone", async () => {
+test("license detail loads usage and invoices directly by subscription id", async () => {
     await withGraphQLServer([
         {
             data: {
@@ -529,67 +525,46 @@ test("license detail locates the subscription by id first and loads heavy fields
                 currentUser: {
                     customer: {
                         id: "gid://crater/Customer/8",
-                        subscriptions: {
-                            edges: [
-                                { cursor: "license-8a", node: { id: "gid://crater/Subscription/8" } },
-                                { cursor: "license-8b", node: { id: "gid://crater/Subscription/9" } },
-                            ],
-                            pageInfo: { endCursor: "license-8b", hasNextPage: false },
-                        },
-                    },
-                },
-            },
-        },
-        {
-            data: {
-                currentUser: {
-                    customer: {
-                        id: "gid://crater/Customer/8",
                         customerType: "business",
                         email: "second@example.com",
                         name: "Second",
-                        subscriptions: {
-                            count: 2,
+                    },
+                },
+                subscription: {
+                    aiTokens: 500000000,
+                    deploymentType: "SELF_HOSTED",
+                    id: "gid://crater/Subscription/9",
+                    paymentPeriod: "MONTHLY",
+                    plan: "CUSTOM",
+                    status: "ACTIVE",
+                    updatedAt: "2026-08-12T10:00:00Z",
+                    workflowExecutions: 250000,
+                    usage: {
+                        availability: "AVAILABLE",
+                        periodStart: "2026-08-01T00:00:00Z",
+                        periodEnd: "2026-09-01T00:00:00Z",
+                        resetsAt: "2026-09-01T00:00:00Z",
+                        lastUpdatedAt: "2026-08-12T09:00:00Z",
+                        aiTokens: { used: "120000000", allowance: "500000000", remaining: "380000000", exceeded: false },
+                        workflowExecutions: { used: "0", allowance: "250000", remaining: "250000", exceeded: false },
+                    },
+                    currentLicense: {
+                        endDate: "2026-09-01T00:00:00Z",
+                        id: "gid://crater/License/9",
+                        invoices: {
+                            count: 1,
                             nodes: [
                                 {
-                                    aiTokens: 500000000,
-                                    deploymentType: "SELF_HOSTED",
-                                    id: "gid://crater/Subscription/9",
-                                    paymentPeriod: "MONTHLY",
-                                    plan: "CUSTOM",
-                                    status: "ACTIVE",
-                                    updatedAt: "2026-08-12T10:00:00Z",
-                                    workflowExecutions: 250000,
-                                    usage: {
-                                        availability: "AVAILABLE",
-                                        periodStart: "2026-08-01T00:00:00Z",
-                                        periodEnd: "2026-09-01T00:00:00Z",
-                                        resetsAt: "2026-09-01T00:00:00Z",
-                                        lastUpdatedAt: "2026-08-12T09:00:00Z",
-                                        aiTokens: { used: "120000000", allowance: "500000000", remaining: "380000000", exceeded: false },
-                                        workflowExecutions: { used: "0", allowance: "250000", remaining: "250000", exceeded: false },
-                                    },
-                                    currentLicense: {
-                                        endDate: "2026-09-01T00:00:00Z",
-                                        id: "gid://crater/License/9",
-                                        invoices: {
-                                            count: 1,
-                                            nodes: [
-                                                {
-                                                    createdAt: "2026-08-01T00:00:00Z",
-                                                    currency: "eur",
-                                                    id: "gid://crater/Invoice/12",
-                                                    invoiceNumber: "INV-0012",
-                                                    status: "paid",
-                                                    stripePdfUrl: "https://pay.stripe.com/invoice/example/pdf",
-                                                    total: 13500,
-                                                },
-                                            ],
-                                            pageInfo: { endCursor: "invoice-25", hasNextPage: false },
-                                        },
-                                    },
+                                    createdAt: "2026-08-01T00:00:00Z",
+                                    currency: "eur",
+                                    id: "gid://crater/Invoice/12",
+                                    invoiceNumber: "INV-0012",
+                                    status: "paid",
+                                    stripePdfUrl: "https://pay.stripe.com/invoice/example/pdf",
+                                    total: 13500,
                                 },
                             ],
+                            pageInfo: { endCursor: "invoice-25", hasNextPage: false },
                         },
                     },
                 },
@@ -604,16 +579,11 @@ test("license detail locates the subscription by id first and loads heavy fields
         const body = await response.json()
 
         assert.equal(response.status, 200)
-        assert.equal(graphQLServer.requests.length, 3)
+        assert.equal(graphQLServer.requests.length, 2)
         assert.equal(graphQLServer.requests[0].body.operationName, "CustomerNavigationPage")
-        // Step 1 pages through ids and cursors only: no usage (Sagittarius) and no invoices.
-        assert.equal(graphQLServer.requests[1].body.operationName, "InvoiceSubscriptionPosition")
-        assert.deepEqual(graphQLServer.requests[1].body.variables, {})
-        assert.doesNotMatch(graphQLServer.requests[1].body.query ?? "", /usage|invoices|invoiceAfter/)
-        // Step 2 selects exactly the located subscription; the invoice cursor only reaches its invoice connection.
-        assert.equal(graphQLServer.requests[2].body.operationName, "LicenseDetailSubscription")
-        assert.deepEqual(graphQLServer.requests[2].body.variables, { subscriptionAfter: "license-8a", invoiceAfter: "invoice-25" })
-        assert.match(graphQLServer.requests[2].body.query ?? "", /subscriptions\(after: \$subscriptionAfter, first: 1\)/)
+        assert.equal(graphQLServer.requests[1].body.operationName, "LicenseDetailSubscription")
+        assert.deepEqual(graphQLServer.requests[1].body.variables, { id: "gid://crater/Subscription/9", invoiceAfter: "invoice-25" })
+        assert.match(graphQLServer.requests[1].body.query ?? "", /subscription\(id: \$id\)/)
         assert.deepEqual(
             body.customers.map((customer: { id: string }) => customer.id),
             ["gid://crater/Customer/8"]
@@ -636,15 +606,15 @@ test("license detail locates the subscription by id first and loads heavy fields
                 total: 13500,
             },
         ])
-        assert.match(graphQLServer.requests[2].body.query ?? "", /invoices\(after: \$invoiceAfter, first: 25\)/)
-        assert.match(graphQLServer.requests[2].body.query ?? "", /endDate/)
+        assert.match(graphQLServer.requests[1].body.query ?? "", /invoices\(after: \$invoiceAfter, first: 25\)/)
+        assert.match(graphQLServer.requests[1].body.query ?? "", /endDate/)
         assert.deepEqual(
             body.navigationLicenses.map((license: { id: string }) => license.id),
             ["gid://crater/Subscription/9", "gid://crater/Subscription/8"]
         )
         assert.doesNotMatch(graphQLServer.requests[0].body.query ?? "", /aiTokens/)
         // Usage reads Sagittarius live, so only the detail query asks for it and passes it through unchanged.
-        assert.match(graphQLServer.requests[2].body.query ?? "", /usage \{/)
+        assert.match(graphQLServer.requests[1].body.query ?? "", /usage \{/)
         assert.doesNotMatch(graphQLServer.requests[0].body.query ?? "", /usage/)
         assert.deepEqual(body.licenses[0].usage, {
             availability: "available",
@@ -661,98 +631,16 @@ test("license detail locates the subscription by id first and loads heavy fields
 const detailUrl = (subscriptionNumber: number) =>
     `https://example.com/api/crater/licenses?view=license&customerId=gid%3A%2F%2Fcrater%2FCustomer%2F8&licenseId=gid%3A%2F%2Fcrater%2FSubscription%2F${subscriptionNumber}&includeNavigation=false`
 
-function positionPage(ids: number[], pageInfo: { endCursor: string | null; hasNextPage: boolean }) {
-    return {
-        data: {
-            currentUser: {
-                customer: {
-                    id: "gid://crater/Customer/8",
-                    subscriptions: { edges: ids.map((id) => ({ cursor: `cursor-${id}`, node: { id: `gid://crater/Subscription/${id}` } })), pageInfo },
-                },
-            },
-        },
+test("license detail handles missing, anonymous and invalid lookups without retries", async () => {
+    const missing = { data: { currentUser: { customer: { id: "gid://crater/Customer/8" } }, subscription: null } }
+    const invalid = { data: null, errors: [{ message: "Invalid ID type" }] }
+    for (const [lookup, status] of [[missing, 404], [anonymousLookup("subscription"), 401], [invalid, 502]] as const) {
+        await withGraphQLServer([lookup], async (server) => {
+            const response = await getLicenseDashboard(new Request(detailUrl(9), { headers: sessionHeaders }))
+            assert.equal(response.status, status)
+            assert.deepEqual(server.requests.map(({ body }) => body.operationName), ["LicenseDetailSubscription"])
+        })
     }
-}
-
-function detailPage(subscriptionNumber: number) {
-    return {
-        data: {
-            currentUser: {
-                customer: {
-                    id: "gid://crater/Customer/8",
-                    customerType: "business",
-                    subscriptions: {
-                        count: 3,
-                        nodes: [
-                            {
-                                id: `gid://crater/Subscription/${subscriptionNumber}`,
-                                plan: "PRO",
-                                status: "ACTIVE",
-                                updatedAt: "2026-08-12T10:00:00Z",
-                                currentLicense: { id: `gid://crater/License/${subscriptionNumber}`, invoices: { count: 0, nodes: [], pageInfo: { endCursor: null, hasNextPage: false } } },
-                            },
-                        ],
-                    },
-                },
-            },
-        },
-    }
-}
-
-test("license detail locates a subscription beyond the first id page", async () => {
-    await withGraphQLServer(
-        [positionPage([1, 2], { endCursor: "cursor-2", hasNextPage: true }), positionPage([3], { endCursor: "cursor-3", hasNextPage: false }), detailPage(3)],
-        async (graphQLServer) => {
-            const response = await getLicenseDashboard(new Request(detailUrl(3), { headers: sessionHeaders }))
-
-            assert.equal(response.status, 200)
-            assert.deepEqual(
-                graphQLServer.requests.map((request) => request.body.operationName),
-                ["InvoiceSubscriptionPosition", "InvoiceSubscriptionPosition", "LicenseDetailSubscription"]
-            )
-            assert.deepEqual(graphQLServer.requests[1].body.variables, { subscriptionAfter: "cursor-2" })
-            // First entry on a later page: the end cursor of the previous page selects it.
-            assert.deepEqual(graphQLServer.requests[2].body.variables, { subscriptionAfter: "cursor-2" })
-            assert.equal((await response.json()).licenses[0].id, "gid://crater/Subscription/3")
-        }
-    )
-})
-
-test("license detail returns 404 without requesting usage or invoices when the subscription is not the user's", async () => {
-    await withGraphQLServer([positionPage([1, 2], { endCursor: "cursor-2", hasNextPage: false })], async (graphQLServer) => {
-        const response = await getLicenseDashboard(new Request(detailUrl(9), { headers: sessionHeaders }))
-
-        assert.equal(response.status, 404)
-        assert.equal(graphQLServer.requests.length, 1)
-        assert.equal(graphQLServer.requests[0].body.operationName, "InvoiceSubscriptionPosition")
-    })
-})
-
-test("license detail locates the subscription again when it moved before the detail query", async () => {
-    await withGraphQLServer(
-        [positionPage([1, 2], { endCursor: "cursor-2", hasNextPage: false }), detailPage(1), positionPage([2, 1], { endCursor: "cursor-1", hasNextPage: false }), detailPage(2)],
-        async (graphQLServer) => {
-            const response = await getLicenseDashboard(new Request(detailUrl(2), { headers: sessionHeaders }))
-
-            assert.equal(response.status, 200)
-            assert.deepEqual(graphQLServer.requests[1].body.variables, { subscriptionAfter: "cursor-1" })
-            assert.deepEqual(graphQLServer.requests[3].body.variables, {})
-            assert.equal((await response.json()).licenses[0].id, "gid://crater/Subscription/2")
-        }
-    )
-})
-
-test("license detail fails safely when Crater keeps returning a different subscription", async () => {
-    await withGraphQLServer(
-        [positionPage([1, 2], { endCursor: "cursor-2", hasNextPage: false }), detailPage(1), positionPage([1, 2], { endCursor: "cursor-2", hasNextPage: false }), detailPage(1)],
-        async (graphQLServer) => {
-            const response = await getLicenseDashboard(new Request(detailUrl(2), { headers: sessionHeaders }))
-
-            assert.equal(response.status, 502)
-            assert.equal(graphQLServer.requests.length, 4)
-            assert.doesNotMatch(JSON.stringify(await response.json()), /Subscription\/1/)
-        }
-    )
 })
 
 test("paginates licenses on a customer detail page", async () => {
@@ -854,11 +742,11 @@ test("refuses customer and license pages of a customer the user does not manage"
         "view=customer&customerId=gid%3A%2F%2Fcrater%2FCustomer%2F25",
         "view=license&customerId=gid%3A%2F%2Fcrater%2FCustomer%2F25&licenseId=gid%3A%2F%2Fcrater%2FSubscription%2F1",
     ]) {
-        await withGraphQLServer([ownCustomer], async (graphQLServer) => {
+        await withGraphQLServer([ownCustomer, ownCustomer], async (graphQLServer) => {
             const response = await getLicenseDashboard(new Request(`https://example.com/api/crater/licenses?${query}`, { headers: sessionHeaders }))
 
             assert.equal(response.status, 404)
-            assert.equal(graphQLServer.requests.length, 1)
+            assert.equal(graphQLServer.requests.length, 2)
         })
     }
 })

@@ -1,7 +1,7 @@
 import assert from "node:assert/strict"
 import { registerHooks } from "node:module"
 import test from "node:test"
-import { withGraphQLServer } from "../helpers/graphqlTestServer"
+import { anonymousLookup, withGraphQLServer } from "../helpers/graphqlTestServer"
 
 const serverOnlyHook = registerHooks({
     resolve(specifier, context, nextResolve) {
@@ -24,18 +24,9 @@ test.after(() => {
     else process.env.SCULPTOR_LOGIN_URL = previousSculptorLoginUrl
 })
 
-const end = { endCursor: null, hasNextPage: false }
 const noUser = { data: { currentUser: null } }
-function customerPage(customerId: string, subscriptionIds: string[], subscriptionPage: { endCursor: string | null; hasNextPage: boolean } = end) {
-    return {
-        data: {
-            currentUser: {
-                customer: { id: customerId, subscriptions: { nodes: subscriptionIds.map((id) => ({ id })), pageInfo: subscriptionPage } },
-            },
-        },
-    }
-}
-const ownedSubscription = customerPage("gid://crater/Customer/3", ["gid://crater/Subscription/5"])
+const ownedSubscription = { data: { currentUser: { customer: { id: "gid://crater/Customer/3", customerType: "PERSONAL" } }, subscription: { id: "gid://crater/Subscription/5" } } }
+const missingSubscription = { data: { ...ownedSubscription.data, subscription: null } }
 
 function entryRequest(params: Record<string, string>, cookie?: string, headers: Record<string, string> = {}) {
     return new Request(`https://0.0.0.0:3000/api/crater/licenses/access?${new URLSearchParams({ locale: "en", ...params })}`, { headers: { ...headers, ...(cookie ? { cookie } : {}) } })
@@ -86,14 +77,13 @@ test("license and customer actions open the general tab of their dialog", async 
 })
 
 test("an existing Crater session is reused and the link token is not exchanged", async () => {
-    const firstPage = customerPage("gid://crater/Customer/3", ["gid://crater/Subscription/2"], { endCursor: "subscription-2", hasNextPage: true })
-    await withGraphQLServer([firstPage, ownedSubscription], async (server) => {
+    await withGraphQLServer([ownedSubscription], async (server) => {
         const response = await GET(entryRequest({ token: "sagittarius-secret", subscriptionId: "5", action: "license" }, "crater_session=existing-session"))
 
         assert.equal(response.headers.get("location"), "https://code0.example/en/licenses/customer/3/license/5/edit?tab=general")
         assert.ok(server.requests.every((entry) => entry.authorization === "Session existing-session"))
         assert.ok(server.requests.every((entry) => !JSON.stringify(entry.body).includes("sagittarius-secret")))
-        assert.deepEqual(server.requests[1].body.variables, { subscriptionAfter: "subscription-2" })
+        assert.deepEqual(server.requests[0].body.variables, { id: "gid://crater/Subscription/5" })
         assert.equal(response.headers.getSetCookie().length, 0)
     })
 })
@@ -108,10 +98,18 @@ test("an expired Crater session starts a fresh login instead of using the link t
     })
 })
 
+test("anonymous subscription lookups restart Sculptor login without a session switch", async () => {
+    await withGraphQLServer([anonymousLookup("subscription")], async () => {
+        const response = await GET(entryRequest({ subscriptionId: "5" }, "crater_session=expired-session"))
+        assertStartsLogin(response, { subscriptionId: "5" })
+        assert.match(response.headers.get("set-cookie") ?? "", /crater_session=;/)
+    })
+})
+
 // code0-tech/cygnus#552: a link for another customer's subscription starts a login for the other user.
 // The current session stays until the state-protected callback replaces it, so no link can log the browser out.
 test("a session that cannot see the linked subscription keeps the session and switches users through the login", async () => {
-    await withGraphQLServer([customerPage("gid://crater/Customer/1", ["gid://crater/Subscription/2"])], async (server) => {
+    await withGraphQLServer([missingSubscription], async (server) => {
         const response = await GET(entryRequest({ subscriptionId: "5", action: "upgrade" }, "crater_session=previous-session"))
 
         assertStartsLogin(response, { subscriptionId: "5", action: "upgrade", sessionSwitch: "1" })
@@ -132,7 +130,7 @@ test("the new session opens the linked subscription after switching", async () =
 })
 
 test("a subscription the switched session cannot see either opens the dashboard without another login", async () => {
-    await withGraphQLServer([customerPage("gid://crater/Customer/1", [])], async (server) => {
+    await withGraphQLServer([missingSubscription], async (server) => {
         const response = await GET(entryRequest({ subscriptionId: "9", action: "upgrade", sessionSwitch: "1" }, "crater_session=switched-session"))
 
         assert.equal(response.headers.get("location"), "https://code0.example/en/licenses")
@@ -143,7 +141,7 @@ test("a subscription the switched session cannot see either opens the dashboard 
 
 test("a link opened from Sculptor switches users the same way without revoking the session", async () => {
     const fromSculptor = { referer: "https://app.example/", "sec-fetch-site": "same-site" }
-    await withGraphQLServer([customerPage("gid://crater/Customer/1", [])], async (server) => {
+    await withGraphQLServer([missingSubscription], async (server) => {
         const response = await GET(entryRequest({ subscriptionId: "9" }, "crater_session=previous-session", fromSculptor))
 
         assertStartsLogin(response, { subscriptionId: "9", sessionSwitch: "1" })

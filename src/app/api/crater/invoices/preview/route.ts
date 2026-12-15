@@ -1,5 +1,5 @@
 import { craterJson, craterTransportErrorResponse, requireCraterSession } from "@/lib/crater/api.server"
-import { isCustomerId, isInvoiceId, isSubscriptionId } from "@/lib/crater/request"
+import { isCustomerId, isInvoiceId } from "@/lib/crater/request"
 import { clearCraterSessionCookie } from "@/lib/crater/session.server"
 import { findInvoicePdfUrl } from "@/lib/licenses/snapshotLookup.server"
 import { enforceSessionRateLimit } from "@/lib/security/rateLimiter"
@@ -77,15 +77,14 @@ export async function GET(request: Request) {
 
     const searchParams = new URL(request.url).searchParams
     const customerId = searchParams.get("customerId") ?? ""
-    const subscriptionId = searchParams.get("subscriptionId") ?? ""
     const invoiceId = searchParams.get("invoiceId") ?? ""
-    if (!isCustomerId(customerId) || !isSubscriptionId(subscriptionId) || !isInvoiceId(invoiceId)) {
-        return craterJson({ error: "A valid Crater customer, subscription, and invoice id are required." }, 400)
+    if (!isCustomerId(customerId) || !isInvoiceId(invoiceId)) {
+        return craterJson({ error: "A valid Crater customer and invoice id are required." }, 400)
     }
 
     let invoiceUrl: URL | null
     try {
-        const lookup = await findInvoicePdfUrl(session.token, customerId, subscriptionId, invoiceId)
+        const lookup = await findInvoicePdfUrl(session.token, customerId, invoiceId)
         if (lookup.status === "unauthenticated") return clearCraterSessionCookie(craterJson({ error: "The Crater session has no authenticated user." }, 401), request)
         if (lookup.status === "missing") return craterJson({ error: "The invoice PDF was not found." }, 404)
         invoiceUrl = parseStripeInvoicePdfUrl(lookup.stripePdfUrl)

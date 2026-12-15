@@ -1,4 +1,4 @@
-import type { Query } from "@code0-tech/crater-graphql-types"
+import type { Query, QuerySubscriptionArgs } from "@code0-tech/crater-graphql-types"
 import { gql, type TypedDocumentNode } from "@apollo/client"
 import { SUBSCRIPTION_USAGE_FIELDS } from "@/lib/crater/subscriptionFragments"
 
@@ -157,14 +157,12 @@ export const CUSTOMER_LICENSE_PAGE: TypedDocumentNode<LicenseDashboardQuery, Lic
     }
 `
 
-type LicenseDetailSubscriptionVariables = { invoiceAfter?: string; subscriptionAfter?: string }
+type LicenseDetailSubscriptionVariables = QuerySubscriptionArgs & { invoiceAfter?: string }
 
-// Selects exactly one subscription: the caller resolves `subscriptionAfter` with an id-only lookup first, so usage
-// (read live from Sagittarius) and invoices are only requested for the subscription that is actually displayed.
-export const LICENSE_DETAIL_SUBSCRIPTION: TypedDocumentNode<LicenseDashboardQuery, LicenseDetailSubscriptionVariables> = gql`
+export const LICENSE_DETAIL_SUBSCRIPTION: TypedDocumentNode<Pick<Query, "currentUser" | "subscription">, LicenseDetailSubscriptionVariables> = gql`
     ${SUBSCRIPTION_FIELDS}
     ${SUBSCRIPTION_USAGE_FIELDS}
-    query LicenseDetailSubscription($subscriptionAfter: String, $invoiceAfter: String) {
+    query LicenseDetailSubscription($id: SubscriptionID!, $invoiceAfter: String) {
         currentUser {
             customer {
                 id
@@ -176,41 +174,38 @@ export const LICENSE_DETAIL_SUBSCRIPTION: TypedDocumentNode<LicenseDashboardQuer
                 name
                 email
                 updatedAt
-                subscriptions(after: $subscriptionAfter, first: 1) {
+            }
+        }
+        subscription(id: $id) {
+            ...LicenseDashboardSubscriptionFields
+            usage {
+                ...SubscriptionUsageFields
+            }
+            currentLicense {
+                endDate
+                id
+                startDate
+                invoices(after: $invoiceAfter, first: ${PAGE_SIZE}) {
                     count
                     nodes {
-                        ...LicenseDashboardSubscriptionFields
-                        usage {
-                            ...SubscriptionUsageFields
+                        createdAt
+                        currency
+                        id
+                        invoiceNumber
+                        status
+                        stripePdfUrl
+                        net
+                        tax
+                        lineItems {
+                            amount
+                            description
+                            quantity
                         }
-                        currentLicense {
-                            endDate
-                            id
-                            startDate
-                            invoices(after: $invoiceAfter, first: ${PAGE_SIZE}) {
-                                count
-                                nodes {
-                                    createdAt
-                                    currency
-                                    id
-                                    invoiceNumber
-                                    status
-                                    stripePdfUrl
-                                    net
-                                    tax
-                                    lineItems {
-                                        amount
-                                        description
-                                        quantity
-                                    }
-                                    total
-                                }
-                                pageInfo {
-                                    endCursor
-                                    hasNextPage
-                                }
-                            }
-                        }
+                        total
+                    }
+                    pageInfo {
+                        endCursor
+                        hasNextPage
                     }
                 }
             }

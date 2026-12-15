@@ -1,37 +1,20 @@
 import assert from "node:assert/strict"
 import test, { type TestContext } from "node:test"
 import { GET as previewInvoice } from "../../src/app/api/crater/invoices/preview/route"
-import { withGraphQLServer } from "../helpers/graphqlTestServer"
+import { anonymousLookup, withGraphQLServer } from "../helpers/graphqlTestServer"
 
 const CUSTOMER_ID = "gid://crater/Customer/7"
-const SUBSCRIPTION_ID = "gid://crater/Subscription/11"
 const INVOICE_ID = "gid://crater/Invoice/23"
 const invoiceUrl = "https://pay.stripe.com/invoice/acct_123/invst_123/pdf?s=secret"
 const sessionHeaders = { authorization: "Session c_ust_example" }
 const pdf = new Uint8Array([0x25, 0x50, 0x44, 0x46, 0x2d])
 
-function previewRequest(params: Record<string, string> = { customerId: CUSTOMER_ID, subscriptionId: SUBSCRIPTION_ID, invoiceId: INVOICE_ID }, headers: Record<string, string> = sessionHeaders) {
+function previewRequest(params: Record<string, string> = { customerId: CUSTOMER_ID, invoiceId: INVOICE_ID }, headers: Record<string, string> = sessionHeaders) {
     return new Request(`https://example.com/api/crater/invoices/preview?${new URLSearchParams(params)}`, { headers })
 }
 
-const subscriptionPage = {
-    data: {
-        currentUser: {
-            customer: { id: CUSTOMER_ID, subscriptions: { edges: [{ cursor: "subscription-1", node: { id: SUBSCRIPTION_ID } }], pageInfo: { endCursor: "subscription-1", hasNextPage: false } } },
-        },
-    },
-}
-function invoicePage(invoices: Array<{ id: string; stripePdfUrl: string | null }>) {
-    return {
-        data: {
-            currentUser: {
-                customer: {
-                    id: CUSTOMER_ID,
-                    subscriptions: { nodes: [{ id: SUBSCRIPTION_ID, currentLicense: { invoices: { nodes: invoices, pageInfo: { endCursor: null, hasNextPage: false } } } }] },
-                },
-            },
-        },
-    }
+function invoiceLookup(stripePdfUrl: string | null = invoiceUrl) {
+    return { data: { currentUser: { customer: { id: CUSTOMER_ID } }, invoice: { id: INVOICE_ID, stripePdfUrl } } }
 }
 
 function mockStripe(context: TestContext, stripe: (url: URL) => Response) {
@@ -53,55 +36,41 @@ test("invoice preview requires a Crater session", async () => {
     assert.equal(response.status, 403)
 })
 
-test("invoice preview requires Crater customer, subscription, and invoice ids instead of a URL", async () => {
+test("invoice preview requires Crater customer and invoice ids instead of a URL", async () => {
     for (const params of [
         { url: invoiceUrl } as Record<string, string>,
-        { customerId: CUSTOMER_ID, subscriptionId: SUBSCRIPTION_ID, invoiceId: "23" },
-        { customerId: CUSTOMER_ID, invoiceId: INVOICE_ID },
+        { customerId: CUSTOMER_ID, invoiceId: "23" },
+        { customerId: "7", invoiceId: INVOICE_ID },
     ]) {
         const response = await previewInvoice(previewRequest(params))
 
         assert.equal(response.status, 400)
-        assert.deepEqual(await response.json(), { error: "A valid Crater customer, subscription, and invoice id are required." })
+        assert.deepEqual(await response.json(), { error: "A valid Crater customer and invoice id are required." })
     }
 })
 
 test("invoice preview loads the PDF URL Crater returns for the session's own invoice", async (context) => {
     const requested = mockStripe(context, () => new Response(pdf, { headers: { "content-type": "application/octet-stream" } }))
 
-    await withGraphQLServer(
-        [
-            subscriptionPage,
-            invoicePage([
-                { id: "gid://crater/Invoice/22", stripePdfUrl: null },
-                { id: INVOICE_ID, stripePdfUrl: invoiceUrl },
-            ]),
-        ],
-        async (graphQLServer) => {
-            const response = await previewInvoice(previewRequest())
+    await withGraphQLServer([invoiceLookup()], async (graphQLServer) => {
+        const response = await previewInvoice(previewRequest())
 
-            assert.equal(response.status, 200)
-            assert.deepEqual(requested, [invoiceUrl])
-            assert.equal(response.headers.get("content-type"), "application/pdf")
-            assert.equal(response.headers.get("content-disposition"), "inline")
-            assert.match(response.headers.get("cache-control") ?? "", /no-store/)
-            assert.deepEqual(new Uint8Array(await response.arrayBuffer()), pdf)
+        assert.deepEqual(graphQLServer.requests[0].body.variables, { id: INVOICE_ID })
+        assert.equal(response.status, 200)
+        assert.deepEqual(requested, [invoiceUrl])
+        assert.equal(response.headers.get("content-type"), "application/pdf")
+        assert.equal(response.headers.get("content-disposition"), "inline")
+        assert.match(response.headers.get("cache-control") ?? "", /no-store/)
+        assert.deepEqual(new Uint8Array(await response.arrayBuffer()), pdf)
 
-            assert.deepEqual(
-                graphQLServer.requests.map((request) => [request.body.operationName, request.authorization]),
-                [
-                    ["InvoiceSubscriptionPosition", "Session c_ust_example"],
-                    ["InvoicePdfUrl", "Session c_ust_example"],
-                ]
-            )
-        }
-    )
+        assert.deepEqual(graphQLServer.requests.map((request) => [request.body.operationName, request.authorization]), [["InvoicePdfUrl", "Session c_ust_example"]])
+    })
 })
 
 test("invoice preview refuses an invoice that the session cannot reach", async (context) => {
     const requested = mockStripe(context, () => new Response(pdf))
 
-    await withGraphQLServer([subscriptionPage, invoicePage([{ id: "gid://crater/Invoice/22", stripePdfUrl: invoiceUrl }])], async () => {
+    await withGraphQLServer([{ data: { ...invoiceLookup().data, invoice: null } }], async () => {
         const response = await previewInvoice(previewRequest())
 
         assert.equal(response.status, 404)
@@ -109,17 +78,11 @@ test("invoice preview refuses an invoice that the session cannot reach", async (
     })
 })
 
-test("invoice preview refuses a customer outside the session", async (context) => {
+test("invoice preview rejects anonymous lookups and missing PDFs before fetching Stripe", async (context) => {
     const requested = mockStripe(context, () => new Response(pdf))
-    const otherCustomerPage = {
-        data: { currentUser: { customers: { edges: [{ cursor: "customer-1", node: { id: "gid://crater/Customer/8" } }], pageInfo: { endCursor: "customer-1", hasNextPage: false } } } },
-    }
-
-    await withGraphQLServer([otherCustomerPage], async (graphQLServer) => {
-        const response = await previewInvoice(previewRequest())
-
-        assert.equal(response.status, 404)
-        assert.equal(graphQLServer.requests.length, 1)
+    await withGraphQLServer([anonymousLookup("invoice"), invoiceLookup(null)], async () => {
+        assert.equal((await previewInvoice(previewRequest())).status, 401)
+        assert.equal((await previewInvoice(previewRequest())).status, 404)
         assert.deepEqual(requested, [])
     })
 })
@@ -127,7 +90,7 @@ test("invoice preview refuses a customer outside the session", async (context) =
 test("invoice preview does not fetch a PDF URL outside Stripe's invoice host", async (context) => {
     const requested = mockStripe(context, () => new Response(pdf))
 
-    await withGraphQLServer([subscriptionPage, invoicePage([{ id: INVOICE_ID, stripePdfUrl: "https://example.com/invoice/1/pdf" }])], async () => {
+    await withGraphQLServer([invoiceLookup("https://example.com/invoice/1/pdf")], async () => {
         const originalError = console.error
         console.error = () => {}
         try {
@@ -147,7 +110,7 @@ test("invoice preview follows redirects only within stripe.com", async (context)
         throw new Error(`Unexpected request to ${url}`)
     })
 
-    await withGraphQLServer([subscriptionPage, invoicePage([{ id: INVOICE_ID, stripePdfUrl: invoiceUrl }])], async () => {
+    await withGraphQLServer([invoiceLookup()], async () => {
         const response = await previewInvoice(previewRequest())
 
         assert.equal(response.status, 502)
@@ -171,7 +134,7 @@ test("invoice preview stops reading a PDF without content-length once it exceeds
             )
     )
 
-    await withGraphQLServer([subscriptionPage, invoicePage([{ id: INVOICE_ID, stripePdfUrl: invoiceUrl }])], async () => {
+    await withGraphQLServer([invoiceLookup()], async () => {
         const response = await previewInvoice(previewRequest())
 
         assert.equal(response.status, 502)
@@ -181,8 +144,8 @@ test("invoice preview stops reading a PDF without content-length once it exceeds
 })
 
 test("invoice preview refuses an invoice of a customer the user does not manage", async () => {
-    await withGraphQLServer([subscriptionPage], async (graphQLServer) => {
-        const response = await previewInvoice(previewRequest({ customerId: "gid://crater/Customer/8", subscriptionId: SUBSCRIPTION_ID, invoiceId: INVOICE_ID }))
+    await withGraphQLServer([invoiceLookup()], async (graphQLServer) => {
+        const response = await previewInvoice(previewRequest({ customerId: "gid://crater/Customer/8", invoiceId: INVOICE_ID }))
 
         assert.equal(response.status, 404)
         assert.equal(graphQLServer.requests.length, 1)
