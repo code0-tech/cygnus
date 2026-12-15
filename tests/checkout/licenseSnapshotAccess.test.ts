@@ -1,7 +1,7 @@
 import assert from "node:assert/strict"
 import { registerHooks } from "node:module"
 import test from "node:test"
-import { withGraphQLServer } from "../helpers/graphqlTestServer"
+import { anonymousLookup, withGraphQLServer } from "../helpers/graphqlTestServer"
 
 const serverOnlyHook = registerHooks({
     resolve(specifier, context, nextResolve) {
@@ -23,27 +23,10 @@ test.after(() => {
 const customerId = "gid://crater/Customer/3"
 const snapshotId = "gid://crater/License/99"
 const subscriptionId = "gid://crater/Subscription/7"
-function subscriptionPage(id = subscriptionId, snapshots: string[] = [snapshotId], snapshotCursor: string | null = null, subscriptionCursor: string | null = null, owner = customerId) {
-    return {
-        data: {
-            currentUser: {
-                customer: {
-                    id: owner,
-                    subscriptions: {
-                        nodes: [
-                            {
-                                id,
-                                currentLicense: { id: "gid://crater/License/100" },
-                                licenses: { nodes: snapshots.map((id) => ({ id })), pageInfo: { endCursor: snapshotCursor, hasNextPage: Boolean(snapshotCursor) } },
-                            },
-                        ],
-                        pageInfo: { endCursor: subscriptionCursor, hasNextPage: Boolean(subscriptionCursor) },
-                    },
-                },
-            },
-        },
-    }
+function snapshot(owner = customerId) {
+    return { data: { currentUser: { customer: { id: owner } }, license: { subscription: { id: subscriptionId } } } }
 }
+
 function request(licenseId = snapshotId) {
     return new Request(`https://code0.example/api/crater/licenses/access?${new URLSearchParams({ locale: "de", customerId, licenseId })}`, {
         headers: { cookie: "crater_session=checkout-license-access" },
@@ -51,8 +34,9 @@ function request(licenseId = snapshotId) {
 }
 
 test("opens the subscription detail belonging to the checkout snapshot", async () => {
-    await withGraphQLServer([subscriptionPage()], async (server) => {
+    await withGraphQLServer([snapshot()], async (server) => {
         const response = await GET(request())
+        assert.deepEqual(server.requests.map(({ body }) => body.variables), [{ id: snapshotId }])
         assert.equal(response.status, 307)
         assert.equal(response.headers.get("location"), "https://code0.example/de/licenses/customer/3/license/7")
         assert.equal(response.headers.get("cache-control"), "no-store")
@@ -61,22 +45,8 @@ test("opens the subscription detail belonging to the checkout snapshot", async (
     })
 })
 
-test("resolves older snapshots after renewal across subscription and snapshot pages", async () => {
-    await withGraphQLServer(
-        [subscriptionPage("gid://crater/Subscription/6", [], null, "subscription-6"), subscriptionPage(subscriptionId, [], "snapshot-50"), subscriptionPage()],
-        async (server) => {
-            const response = await GET(request())
-            assert.equal(response.headers.get("location"), "https://code0.example/de/licenses/customer/3/license/7")
-            assert.deepEqual(
-                server.requests.map((entry) => entry.body.variables),
-                [{}, { subscriptionAfter: "subscription-6" }, { subscriptionAfter: "subscription-6", snapshotAfter: "snapshot-50" }]
-            )
-        }
-    )
-})
-
 test("refuses snapshots outside the selected customer", async () => {
-    await withGraphQLServer([subscriptionPage(subscriptionId, [])], async () => {
+    await withGraphQLServer([{ data: { ...snapshot().data, license: null } }], async () => {
         const response = await GET(request())
         assert.equal(response.status, 404)
         assert.equal(response.headers.get("location"), null)
@@ -84,17 +54,24 @@ test("refuses snapshots outside the selected customer", async () => {
 })
 
 test("refuses a customer id that is not the user's own customer", async () => {
-    await withGraphQLServer([subscriptionPage(subscriptionId, [snapshotId], null, null, "gid://crater/Customer/4")], async (server) => {
+    await withGraphQLServer([snapshot("gid://crater/Customer/4")], async (server) => {
         const response = await GET(request())
         assert.equal(response.status, 404)
         assert.equal(server.requests.length, 1)
     })
 })
 
-test("stops repeated snapshot cursors instead of looping", async () => {
-    await withGraphQLServer([subscriptionPage(subscriptionId, [], "repeated"), subscriptionPage(subscriptionId, [], "repeated")], async (server) => {
+test("clears the session for anonymous snapshot queries", async () => {
+    await withGraphQLServer([anonymousLookup("license")], async () => {
+        const response = await GET(request())
+        assert.equal(response.status, 401)
+        assert.match(response.headers.get("set-cookie") ?? "", /crater_session=;/)
+    })
+})
+
+test("other snapshot execution errors remain upstream failures", async () => {
+    await withGraphQLServer([{ data: null, errors: [{ message: "Invalid ID type" }] }], async () => {
         assert.equal((await GET(request())).status, 502)
-        assert.equal(server.requests.length, 2)
     })
 })
 

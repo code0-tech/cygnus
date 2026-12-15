@@ -1,7 +1,7 @@
 import assert from "node:assert/strict"
 import test from "node:test"
 import { GET as getCheckoutLicenseStatus } from "../../src/app/api/crater/checkout/status/route"
-import { withGraphQLServer } from "../helpers/graphqlTestServer"
+import { anonymousLookup, withGraphQLServer } from "../helpers/graphqlTestServer"
 import { NextResponse } from "next/server"
 import { createGuestCheckoutSession } from "../../src/lib/checkout/guestCheckoutSession"
 
@@ -207,48 +207,34 @@ const receiptCustomerId = "gid://crater/Customer/1"
 const receiptLicenseId = "gid://crater/License/9"
 const receiptReady = { data: { checkoutCompletionStatus: { state: "READY", customerId: receiptCustomerId, licenseId: receiptLicenseId, configuration: null, pricing: null } } }
 
-function receiptPosition(edges: { cursor: string; subscriptionId: string; licenseId: string }[]) {
-    const endCursor = edges.at(-1)?.cursor ?? null
+const subscriptionId = "gid://crater/Subscription/2"
+
+function receiptDetails(currentId = receiptLicenseId, canceled = false) {
     return {
         data: {
-            currentUser: {
-                customer: {
-                    id: receiptCustomerId,
-                    subscriptions: {
-                        edges: edges.map(({ cursor, subscriptionId, licenseId }) => ({ cursor, node: { id: subscriptionId, currentLicense: { id: licenseId } } })),
-                        pageInfo: { endCursor, hasNextPage: false },
-                    },
+            currentUser: { customer: { id: receiptCustomerId, email: "billing@example.com" } },
+            license: {
+                id: receiptLicenseId,
+                startDate: "2026-12-08T10:14:00Z",
+                invoices: { nodes: canceled ? [] : [{ createdAt: "2026-12-08T10:15:00Z", invoiceNumber: "C0-2026-0042" }] },
+                subscription: {
+                    id: subscriptionId,
+                    cancelAt: canceled ? "2027-01-08T10:15:00Z" : null,
+                    currentPeriodEnd: "2027-01-08T10:15:00Z",
+                    currentLicense: { id: currentId },
                 },
             },
         },
     }
 }
 
-function receiptDetails(subscription: Record<string, unknown>) {
-    return { data: { currentUser: { customer: { id: receiptCustomerId, email: "billing@example.com", subscriptions: { nodes: [subscription] } } } } }
-}
-
 const receiptRequest = (sessionId: string) => new Request(`https://example.com/api/crater/checkout/status?sessionId=${sessionId}`, { headers: sessionHeaders })
 
 test("checkout completion status adds the receipt of exactly the subscription holding the READY license", async () => {
-    const subscriptionId = "gid://crater/Subscription/2"
     const responses = [
         receiptReady,
-        receiptPosition([
-            { cursor: "cursor-1", subscriptionId: "gid://crater/Subscription/1", licenseId: "gid://crater/License/1" },
-            { cursor: "cursor-2", subscriptionId, licenseId: receiptLicenseId },
-        ]),
-        receiptDetails({
-            id: subscriptionId,
-            cancelAt: null,
-            currentPeriodEnd: "2027-01-08T10:15:00Z",
-            currentLicense: {
-                id: receiptLicenseId,
-                startDate: "2026-12-08T10:14:00Z",
-                invoices: { nodes: [{ createdAt: "2026-12-08T10:15:00Z", invoiceNumber: "C0-2026-0042" }] },
-            },
-        }),
-        { data: { currentUser: { customer: { id: receiptCustomerId, subscriptions: { nodes: [{ id: subscriptionId, paymentMethodId: "pm_test_4242" }] } } } } },
+        receiptDetails(),
+        { data: { subscription: { id: subscriptionId, paymentMethodId: "pm_test_4242" } } },
         { data: { paymentMethod: { brand: "visa", last4: "4242", type: "card" } } },
     ]
 
@@ -265,31 +251,26 @@ test("checkout completion status adds the receipt of exactly the subscription ho
         })
         assert.deepEqual(
             server.requests.map((request) => request.body.operationName),
-            ["CheckoutCompletionStatus", "CheckoutReceiptSubscriptionPosition", "CheckoutReceiptDetails", "CheckoutReceiptPaymentMethodId", "CheckoutReceiptPaymentMethod"]
+            ["CheckoutCompletionStatus", "CheckoutReceipt", "SubscriptionPaymentMethod", "CheckoutReceiptPaymentMethod"]
         )
-        // The second subscription is selected through the cursor of the one before it.
-        assert.deepEqual(server.requests[2].body.variables, { subscriptionAfter: "cursor-1" })
-        assert.deepEqual(server.requests[4].body.variables, { paymentMethodId: "pm_test_4242" })
+        assert.deepEqual(server.requests[1].body.variables, { licenseId: receiptLicenseId })
+        assert.doesNotMatch(server.requests[1].body.query ?? "", /paymentMethodId/)
+        assert.deepEqual(server.requests[2].body.variables, { id: subscriptionId })
+        assert.deepEqual(server.requests[3].body.variables, { paymentMethodId: "pm_test_4242" })
         assert.ok(server.requests.every((request) => request.authorization === "Session c_ust_example"))
     })
 })
 
 test("checkout completion status keeps the receipt without the payment method when Stripe is unavailable", async () => {
-    const subscriptionId = "gid://crater/Subscription/2"
     const responses = [
         receiptReady,
-        receiptPosition([{ cursor: "c1", subscriptionId, licenseId: receiptLicenseId }]),
-        receiptDetails({
-            id: subscriptionId,
-            cancelAt: "2027-01-08T10:15:00Z",
-            currentPeriodEnd: "2027-01-08T10:15:00Z",
-            currentLicense: { id: receiptLicenseId, startDate: "2026-12-08T10:14:00Z", invoices: { nodes: [] } },
-        }),
+        receiptDetails(receiptLicenseId, true),
         { errors: [{ message: "Stripe unavailable", extensions: { errorCode: "PAYMENT_METHOD_UNAVAILABLE" } }] },
     ]
 
-    await withGraphQLServer(responses, async () => {
+    await withGraphQLServer(responses, async (server) => {
         const response = await getCheckoutLicenseStatus(receiptRequest("cs_test_receipt456"))
+        assert.deepEqual(server.requests.map(({ body }) => body.operationName), ["CheckoutCompletionStatus", "CheckoutReceipt", "SubscriptionPaymentMethod"])
 
         assert.equal(response.status, 200)
         // No invoice yet: the license start stands in for the date. A pending cancellation means no next billing date.
@@ -303,15 +284,16 @@ test("checkout completion status keeps the receipt without the payment method wh
     })
 })
 
-test("checkout completion status gives no receipt when the license belongs to none of the user's subscriptions", async () => {
-    const responses = [receiptReady, receiptPosition([{ cursor: "c1", subscriptionId: "gid://crater/Subscription/1", licenseId: "gid://crater/License/1" }])]
-
-    await withGraphQLServer(responses, async (server) => {
-        const response = await getCheckoutLicenseStatus(receiptRequest("cs_test_receipt789"))
-
-        assert.equal(response.status, 200)
-        assert.equal((await response.json()).receipt, null)
-        assert.equal(server.requests.length, 2)
-    })
+test("READY survives historical, missing and anonymous license lookups without a receipt", async () => {
+    const missing = { data: { ...receiptDetails().data, license: null } }
+    for (const lookup of [receiptDetails("gid://crater/License/10"), missing, anonymousLookup("license")]) {
+        await withGraphQLServer([receiptReady, lookup], async (server) => {
+            const response = await getCheckoutLicenseStatus(receiptRequest("cs_test_receipt789"))
+            assert.equal(response.status, 200)
+            const body = await response.json()
+            assert.equal(body.state, "READY")
+            assert.equal(body.receipt, null)
+            assert.equal(server.requests.length, 2)
+        })
+    }
 })
-

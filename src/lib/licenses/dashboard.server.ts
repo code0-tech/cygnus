@@ -2,9 +2,9 @@ import { createApolloClient } from "@/lib/apolloClient"
 import { isCustomerId, isSubscriptionId } from "@/lib/crater/request"
 import { byMostRecentlyUpdated, mapCustomer, mapPageInfo, mapSubscription, mapUserData } from "@/lib/licenses/dashboardMapper"
 import { CUSTOMER_LICENSE_PAGE, CUSTOMER_NAVIGATION_PAGE, LICENSE_CUSTOMER_DETAIL, LICENSE_DASHBOARD, LICENSE_DETAIL_SUBSCRIPTION } from "@/lib/licenses/dashboardQueries.server"
-import { locateSubscriptionCursor } from "@/lib/licenses/snapshotLookup.server"
+import { handleLookupError } from "@/lib/licenses/snapshotLookup.server"
 import type { LicenseDashboardData, LicenseDashboardLicense } from "@/lib/licenses/types"
-import type { Customer } from "@code0-tech/crater-graphql-types"
+import type { Customer, QuerySubscriptionArgs } from "@code0-tech/crater-graphql-types"
 
 export type LicenseDashboardLoadResult = { data: LicenseDashboardData; status: 200 } | { error: string; status: 400 | 401 | 404 | 502 }
 
@@ -60,36 +60,17 @@ async function collectNavigationLicenses(client: ReturnType<typeof createApolloC
     return { status: "collected" as const, customerId: customer?.id ?? null, navigationLicenses }
 }
 
-// Subscriptions are ordered by `updated_at DESC`, so one that changes between locating its cursor and loading it can
-// shift position. One fresh attempt covers that race; a second mismatch is treated as an inconsistent Crater response.
-const LICENSE_DETAIL_ATTEMPTS = 2
-
-/**
- * Loads one subscription for the license detail view in two steps: page through ids and cursors only, then request
- * the heavy fields (usage from Sagittarius, invoices) with `subscriptions(first: 1, after:)` for that subscription alone.
- */
-async function loadLicenseDetail(client: ReturnType<typeof createApolloClient>, customerId: string, subscriptionId: string, invoiceAfter: string | null) {
-    for (let attempt = 1; attempt <= LICENSE_DETAIL_ATTEMPTS; attempt += 1) {
-        const position = await locateSubscriptionCursor(client, customerId, subscriptionId)
-        if (position.status !== "found") return position
-
-        const result = await client.query({
-            query: LICENSE_DETAIL_SUBSCRIPTION,
-            variables: {
-                ...(position.subscriptionAfter ? { subscriptionAfter: position.subscriptionAfter } : {}),
-                ...(invoiceAfter ? { invoiceAfter } : {}),
-            },
-            fetchPolicy: "no-cache",
-        })
-        const currentUser = result.data?.currentUser
-        if (!currentUser) return { status: "unauthenticated" as const }
-        const customer = currentUser.customer
-        if (!customer || customer.id !== customerId) return { status: "missing" as const }
-
-        const subscription = customer.subscriptions?.nodes?.[0]
-        if (subscription?.id === subscriptionId) return { status: "found" as const, customer, subscription }
-    }
-    throw new Error("Crater returned a different subscription while loading a license detail.")
+async function loadLicenseDetail(client: ReturnType<typeof createApolloClient>, customerId: string, subscriptionId: QuerySubscriptionArgs["id"], invoiceAfter: string | null) {
+    const result = await client.query({
+        query: LICENSE_DETAIL_SUBSCRIPTION,
+        variables: { id: subscriptionId, ...(invoiceAfter ? { invoiceAfter } : {}) },
+        fetchPolicy: "no-cache",
+    }).catch(handleLookupError)
+    if (!result?.data?.currentUser) return { status: "unauthenticated" as const }
+    const customer = result.data.currentUser.customer
+    const subscription = result.data.subscription
+    if (customer?.id !== customerId || !subscription) return { status: "missing" as const }
+    return { status: "found" as const, customer, subscription }
 }
 
 const LICENSE_DASHBOARD_VIEWS = ["dashboard", "customer", "license"] as const
@@ -99,12 +80,15 @@ function isLicenseDashboardView(value: string): value is LicenseDashboardView {
     return (LICENSE_DASHBOARD_VIEWS as readonly string[]).includes(value)
 }
 
-type ViewRequest = { customerId: string; licenseId: string; licenseAfter: string | null; invoiceAfter: string | null }
+type ViewRequest =
+    | { view: "dashboard" }
+    | { view: "customer"; licenseAfter: string | null }
+    | { view: "license"; customerId: string; subscriptionId: QuerySubscriptionArgs["id"]; invoiceAfter: string | null }
 
-/** The Crater data of the requested view. Independent of the sidebar lookup, so both can be requested together. */
-async function requestView(client: ReturnType<typeof createApolloClient>, view: LicenseDashboardView, { customerId, licenseId, licenseAfter, invoiceAfter }: ViewRequest) {
+async function requestView(client: ReturnType<typeof createApolloClient>, request: ViewRequest) {
+    const { view } = request
     if (view === "license") {
-        return { view, licenseLookup: await loadLicenseDetail(client, customerId, licenseId, invoiceAfter) }
+        return { view, licenseLookup: await loadLicenseDetail(client, request.customerId, request.subscriptionId, request.invoiceAfter) }
     }
     if (view === "dashboard") {
         const result = await client.query({ query: LICENSE_DASHBOARD, fetchPolicy: "no-cache" })
@@ -112,7 +96,7 @@ async function requestView(client: ReturnType<typeof createApolloClient>, view: 
     }
     const result = await client.query({
         query: LICENSE_CUSTOMER_DETAIL,
-        variables: { ...(licenseAfter ? { licenseAfter } : {}) },
+        variables: { ...(request.licenseAfter ? { licenseAfter: request.licenseAfter } : {}) },
         fetchPolicy: "no-cache",
     })
     return { view, currentUser: result.data?.currentUser }
@@ -130,33 +114,24 @@ export async function loadLicenseDashboardData(requestUrl: URL, sessionToken: st
         return { error: "view must be dashboard, customer, or license.", status: 400 }
     }
     if (view !== "dashboard" && !isCustomerId(customerId)) return { error: "A valid Crater customer id is required.", status: 400 }
-    if (view === "license" && !isSubscriptionId(licenseId)) return { error: "A valid Crater subscription id is required.", status: 400 }
     if (licenseAfter === undefined || invoiceAfter === undefined) {
         return { error: "The pagination cursor is invalid.", status: 400 }
     }
 
+    let request: ViewRequest
+    if (view === "license") {
+        if (!isSubscriptionId(licenseId)) return { error: "A valid Crater subscription id is required.", status: 400 }
+        request = { view, customerId, subscriptionId: licenseId, invoiceAfter }
+    } else {
+        request = view === "customer" ? { view, licenseAfter } : { view }
+    }
+
     const client = createApolloClient(sessionToken)
 
-    let navigationLookup: Awaited<ReturnType<typeof collectNavigationLicenses>> | null = null
-    let viewData: Awaited<ReturnType<typeof requestView>>
-
-    if (view === "dashboard") {
-        // The dashboard and sidebar are independent. Start them together; pagination within the sidebar remains
-        // sequential because each Crater page supplies the next cursor.
-        const [dashboardNavigation, dashboardView] = await Promise.all([
-            includeNavigation ? collectNavigationLicenses(client) : Promise.resolve(null),
-            requestView(client, view, { customerId, licenseId, licenseAfter, invoiceAfter }),
-        ])
-        navigationLookup = dashboardNavigation
-        viewData = dashboardView
-    } else {
-        // For customer and license views, authenticate and authorize against the user's own customer before issuing
-        // any detail query for the requested ID.
-        navigationLookup = includeNavigation ? await collectNavigationLicenses(client) : null
-        if (navigationLookup?.status === "unauthenticated") return { error: "The Crater session has no authenticated user.", status: 401 }
-        if (navigationLookup && navigationLookup.customerId !== customerId) return { error: "The requested customer was not found.", status: 404 }
-        viewData = await requestView(client, view, { customerId, licenseId, licenseAfter, invoiceAfter })
-    }
+    const [navigationLookup, viewData] = await Promise.all([
+        includeNavigation ? collectNavigationLicenses(client) : null,
+        requestView(client, request),
+    ])
 
     let navigationLicenses: LicenseDashboardLicense[] | undefined
 

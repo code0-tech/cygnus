@@ -4,9 +4,6 @@ import type { AddressInfo } from "node:net"
 import test from "node:test"
 import { gql } from "@apollo/client"
 import { createApolloClient } from "../src/lib/apolloClient"
-import { findCustomerForSubscription } from "../src/lib/licenses/snapshotLookup.server"
-import { withGraphQLServer } from "./helpers/graphqlTestServer"
-
 function withEnv(values: Record<string, string>, run: () => Promise<void>) {
     const previous = Object.fromEntries(Object.keys(values).map((key) => [key, process.env[key]]))
     Object.assign(process.env, values)
@@ -33,19 +30,4 @@ test("a Crater request that never answers fails after the configured timeout", a
         server.closeAllConnections()
         await new Promise<void>((resolve) => server.close(() => resolve()))
     }
-})
-
-test("a subscription lookup stops when Crater keeps paging with fresh cursors", async () => {
-    const endlessSubscriptions = Array.from({ length: 260 }, (_, index) => ({
-        data: {
-            currentUser: {
-                customer: { id: "gid://crater/Customer/1", subscriptions: { nodes: [{ id: `gid://crater/Subscription/${index + 2}` }], pageInfo: { hasNextPage: true, endCursor: `cursor-${index}` } } },
-            },
-        },
-    }))
-
-    await withGraphQLServer(endlessSubscriptions, async (server) => {
-        await assert.rejects(findCustomerForSubscription("session", "gid://crater/Subscription/1"), /query budget/)
-        assert.equal(server.requests.length, 250)
-    })
 })

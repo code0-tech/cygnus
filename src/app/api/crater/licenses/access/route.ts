@@ -38,7 +38,7 @@ async function resolveDestination(requestUrl: URL, locale: AppLocale, siteOrigin
         if (lookup.status !== "found") return lookup
 
         const action = requestUrl.searchParams.get("action")
-        const path = createLicenseActionPath(locale, lookup.customerId, subscriptionId, isLicenseDashboardAction(action) ? action : null)
+        const path = createLicenseActionPath(locale, lookup.customer.id, subscriptionId, isLicenseDashboardAction(action) ? action : null)
         return { status: "found" as const, url: new URL(path, siteOrigin) }
     }
 
@@ -79,7 +79,6 @@ export async function GET(request: Request) {
     if (session.status !== "authenticated") return startLogin(session.status === "invalid")
     const sessionToken = session.token
 
-    // Checked before the snapshot lookup, which may spend its whole Crater query budget on one request.
     const rateLimited = enforceSessionRateLimit("dashboard", request, sessionToken)
     if (rateLimited) return rateLimited
 

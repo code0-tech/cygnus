@@ -4,7 +4,7 @@ import { registerHooks } from "node:module"
 import { DELETE as deleteCustomer, GET as listCustomers, PATCH as updateCustomer, POST as createOrGetCustomer } from "../../src/app/api/crater/customer/route"
 import { POST as createCustomerPaymentMethodSetup } from "../../src/app/api/crater/customer/payment-method-setup/route"
 import { GET as getCustomerPaymentMethods } from "../../src/app/api/crater/customer/payment-methods/route"
-import { createGraphQLTestServer, withGraphQLServer } from "../helpers/graphqlTestServer"
+import { anonymousLookup, createGraphQLTestServer, withGraphQLServer } from "../helpers/graphqlTestServer"
 
 const serverOnlyHook = registerHooks({
     resolve(specifier, context, nextResolve) {
@@ -158,23 +158,7 @@ test("customer payment methods include the selected subscription's default witho
     const subscriptionId = "gid://crater/Subscription/9"
     await withGraphQLServer([
         paymentMethodsPage(["pm_card"]),
-        {
-            data: {
-                currentUser: {
-                    customer: {
-                        id: "gid://crater/Customer/1",
-                        subscriptions: {
-                            edges: [
-                                { cursor: "cursor-1", node: { id: "gid://crater/Subscription/1" } },
-                                { cursor: "cursor-9", node: { id: subscriptionId } },
-                            ],
-                            pageInfo: { endCursor: "cursor-9", hasNextPage: false },
-                        },
-                    },
-                },
-            },
-        },
-        { data: { currentUser: { customer: { id: "gid://crater/Customer/1", subscriptions: { nodes: [{ id: subscriptionId, paymentMethodId: "pm_card" }] } } } } },
+        { data: { subscription: { id: subscriptionId, paymentMethodId: "pm_card" } } },
         { data: { paymentMethod0: VISA_SUMMARY } },
     ], async (graphQLServer) => {
         const response = await getCustomerPaymentMethods(
@@ -189,10 +173,10 @@ test("customer payment methods include the selected subscription's default witho
         assert.equal(result.paymentMethods.length, 1)
         assert.deepEqual(
             graphQLServer.requests.map((request) => request.body.operationName),
-            ["CustomerPaymentMethods", "InvoiceSubscriptionPosition", "SubscriptionPaymentMethod", "CustomerPaymentMethodSummaries"]
+            ["CustomerPaymentMethods", "SubscriptionPaymentMethod", "CustomerPaymentMethodSummaries"]
         )
-        assert.doesNotMatch(graphQLServer.requests[1].body.query ?? "", /paymentMethodId/)
-        assert.deepEqual(graphQLServer.requests[2].body.variables, { subscriptionAfter: "cursor-1" })
+        assert.match(graphQLServer.requests[1].body.query ?? "", /paymentMethodId/)
+        assert.deepEqual(graphQLServer.requests[1].body.variables, { id: subscriptionId })
     })
 })
 
@@ -201,8 +185,7 @@ test("the cap never drops the subscription's own default payment method", async 
     const ids = Array.from({ length: 25 }, (_, index) => `pm_${index}`)
     await withGraphQLServer([
         paymentMethodsPage(ids),
-        { data: { currentUser: { customer: { id: "gid://crater/Customer/1", subscriptions: { edges: [{ cursor: "cursor-9", node: { id: subscriptionId } }], pageInfo: { endCursor: "cursor-9", hasNextPage: false } } } } } },
-        { data: { currentUser: { customer: { id: "gid://crater/Customer/1", subscriptions: { nodes: [{ id: subscriptionId, paymentMethodId: "pm_24" }] } } } } },
+        { data: { subscription: { id: subscriptionId, paymentMethodId: "pm_24" } } },
         { data: {} },
     ], async (graphQLServer) => {
         const response = await getCustomerPaymentMethods(
@@ -214,7 +197,7 @@ test("the cap never drops the subscription's own default payment method", async 
         assert.equal(returnedIds.length, 20)
         assert.ok(returnedIds.includes("pm_24"))
         assert.equal(result.subscriptionPaymentMethodId, "pm_24")
-        assert.ok(Object.values(graphQLServer.requests[3].body.variables as object).includes("pm_24"))
+        assert.ok(Object.values(graphQLServer.requests[2].body.variables as object).includes("pm_24"))
     })
 })
 
@@ -227,15 +210,14 @@ test("customer payment methods reject malformed or unknown subscriptions", async
         assert.equal(graphQLServer.requests.length, 0)
     })
 
-    await withGraphQLServer([
-        paymentMethodsPage([]),
-        { data: { currentUser: { customer: { id: "gid://crater/Customer/1", subscriptions: { edges: [], pageInfo: { endCursor: null, hasNextPage: false } } } } } },
-    ], async () => {
-        const response = await getCustomerPaymentMethods(
-            new Request("https://example.com/api/crater/customer/payment-methods?customerId=gid%3A%2F%2Fcrater%2FCustomer%2F1&subscriptionId=gid%3A%2F%2Fcrater%2FSubscription%2F9", { headers: sessionHeaders })
-        )
-        assert.equal(response.status, 404)
-    })
+    for (const [lookup, status] of [[{ data: { subscription: null } }, 404], [anonymousLookup("subscription"), 401]] as const) {
+        await withGraphQLServer([paymentMethodsPage([]), lookup], async () => {
+            const response = await getCustomerPaymentMethods(
+                new Request("https://example.com/api/crater/customer/payment-methods?customerId=gid%3A%2F%2Fcrater%2FCustomer%2F1&subscriptionId=gid%3A%2F%2Fcrater%2FSubscription%2F9", { headers: sessionHeaders })
+            )
+            assert.equal(response.status, status)
+        })
+    }
 })
 
 test("creates a Stripe payment method SetupIntent for the user's customer without naming it", async () => {

@@ -50,3 +50,10 @@ export async function withGraphQLServer(responses: unknown[], run: (server: Awai
         await server.close()
     }
 }
+
+export function anonymousLookup(field: "subscription" | "license" | "invoice") {
+    return {
+        data: { currentUser: null, [field]: null },
+        errors: [{ message: "Authentication required", path: [field], extensions: { errorCode: "UNAUTHENTICATED" } }],
+    }
+}

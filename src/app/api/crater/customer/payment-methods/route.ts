@@ -106,7 +106,7 @@ export const GET = withCraterSession({ log: "Crater customer payment methods err
     // The license dashboard leaves Subscription.paymentMethodId out because Crater reads it from Stripe, so the edit
     // dialog asks for it here, where a Stripe outage only affects the payment method section. It is read before the
     // summaries so the cap never drops the subscription's own default.
-    const subscription = await findSubscriptionPaymentMethodId(token, customerId, subscriptionId)
+    const subscription = await findSubscriptionPaymentMethodId(client, subscriptionId)
     if (subscription.status === "unauthenticated") return craterJson({ error: "The Crater session has no authenticated user." }, 401)
     if (subscription.status === "missing") return craterJson({ error: "The subscription was not found." }, 404)
     const paymentMethods = await resolvePaymentMethods(client, selectPaymentMethodIds(current.paymentMethodIds, subscription.paymentMethodId))

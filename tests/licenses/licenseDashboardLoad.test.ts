@@ -78,26 +78,29 @@ test("skips the sidebar lookup when navigation is not requested", async () => {
     assert.equal("navigationLicenses" in result.data, false)
 })
 
-test("reports a foreign customer before requesting the view", async () => {
-    handleQuery = async (operationName) => {
-        if (operationName === "CustomerNavigationPage") return { data: navigationData }
-        throw new Error("Crater rejected the customer detail lookup.")
-    }
+for (const [view, operation] of [["customer", "LicenseCustomerDetail"], ["license", "LicenseDetailSubscription"]]) {
+    test(`${view} starts both queries together and rejects a different navigation customer`, async () => {
+        const navigation = Promise.withResolvers<{ data: unknown }>()
+        handleQuery = async (name) => name === "CustomerNavigationPage" ? navigation.promise : { data: viewData }
 
-    const result = await loadLicenseDashboardData(dashboardUrl({ view: "customer", customerId: OTHER_CUSTOMER_ID }), "session-token")
+        const load = loadLicenseDashboardData(dashboardUrl({ view, customerId: CUSTOMER_ID, licenseId: SUBSCRIPTION_ID }), "session-token")
+        assert.deepEqual(startedOperations, ["CustomerNavigationPage", operation])
+        navigation.resolve({ data: { currentUser: { customer: { id: OTHER_CUSTOMER_ID } } } })
+        assert.deepEqual(await load, { error: "The requested customer was not found.", status: 404 })
+    })
+}
 
-    assert.deepEqual(result, { error: "The requested customer was not found.", status: 404 })
+test("license detail checks the customer even without navigation", async () => {
+    handleQuery = async () => ({ data: { ...viewData, subscription: { id: SUBSCRIPTION_ID } } })
+    const result = await loadLicenseDashboardData(dashboardUrl({ view: "license", customerId: OTHER_CUSTOMER_ID, licenseId: SUBSCRIPTION_ID, includeNavigation: "false" }), "session-token")
+    assert.equal(result.status, 404)
+    assert.deepEqual(startedOperations, ["LicenseDetailSubscription"])
 })
 
-test("reports a missing Crater user before a failing license lookup", async () => {
-    handleQuery = async (operationName) => {
-        if (operationName === "CustomerNavigationPage") return { data: { currentUser: null } }
-        throw new Error("Crater returned an invalid subscription selection cursor.")
-    }
-
+test("reports a missing Crater user on the license detail", async () => {
+    handleQuery = async () => ({ data: { currentUser: null, subscription: null } })
     const result = await loadLicenseDashboardData(dashboardUrl({ view: "license", customerId: CUSTOMER_ID, licenseId: SUBSCRIPTION_ID }), "session-token")
-
-    assert.deepEqual(result, { error: "The Crater session has no authenticated user.", status: 401 })
+    assert.equal(result.status, 401)
 })
 
 test("still fails when the view lookup fails for an accessible customer", async () => {

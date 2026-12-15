@@ -5,7 +5,7 @@ import { POST as previewSubscriptionUpdate } from "../../src/app/api/crater/subs
 import { POST as cancelSubscription } from "../../src/app/api/crater/subscriptions/cancel/route"
 import { POST as resumeSubscription } from "../../src/app/api/crater/subscriptions/resume/route"
 import { POST as requestExtraordinaryTermination } from "../../src/app/api/crater/subscriptions/extraordinary-termination/route"
-import { withGraphQLServer } from "../helpers/graphqlTestServer"
+import { anonymousLookup, withGraphQLServer } from "../helpers/graphqlTestServer"
 import { parseSubscriptionChangeFields } from "../../src/lib/crater/request"
 
 const sessionHeaders = {
@@ -15,15 +15,8 @@ const sessionHeaders = {
 const subscriptionId = "gid://crater/Subscription/42"
 const consents = { terms: true, withdrawal: true }
 
-// The LicenseSubscriptionCustomer page that locates the subscription's owner before a plan or usage change.
 function ownerLookup(customerType = "PERSONAL") {
-    return {
-        data: {
-            currentUser: {
-                customer: { id: "gid://crater/Customer/1", customerType, subscriptions: { nodes: [{ id: subscriptionId }], pageInfo: { endCursor: null, hasNextPage: false } } },
-            },
-        },
-    }
+    return { data: { currentUser: { customer: { id: "gid://crater/Customer/1", customerType } }, subscription: { id: subscriptionId } } }
 }
 
 test("subscription quantity parsing accepts Int32 boundaries and optional quantities", () => {
@@ -597,9 +590,10 @@ test("business customers upgrade with the terms alone", async () => {
 })
 
 test("an upgrade of a subscription outside the session's customers is refused before Crater changes it", async () => {
-    const foreign = { data: { currentUser: { customer: { id: "gid://crater/Customer/1", customerType: "PERSONAL", subscriptions: { nodes: [{ id: "gid://crater/Subscription/7" }], pageInfo: { hasNextPage: false } } } } } }
+    const foreign = { data: { ...ownerLookup().data, subscription: null } }
     for (const { responses, status } of [
         { responses: [foreign], status: 404 },
+        { responses: [anonymousLookup("subscription")], status: 401 },
         { responses: [{ data: { currentUser: null } }], status: 401 },
     ]) {
         await withGraphQLServer(responses, async (server) => {
