@@ -1,6 +1,6 @@
 import { type MigrateDownArgs, type MigrateUpArgs, sql } from "@payloadcms/db-postgres"
 import { actionSearchText, extractActionMetadata } from "../lib/actionExtraction"
-import { readActionModuleFile } from "../lib/actionModuleFile"
+import { MEDIA_UPLOAD_DIRECTORY, readActionModuleFile } from "../lib/actionModuleFile"
 
 type ExistingAction = {
     id: number
@@ -11,15 +11,17 @@ type ExistingAction = {
 }
 
 async function readExistingModule(filename: string | null) {
-    try {
-        return await readActionModuleFile(filename)
-    } catch (error) {
-        if (!(error instanceof Error) || !("code" in error) || error.code !== "ENOENT") throw error
-        return readActionModuleFile(filename, ".next/standalone/media")
+    for (const directory of [MEDIA_UPLOAD_DIRECTORY, ".next/standalone/media"]) {
+        try {
+            return await readActionModuleFile(filename, directory)
+        } catch (error) {
+            if (!(error instanceof Error) || !("code" in error) || error.code !== "ENOENT") throw error
+        }
     }
+    return null
 }
 
-export async function up({ db }: MigrateUpArgs): Promise<void> {
+export async function up({ db, payload }: MigrateUpArgs): Promise<void> {
     await db.execute(sql`
         ALTER TABLE "actions"
             ADD COLUMN "slug" varchar,
@@ -51,6 +53,9 @@ export async function up({ db }: MigrateUpArgs): Promise<void> {
                 json = await readExistingModule(action.filename)
             } catch (cause) {
                 throw new Error(`Could not backfill action ${action.id} from media ${action.module_id} (${action.filename ?? "missing filename"}).`, { cause })
+            }
+            if (json === null) {
+                payload.logger.warn(`Missing file for media ${action.module_id} (${action.filename}). Using fallback metadata for action ${action.id}.`)
             }
         }
 
