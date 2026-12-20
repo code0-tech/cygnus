@@ -1,0 +1,20 @@
+{
+  "en": {
+    "id": 1,
+    "common": {},
+    "cookieBanner": {},
+    "consentManagerDialog": {},
+    "consentTypes": {
+      "necessary": {},
+      "measurement": {},
+      "marketing": {}
+    },
+    "legalLinks": {
+      "privacyPolicy": {},
+      "termsOfService": {}
+    },
+    "updatedAt": "2026-07-27T04:55:07.894Z",
+    "createdAt": "2026-07-27T04:55:07.894Z",
+    "globalType": "cookie-banner"
+  }
+}

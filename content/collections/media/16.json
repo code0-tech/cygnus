@@ -1,0 +1,18 @@
+{
+  "en": {
+    "id": 16,
+    "alt": "tests",
+    "href": null,
+    "updatedAt": "2026-12-02T06:39:25.102Z",
+    "createdAt": "2026-12-02T06:39:25.102Z",
+    "url": "http://localhost:3000/api/media/file/images-1.jpg",
+    "thumbnailURL": null,
+    "filename": "images-1.jpg",
+    "mimeType": "image/jpeg",
+    "filesize": 7117,
+    "width": 264,
+    "height": 148,
+    "focalX": 50,
+    "focalY": 50
+  }
+}

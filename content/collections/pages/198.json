@@ -1,0 +1,56 @@
+{
+  "en": {
+    "id": 198,
+    "title": "Blog",
+    "customPage": false,
+    "slug": "blog",
+    "customSlug": null,
+    "layout": [
+      {
+        "id": "69fa3ab0fd6e97f210f22bac",
+        "allCategoriesLabel": "All",
+        "recentPostsLabel": "Recent posts",
+        "readingTimeLabel": "{minutes} min read",
+        "noPostsLabel": "No blog posts available.",
+        "loadMoreLabel": "Load more",
+        "loadingLabel": "Loading...",
+        "blockName": null,
+        "blockType": "blog"
+      }
+    ],
+    "meta": {
+      "title": "Blog",
+      "description": null,
+      "image": null
+    },
+    "updatedAt": "2026-12-05T08:40:28.013Z",
+    "createdAt": "2026-07-26T18:39:13.107Z"
+  },
+  "de": {
+    "id": 198,
+    "title": "Blog",
+    "customPage": false,
+    "slug": "blog",
+    "customSlug": null,
+    "layout": [
+      {
+        "id": "69fa3ac1f234df3c2ca8cd86",
+        "allCategoriesLabel": "All",
+        "recentPostsLabel": "Recent posts",
+        "readingTimeLabel": "{minutes} min read",
+        "noPostsLabel": "No blog posts available.",
+        "loadMoreLabel": "Load more",
+        "loadingLabel": "Loading...",
+        "blockName": null,
+        "blockType": "blog"
+      }
+    ],
+    "meta": {
+      "title": "Blog",
+      "description": null,
+      "image": null
+    },
+    "updatedAt": "2026-12-05T08:40:28.013Z",
+    "createdAt": "2026-07-26T18:39:13.107Z"
+  }
+}

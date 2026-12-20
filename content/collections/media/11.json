@@ -1,0 +1,18 @@
+{
+  "en": {
+    "id": 11,
+    "alt": "rosa",
+    "href": null,
+    "updatedAt": "2026-11-13T15:56:39.145Z",
+    "createdAt": "2026-11-13T15:56:39.145Z",
+    "url": "http://localhost:3000/api/media/file/cbaf3f685148b907a0729f5be8a15edaeaa7ca8b-1440x810.avif",
+    "thumbnailURL": null,
+    "filename": "cbaf3f685148b907a0729f5be8a15edaeaa7ca8b-1440x810.avif",
+    "mimeType": "image/avif",
+    "filesize": 3373,
+    "width": 1440,
+    "height": 810,
+    "focalX": 50,
+    "focalY": 50
+  }
+}

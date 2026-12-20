@@ -1,0 +1,18 @@
+{
+  "en": {
+    "id": 19,
+    "alt": "GLS test module",
+    "href": null,
+    "updatedAt": "2026-12-07T08:16:41.348Z",
+    "createdAt": "2026-12-07T08:16:41.348Z",
+    "url": "http://localhost:3000/api/media/file/gls-test-module.json",
+    "thumbnailURL": null,
+    "filename": "gls-test-module.json",
+    "mimeType": "application/json",
+    "filesize": 475,
+    "width": null,
+    "height": null,
+    "focalX": null,
+    "focalY": null
+  }
+}

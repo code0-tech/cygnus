@@ -1,0 +1,320 @@
+{
+  "en": {
+    "id": 209,
+    "title": "Integration details",
+    "customPage": false,
+    "slug": "action-details",
+    "customSlug": null,
+    "layout": [
+      {
+        "id": "6a627845a461a1f0f9e14955",
+        "badge": null,
+        "badge_link": null,
+        "heading": "{} Integration within CodeZero",
+        "blockName": null,
+        "texts": [],
+        "buttons": [],
+        "blockType": "actionHero",
+        "grainientColors": {
+          "color1": "#70ffb2",
+          "color2": "#070514",
+          "color3": "#070514",
+          "backgroundColor": "#070514"
+        }
+      },
+      {
+        "id": "6a627b25a461a1f0f9e1495a",
+        "sectionHeading": "",
+        "sectionLayout": "center",
+        "cardPlacement": "alternate",
+        "sectionDescription": null,
+        "blockName": null,
+        "cards": [
+          {
+            "id": "6a627b30a461a1f0f9e1495b",
+            "label": "AI",
+            "title": "Use AI to create workflows and automate your environment",
+            "description": "Transform the way you work by leveraging intelligent AI to design, build, and optimize custom workflows tailored to your specific needs.",
+            "mediaType": "image",
+            "image": null,
+            "playgroundUrl": null,
+            "showImageBorder": false,
+            "mask": [],
+            "bulletPoints": [],
+            "link": {
+              "label": null,
+              "url": null
+            }
+          }
+        ],
+        "blockType": "offsetCards",
+        "sectionLinkButton": {
+          "label": null,
+          "url": null
+        }
+      },
+      {
+        "id": "6a6277b2a461a1f0f9e14953",
+        "sectionHeading": "Explore the complete list of \\n functions and their parameters",
+        "sectionLayout": "left",
+        "sectionDescription": null,
+        "parametersLabel": "Parameters",
+        "showAllLabel": "Show all",
+        "showLessLabel": "Show less",
+        "blockName": null,
+        "blockType": "actionFunctions",
+        "sectionLinkButton": {
+          "label": null,
+          "url": null
+        }
+      },
+      {
+        "id": "6a633a6bb16096eaa77db1bc",
+        "sectionHeading": "",
+        "sectionLayout": "center",
+        "cardPlacement": "alternate",
+        "sectionDescription": null,
+        "blockName": null,
+        "cards": [
+          {
+            "id": "6a633a6bb16096eaa77db1be",
+            "label": "AI",
+            "title": "Use AI to optimize workflows and improve your environment",
+            "description": "Empower your daily operations by utilizing advanced AI to analyze, streamline, and optimize your existing processes for maximum efficiency.",
+            "mediaType": "image",
+            "image": null,
+            "playgroundUrl": null,
+            "showImageBorder": false,
+            "mask": [],
+            "bulletPoints": [],
+            "link": {
+              "label": null,
+              "url": null
+            }
+          }
+        ],
+        "blockType": "offsetCards",
+        "sectionLinkButton": {
+          "label": null,
+          "url": null
+        }
+      },
+      {
+        "id": "6a63385eb16096eaa77db1bb",
+        "sectionHeading": "Explore the complete list of \\n events and their settings",
+        "sectionLayout": "left",
+        "sectionDescription": null,
+        "settingsLabel": "Settings",
+        "showAllLabel": "Show all",
+        "showLessLabel": "Show less",
+        "blockName": null,
+        "blockType": "actionEvents",
+        "sectionLinkButton": {
+          "label": null,
+          "url": null
+        }
+      },
+      {
+        "id": "6a627a24a461a1f0f9e14956",
+        "sectionHeading": "Popular integrations to combine in \\n your automated workflows",
+        "sectionLayout": "left",
+        "sectionDescription": null,
+        "blockName": null,
+        "blockType": "actionReferences",
+        "sectionLinkButton": {
+          "label": null,
+          "url": null
+        }
+      },
+      {
+        "id": "6a627a93a461a1f0f9e14957",
+        "sectionHeading": "Answers to common questions about \\n integrations within CodeZero",
+        "sectionDescription": null,
+        "blockName": null,
+        "items": [
+          {
+            "id": "6a627a9ea461a1f0f9e14958",
+            "question": "Is CodeZero free to use?",
+            "answer": "Yes. The Community Edition is open source and self-hosted at no cost, including all integrations. The Enterprise Edition adds features like SSO, audit logs, and dedicated support."
+          },
+          {
+            "id": "6a627caba461a1f0f9e1495f",
+            "question": "Do I need to write code to use the integration?",
+            "answer": "No. Every function is available as a drag-and-drop node in the visual workflow builder. If you want more control, you can still drop into code anywhere in a flow."
+          },
+          {
+            "id": "6a627cc0a461a1f0f9e14960",
+            "question": "Where does my data go?",
+            "answer": "Nowhere but your own infrastructure. CodeZero is self-hosted, so credentials and payloads stay on your servers — we never see or store them."
+          },
+          {
+            "id": "6a627ccca461a1f0f9e14961",
+            "question": "Can I combine this integration with other services in one workflow?",
+            "answer": "Yes. Any action can be chained with any other integration, plus HTTP requests, database queries, conditionals and loops."
+          },
+          {
+            "id": "6a627d10a461a1f0f9e14962",
+            "question": "Can I build my own integration if one is missing?",
+            "answer": "Yes. Integrations are open source and can be built with our SDK, then run in your own instance or contributed back to the public directory."
+          }
+        ],
+        "blockType": "faq",
+        "sectionLinkButton": {
+          "label": null,
+          "url": null
+        }
+      }
+    ],
+    "meta": {
+      "title": null,
+      "description": null,
+      "image": null
+    },
+    "updatedAt": "2026-11-25T17:18:05.305Z",
+    "createdAt": "2026-07-26T18:39:14.756Z"
+  },
+  "de": {
+    "id": 209,
+    "title": "Integration details",
+    "customPage": false,
+    "slug": "action-details",
+    "customSlug": null,
+    "layout": [
+      {
+        "id": "6a627dfb1759a40033ab01c6",
+        "badge": null,
+        "badge_link": null,
+        "heading": "{} Integration within CodeZero",
+        "blockName": null,
+        "texts": [],
+        "buttons": [],
+        "blockType": "actionHero",
+        "grainientColors": {
+          "color1": "#70ffb2",
+          "color2": "#070514",
+          "color3": "#070514",
+          "backgroundColor": "#070514"
+        }
+      },
+      {
+        "id": "6a627dfb1759a40033ab01c9",
+        "sectionHeading": "",
+        "sectionLayout": "center",
+        "cardPlacement": "alternate",
+        "sectionDescription": null,
+        "blockName": null,
+        "cards": [
+          {
+            "id": "6a627dfb1759a40033ab01c7",
+            "label": "AI",
+            "title": "Use AI to create workflows and automate your environment",
+            "description": "Transform the way you work by leveraging intelligent AI to design, build, and optimize custom workflows tailored to your specific needs.",
+            "mediaType": "image",
+            "image": null,
+            "playgroundUrl": null,
+            "showImageBorder": false,
+            "mask": [],
+            "bulletPoints": [],
+            "link": {
+              "label": null,
+              "url": null
+            }
+          },
+          {
+            "id": "6a627dfb1759a40033ab01c8",
+            "label": "AI",
+            "title": "Use AI to optimize workflows and improve your environment",
+            "description": "Empower your daily operations by utilizing advanced AI to analyze, streamline, and optimize your existing processes for maximum efficiency.",
+            "mediaType": "image",
+            "image": null,
+            "playgroundUrl": null,
+            "showImageBorder": false,
+            "mask": [],
+            "bulletPoints": [],
+            "link": {
+              "label": null,
+              "url": null
+            }
+          }
+        ],
+        "blockType": "offsetCards",
+        "sectionLinkButton": {
+          "label": null,
+          "url": null
+        }
+      },
+      {
+        "id": "6a627dfb1759a40033ab01ca",
+        "sectionHeading": null,
+        "sectionLayout": "left",
+        "sectionDescription": null,
+        "parametersLabel": "Parameters",
+        "showAllLabel": "Show all",
+        "showLessLabel": "Show less",
+        "blockName": null,
+        "blockType": "actionFunctions",
+        "sectionLinkButton": {
+          "label": null,
+          "url": null
+        }
+      },
+      {
+        "id": "6a627dfb1759a40033ab01cb",
+        "sectionHeading": "References",
+        "sectionLayout": "left",
+        "sectionDescription": null,
+        "blockName": null,
+        "blockType": "actionReferences",
+        "sectionLinkButton": {
+          "label": null,
+          "url": null
+        }
+      },
+      {
+        "id": "6a627dfb1759a40033ab01d1",
+        "sectionHeading": "Answers to common questions about \\n integrations within CodeZero",
+        "sectionDescription": null,
+        "blockName": null,
+        "items": [
+          {
+            "id": "6a627dfb1759a40033ab01cc",
+            "question": "Is CodeZero free to use?",
+            "answer": "Yes. The Community Edition is open source and self-hosted at no cost, including all integrations. The Enterprise Edition adds features like SSO, audit logs, and dedicated support."
+          },
+          {
+            "id": "6a627dfb1759a40033ab01cd",
+            "question": "Do I need to write code to use the integration?",
+            "answer": "No. Every function is available as a drag-and-drop node in the visual workflow builder. If you want more control, you can still drop into code anywhere in a flow."
+          },
+          {
+            "id": "6a627dfb1759a40033ab01ce",
+            "question": "Where does my data go?",
+            "answer": "Nowhere but your own infrastructure. CodeZero is self-hosted, so credentials and payloads stay on your servers — we never see or store them."
+          },
+          {
+            "id": "6a627dfb1759a40033ab01cf",
+            "question": "Can I combine this integration with other services in one workflow?",
+            "answer": "Yes. Any action can be chained with any other integration, plus HTTP requests, database queries, conditionals and loops."
+          },
+          {
+            "id": "6a627dfb1759a40033ab01d0",
+            "question": "Can I build my own integration if one is missing?",
+            "answer": "Yes. Integrations are open source and can be built with our SDK, then run in your own instance or contributed back to the public directory."
+          }
+        ],
+        "blockType": "faq",
+        "sectionLinkButton": {
+          "label": null,
+          "url": null
+        }
+      }
+    ],
+    "meta": {
+      "title": null,
+      "description": null,
+      "image": null
+    },
+    "updatedAt": "2026-11-25T17:18:05.305Z",
+    "createdAt": "2026-07-26T18:39:14.756Z"
+  }
+}

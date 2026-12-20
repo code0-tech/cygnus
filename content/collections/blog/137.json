@@ -1,0 +1,608 @@
+{
+  "en": {
+    "id": 137,
+    "title": "Designing custom permissions with CodeZero role management",
+    "slug": "role-feature",
+    "isPinned": false,
+    "category": null,
+    "author": 7,
+    "content": {
+      "root": {
+        "type": "root",
+        "format": "",
+        "indent": 0,
+        "version": 1,
+        "children": [
+          {
+            "type": "paragraph",
+            "format": "",
+            "indent": 0,
+            "version": 1,
+            "children": [
+              {
+                "mode": "normal",
+                "text": "In any professional automation environment, the ability to control access is as important as the automation itself. As organizations grow, the \"all or nothing\" approach to permissions becomes a security risk and an operational bottleneck. CodeZero addresses this by offering a sophisticated Role Management system that allows administrators to define exactly what each user can see, edit, and execute across the entire infrastructure.",
+                "type": "text",
+                "style": "",
+                "detail": 0,
+                "format": 0,
+                "version": 1
+              }
+            ],
+            "direction": null,
+            "textStyle": "",
+            "textFormat": 0
+          },
+          {
+            "tag": "h2",
+            "type": "heading",
+            "format": "",
+            "indent": 0,
+            "version": 1,
+            "children": [
+              {
+                "mode": "normal",
+                "text": "The Power of Role-Based Access Control",
+                "type": "text",
+                "style": "",
+                "detail": 0,
+                "format": 0,
+                "version": 1
+              }
+            ],
+            "direction": null
+          },
+          {
+            "type": "paragraph",
+            "format": "",
+            "indent": 0,
+            "version": 1,
+            "children": [
+              {
+                "mode": "normal",
+                "text": "Role Management in CodeZero serves as the security backbone of your workspace. It ensures that developers have the tools they need to build flows while restricting sensitive organizational settings to high-level administrators. By decoupling users from static permissions and instead assigning them to dynamic roles, the platform provides a flexible framework that adapts to any team structure.",
+                "type": "text",
+                "style": "",
+                "detail": 0,
+                "format": 0,
+                "version": 1
+              }
+            ],
+            "direction": null,
+            "textStyle": "",
+            "textFormat": 0
+          },
+          {
+            "id": "69e00e43d0a8d142deb4409f",
+            "type": "upload",
+            "value": 29,
+            "fields": null,
+            "format": "",
+            "version": 3,
+            "relationTo": "media"
+          },
+          {
+            "type": "paragraph",
+            "format": "",
+            "indent": 0,
+            "version": 1,
+            "children": [],
+            "direction": null,
+            "textStyle": "",
+            "textFormat": 0
+          },
+          {
+            "tag": "h2",
+            "type": "heading",
+            "format": "",
+            "indent": 0,
+            "version": 1,
+            "children": [
+              {
+                "mode": "normal",
+                "text": "Precision Engineering for Permissions",
+                "type": "text",
+                "style": "",
+                "detail": 0,
+                "format": 0,
+                "version": 1
+              }
+            ],
+            "direction": null
+          },
+          {
+            "type": "paragraph",
+            "format": "",
+            "indent": 0,
+            "version": 1,
+            "children": [
+              {
+                "mode": "normal",
+                "text": "The true strength of CodeZero lies in its granular control. Administrators are not limited to generic presets. Instead, the platform allows for the toggling of specific permissions across member management, project administration, and role creation itself. This level of detail ensures that your security policy reflects your actual business processes.",
+                "type": "text",
+                "style": "",
+                "detail": 0,
+                "format": 0,
+                "version": 1
+              }
+            ],
+            "direction": null,
+            "textStyle": "",
+            "textFormat": 0
+          },
+          {
+            "id": "69e00e38d0a8d142deb4409e",
+            "type": "upload",
+            "value": 30,
+            "fields": null,
+            "format": "",
+            "version": 3,
+            "relationTo": "media"
+          },
+          {
+            "type": "paragraph",
+            "format": "",
+            "indent": 0,
+            "version": 1,
+            "children": [],
+            "direction": null,
+            "textStyle": "",
+            "textFormat": 0
+          },
+          {
+            "tag": "h2",
+            "type": "heading",
+            "format": "",
+            "indent": 0,
+            "version": 1,
+            "children": [
+              {
+                "mode": "normal",
+                "text": "Streamlining Setup with Role Templates",
+                "type": "text",
+                "style": "",
+                "detail": 0,
+                "format": 0,
+                "version": 1
+              }
+            ],
+            "direction": null
+          },
+          {
+            "type": "paragraph",
+            "format": "",
+            "indent": 0,
+            "version": 1,
+            "children": [
+              {
+                "mode": "normal",
+                "text": "To accelerate the onboarding process, CodeZero includes pre-defined role templates designed for common industry personas. Whether you need a \"Flow Developer\" who focuses on logic or a \"Runtime Manager\" who oversees infrastructure, these templates provide a secure starting point that can be further customized as needed.",
+                "type": "text",
+                "style": "",
+                "detail": 0,
+                "format": 0,
+                "version": 1
+              }
+            ],
+            "direction": null,
+            "textStyle": "",
+            "textFormat": 0
+          },
+          {
+            "id": "69e00e2bd0a8d142deb4409d",
+            "type": "upload",
+            "value": 31,
+            "fields": null,
+            "format": "",
+            "version": 3,
+            "relationTo": "media"
+          },
+          {
+            "type": "paragraph",
+            "format": "",
+            "indent": 0,
+            "version": 1,
+            "children": [],
+            "direction": null,
+            "textStyle": "",
+            "textFormat": 0
+          },
+          {
+            "tag": "h2",
+            "type": "heading",
+            "format": "",
+            "indent": 0,
+            "version": 1,
+            "children": [
+              {
+                "mode": "normal",
+                "text": "Ownership and Sovereignty in Large Teams",
+                "type": "text",
+                "style": "",
+                "detail": 0,
+                "format": 0,
+                "version": 1
+              }
+            ],
+            "direction": null
+          },
+          {
+            "type": "paragraph",
+            "format": "",
+            "indent": 0,
+            "version": 1,
+            "children": [
+              {
+                "mode": "normal",
+                "text": "As your organization scales into multiple projects, the Role Management system keeps the environment manageable. By assigning roles to specific projects, you prevent cross-contamination of logic and ensure that sensitive API keys or runtime configurations remain protected. This structured approach to governance allows teams to move fast without breaking critical security protocols.",
+                "type": "text",
+                "style": "",
+                "detail": 0,
+                "format": 0,
+                "version": 1
+              }
+            ],
+            "direction": null,
+            "textStyle": "",
+            "textFormat": 0
+          },
+          {
+            "tag": "h2",
+            "type": "heading",
+            "format": "",
+            "indent": 0,
+            "version": 1,
+            "children": [
+              {
+                "mode": "normal",
+                "text": "Conclusion: Secure Growth through Modular Governance",
+                "type": "text",
+                "style": "",
+                "detail": 0,
+                "format": 0,
+                "version": 1
+              }
+            ],
+            "direction": null
+          },
+          {
+            "type": "paragraph",
+            "format": "",
+            "indent": 0,
+            "version": 1,
+            "children": [
+              {
+                "mode": "normal",
+                "text": "CodeZero empowers organizations to scale their automation without sacrificing control. By providing an intuitive interface for managing complex permissions, the platform ensures that every team member has a clear scope of action. A well-defined role system is the first step toward a secure and professional automation strategy.",
+                "type": "text",
+                "style": "",
+                "detail": 0,
+                "format": 0,
+                "version": 1
+              }
+            ],
+            "direction": null,
+            "textStyle": "",
+            "textFormat": 0
+          }
+        ],
+        "direction": null
+      }
+    },
+    "readingTimeMinutes": 2,
+    "shortDescription": "Discover how CodeZero Role Management provides granular control over your automation workspace. Learn to use role templates and custom permissions to secure your projects and empower your team safely.",
+    "heroImage": null,
+    "heroMediaType": "image",
+    "heroPlaygroundUrl": null,
+    "meta": {
+      "title": "Designing custom permissions with CodeZero role management",
+      "description": "Discover how CodeZero Role Management provides granular control over your automation workspace. Learn to use role templates and custom permissions to secure your projects and empower your team safely.",
+      "image": null
+    },
+    "updatedAt": "2026-07-28T05:34:13.333Z",
+    "createdAt": "2026-07-27T05:14:59.443Z"
+  },
+  "de": {
+    "id": 137,
+    "title": "Designing custom permissions with CodeZero role management",
+    "slug": "role-feature",
+    "isPinned": false,
+    "category": null,
+    "author": 7,
+    "content": {
+      "root": {
+        "type": "root",
+        "format": "",
+        "indent": 0,
+        "version": 1,
+        "children": [
+          {
+            "type": "paragraph",
+            "format": "",
+            "indent": 0,
+            "version": 1,
+            "children": [
+              {
+                "mode": "normal",
+                "text": "In any professional automation environment, the ability to control access is as important as the automation itself. As organizations grow, the \"all or nothing\" approach to permissions becomes a security risk and an operational bottleneck. CodeZero addresses this by offering a sophisticated Role Management system that allows administrators to define exactly what each user can see, edit, and execute across the entire infrastructure.",
+                "type": "text",
+                "style": "",
+                "detail": 0,
+                "format": 0,
+                "version": 1
+              }
+            ],
+            "direction": null,
+            "textStyle": "",
+            "textFormat": 0
+          },
+          {
+            "tag": "h2",
+            "type": "heading",
+            "format": "",
+            "indent": 0,
+            "version": 1,
+            "children": [
+              {
+                "mode": "normal",
+                "text": "The Power of Role-Based Access Control",
+                "type": "text",
+                "style": "",
+                "detail": 0,
+                "format": 0,
+                "version": 1
+              }
+            ],
+            "direction": null
+          },
+          {
+            "type": "paragraph",
+            "format": "",
+            "indent": 0,
+            "version": 1,
+            "children": [
+              {
+                "mode": "normal",
+                "text": "Role Management in CodeZero serves as the security backbone of your workspace. It ensures that developers have the tools they need to build flows while restricting sensitive organizational settings to high-level administrators. By decoupling users from static permissions and instead assigning them to dynamic roles, the platform provides a flexible framework that adapts to any team structure.",
+                "type": "text",
+                "style": "",
+                "detail": 0,
+                "format": 0,
+                "version": 1
+              }
+            ],
+            "direction": null,
+            "textStyle": "",
+            "textFormat": 0
+          },
+          {
+            "id": "69e00e43d0a8d142deb4409f",
+            "type": "upload",
+            "value": 29,
+            "fields": null,
+            "format": "",
+            "version": 3,
+            "relationTo": "media"
+          },
+          {
+            "type": "paragraph",
+            "format": "",
+            "indent": 0,
+            "version": 1,
+            "children": [],
+            "direction": null,
+            "textStyle": "",
+            "textFormat": 0
+          },
+          {
+            "tag": "h2",
+            "type": "heading",
+            "format": "",
+            "indent": 0,
+            "version": 1,
+            "children": [
+              {
+                "mode": "normal",
+                "text": "Precision Engineering for Permissions",
+                "type": "text",
+                "style": "",
+                "detail": 0,
+                "format": 0,
+                "version": 1
+              }
+            ],
+            "direction": null
+          },
+          {
+            "type": "paragraph",
+            "format": "",
+            "indent": 0,
+            "version": 1,
+            "children": [
+              {
+                "mode": "normal",
+                "text": "The true strength of CodeZero lies in its granular control. Administrators are not limited to generic presets. Instead, the platform allows for the toggling of specific permissions across member management, project administration, and role creation itself. This level of detail ensures that your security policy reflects your actual business processes.",
+                "type": "text",
+                "style": "",
+                "detail": 0,
+                "format": 0,
+                "version": 1
+              }
+            ],
+            "direction": null,
+            "textStyle": "",
+            "textFormat": 0
+          },
+          {
+            "id": "69e00e38d0a8d142deb4409e",
+            "type": "upload",
+            "value": 30,
+            "fields": null,
+            "format": "",
+            "version": 3,
+            "relationTo": "media"
+          },
+          {
+            "type": "paragraph",
+            "format": "",
+            "indent": 0,
+            "version": 1,
+            "children": [],
+            "direction": null,
+            "textStyle": "",
+            "textFormat": 0
+          },
+          {
+            "tag": "h2",
+            "type": "heading",
+            "format": "",
+            "indent": 0,
+            "version": 1,
+            "children": [
+              {
+                "mode": "normal",
+                "text": "Streamlining Setup with Role Templates",
+                "type": "text",
+                "style": "",
+                "detail": 0,
+                "format": 0,
+                "version": 1
+              }
+            ],
+            "direction": null
+          },
+          {
+            "type": "paragraph",
+            "format": "",
+            "indent": 0,
+            "version": 1,
+            "children": [
+              {
+                "mode": "normal",
+                "text": "To accelerate the onboarding process, CodeZero includes pre-defined role templates designed for common industry personas. Whether you need a \"Flow Developer\" who focuses on logic or a \"Runtime Manager\" who oversees infrastructure, these templates provide a secure starting point that can be further customized as needed.",
+                "type": "text",
+                "style": "",
+                "detail": 0,
+                "format": 0,
+                "version": 1
+              }
+            ],
+            "direction": null,
+            "textStyle": "",
+            "textFormat": 0
+          },
+          {
+            "id": "69e00e2bd0a8d142deb4409d",
+            "type": "upload",
+            "value": 31,
+            "fields": null,
+            "format": "",
+            "version": 3,
+            "relationTo": "media"
+          },
+          {
+            "type": "paragraph",
+            "format": "",
+            "indent": 0,
+            "version": 1,
+            "children": [],
+            "direction": null,
+            "textStyle": "",
+            "textFormat": 0
+          },
+          {
+            "tag": "h2",
+            "type": "heading",
+            "format": "",
+            "indent": 0,
+            "version": 1,
+            "children": [
+              {
+                "mode": "normal",
+                "text": "Ownership and Sovereignty in Large Teams",
+                "type": "text",
+                "style": "",
+                "detail": 0,
+                "format": 0,
+                "version": 1
+              }
+            ],
+            "direction": null
+          },
+          {
+            "type": "paragraph",
+            "format": "",
+            "indent": 0,
+            "version": 1,
+            "children": [
+              {
+                "mode": "normal",
+                "text": "As your organization scales into multiple projects, the Role Management system keeps the environment manageable. By assigning roles to specific projects, you prevent cross-contamination of logic and ensure that sensitive API keys or runtime configurations remain protected. This structured approach to governance allows teams to move fast without breaking critical security protocols.",
+                "type": "text",
+                "style": "",
+                "detail": 0,
+                "format": 0,
+                "version": 1
+              }
+            ],
+            "direction": null,
+            "textStyle": "",
+            "textFormat": 0
+          },
+          {
+            "tag": "h2",
+            "type": "heading",
+            "format": "",
+            "indent": 0,
+            "version": 1,
+            "children": [
+              {
+                "mode": "normal",
+                "text": "Conclusion: Secure Growth through Modular Governance",
+                "type": "text",
+                "style": "",
+                "detail": 0,
+                "format": 0,
+                "version": 1
+              }
+            ],
+            "direction": null
+          },
+          {
+            "type": "paragraph",
+            "format": "",
+            "indent": 0,
+            "version": 1,
+            "children": [
+              {
+                "mode": "normal",
+                "text": "CodeZero empowers organizations to scale their automation without sacrificing control. By providing an intuitive interface for managing complex permissions, the platform ensures that every team member has a clear scope of action. A well-defined role system is the first step toward a secure and professional automation strategy.",
+                "type": "text",
+                "style": "",
+                "detail": 0,
+                "format": 0,
+                "version": 1
+              }
+            ],
+            "direction": null,
+            "textStyle": "",
+            "textFormat": 0
+          }
+        ],
+        "direction": null
+      }
+    },
+    "readingTimeMinutes": 2,
+    "shortDescription": "Discover how CodeZero Role Management provides granular control over your automation workspace. Learn to use role templates and custom permissions to secure your projects and empower your team safely.",
+    "heroImage": null,
+    "heroMediaType": "image",
+    "heroPlaygroundUrl": null,
+    "meta": {
+      "title": "Designing custom permissions with CodeZero role management",
+      "description": "Discover how CodeZero Role Management provides granular control over your automation workspace. Learn to use role templates and custom permissions to secure your projects and empower your team safely.",
+      "image": null
+    },
+    "updatedAt": "2026-07-28T05:34:13.333Z",
+    "createdAt": "2026-07-27T05:14:59.443Z"
+  }
+}

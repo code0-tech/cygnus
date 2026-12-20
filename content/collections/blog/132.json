@@ -1,0 +1,536 @@
+{
+  "en": {
+    "id": 132,
+    "title": "Understanding Actions and the Action SDK",
+    "slug": "actions-feature",
+    "isPinned": false,
+    "category": null,
+    "author": 7,
+    "content": {
+      "root": {
+        "type": "root",
+        "format": "",
+        "indent": 0,
+        "version": 1,
+        "children": [
+          {
+            "type": "paragraph",
+            "format": "",
+            "indent": 0,
+            "version": 1,
+            "children": [
+              {
+                "mode": "normal",
+                "text": "A truly future-proof automation platform must be able to grow alongside the technology it manages. While many tools limit users to a fixed set of features, CodeZero is built on a foundation of infinite modularity. The key to this flexibility is the Actions system. Actions are the plugins that extend our runtimes, allowing developers to define new flow types, custom nodes, and unique triggers that meet specific business requirements.",
+                "type": "text",
+                "style": "",
+                "detail": 0,
+                "format": 0,
+                "version": 1
+              }
+            ],
+            "direction": null,
+            "textStyle": "",
+            "textFormat": 0
+          },
+          {
+            "tag": "h2",
+            "type": "heading",
+            "format": "",
+            "indent": 0,
+            "version": 1,
+            "children": [
+              {
+                "mode": "normal",
+                "text": "Extending the Runtime with Custom Logic",
+                "type": "text",
+                "style": "",
+                "detail": 0,
+                "format": 0,
+                "version": 1
+              }
+            ],
+            "direction": null
+          },
+          {
+            "type": "paragraph",
+            "format": "",
+            "indent": 0,
+            "version": 1,
+            "children": [
+              {
+                "mode": "normal",
+                "text": "In the CodeZero architecture, the runtime components like Aquila and Taurus handle the heavy lifting of execution, but they are designed to be \"Action-aware.\" An Action is a standalone package that connects to the runtime and tells it how to handle new types of processes. By developing and deploying an Action, you aren't just adding a script; you are expanding the fundamental capabilities of your entire automation infrastructure.",
+                "type": "text",
+                "style": "",
+                "detail": 0,
+                "format": 0,
+                "version": 1
+              }
+            ],
+            "direction": null,
+            "textStyle": "",
+            "textFormat": 0
+          },
+          {
+            "tag": "h2",
+            "type": "heading",
+            "format": "",
+            "indent": 0,
+            "version": 1,
+            "children": [
+              {
+                "mode": "normal",
+                "text": "The Developer Experience: The Action SDK",
+                "type": "text",
+                "style": "",
+                "detail": 0,
+                "format": 0,
+                "version": 1
+              }
+            ],
+            "direction": null
+          },
+          {
+            "type": "paragraph",
+            "format": "",
+            "indent": 0,
+            "version": 1,
+            "children": [
+              {
+                "mode": "normal",
+                "text": "To make this extensibility accessible, we have created the CodeZero Action SDK. This specialized toolkit provides developers with everything they need to build their own plugins independently of the core backend. Using the SDK, you can map out the logic for a specialized industry tool, integrate a proprietary database, or create custom AI-driven decision nodes. These Actions can be developed, versioned, and deployed as modular units, ensuring that your core system remains clean and stable while your capabilities expand.",
+                "type": "text",
+                "style": "",
+                "detail": 0,
+                "format": 0,
+                "version": 1
+              }
+            ],
+            "direction": null,
+            "textStyle": "",
+            "textFormat": 0
+          },
+          {
+            "tag": "h2",
+            "type": "heading",
+            "format": "",
+            "indent": 0,
+            "version": 1,
+            "children": [
+              {
+                "mode": "normal",
+                "text": "Modular Architecture for Hybrid Environments",
+                "type": "text",
+                "style": "",
+                "detail": 0,
+                "format": 0,
+                "version": 1
+              }
+            ],
+            "direction": null
+          },
+          {
+            "type": "paragraph",
+            "format": "",
+            "indent": 0,
+            "version": 1,
+            "children": [
+              {
+                "mode": "normal",
+                "text": "Because Actions are decoupled from the central Sagittarius service, they support the true spirit of a hybrid cloud setup. You can develop a custom Action to interact with local hardware or sensitive on-premise data and deploy it specifically on your local runtime. This ensures that the specialized logic and the data it processes remain within your sovereign network, while the flow itself is still managed through the global CodeZero interface.",
+                "type": "text",
+                "style": "",
+                "detail": 0,
+                "format": 0,
+                "version": 1
+              }
+            ],
+            "direction": null,
+            "textStyle": "",
+            "textFormat": 0
+          },
+          {
+            "tag": "h2",
+            "type": "heading",
+            "format": "",
+            "indent": 0,
+            "version": 1,
+            "children": [
+              {
+                "mode": "normal",
+                "text": "A Community-Driven Ecosystem",
+                "type": "text",
+                "style": "",
+                "detail": 0,
+                "format": 0,
+                "version": 1
+              }
+            ],
+            "direction": null
+          },
+          {
+            "type": "paragraph",
+            "format": "",
+            "indent": 0,
+            "version": 1,
+            "children": [
+              {
+                "mode": "normal",
+                "text": "The modular nature of Actions invites collaboration and contribution. As the CodeZero community grows, so does the library of available Actions. This ecosystem allows users to benefit from the work of others, whether that means a new connector for a popular CRM or a sophisticated adapter for MQTT-based IoT communication. Every new Action added to a runtime immediately populates the Suggestion Menu in the Flow Builder, making new power available to every member of your organization.",
+                "type": "text",
+                "style": "",
+                "detail": 0,
+                "format": 0,
+                "version": 1
+              }
+            ],
+            "direction": null,
+            "textStyle": "",
+            "textFormat": 0
+          },
+          {
+            "tag": "h2",
+            "type": "heading",
+            "format": "",
+            "indent": 0,
+            "version": 1,
+            "children": [
+              {
+                "mode": "normal",
+                "text": "Conclusion: Future-Proofing Your Automation",
+                "type": "text",
+                "style": "",
+                "detail": 0,
+                "format": 0,
+                "version": 1
+              }
+            ],
+            "direction": null
+          },
+          {
+            "type": "paragraph",
+            "format": "",
+            "indent": 0,
+            "version": 1,
+            "children": [
+              {
+                "mode": "normal",
+                "text": "The Actions system is what prevents CodeZero from ever becoming a \"black box\" solution. By providing the tools to build, manage, and share custom logic through the Action SDK, we empower you to solve the automation challenges of today and the unforeseen requirements of tomorrow. Your automation platform should be as unique as your business, and with Actions, it finally can be.",
+                "type": "text",
+                "style": "",
+                "detail": 0,
+                "format": 0,
+                "version": 1
+              }
+            ],
+            "direction": null,
+            "textStyle": "",
+            "textFormat": 0
+          },
+          {
+            "type": "paragraph",
+            "format": "",
+            "indent": 0,
+            "version": 1,
+            "children": [],
+            "direction": null,
+            "textStyle": "",
+            "textFormat": 0
+          },
+          {
+            "type": "block",
+            "fields": {
+              "id": "69c4fd2bf5fffad10edaead9",
+              "source": "si:sap Triggers on order creation within SAP;\ncrm:hubspot Syncs new contact data into HubSpot;\nerp:oracle Starts invoice validation in Oracle ERP;\ndb:postgres Stores approved order records in Postgres;\napi:stripe Triggers payment capture through Stripe API;\nmsg:rabbitmq Pushes fulfillment event into RabbitMQ;\nmail:sendgrid Sends confirmation email via SendGrid;\nbi:powerbi Refreshes sales dashboard in Power BI;",
+              "blockName": "",
+              "blockType": "trigger"
+            },
+            "format": "",
+            "version": 2
+          },
+          {
+            "type": "block",
+            "fields": {
+              "id": "69c4fd47f5fffad10edaeada",
+              "source": "API -> Queue\nTest -> Queue",
+              "blockName": "",
+              "blockType": "graph"
+            },
+            "format": "",
+            "version": 2
+          },
+          {
+            "type": "paragraph",
+            "format": "",
+            "indent": 0,
+            "version": 1,
+            "children": [],
+            "direction": null,
+            "textStyle": "",
+            "textFormat": 0
+          }
+        ],
+        "direction": null
+      }
+    },
+    "readingTimeMinutes": 3,
+    "shortDescription": "Unlock infinite extensibility with CodeZero Actions. Discover how the Action SDK allows you to build custom nodes, triggers, and flow types to create a tailored automation infrastructure that scales with your unique business needs.",
+    "heroImage": null,
+    "heroMediaType": "image",
+    "heroPlaygroundUrl": null,
+    "meta": {
+      "title": "Understanding Actions and the Action SDK",
+      "description": "Unlock infinite extensibility with CodeZero Actions. Discover how the Action SDK allows you to build custom nodes, triggers, and flow types to create a tailored automation infrastructure that scales with your unique business needs.",
+      "image": null
+    },
+    "updatedAt": "2026-07-28T05:34:12.209Z",
+    "createdAt": "2026-07-27T05:14:58.720Z"
+  },
+  "de": {
+    "id": 132,
+    "title": "Understanding Actions and the Action SDK",
+    "slug": "actions-feature",
+    "isPinned": false,
+    "category": null,
+    "author": 7,
+    "content": {
+      "root": {
+        "type": "root",
+        "format": "",
+        "indent": 0,
+        "version": 1,
+        "children": [
+          {
+            "type": "paragraph",
+            "format": "",
+            "indent": 0,
+            "version": 1,
+            "children": [
+              {
+                "mode": "normal",
+                "text": "A truly future-proof automation platform must be able to grow alongside the technology it manages. While many tools limit users to a fixed set of features, CodeZero is built on a foundation of infinite modularity. The key to this flexibility is the Actions system. Actions are the plugins that extend our runtimes, allowing developers to define new flow types, custom nodes, and unique triggers that meet specific business requirements.",
+                "type": "text",
+                "style": "",
+                "detail": 0,
+                "format": 0,
+                "version": 1
+              }
+            ],
+            "direction": null,
+            "textStyle": "",
+            "textFormat": 0
+          },
+          {
+            "tag": "h2",
+            "type": "heading",
+            "format": "",
+            "indent": 0,
+            "version": 1,
+            "children": [
+              {
+                "mode": "normal",
+                "text": "Extending the Runtime with Custom Logic",
+                "type": "text",
+                "style": "",
+                "detail": 0,
+                "format": 0,
+                "version": 1
+              }
+            ],
+            "direction": null
+          },
+          {
+            "type": "paragraph",
+            "format": "",
+            "indent": 0,
+            "version": 1,
+            "children": [
+              {
+                "mode": "normal",
+                "text": "In the CodeZero architecture, the runtime components like Aquila and Taurus handle the heavy lifting of execution, but they are designed to be \"Action-aware.\" An Action is a standalone package that connects to the runtime and tells it how to handle new types of processes. By developing and deploying an Action, you aren't just adding a script; you are expanding the fundamental capabilities of your entire automation infrastructure.",
+                "type": "text",
+                "style": "",
+                "detail": 0,
+                "format": 0,
+                "version": 1
+              }
+            ],
+            "direction": null,
+            "textStyle": "",
+            "textFormat": 0
+          },
+          {
+            "tag": "h2",
+            "type": "heading",
+            "format": "",
+            "indent": 0,
+            "version": 1,
+            "children": [
+              {
+                "mode": "normal",
+                "text": "The Developer Experience: The Action SDK",
+                "type": "text",
+                "style": "",
+                "detail": 0,
+                "format": 0,
+                "version": 1
+              }
+            ],
+            "direction": null
+          },
+          {
+            "type": "paragraph",
+            "format": "",
+            "indent": 0,
+            "version": 1,
+            "children": [
+              {
+                "mode": "normal",
+                "text": "To make this extensibility accessible, we have created the CodeZero Action SDK. This specialized toolkit provides developers with everything they need to build their own plugins independently of the core backend. Using the SDK, you can map out the logic for a specialized industry tool, integrate a proprietary database, or create custom AI-driven decision nodes. These Actions can be developed, versioned, and deployed as modular units, ensuring that your core system remains clean and stable while your capabilities expand.",
+                "type": "text",
+                "style": "",
+                "detail": 0,
+                "format": 0,
+                "version": 1
+              }
+            ],
+            "direction": null,
+            "textStyle": "",
+            "textFormat": 0
+          },
+          {
+            "tag": "h2",
+            "type": "heading",
+            "format": "",
+            "indent": 0,
+            "version": 1,
+            "children": [
+              {
+                "mode": "normal",
+                "text": "Modular Architecture for Hybrid Environments",
+                "type": "text",
+                "style": "",
+                "detail": 0,
+                "format": 0,
+                "version": 1
+              }
+            ],
+            "direction": null
+          },
+          {
+            "type": "paragraph",
+            "format": "",
+            "indent": 0,
+            "version": 1,
+            "children": [
+              {
+                "mode": "normal",
+                "text": "Because Actions are decoupled from the central Sagittarius service, they support the true spirit of a hybrid cloud setup. You can develop a custom Action to interact with local hardware or sensitive on-premise data and deploy it specifically on your local runtime. This ensures that the specialized logic and the data it processes remain within your sovereign network, while the flow itself is still managed through the global CodeZero interface.",
+                "type": "text",
+                "style": "",
+                "detail": 0,
+                "format": 0,
+                "version": 1
+              }
+            ],
+            "direction": null,
+            "textStyle": "",
+            "textFormat": 0
+          },
+          {
+            "tag": "h2",
+            "type": "heading",
+            "format": "",
+            "indent": 0,
+            "version": 1,
+            "children": [
+              {
+                "mode": "normal",
+                "text": "A Community-Driven Ecosystem",
+                "type": "text",
+                "style": "",
+                "detail": 0,
+                "format": 0,
+                "version": 1
+              }
+            ],
+            "direction": null
+          },
+          {
+            "type": "paragraph",
+            "format": "",
+            "indent": 0,
+            "version": 1,
+            "children": [
+              {
+                "mode": "normal",
+                "text": "The modular nature of Actions invites collaboration and contribution. As the CodeZero community grows, so does the library of available Actions. This ecosystem allows users to benefit from the work of others, whether that means a new connector for a popular CRM or a sophisticated adapter for MQTT-based IoT communication. Every new Action added to a runtime immediately populates the Suggestion Menu in the Flow Builder, making new power available to every member of your organization.",
+                "type": "text",
+                "style": "",
+                "detail": 0,
+                "format": 0,
+                "version": 1
+              }
+            ],
+            "direction": null,
+            "textStyle": "",
+            "textFormat": 0
+          },
+          {
+            "tag": "h2",
+            "type": "heading",
+            "format": "",
+            "indent": 0,
+            "version": 1,
+            "children": [
+              {
+                "mode": "normal",
+                "text": "Conclusion: Future-Proofing Your Automation",
+                "type": "text",
+                "style": "",
+                "detail": 0,
+                "format": 0,
+                "version": 1
+              }
+            ],
+            "direction": null
+          },
+          {
+            "type": "paragraph",
+            "format": "",
+            "indent": 0,
+            "version": 1,
+            "children": [
+              {
+                "mode": "normal",
+                "text": "The Actions system is what prevents CodeZero from ever becoming a \"black box\" solution. By providing the tools to build, manage, and share custom logic through the Action SDK, we empower you to solve the automation challenges of today and the unforeseen requirements of tomorrow. Your automation platform should be as unique as your business, and with Actions, it finally can be.",
+                "type": "text",
+                "style": "",
+                "detail": 0,
+                "format": 0,
+                "version": 1
+              }
+            ],
+            "direction": null,
+            "textStyle": "",
+            "textFormat": 0
+          }
+        ],
+        "direction": null
+      }
+    },
+    "readingTimeMinutes": 3,
+    "shortDescription": "Unlock infinite extensibility with CodeZero Actions. Discover how the Action SDK allows you to build custom nodes, triggers, and flow types to create a tailored automation infrastructure that scales with your unique business needs.",
+    "heroImage": null,
+    "heroMediaType": "image",
+    "heroPlaygroundUrl": null,
+    "meta": {
+      "title": "Understanding Actions and the Action SDK",
+      "description": "Unlock infinite extensibility with CodeZero Actions. Discover how the Action SDK allows you to build custom nodes, triggers, and flow types to create a tailored automation infrastructure that scales with your unique business needs.",
+      "image": null
+    },
+    "updatedAt": "2026-07-28T05:34:12.209Z",
+    "createdAt": "2026-07-27T05:14:58.720Z"
+  }
+}

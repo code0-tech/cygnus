@@ -1,0 +1,670 @@
+{
+  "en": {
+    "id": 133,
+    "title": "Accelerating workflows with the CodeZero suggestion menu",
+    "slug": "flow-builder-suggestion-menu-feature",
+    "isPinned": false,
+    "category": null,
+    "author": 7,
+    "content": {
+      "root": {
+        "type": "root",
+        "format": "",
+        "indent": 0,
+        "version": 1,
+        "children": [
+          {
+            "type": "paragraph",
+            "format": "",
+            "indent": 0,
+            "version": 1,
+            "children": [
+              {
+                "mode": "normal",
+                "text": "Efficiency in automation is not just about how fast a process runs, but how quickly it can be built. In the CodeZero Flow Builder, the transition from a conceptual idea to a functional node sequence is powered by the Suggestion Menu. This intelligent interface acts as a real-time catalog of your entire automation toolkit, ensuring that the right logic is always just a click away.",
+                "type": "text",
+                "style": "",
+                "detail": 0,
+                "format": 0,
+                "version": 1
+              }
+            ],
+            "direction": null,
+            "textStyle": "",
+            "textFormat": 0
+          },
+          {
+            "tag": "h2",
+            "type": "heading",
+            "format": "",
+            "indent": 0,
+            "version": 1,
+            "children": [
+              {
+                "mode": "normal",
+                "text": "Intelligent Node Selection at Your Fingertips",
+                "type": "text",
+                "style": "",
+                "detail": 0,
+                "format": 0,
+                "version": 1
+              }
+            ],
+            "direction": null
+          },
+          {
+            "type": "paragraph",
+            "format": "",
+            "indent": 0,
+            "version": 1,
+            "children": [
+              {
+                "mode": "normal",
+                "text": "The Suggestion Menu is the central entry point for expanding any flow. As you develop your automation, the menu provides a searchable and categorized list of every available node type. This includes everything from standard boolean logic and control flow operators to specialized HTTP request nodes. By presenting these options in a structured overlay, CodeZero eliminates the need to navigate deep sub-menus, allowing you to maintain your creative momentum.",
+                "type": "text",
+                "style": "",
+                "detail": 0,
+                "format": 0,
+                "version": 1
+              }
+            ],
+            "direction": null,
+            "textStyle": "",
+            "textFormat": 0
+          },
+          {
+            "id": "69e00eb7d0a8d142deb440a1",
+            "type": "upload",
+            "value": 24,
+            "fields": null,
+            "format": "",
+            "version": 3,
+            "relationTo": "media"
+          },
+          {
+            "type": "paragraph",
+            "format": "",
+            "indent": 0,
+            "version": 1,
+            "children": [],
+            "direction": null,
+            "textStyle": "",
+            "textFormat": 0
+          },
+          {
+            "tag": "h2",
+            "type": "heading",
+            "format": "",
+            "indent": 0,
+            "version": 1,
+            "children": [
+              {
+                "mode": "normal",
+                "text": "A Library of Modular Capabilities",
+                "type": "text",
+                "style": "",
+                "detail": 0,
+                "format": 0,
+                "version": 1
+              }
+            ],
+            "direction": null
+          },
+          {
+            "type": "paragraph",
+            "format": "",
+            "indent": 0,
+            "version": 1,
+            "children": [
+              {
+                "mode": "normal",
+                "text": "Every item in the Suggestion Menu represents a modular capability of the CodeZero runtime. These building blocks are organized into logical groups such as:",
+                "type": "text",
+                "style": "",
+                "detail": 0,
+                "format": 0,
+                "version": 1
+              }
+            ],
+            "direction": null,
+            "textStyle": "",
+            "textFormat": 0
+          },
+          {
+            "tag": "ul",
+            "type": "list",
+            "start": 1,
+            "format": "",
+            "indent": 0,
+            "version": 1,
+            "children": [
+              {
+                "type": "listitem",
+                "value": 1,
+                "format": "",
+                "indent": 0,
+                "version": 1,
+                "children": [
+                  {
+                    "mode": "normal",
+                    "text": "Standard Control: Manage the flow of execution with \"If-Else\" conditions, \"Return\" statements, and \"Stop\" functions.",
+                    "type": "text",
+                    "style": "",
+                    "detail": 0,
+                    "format": 0,
+                    "version": 1
+                  }
+                ],
+                "direction": null
+              },
+              {
+                "type": "listitem",
+                "value": 2,
+                "format": "",
+                "indent": 0,
+                "version": 1,
+                "children": [
+                  {
+                    "mode": "normal",
+                    "text": "Data Handling: Transform and validate information using boolean operations and list processing tools.",
+                    "type": "text",
+                    "style": "",
+                    "detail": 0,
+                    "format": 0,
+                    "version": 1
+                  }
+                ],
+                "direction": null
+              },
+              {
+                "type": "listitem",
+                "value": 3,
+                "format": "",
+                "indent": 0,
+                "version": 1,
+                "children": [
+                  {
+                    "mode": "normal",
+                    "text": "External Integration: Trigger and respond to REST API calls to bridge your flow with third-party services.",
+                    "type": "text",
+                    "style": "",
+                    "detail": 0,
+                    "format": 0,
+                    "version": 1
+                  }
+                ],
+                "direction": null
+              }
+            ],
+            "listType": "bullet",
+            "direction": null
+          },
+          {
+            "tag": "h2",
+            "type": "heading",
+            "format": "",
+            "indent": 0,
+            "version": 1,
+            "children": [
+              {
+                "mode": "normal",
+                "text": "Extensibility in Real-Time",
+                "type": "text",
+                "style": "",
+                "detail": 0,
+                "format": 0,
+                "version": 1
+              }
+            ],
+            "direction": null
+          },
+          {
+            "type": "paragraph",
+            "format": "",
+            "indent": 0,
+            "version": 1,
+            "children": [
+              {
+                "mode": "normal",
+                "text": "Because CodeZero is built on a modular plugin architecture, the Suggestion Menu is dynamic. When you add new \"Actions\" via our Action SDK, the custom nodes and triggers defined in those plugins automatically populate the menu. This means that as you extend your runtime capabilities, your design interface evolves alongside it, immediately offering your new custom tools for use in any project.",
+                "type": "text",
+                "style": "",
+                "detail": 0,
+                "format": 0,
+                "version": 1
+              }
+            ],
+            "direction": null,
+            "textStyle": "",
+            "textFormat": 0
+          },
+          {
+            "tag": "h2",
+            "type": "heading",
+            "format": "",
+            "indent": 0,
+            "version": 1,
+            "children": [
+              {
+                "mode": "normal",
+                "text": "Seamless Flow Construction",
+                "type": "text",
+                "style": "",
+                "detail": 0,
+                "format": 0,
+                "version": 1
+              }
+            ],
+            "direction": null
+          },
+          {
+            "type": "paragraph",
+            "format": "",
+            "indent": 0,
+            "version": 1,
+            "children": [
+              {
+                "mode": "normal",
+                "text": "The menu is designed to support the \"sequence of connected nodes\" that defines a CodeZero flow. By allowing you to \"Add next node\" through a simple search, the interface helps you visualize the directed graph as it grows. This tight integration between the visual builder and the underlying logic parameters ensures that every connection is valid and every step is configured correctly from the start.",
+                "type": "text",
+                "style": "",
+                "detail": 0,
+                "format": 0,
+                "version": 1
+              }
+            ],
+            "direction": null,
+            "textStyle": "",
+            "textFormat": 0
+          },
+          {
+            "tag": "h2",
+            "type": "heading",
+            "format": "",
+            "indent": 0,
+            "version": 1,
+            "children": [
+              {
+                "mode": "normal",
+                "text": "Conclusion: Empowering Fast and Flexible Automation",
+                "type": "text",
+                "style": "",
+                "detail": 0,
+                "format": 0,
+                "version": 1
+              }
+            ],
+            "direction": null
+          },
+          {
+            "type": "paragraph",
+            "format": "",
+            "indent": 0,
+            "version": 1,
+            "children": [
+              {
+                "mode": "normal",
+                "text": "The Suggestion Menu is more than just a search bar; it is the bridge between your technical requirements and the Taurus execution engine. By making the platform's extensive library of nodes instantly accessible, CodeZero empowers you to build, test, and iterate on complex business logic with unprecedented speed. High-performance automation begins with an interface that works at the speed of your thoughts.",
+                "type": "text",
+                "style": "",
+                "detail": 0,
+                "format": 0,
+                "version": 1
+              }
+            ],
+            "direction": null,
+            "textStyle": "",
+            "textFormat": 0
+          }
+        ],
+        "direction": null
+      }
+    },
+    "readingTimeMinutes": 3,
+    "shortDescription": "Speed up your workflow development with the CodeZero Suggestion Menu. Discover how to instantly access triggers, logic blocks, and custom nodes to build powerful automated flows without ever leaving the builder.",
+    "heroImage": null,
+    "heroMediaType": "image",
+    "heroPlaygroundUrl": null,
+    "meta": {
+      "title": "Accelerating workflows with the CodeZero suggestion menu",
+      "description": "Speed up your workflow development with the CodeZero Suggestion Menu. Discover how to instantly access triggers, logic blocks, and custom nodes to build powerful automated flows without ever leaving the builder.",
+      "image": null
+    },
+    "updatedAt": "2026-07-28T05:34:12.434Z",
+    "createdAt": "2026-07-27T05:14:58.862Z"
+  },
+  "de": {
+    "id": 133,
+    "title": "Accelerating workflows with the CodeZero suggestion menu",
+    "slug": "flow-builder-suggestion-menu-feature",
+    "isPinned": false,
+    "category": null,
+    "author": 7,
+    "content": {
+      "root": {
+        "type": "root",
+        "format": "",
+        "indent": 0,
+        "version": 1,
+        "children": [
+          {
+            "type": "paragraph",
+            "format": "",
+            "indent": 0,
+            "version": 1,
+            "children": [
+              {
+                "mode": "normal",
+                "text": "Efficiency in automation is not just about how fast a process runs, but how quickly it can be built. In the CodeZero Flow Builder, the transition from a conceptual idea to a functional node sequence is powered by the Suggestion Menu. This intelligent interface acts as a real-time catalog of your entire automation toolkit, ensuring that the right logic is always just a click away.",
+                "type": "text",
+                "style": "",
+                "detail": 0,
+                "format": 0,
+                "version": 1
+              }
+            ],
+            "direction": null,
+            "textStyle": "",
+            "textFormat": 0
+          },
+          {
+            "tag": "h2",
+            "type": "heading",
+            "format": "",
+            "indent": 0,
+            "version": 1,
+            "children": [
+              {
+                "mode": "normal",
+                "text": "Intelligent Node Selection at Your Fingertips",
+                "type": "text",
+                "style": "",
+                "detail": 0,
+                "format": 0,
+                "version": 1
+              }
+            ],
+            "direction": null
+          },
+          {
+            "type": "paragraph",
+            "format": "",
+            "indent": 0,
+            "version": 1,
+            "children": [
+              {
+                "mode": "normal",
+                "text": "The Suggestion Menu is the central entry point for expanding any flow. As you develop your automation, the menu provides a searchable and categorized list of every available node type. This includes everything from standard boolean logic and control flow operators to specialized HTTP request nodes. By presenting these options in a structured overlay, CodeZero eliminates the need to navigate deep sub-menus, allowing you to maintain your creative momentum.",
+                "type": "text",
+                "style": "",
+                "detail": 0,
+                "format": 0,
+                "version": 1
+              }
+            ],
+            "direction": null,
+            "textStyle": "",
+            "textFormat": 0
+          },
+          {
+            "id": "69e00eb7d0a8d142deb440a1",
+            "type": "upload",
+            "value": 24,
+            "fields": null,
+            "format": "",
+            "version": 3,
+            "relationTo": "media"
+          },
+          {
+            "type": "paragraph",
+            "format": "",
+            "indent": 0,
+            "version": 1,
+            "children": [],
+            "direction": null,
+            "textStyle": "",
+            "textFormat": 0
+          },
+          {
+            "tag": "h2",
+            "type": "heading",
+            "format": "",
+            "indent": 0,
+            "version": 1,
+            "children": [
+              {
+                "mode": "normal",
+                "text": "A Library of Modular Capabilities",
+                "type": "text",
+                "style": "",
+                "detail": 0,
+                "format": 0,
+                "version": 1
+              }
+            ],
+            "direction": null
+          },
+          {
+            "type": "paragraph",
+            "format": "",
+            "indent": 0,
+            "version": 1,
+            "children": [
+              {
+                "mode": "normal",
+                "text": "Every item in the Suggestion Menu represents a modular capability of the CodeZero runtime. These building blocks are organized into logical groups such as:",
+                "type": "text",
+                "style": "",
+                "detail": 0,
+                "format": 0,
+                "version": 1
+              }
+            ],
+            "direction": null,
+            "textStyle": "",
+            "textFormat": 0
+          },
+          {
+            "tag": "ul",
+            "type": "list",
+            "start": 1,
+            "format": "",
+            "indent": 0,
+            "version": 1,
+            "children": [
+              {
+                "type": "listitem",
+                "value": 1,
+                "format": "",
+                "indent": 0,
+                "version": 1,
+                "children": [
+                  {
+                    "mode": "normal",
+                    "text": "Standard Control: Manage the flow of execution with \"If-Else\" conditions, \"Return\" statements, and \"Stop\" functions.",
+                    "type": "text",
+                    "style": "",
+                    "detail": 0,
+                    "format": 0,
+                    "version": 1
+                  }
+                ],
+                "direction": null
+              },
+              {
+                "type": "listitem",
+                "value": 2,
+                "format": "",
+                "indent": 0,
+                "version": 1,
+                "children": [
+                  {
+                    "mode": "normal",
+                    "text": "Data Handling: Transform and validate information using boolean operations and list processing tools.",
+                    "type": "text",
+                    "style": "",
+                    "detail": 0,
+                    "format": 0,
+                    "version": 1
+                  }
+                ],
+                "direction": null
+              },
+              {
+                "type": "listitem",
+                "value": 3,
+                "format": "",
+                "indent": 0,
+                "version": 1,
+                "children": [
+                  {
+                    "mode": "normal",
+                    "text": "External Integration: Trigger and respond to REST API calls to bridge your flow with third-party services.",
+                    "type": "text",
+                    "style": "",
+                    "detail": 0,
+                    "format": 0,
+                    "version": 1
+                  }
+                ],
+                "direction": null
+              }
+            ],
+            "listType": "bullet",
+            "direction": null
+          },
+          {
+            "tag": "h2",
+            "type": "heading",
+            "format": "",
+            "indent": 0,
+            "version": 1,
+            "children": [
+              {
+                "mode": "normal",
+                "text": "Extensibility in Real-Time",
+                "type": "text",
+                "style": "",
+                "detail": 0,
+                "format": 0,
+                "version": 1
+              }
+            ],
+            "direction": null
+          },
+          {
+            "type": "paragraph",
+            "format": "",
+            "indent": 0,
+            "version": 1,
+            "children": [
+              {
+                "mode": "normal",
+                "text": "Because CodeZero is built on a modular plugin architecture, the Suggestion Menu is dynamic. When you add new \"Actions\" via our Action SDK, the custom nodes and triggers defined in those plugins automatically populate the menu. This means that as you extend your runtime capabilities, your design interface evolves alongside it, immediately offering your new custom tools for use in any project.",
+                "type": "text",
+                "style": "",
+                "detail": 0,
+                "format": 0,
+                "version": 1
+              }
+            ],
+            "direction": null,
+            "textStyle": "",
+            "textFormat": 0
+          },
+          {
+            "tag": "h2",
+            "type": "heading",
+            "format": "",
+            "indent": 0,
+            "version": 1,
+            "children": [
+              {
+                "mode": "normal",
+                "text": "Seamless Flow Construction",
+                "type": "text",
+                "style": "",
+                "detail": 0,
+                "format": 0,
+                "version": 1
+              }
+            ],
+            "direction": null
+          },
+          {
+            "type": "paragraph",
+            "format": "",
+            "indent": 0,
+            "version": 1,
+            "children": [
+              {
+                "mode": "normal",
+                "text": "The menu is designed to support the \"sequence of connected nodes\" that defines a CodeZero flow. By allowing you to \"Add next node\" through a simple search, the interface helps you visualize the directed graph as it grows. This tight integration between the visual builder and the underlying logic parameters ensures that every connection is valid and every step is configured correctly from the start.",
+                "type": "text",
+                "style": "",
+                "detail": 0,
+                "format": 0,
+                "version": 1
+              }
+            ],
+            "direction": null,
+            "textStyle": "",
+            "textFormat": 0
+          },
+          {
+            "tag": "h2",
+            "type": "heading",
+            "format": "",
+            "indent": 0,
+            "version": 1,
+            "children": [
+              {
+                "mode": "normal",
+                "text": "Conclusion: Empowering Fast and Flexible Automation",
+                "type": "text",
+                "style": "",
+                "detail": 0,
+                "format": 0,
+                "version": 1
+              }
+            ],
+            "direction": null
+          },
+          {
+            "type": "paragraph",
+            "format": "",
+            "indent": 0,
+            "version": 1,
+            "children": [
+              {
+                "mode": "normal",
+                "text": "The Suggestion Menu is more than just a search bar; it is the bridge between your technical requirements and the Taurus execution engine. By making the platform's extensive library of nodes instantly accessible, CodeZero empowers you to build, test, and iterate on complex business logic with unprecedented speed. High-performance automation begins with an interface that works at the speed of your thoughts.",
+                "type": "text",
+                "style": "",
+                "detail": 0,
+                "format": 0,
+                "version": 1
+              }
+            ],
+            "direction": null,
+            "textStyle": "",
+            "textFormat": 0
+          }
+        ],
+        "direction": null
+      }
+    },
+    "readingTimeMinutes": 3,
+    "shortDescription": "Speed up your workflow development with the CodeZero Suggestion Menu. Discover how to instantly access triggers, logic blocks, and custom nodes to build powerful automated flows without ever leaving the builder.",
+    "heroImage": null,
+    "heroMediaType": "image",
+    "heroPlaygroundUrl": null,
+    "meta": {
+      "title": "Accelerating workflows with the CodeZero suggestion menu",
+      "description": "Speed up your workflow development with the CodeZero Suggestion Menu. Discover how to instantly access triggers, logic blocks, and custom nodes to build powerful automated flows without ever leaving the builder.",
+      "image": null
+    },
+    "updatedAt": "2026-07-28T05:34:12.434Z",
+    "createdAt": "2026-07-27T05:14:58.862Z"
+  }
+}

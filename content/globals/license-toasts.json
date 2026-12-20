@@ -1,0 +1,128 @@
+{
+  "en": {
+    "customerSaved": {
+      "title": "Customer details saved",
+      "description": "Your contact and billing details were updated and will be used for all future invoices."
+    },
+    "customerDeleted": {
+      "title": "Customer deleted",
+      "description": "The customer and its billing details were deleted."
+    },
+    "planUpdated": {
+      "title": "Plan updated",
+      "description": "Your new plan is active right away. Any price difference is prorated on your next invoice."
+    },
+    "changeScheduled": {
+      "title": "Subscription change scheduled",
+      "description": "Your current plan stays active until {date}. The change applies automatically from then on."
+    },
+    "periodUpdated": {
+      "title": "Billing period updated",
+      "description": "Your subscription is now billed in the new interval. Future invoices reflect this change."
+    },
+    "canceled": {
+      "title": "Subscription canceled",
+      "description": "Your subscription was canceled immediately and will not be renewed. You can start a new subscription at any time."
+    },
+    "cancellationScheduled": {
+      "title": "Cancellation scheduled",
+      "description": "Your license stays fully usable until {date}. You can withdraw the cancellation until then."
+    },
+    "resumed": {
+      "title": "Cancellation withdrawn",
+      "description": "Your subscription continues as before and renews automatically at the end of the billing period."
+    },
+    "terminationRequested": {
+      "title": "Termination request received",
+      "description": "We review your request within three business days and send you a confirmation by email. Your subscription stays active until then."
+    },
+    "paymentAssigned": {
+      "title": "Payment method updated",
+      "description": "Future invoices for this license are charged to the selected payment method."
+    },
+    "paymentRemoved": {
+      "title": "Payment method removed",
+      "description": "The payment method was removed from your account and will no longer be charged."
+    },
+    "paymentConfirmed": {
+      "title": "Payment method added",
+      "description": "Stripe confirmed your payment method. You can now assign it to your licenses."
+    },
+    "invoicePaid": {
+      "title": "Payment confirmed",
+      "description": "Stripe confirmed the payment. The invoice shows as paid in a moment."
+    },
+    "paymentProcessing": {
+      "title": "Payment is being processed",
+      "description": "Your bank is still processing the payment. Changes that depend on it apply once Stripe confirms it."
+    },
+    "namespaceLinked": {
+      "title": "Namespace linked",
+      "description": "Your license is now linked to the selected namespace and its features are available there."
+    },
+    "errorTitle": "Something went wrong"
+  },
+  "de": {
+    "customerSaved": {
+      "title": "Kundendaten gespeichert",
+      "description": "Deine Kontakt- und Rechnungsdaten wurden aktualisiert und werden für alle zukünftigen Rechnungen verwendet."
+    },
+    "customerDeleted": {
+      "title": "Kunde gelöscht",
+      "description": "Der Kunde und seine Rechnungsdaten wurden gelöscht."
+    },
+    "planUpdated": {
+      "title": "Plan aktualisiert",
+      "description": "Dein neuer Plan ist ab sofort aktiv. Eine Preisdifferenz wird anteilig mit deiner nächsten Rechnung verrechnet."
+    },
+    "changeScheduled": {
+      "title": "Abo-Änderung vorgemerkt",
+      "description": "Dein aktueller Plan bleibt bis zum {date} aktiv. Danach gilt die Änderung automatisch."
+    },
+    "periodUpdated": {
+      "title": "Abrechnungsintervall aktualisiert",
+      "description": "Dein Abo wird jetzt im neuen Intervall abgerechnet. Zukünftige Rechnungen berücksichtigen diese Änderung."
+    },
+    "canceled": {
+      "title": "Abo gekündigt",
+      "description": "Dein Abo wurde sofort gekündigt und wird nicht verlängert. Du kannst jederzeit ein neues Abo abschließen."
+    },
+    "cancellationScheduled": {
+      "title": "Kündigung vorgemerkt",
+      "description": "Deine Lizenz bleibt bis zum {date} voll nutzbar. Bis dahin kannst du die Kündigung zurücknehmen."
+    },
+    "resumed": {
+      "title": "Kündigung zurückgenommen",
+      "description": "Dein Abo läuft wie gewohnt weiter und verlängert sich automatisch zum Ende des Abrechnungszeitraums."
+    },
+    "terminationRequested": {
+      "title": "Kündigungsantrag eingegangen",
+      "description": "Wir prüfen deinen Antrag innerhalb von drei Werktagen und senden dir eine Bestätigung per E-Mail. Bis dahin bleibt dein Abo aktiv."
+    },
+    "paymentAssigned": {
+      "title": "Zahlungsmethode aktualisiert",
+      "description": "Zukünftige Rechnungen dieser Lizenz werden über die ausgewählte Zahlungsmethode abgerechnet."
+    },
+    "paymentRemoved": {
+      "title": "Zahlungsmethode entfernt",
+      "description": "Die Zahlungsmethode wurde aus deinem Konto entfernt und wird nicht mehr belastet."
+    },
+    "paymentConfirmed": {
+      "title": "Zahlungsmethode hinzugefügt",
+      "description": "Stripe hat deine Zahlungsmethode bestätigt. Du kannst sie jetzt deinen Lizenzen zuweisen."
+    },
+    "invoicePaid": {
+      "title": "Zahlung bestätigt",
+      "description": "Stripe hat die Zahlung bestätigt. Die Rechnung wird in Kürze als bezahlt angezeigt."
+    },
+    "paymentProcessing": {
+      "title": "Zahlung wird verarbeitet",
+      "description": "Deine Bank verarbeitet die Zahlung noch. Davon abhängige Änderungen gelten, sobald Stripe sie bestätigt."
+    },
+    "namespaceLinked": {
+      "title": "Namespace verknüpft",
+      "description": "Deine Lizenz ist jetzt mit dem ausgewählten Namespace verknüpft und ihre Funktionen stehen dort zur Verfügung."
+    },
+    "errorTitle": "Etwas ist schiefgelaufen"
+  }
+}

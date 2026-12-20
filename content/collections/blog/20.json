@@ -1,0 +1,782 @@
+{
+  "en": {
+    "id": 20,
+    "title": "New quick tutorials are live on the CodeZero docs",
+    "slug": "new-quick-tutorials",
+    "isPinned": false,
+    "category": null,
+    "author": 2,
+    "content": {
+      "root": {
+        "type": "root",
+        "format": "",
+        "indent": 0,
+        "version": 1,
+        "children": [
+          {
+            "type": "paragraph",
+            "format": "start",
+            "indent": 0,
+            "version": 1,
+            "children": [
+              {
+                "mode": "normal",
+                "text": "Getting started with a new platform can feel overwhelming. That is why we added a new set of quick tutorials to our documentation at ",
+                "type": "text",
+                "style": "",
+                "detail": 0,
+                "format": 0,
+                "version": 1
+              },
+              {
+                "id": "6a4ab831acdadbe5cf5c1f68",
+                "type": "link",
+                "fields": {
+                  "url": "https://docs.codezero.build",
+                  "newTab": true,
+                  "linkType": "custom"
+                },
+                "format": "",
+                "indent": 0,
+                "version": 3,
+                "children": [
+                  {
+                    "mode": "normal",
+                    "text": "docs.codezero.build",
+                    "type": "text",
+                    "style": "",
+                    "detail": 0,
+                    "format": 0,
+                    "version": 1
+                  }
+                ],
+                "direction": null
+              },
+              {
+                "mode": "normal",
+                "text": ". These guides walk you through the exact steps needed to go from a fresh installation to your first running flow.",
+                "type": "text",
+                "style": "",
+                "detail": 0,
+                "format": 0,
+                "version": 1
+              }
+            ],
+            "direction": null,
+            "textStyle": "",
+            "textFormat": 0
+          },
+          {
+            "type": "paragraph",
+            "format": "start",
+            "indent": 0,
+            "version": 1,
+            "children": [
+              {
+                "mode": "normal",
+                "text": "The tutorials are short by design. Each one focuses on a single task and shows you exactly what to click, what to type, and what to expect. You can find them all in the tutorials section of the docs, and they are meant to be followed in order.",
+                "type": "text",
+                "style": "",
+                "detail": 0,
+                "format": 0,
+                "version": 1
+              }
+            ],
+            "direction": null,
+            "textStyle": "",
+            "textFormat": 0
+          },
+          {
+            "tag": "h2",
+            "type": "heading",
+            "format": "start",
+            "indent": 0,
+            "version": 1,
+            "children": [
+              {
+                "mode": "normal",
+                "text": "What the new tutorials cover",
+                "type": "text",
+                "style": "",
+                "detail": 0,
+                "format": 0,
+                "version": 1
+              }
+            ],
+            "direction": null
+          },
+          {
+            "tag": "h3",
+            "type": "heading",
+            "format": "start",
+            "indent": 0,
+            "version": 1,
+            "children": [
+              {
+                "mode": "normal",
+                "text": "Logging into the IDE",
+                "type": "text",
+                "style": "",
+                "detail": 0,
+                "format": 0,
+                "version": 1
+              }
+            ],
+            "direction": null
+          },
+          {
+            "type": "paragraph",
+            "format": "start",
+            "indent": 0,
+            "version": 1,
+            "children": [
+              {
+                "mode": "normal",
+                "text": "The first tutorial explains how to access the IDE after installation. It shows you how to find the correct URL using the hostname and port values from your .env file, and it covers both local access on your own machine and remote access on your network. Once you have the right URL, the guide shows you how to log in using the root mail and root password values you configured.",
+                "type": "text",
+                "style": "",
+                "detail": 0,
+                "format": 0,
+                "version": 1
+              }
+            ],
+            "direction": null,
+            "textStyle": "",
+            "textFormat": 0
+          },
+          {
+            "tag": "h3",
+            "type": "heading",
+            "format": "start",
+            "indent": 0,
+            "version": 1,
+            "children": [
+              {
+                "mode": "normal",
+                "text": "Creating your first personal project",
+                "type": "text",
+                "style": "",
+                "detail": 0,
+                "format": 0,
+                "version": 1
+              }
+            ],
+            "direction": null
+          },
+          {
+            "type": "paragraph",
+            "format": "start",
+            "indent": 0,
+            "version": 1,
+            "children": [
+              {
+                "mode": "normal",
+                "text": "The second tutorial walks you through creating a personal project. You return to the home screen, click create under personal projects, and enter a name and description. Within a few clicks, your first project is ready to use.",
+                "type": "text",
+                "style": "",
+                "detail": 0,
+                "format": 0,
+                "version": 1
+              }
+            ],
+            "direction": null,
+            "textStyle": "",
+            "textFormat": 0
+          },
+          {
+            "tag": "h3",
+            "type": "heading",
+            "format": "start",
+            "indent": 0,
+            "version": 1,
+            "children": [
+              {
+                "mode": "normal",
+                "text": "Setting up a project for flow creation",
+                "type": "text",
+                "style": "",
+                "detail": 0,
+                "format": 0,
+                "version": 1
+              }
+            ],
+            "direction": null
+          },
+          {
+            "type": "paragraph",
+            "format": "start",
+            "indent": 0,
+            "version": 1,
+            "children": [
+              {
+                "mode": "normal",
+                "text": "The third tutorial covers the setup steps needed before you can build a flow. This includes navigating to your project, adding a runtime, and adjusting your project settings such as the slug, name, and description. The tutorial also explains how the slug becomes part of the path used to call your flow later on. Once the settings are saved, you are guided to the flows section where flow creation begins.",
+                "type": "text",
+                "style": "",
+                "detail": 0,
+                "format": 0,
+                "version": 1
+              }
+            ],
+            "direction": null,
+            "textStyle": "",
+            "textFormat": 0
+          },
+          {
+            "tag": "h3",
+            "type": "heading",
+            "format": "start",
+            "indent": 0,
+            "version": 1,
+            "children": [
+              {
+                "mode": "normal",
+                "text": "Creating your first flow",
+                "type": "text",
+                "style": "",
+                "detail": 0,
+                "format": 0,
+                "version": 1
+              }
+            ],
+            "direction": null
+          },
+          {
+            "type": "paragraph",
+            "format": "start",
+            "indent": 0,
+            "version": 1,
+            "children": [
+              {
+                "mode": "normal",
+                "text": "The last tutorial shows you how to build a simple flow that replies with pong whenever its URL is called using the GET method. It is a small example, but it demonstrates the core steps of creating a flow, selecting a trigger, and connecting it to a REST endpoint.",
+                "type": "text",
+                "style": "",
+                "detail": 0,
+                "format": 0,
+                "version": 1
+              }
+            ],
+            "direction": null,
+            "textStyle": "",
+            "textFormat": 0
+          },
+          {
+            "tag": "h2",
+            "type": "heading",
+            "format": "start",
+            "indent": 0,
+            "version": 1,
+            "children": [
+              {
+                "mode": "normal",
+                "text": "Why we built these tutorials",
+                "type": "text",
+                "style": "",
+                "detail": 0,
+                "format": 0,
+                "version": 1
+              }
+            ],
+            "direction": null
+          },
+          {
+            "type": "paragraph",
+            "format": "start",
+            "indent": 0,
+            "version": 1,
+            "children": [
+              {
+                "mode": "normal",
+                "text": "Documentation should get you to a working result as quickly as possible. Instead of reading long explanations before touching the product, these quick tutorials let you follow along step by step with screenshots for every action. Whether you are logging in for the first time or building your first flow, you always know what to do next.",
+                "type": "text",
+                "style": "",
+                "detail": 0,
+                "format": 0,
+                "version": 1
+              }
+            ],
+            "direction": null,
+            "textStyle": "",
+            "textFormat": 0
+          },
+          {
+            "tag": "h2",
+            "type": "heading",
+            "format": "start",
+            "indent": 0,
+            "version": 1,
+            "children": [
+              {
+                "mode": "normal",
+                "text": "Try them out",
+                "type": "text",
+                "style": "",
+                "detail": 0,
+                "format": 0,
+                "version": 1
+              }
+            ],
+            "direction": null
+          },
+          {
+            "type": "paragraph",
+            "format": "start",
+            "indent": 0,
+            "version": 1,
+            "children": [
+              {
+                "mode": "normal",
+                "text": "Head over to ",
+                "type": "text",
+                "style": "",
+                "detail": 0,
+                "format": 0,
+                "version": 1
+              },
+              {
+                "id": "6a4ab846acdadbe5cf5c1f69",
+                "type": "link",
+                "fields": {
+                  "url": "https://docs.codezero.build",
+                  "newTab": true,
+                  "linkType": "custom"
+                },
+                "format": "",
+                "indent": 0,
+                "version": 3,
+                "children": [
+                  {
+                    "mode": "normal",
+                    "text": "docs.codezero.build",
+                    "type": "text",
+                    "style": "",
+                    "detail": 0,
+                    "format": 0,
+                    "version": 1
+                  }
+                ],
+                "direction": null
+              },
+              {
+                "mode": "normal",
+                "text": " and open the tutorials section to get started. Follow the guides in order for the smoothest experience, from your first login to your first working flow.",
+                "type": "text",
+                "style": "",
+                "detail": 0,
+                "format": 0,
+                "version": 1
+              }
+            ],
+            "direction": null,
+            "textStyle": "",
+            "textFormat": 0
+          }
+        ],
+        "direction": null
+      }
+    },
+    "readingTimeMinutes": 3,
+    "shortDescription": "A short overview of the new quick tutorials section on the CodeZero docs, covering IDE login, personal project creation, project setup, and building your first flow.",
+    "heroImage": null,
+    "heroMediaType": "image",
+    "heroPlaygroundUrl": null,
+    "meta": {
+      "title": "New quick tutorials now live on CodeZero docs",
+      "description": "Learn how to log in, create a project, and build your first flow with our new quick tutorials on docs.codezero.build.",
+      "image": null
+    },
+    "updatedAt": "2026-07-28T05:34:14.909Z",
+    "createdAt": "2026-07-28T05:03:15.519Z"
+  },
+  "de": {
+    "id": 20,
+    "title": "New quick tutorials are live on the CodeZero docs",
+    "slug": "new-quick-tutorials",
+    "isPinned": false,
+    "category": null,
+    "author": 2,
+    "content": {
+      "root": {
+        "type": "root",
+        "format": "",
+        "indent": 0,
+        "version": 1,
+        "children": [
+          {
+            "type": "paragraph",
+            "format": "start",
+            "indent": 0,
+            "version": 1,
+            "children": [
+              {
+                "mode": "normal",
+                "text": "Getting started with a new platform can feel overwhelming. That is why we added a new set of quick tutorials to our documentation at ",
+                "type": "text",
+                "style": "",
+                "detail": 0,
+                "format": 0,
+                "version": 1
+              },
+              {
+                "id": "6a4ab831acdadbe5cf5c1f68",
+                "type": "link",
+                "fields": {
+                  "url": "https://docs.codezero.build",
+                  "newTab": true,
+                  "linkType": "custom"
+                },
+                "format": "",
+                "indent": 0,
+                "version": 3,
+                "children": [
+                  {
+                    "mode": "normal",
+                    "text": "docs.codezero.build",
+                    "type": "text",
+                    "style": "",
+                    "detail": 0,
+                    "format": 0,
+                    "version": 1
+                  }
+                ],
+                "direction": null
+              },
+              {
+                "mode": "normal",
+                "text": ". These guides walk you through the exact steps needed to go from a fresh installation to your first running flow.",
+                "type": "text",
+                "style": "",
+                "detail": 0,
+                "format": 0,
+                "version": 1
+              }
+            ],
+            "direction": null,
+            "textStyle": "",
+            "textFormat": 0
+          },
+          {
+            "type": "paragraph",
+            "format": "start",
+            "indent": 0,
+            "version": 1,
+            "children": [
+              {
+                "mode": "normal",
+                "text": "The tutorials are short by design. Each one focuses on a single task and shows you exactly what to click, what to type, and what to expect. You can find them all in the tutorials section of the docs, and they are meant to be followed in order.",
+                "type": "text",
+                "style": "",
+                "detail": 0,
+                "format": 0,
+                "version": 1
+              }
+            ],
+            "direction": null,
+            "textStyle": "",
+            "textFormat": 0
+          },
+          {
+            "tag": "h2",
+            "type": "heading",
+            "format": "start",
+            "indent": 0,
+            "version": 1,
+            "children": [
+              {
+                "mode": "normal",
+                "text": "What the new tutorials cover",
+                "type": "text",
+                "style": "",
+                "detail": 0,
+                "format": 0,
+                "version": 1
+              }
+            ],
+            "direction": null
+          },
+          {
+            "tag": "h3",
+            "type": "heading",
+            "format": "start",
+            "indent": 0,
+            "version": 1,
+            "children": [
+              {
+                "mode": "normal",
+                "text": "Logging into the IDE",
+                "type": "text",
+                "style": "",
+                "detail": 0,
+                "format": 0,
+                "version": 1
+              }
+            ],
+            "direction": null
+          },
+          {
+            "type": "paragraph",
+            "format": "start",
+            "indent": 0,
+            "version": 1,
+            "children": [
+              {
+                "mode": "normal",
+                "text": "The first tutorial explains how to access the IDE after installation. It shows you how to find the correct URL using the hostname and port values from your .env file, and it covers both local access on your own machine and remote access on your network. Once you have the right URL, the guide shows you how to log in using the root mail and root password values you configured.",
+                "type": "text",
+                "style": "",
+                "detail": 0,
+                "format": 0,
+                "version": 1
+              }
+            ],
+            "direction": null,
+            "textStyle": "",
+            "textFormat": 0
+          },
+          {
+            "tag": "h3",
+            "type": "heading",
+            "format": "start",
+            "indent": 0,
+            "version": 1,
+            "children": [
+              {
+                "mode": "normal",
+                "text": "Creating your first personal project",
+                "type": "text",
+                "style": "",
+                "detail": 0,
+                "format": 0,
+                "version": 1
+              }
+            ],
+            "direction": null
+          },
+          {
+            "type": "paragraph",
+            "format": "start",
+            "indent": 0,
+            "version": 1,
+            "children": [
+              {
+                "mode": "normal",
+                "text": "The second tutorial walks you through creating a personal project. You return to the home screen, click create under personal projects, and enter a name and description. Within a few clicks, your first project is ready to use.",
+                "type": "text",
+                "style": "",
+                "detail": 0,
+                "format": 0,
+                "version": 1
+              }
+            ],
+            "direction": null,
+            "textStyle": "",
+            "textFormat": 0
+          },
+          {
+            "tag": "h3",
+            "type": "heading",
+            "format": "start",
+            "indent": 0,
+            "version": 1,
+            "children": [
+              {
+                "mode": "normal",
+                "text": "Setting up a project for flow creation",
+                "type": "text",
+                "style": "",
+                "detail": 0,
+                "format": 0,
+                "version": 1
+              }
+            ],
+            "direction": null
+          },
+          {
+            "type": "paragraph",
+            "format": "start",
+            "indent": 0,
+            "version": 1,
+            "children": [
+              {
+                "mode": "normal",
+                "text": "The third tutorial covers the setup steps needed before you can build a flow. This includes navigating to your project, adding a runtime, and adjusting your project settings such as the slug, name, and description. The tutorial also explains how the slug becomes part of the path used to call your flow later on. Once the settings are saved, you are guided to the flows section where flow creation begins.",
+                "type": "text",
+                "style": "",
+                "detail": 0,
+                "format": 0,
+                "version": 1
+              }
+            ],
+            "direction": null,
+            "textStyle": "",
+            "textFormat": 0
+          },
+          {
+            "tag": "h3",
+            "type": "heading",
+            "format": "start",
+            "indent": 0,
+            "version": 1,
+            "children": [
+              {
+                "mode": "normal",
+                "text": "Creating your first flow",
+                "type": "text",
+                "style": "",
+                "detail": 0,
+                "format": 0,
+                "version": 1
+              }
+            ],
+            "direction": null
+          },
+          {
+            "type": "paragraph",
+            "format": "start",
+            "indent": 0,
+            "version": 1,
+            "children": [
+              {
+                "mode": "normal",
+                "text": "The last tutorial shows you how to build a simple flow that replies with pong whenever its URL is called using the GET method. It is a small example, but it demonstrates the core steps of creating a flow, selecting a trigger, and connecting it to a REST endpoint.",
+                "type": "text",
+                "style": "",
+                "detail": 0,
+                "format": 0,
+                "version": 1
+              }
+            ],
+            "direction": null,
+            "textStyle": "",
+            "textFormat": 0
+          },
+          {
+            "tag": "h2",
+            "type": "heading",
+            "format": "start",
+            "indent": 0,
+            "version": 1,
+            "children": [
+              {
+                "mode": "normal",
+                "text": "Why we built these tutorials",
+                "type": "text",
+                "style": "",
+                "detail": 0,
+                "format": 0,
+                "version": 1
+              }
+            ],
+            "direction": null
+          },
+          {
+            "type": "paragraph",
+            "format": "start",
+            "indent": 0,
+            "version": 1,
+            "children": [
+              {
+                "mode": "normal",
+                "text": "Documentation should get you to a working result as quickly as possible. Instead of reading long explanations before touching the product, these quick tutorials let you follow along step by step with screenshots for every action. Whether you are logging in for the first time or building your first flow, you always know what to do next.",
+                "type": "text",
+                "style": "",
+                "detail": 0,
+                "format": 0,
+                "version": 1
+              }
+            ],
+            "direction": null,
+            "textStyle": "",
+            "textFormat": 0
+          },
+          {
+            "tag": "h2",
+            "type": "heading",
+            "format": "start",
+            "indent": 0,
+            "version": 1,
+            "children": [
+              {
+                "mode": "normal",
+                "text": "Try them out",
+                "type": "text",
+                "style": "",
+                "detail": 0,
+                "format": 0,
+                "version": 1
+              }
+            ],
+            "direction": null
+          },
+          {
+            "type": "paragraph",
+            "format": "start",
+            "indent": 0,
+            "version": 1,
+            "children": [
+              {
+                "mode": "normal",
+                "text": "Head over to ",
+                "type": "text",
+                "style": "",
+                "detail": 0,
+                "format": 0,
+                "version": 1
+              },
+              {
+                "id": "6a4ab846acdadbe5cf5c1f69",
+                "type": "link",
+                "fields": {
+                  "url": "https://docs.codezero.build",
+                  "newTab": true,
+                  "linkType": "custom"
+                },
+                "format": "",
+                "indent": 0,
+                "version": 3,
+                "children": [
+                  {
+                    "mode": "normal",
+                    "text": "docs.codezero.build",
+                    "type": "text",
+                    "style": "",
+                    "detail": 0,
+                    "format": 0,
+                    "version": 1
+                  }
+                ],
+                "direction": null
+              },
+              {
+                "mode": "normal",
+                "text": " and open the tutorials section to get started. Follow the guides in order for the smoothest experience, from your first login to your first working flow.",
+                "type": "text",
+                "style": "",
+                "detail": 0,
+                "format": 0,
+                "version": 1
+              }
+            ],
+            "direction": null,
+            "textStyle": "",
+            "textFormat": 0
+          }
+        ],
+        "direction": null
+      }
+    },
+    "readingTimeMinutes": 3,
+    "shortDescription": "A short overview of the new quick tutorials section on the CodeZero docs, covering IDE login, personal project creation, project setup, and building your first flow.",
+    "heroImage": null,
+    "heroMediaType": "image",
+    "heroPlaygroundUrl": null,
+    "meta": {
+      "title": "New quick tutorials now live on CodeZero docs",
+      "description": "Learn how to log in, create a project, and build your first flow with our new quick tutorials on docs.codezero.build.",
+      "image": null
+    },
+    "updatedAt": "2026-07-28T05:34:14.909Z",
+    "createdAt": "2026-07-28T05:03:15.519Z"
+  }
+}

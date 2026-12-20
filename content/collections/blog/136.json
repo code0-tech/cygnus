@@ -1,0 +1,570 @@
+{
+  "en": {
+    "id": 136,
+    "title": "Managing Organizations in CodeZero",
+    "slug": "organization-feature",
+    "isPinned": false,
+    "category": null,
+    "author": 7,
+    "content": {
+      "root": {
+        "type": "root",
+        "format": "",
+        "indent": 0,
+        "version": 1,
+        "children": [
+          {
+            "type": "paragraph",
+            "format": "",
+            "indent": 0,
+            "version": 1,
+            "children": [
+              {
+                "mode": "normal",
+                "text": "The highest level of structure within the CodeZero ecosystem is the Organization. While projects and flows handle the technical execution, the Organization layer provides the administrative framework necessary for business-wide management. This architectural layer is designed to represent a company or a large department, serving as the ultimate container for users, projects, and shared resources.",
+                "type": "text",
+                "style": "",
+                "detail": 0,
+                "format": 0,
+                "version": 1
+              }
+            ],
+            "direction": null,
+            "textStyle": "",
+            "textFormat": 0
+          },
+          {
+            "tag": "h2",
+            "type": "heading",
+            "format": "",
+            "indent": 0,
+            "version": 1,
+            "children": [
+              {
+                "mode": "normal",
+                "text": "Centralized Management for Complex Teams",
+                "type": "text",
+                "style": "",
+                "detail": 0,
+                "format": 0,
+                "version": 1
+              }
+            ],
+            "direction": null
+          },
+          {
+            "type": "paragraph",
+            "format": "",
+            "indent": 0,
+            "version": 1,
+            "children": [
+              {
+                "mode": "normal",
+                "text": "Organizations allow administrators to manage a group of users and a multitude of projects from a single centralized interface. This is especially useful for companies running parallel automation initiatives across different departments such as marketing, logistics, and customer success. By using organizations, you can ensure that each department has its own dedicated space while maintaining global visibility for high-level stakeholders.",
+                "type": "text",
+                "style": "",
+                "detail": 0,
+                "format": 0,
+                "version": 1
+              }
+            ],
+            "direction": null,
+            "textStyle": "",
+            "textFormat": 0
+          },
+          {
+            "id": "69e00d2bd0a8d142deb44096",
+            "type": "upload",
+            "value": 32,
+            "fields": null,
+            "format": "",
+            "version": 3,
+            "relationTo": "media"
+          },
+          {
+            "type": "paragraph",
+            "format": "",
+            "indent": 0,
+            "version": 1,
+            "children": [],
+            "direction": null,
+            "textStyle": "",
+            "textFormat": 0
+          },
+          {
+            "tag": "h2",
+            "type": "heading",
+            "format": "",
+            "indent": 0,
+            "version": 1,
+            "children": [
+              {
+                "mode": "normal",
+                "text": "Building Your Organizational Framework",
+                "type": "text",
+                "style": "",
+                "detail": 0,
+                "format": 0,
+                "version": 1
+              }
+            ],
+            "direction": null
+          },
+          {
+            "type": "paragraph",
+            "format": "",
+            "indent": 0,
+            "version": 1,
+            "children": [
+              {
+                "mode": "normal",
+                "text": "Creating an organization is the first step toward building a scalable automation strategy. This process establishes the root namespace where all subsequent projects and roles will reside. By defining clear organization names and structures, businesses can replicate their real-world corporate hierarchy within the CodeZero platform, making it easier to manage large-scale digital transformations.",
+                "type": "text",
+                "style": "",
+                "detail": 0,
+                "format": 0,
+                "version": 1
+              }
+            ],
+            "direction": null,
+            "textStyle": "",
+            "textFormat": 0
+          },
+          {
+            "id": "69e00d14d0a8d142deb44095",
+            "type": "upload",
+            "value": 27,
+            "fields": null,
+            "format": "",
+            "version": 3,
+            "relationTo": "media"
+          },
+          {
+            "type": "paragraph",
+            "format": "",
+            "indent": 0,
+            "version": 1,
+            "children": [],
+            "direction": null,
+            "textStyle": "",
+            "textFormat": 0
+          },
+          {
+            "tag": "h2",
+            "type": "heading",
+            "format": "",
+            "indent": 0,
+            "version": 1,
+            "children": [
+              {
+                "mode": "normal",
+                "text": "Resource Sharing and Data Sovereignty",
+                "type": "text",
+                "style": "",
+                "detail": 0,
+                "format": 0,
+                "version": 1
+              }
+            ],
+            "direction": null
+          },
+          {
+            "type": "paragraph",
+            "format": "",
+            "indent": 0,
+            "version": 1,
+            "children": [
+              {
+                "mode": "normal",
+                "text": "One of the primary advantages of the Organization layer is the ability to manage global runtimes. These shared runtimes can be utilized across multiple projects within the same organization, optimizing infrastructure costs and performance. Because CodeZero allows for hybrid setups, an organization can choose to link its own local runtimes to the global orchestrator, ensuring that the company maintains total sovereignty over its sensitive data processing.",
+                "type": "text",
+                "style": "",
+                "detail": 0,
+                "format": 0,
+                "version": 1
+              }
+            ],
+            "direction": null,
+            "textStyle": "",
+            "textFormat": 0
+          },
+          {
+            "tag": "h2",
+            "type": "heading",
+            "format": "",
+            "indent": 0,
+            "version": 1,
+            "children": [
+              {
+                "mode": "normal",
+                "text": "Cross-Project Collaboration and Governance",
+                "type": "text",
+                "style": "",
+                "detail": 0,
+                "format": 0,
+                "version": 1
+              }
+            ],
+            "direction": null
+          },
+          {
+            "type": "paragraph",
+            "format": "",
+            "indent": 0,
+            "version": 1,
+            "children": [
+              {
+                "mode": "normal",
+                "text": "Organizations facilitate a higher level of governance by allowing for role definitions that span across multiple projects. This means a security officer can be assigned a role at the organizational level to oversee all automation projects, while developers are limited to the specific project workspaces they are assigned to. This multi-layered approach to access control is what makes CodeZero a truly enterprise-ready platform.",
+                "type": "text",
+                "style": "",
+                "detail": 0,
+                "format": 0,
+                "version": 1
+              }
+            ],
+            "direction": null,
+            "textStyle": "",
+            "textFormat": 0
+          },
+          {
+            "tag": "h2",
+            "type": "heading",
+            "format": "",
+            "indent": 0,
+            "version": 1,
+            "children": [
+              {
+                "mode": "normal",
+                "text": "Conclusion: The Foundation of Digital Maturity",
+                "type": "text",
+                "style": "",
+                "detail": 0,
+                "format": 0,
+                "version": 1
+              }
+            ],
+            "direction": null
+          },
+          {
+            "type": "paragraph",
+            "format": "",
+            "indent": 0,
+            "version": 1,
+            "children": [
+              {
+                "mode": "normal",
+                "text": "The Organization layer is what transforms CodeZero from a simple automation tool into a comprehensive process management system. By providing a clear structure for users, projects, and runtimes, we enable businesses to scale their automation efforts with confidence. Establishing a strong organizational foundation today ensures that your automated future is secure, transparent, and built to grow.",
+                "type": "text",
+                "style": "",
+                "detail": 0,
+                "format": 0,
+                "version": 1
+              }
+            ],
+            "direction": null,
+            "textStyle": "",
+            "textFormat": 0
+          }
+        ],
+        "direction": null
+      }
+    },
+    "readingTimeMinutes": 2,
+    "shortDescription": "Learn how CodeZero Organizations provide the essential framework for managing complex teams and projects. Discover how to establish namespaces, share runtimes, and maintain enterprise-grade governance over your entire automation ecosystem.",
+    "heroImage": null,
+    "heroMediaType": "image",
+    "heroPlaygroundUrl": null,
+    "meta": {
+      "title": "Managing Organizations in CodeZero",
+      "description": "Learn how CodeZero Organizations provide the essential framework for managing complex teams and projects. Discover how to establish namespaces, share runtimes, and maintain enterprise-grade governance over your entire automation ecosystem.",
+      "image": null
+    },
+    "updatedAt": "2026-07-28T05:34:13.109Z",
+    "createdAt": "2026-07-27T05:14:59.256Z"
+  },
+  "de": {
+    "id": 136,
+    "title": "Managing Organizations in CodeZero",
+    "slug": "organization-feature",
+    "isPinned": false,
+    "category": null,
+    "author": 7,
+    "content": {
+      "root": {
+        "type": "root",
+        "format": "",
+        "indent": 0,
+        "version": 1,
+        "children": [
+          {
+            "type": "paragraph",
+            "format": "",
+            "indent": 0,
+            "version": 1,
+            "children": [
+              {
+                "mode": "normal",
+                "text": "The highest level of structure within the CodeZero ecosystem is the Organization. While projects and flows handle the technical execution, the Organization layer provides the administrative framework necessary for business-wide management. This architectural layer is designed to represent a company or a large department, serving as the ultimate container for users, projects, and shared resources.",
+                "type": "text",
+                "style": "",
+                "detail": 0,
+                "format": 0,
+                "version": 1
+              }
+            ],
+            "direction": null,
+            "textStyle": "",
+            "textFormat": 0
+          },
+          {
+            "tag": "h2",
+            "type": "heading",
+            "format": "",
+            "indent": 0,
+            "version": 1,
+            "children": [
+              {
+                "mode": "normal",
+                "text": "Centralized Management for Complex Teams",
+                "type": "text",
+                "style": "",
+                "detail": 0,
+                "format": 0,
+                "version": 1
+              }
+            ],
+            "direction": null
+          },
+          {
+            "type": "paragraph",
+            "format": "",
+            "indent": 0,
+            "version": 1,
+            "children": [
+              {
+                "mode": "normal",
+                "text": "Organizations allow administrators to manage a group of users and a multitude of projects from a single centralized interface. This is especially useful for companies running parallel automation initiatives across different departments such as marketing, logistics, and customer success. By using organizations, you can ensure that each department has its own dedicated space while maintaining global visibility for high-level stakeholders.",
+                "type": "text",
+                "style": "",
+                "detail": 0,
+                "format": 0,
+                "version": 1
+              }
+            ],
+            "direction": null,
+            "textStyle": "",
+            "textFormat": 0
+          },
+          {
+            "id": "69e00d2bd0a8d142deb44096",
+            "type": "upload",
+            "value": 32,
+            "fields": null,
+            "format": "",
+            "version": 3,
+            "relationTo": "media"
+          },
+          {
+            "type": "paragraph",
+            "format": "",
+            "indent": 0,
+            "version": 1,
+            "children": [],
+            "direction": null,
+            "textStyle": "",
+            "textFormat": 0
+          },
+          {
+            "tag": "h2",
+            "type": "heading",
+            "format": "",
+            "indent": 0,
+            "version": 1,
+            "children": [
+              {
+                "mode": "normal",
+                "text": "Building Your Organizational Framework",
+                "type": "text",
+                "style": "",
+                "detail": 0,
+                "format": 0,
+                "version": 1
+              }
+            ],
+            "direction": null
+          },
+          {
+            "type": "paragraph",
+            "format": "",
+            "indent": 0,
+            "version": 1,
+            "children": [
+              {
+                "mode": "normal",
+                "text": "Creating an organization is the first step toward building a scalable automation strategy. This process establishes the root namespace where all subsequent projects and roles will reside. By defining clear organization names and structures, businesses can replicate their real-world corporate hierarchy within the CodeZero platform, making it easier to manage large-scale digital transformations.",
+                "type": "text",
+                "style": "",
+                "detail": 0,
+                "format": 0,
+                "version": 1
+              }
+            ],
+            "direction": null,
+            "textStyle": "",
+            "textFormat": 0
+          },
+          {
+            "id": "69e00d14d0a8d142deb44095",
+            "type": "upload",
+            "value": 27,
+            "fields": null,
+            "format": "",
+            "version": 3,
+            "relationTo": "media"
+          },
+          {
+            "type": "paragraph",
+            "format": "",
+            "indent": 0,
+            "version": 1,
+            "children": [],
+            "direction": null,
+            "textStyle": "",
+            "textFormat": 0
+          },
+          {
+            "tag": "h2",
+            "type": "heading",
+            "format": "",
+            "indent": 0,
+            "version": 1,
+            "children": [
+              {
+                "mode": "normal",
+                "text": "Resource Sharing and Data Sovereignty",
+                "type": "text",
+                "style": "",
+                "detail": 0,
+                "format": 0,
+                "version": 1
+              }
+            ],
+            "direction": null
+          },
+          {
+            "type": "paragraph",
+            "format": "",
+            "indent": 0,
+            "version": 1,
+            "children": [
+              {
+                "mode": "normal",
+                "text": "One of the primary advantages of the Organization layer is the ability to manage global runtimes. These shared runtimes can be utilized across multiple projects within the same organization, optimizing infrastructure costs and performance. Because CodeZero allows for hybrid setups, an organization can choose to link its own local runtimes to the global orchestrator, ensuring that the company maintains total sovereignty over its sensitive data processing.",
+                "type": "text",
+                "style": "",
+                "detail": 0,
+                "format": 0,
+                "version": 1
+              }
+            ],
+            "direction": null,
+            "textStyle": "",
+            "textFormat": 0
+          },
+          {
+            "tag": "h2",
+            "type": "heading",
+            "format": "",
+            "indent": 0,
+            "version": 1,
+            "children": [
+              {
+                "mode": "normal",
+                "text": "Cross-Project Collaboration and Governance",
+                "type": "text",
+                "style": "",
+                "detail": 0,
+                "format": 0,
+                "version": 1
+              }
+            ],
+            "direction": null
+          },
+          {
+            "type": "paragraph",
+            "format": "",
+            "indent": 0,
+            "version": 1,
+            "children": [
+              {
+                "mode": "normal",
+                "text": "Organizations facilitate a higher level of governance by allowing for role definitions that span across multiple projects. This means a security officer can be assigned a role at the organizational level to oversee all automation projects, while developers are limited to the specific project workspaces they are assigned to. This multi-layered approach to access control is what makes CodeZero a truly enterprise-ready platform.",
+                "type": "text",
+                "style": "",
+                "detail": 0,
+                "format": 0,
+                "version": 1
+              }
+            ],
+            "direction": null,
+            "textStyle": "",
+            "textFormat": 0
+          },
+          {
+            "tag": "h2",
+            "type": "heading",
+            "format": "",
+            "indent": 0,
+            "version": 1,
+            "children": [
+              {
+                "mode": "normal",
+                "text": "Conclusion: The Foundation of Digital Maturity",
+                "type": "text",
+                "style": "",
+                "detail": 0,
+                "format": 0,
+                "version": 1
+              }
+            ],
+            "direction": null
+          },
+          {
+            "type": "paragraph",
+            "format": "",
+            "indent": 0,
+            "version": 1,
+            "children": [
+              {
+                "mode": "normal",
+                "text": "The Organization layer is what transforms CodeZero from a simple automation tool into a comprehensive process management system. By providing a clear structure for users, projects, and runtimes, we enable businesses to scale their automation efforts with confidence. Establishing a strong organizational foundation today ensures that your automated future is secure, transparent, and built to grow.",
+                "type": "text",
+                "style": "",
+                "detail": 0,
+                "format": 0,
+                "version": 1
+              }
+            ],
+            "direction": null,
+            "textStyle": "",
+            "textFormat": 0
+          }
+        ],
+        "direction": null
+      }
+    },
+    "readingTimeMinutes": 2,
+    "shortDescription": "Learn how CodeZero Organizations provide the essential framework for managing complex teams and projects. Discover how to establish namespaces, share runtimes, and maintain enterprise-grade governance over your entire automation ecosystem.",
+    "heroImage": null,
+    "heroMediaType": "image",
+    "heroPlaygroundUrl": null,
+    "meta": {
+      "title": "Managing Organizations in CodeZero",
+      "description": "Learn how CodeZero Organizations provide the essential framework for managing complex teams and projects. Discover how to establish namespaces, share runtimes, and maintain enterprise-grade governance over your entire automation ecosystem.",
+      "image": null
+    },
+    "updatedAt": "2026-07-28T05:34:13.109Z",
+    "createdAt": "2026-07-27T05:14:59.256Z"
+  }
+}

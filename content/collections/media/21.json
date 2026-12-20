@@ -1,0 +1,18 @@
+{
+  "en": {
+    "id": 21,
+    "alt": "Twilio test module",
+    "href": null,
+    "updatedAt": "2026-12-07T08:16:41.348Z",
+    "createdAt": "2026-12-07T08:16:41.348Z",
+    "url": "http://localhost:3000/api/media/file/twilio-test-module.json",
+    "thumbnailURL": null,
+    "filename": "twilio-test-module.json",
+    "mimeType": "application/json",
+    "filesize": 484,
+    "width": null,
+    "height": null,
+    "focalX": null,
+    "focalY": null
+  }
+}

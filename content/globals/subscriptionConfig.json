@@ -1,0 +1,288 @@
+{
+  "en": {
+    "id": 1,
+    "defaults": {
+      "deployment": "self_hosted",
+      "customerType": "b2b",
+      "paymentPeriod": {
+        "b2b": "monthly",
+        "b2c": "monthly"
+      }
+    },
+    "subscribe": {
+      "label": "Buy now",
+      "baseUrl": "/checkout"
+    },
+    "contactSales": {
+      "prompt": "Need more?",
+      "label": "Contact sales",
+      "href": "/contact"
+    },
+    "deployment": {
+      "label": "Choose where your code0 instance will run.",
+      "description": null,
+      "color": "aqua",
+      "selfHosted": {
+        "title": "Self-hosted",
+        "description": "Deploy on your own infrastructure with full operational control.",
+        "image": 8
+      },
+      "cloud": {
+        "title": "Cloud",
+        "description": "Use managed infrastructure with selectable runtime consumption.",
+        "image": 11
+      }
+    },
+    "customerType": {
+      "label": "Choose the customer model that best matches your use case.",
+      "description": null,
+      "color": "blue",
+      "b2b": {
+        "title": "B2B",
+        "description": "Organization purchase flow with tailored commercial handling.",
+        "image": 9
+      },
+      "b2c": {
+        "title": "B2C",
+        "description": "Standardized subscription flow with directly selectable plans.",
+        "image": 10
+      }
+    },
+    "paymentPeriod": {
+      "label": "Choose how often you want to be billed.",
+      "description": null,
+      "monthlyText": "Monthly",
+      "savingsLabel": "Save",
+      "quarterlyText": "Quarterly",
+      "yearlyText": "Yearly",
+      "monthlyPeriodSuffix": "per month",
+      "quarterlyPeriodSuffix": "per quarter",
+      "yearlyPeriodSuffix": "per year",
+      "color": "brand",
+      "monthlyImage": null,
+      "quarterlyImage": null,
+      "yearlyImage": null
+    },
+    "plan": {
+      "title": "Choose the plan that best matches your requirements.",
+      "description": null,
+      "color": "lime",
+      "aiTokensLabel": "AI Tokens",
+      "workflowExecutionsLabel": "Workflow Executions",
+      "moreWorkflowsLabel": "more workflows",
+      "pro": {
+        "title": "Pro",
+        "description": "A ready-to-use plan for individuals and smaller teams.",
+        "features": [
+          {
+            "text": "Essential workflow automation",
+            "id": "6af73268d324622274806b22"
+          },
+          {
+            "text": "AI-assisted workflows",
+            "id": "6af73268d324622274806b23"
+          },
+          {
+            "text": "Cloud or self-hosted deployment",
+            "id": "6af73268d324622274806b24"
+          }
+        ],
+        "image": 5
+      },
+      "max": {
+        "title": "Max",
+        "description": "A ready-to-use plan for organizations with higher requirements.",
+        "features": [
+          {
+            "text": "Everything included in Pro",
+            "id": "6af73268d324622274806b25"
+          },
+          {
+            "text": "Advanced automation capabilities",
+            "id": "6af73268d324622274806b26"
+          },
+          {
+            "text": "Designed for higher workflow demand",
+            "id": "6af73268d324622274806b27"
+          }
+        ],
+        "comparisonText": "{multiplier} more than Pro",
+        "priceDifferenceText": "only {amount} more than Pro",
+        "image": 6
+      },
+      "custom": {
+        "title": "Custom",
+        "description": "Configure usage for an individual setup.",
+        "features": [
+          {
+            "text": "Configurable AI token volume",
+            "id": "6af73268d324622274806b28"
+          },
+          {
+            "text": "Configurable workflow executions",
+            "id": "6af73268d324622274806b29"
+          },
+          {
+            "text": "Tailored usage configuration",
+            "id": "6af73268d324622274806b2a"
+          }
+        ],
+        "quantitiesText": "From {quantities}",
+        "priceFallbackText": "Price depends on your configuration",
+        "image": 7
+      }
+    },
+    "workflowExecutions": {
+      "title": "How many workflow executions do you expect per month?",
+      "suffix": "exec"
+    },
+    "aiTokens": {
+      "title": "How many AI tokens do you expect to consume per month?",
+      "suffix": "tokens"
+    },
+    "updatedAt": "2026-11-13T15:56:43.366Z",
+    "createdAt": "2026-07-26T18:22:53.204Z",
+    "globalType": "subscriptionConfig"
+  },
+  "de": {
+    "id": 1,
+    "defaults": {
+      "deployment": "self_hosted",
+      "customerType": "b2b",
+      "paymentPeriod": {
+        "b2b": "monthly",
+        "b2c": "monthly"
+      }
+    },
+    "subscribe": {
+      "label": "Jetzt kaufen",
+      "baseUrl": "/checkout"
+    },
+    "contactSales": {
+      "prompt": "Du brauchst mehr?",
+      "label": "Vertrieb kontaktieren",
+      "href": "/contact"
+    },
+    "deployment": {
+      "label": "Wähle, wo deine code0-Instanz laufen soll.",
+      "color": "aqua",
+      "selfHosted": {
+        "title": "Self-hosted",
+        "description": "Betreibe code0 auf deiner eigenen Infrastruktur mit voller Kontrolle über den Betrieb.",
+        "image": 8
+      },
+      "cloud": {
+        "title": "Cloud",
+        "description": "Nutze verwaltete Infrastruktur mit wählbarem Laufzeitverbrauch.",
+        "image": 11
+      }
+    },
+    "customerType": {
+      "label": "Wähle das Kundenmodell, das am besten zu deinem Anwendungsfall passt.",
+      "color": "blue",
+      "b2b": {
+        "title": "B2B",
+        "description": "Kaufprozess für Organisationen mit individueller kaufmännischer Abwicklung.",
+        "image": 9
+      },
+      "b2c": {
+        "title": "B2C",
+        "description": "Standardisierter Abo-Prozess mit direkt wählbaren Plänen.",
+        "image": 10
+      }
+    },
+    "paymentPeriod": {
+      "label": "Wähle, wie oft du abgerechnet werden möchtest.",
+      "monthlyText": "Monatlich",
+      "savingsLabel": "Spare",
+      "quarterlyText": "Vierteljährlich",
+      "yearlyText": "Jährlich",
+      "monthlyPeriodSuffix": "pro Monat",
+      "quarterlyPeriodSuffix": "pro Quartal",
+      "yearlyPeriodSuffix": "pro Jahr",
+      "color": "brand",
+      "monthlyImage": null,
+      "quarterlyImage": null,
+      "yearlyImage": null
+    },
+    "plan": {
+      "title": "Wähle den Plan, der am besten zu deinen Anforderungen passt.",
+      "color": "lime",
+      "aiTokensLabel": "AI Tokens",
+      "workflowExecutionsLabel": "Workflow-Ausführungen",
+      "moreWorkflowsLabel": "mehr Workflows",
+      "pro": {
+        "title": "Pro",
+        "description": "Ein sofort nutzbarer Plan für Einzelpersonen und kleinere Teams.",
+        "features": [
+          {
+            "text": "Grundlegende Workflow-Automatisierung",
+            "id": "6b24e50dac284d76f8af829a"
+          },
+          {
+            "text": "KI-unterstützte Workflows",
+            "id": "6b24e50dac284d76f8af829b"
+          },
+          {
+            "text": "Cloud- oder Self-hosted-Bereitstellung",
+            "id": "6b24e50dac284d76f8af829c"
+          }
+        ],
+        "image": 5
+      },
+      "max": {
+        "title": "Max",
+        "description": "Ein sofort nutzbarer Plan für Organisationen mit höheren Anforderungen.",
+        "features": [
+          {
+            "text": "Alle Funktionen aus Pro",
+            "id": "6b24e50dac284d76f8af829d"
+          },
+          {
+            "text": "Erweiterte Automatisierungsfunktionen",
+            "id": "6b24e50dac284d76f8af829e"
+          },
+          {
+            "text": "Für einen höheren Workflow-Bedarf ausgelegt",
+            "id": "6b24e50dac284d76f8af829f"
+          }
+        ],
+        "comparisonText": "{multiplier} mehr als Pro",
+        "priceDifferenceText": "nur {amount} mehr als Pro",
+        "image": 6
+      },
+      "custom": {
+        "title": "Custom",
+        "description": "Konfiguriere die Nutzung für ein individuelles Setup.",
+        "features": [
+          {
+            "text": "Konfigurierbares KI-Token-Volumen",
+            "id": "6b24e50dac284d76f8af82a0"
+          },
+          {
+            "text": "Konfigurierbare Workflow-Ausführungen",
+            "id": "6b24e50dac284d76f8af82a1"
+          },
+          {
+            "text": "Individuelle Nutzungskonfiguration",
+            "id": "6b24e50dac284d76f8af82a2"
+          }
+        ],
+        "quantitiesText": "Ab {quantities}",
+        "priceFallbackText": "Preis hängt von deiner Konfiguration ab",
+        "image": 7
+      }
+    },
+    "workflowExecutions": {
+      "title": "Wie viele Workflow-Ausführungen erwartest du pro Monat?",
+      "suffix": "Ausf."
+    },
+    "aiTokens": {
+      "title": "Wie viele KI-Tokens erwartest du pro Monat zu verbrauchen?",
+      "suffix": "Tokens"
+    },
+    "updatedAt": "2026-11-13T15:56:43.366Z",
+    "createdAt": "2026-07-26T18:22:53.204Z",
+    "globalType": "subscriptionConfig"
+  }
+}

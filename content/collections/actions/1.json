@@ -1,0 +1,398 @@
+{
+  "en": {
+    "id": 1,
+    "identifier": "telegram",
+    "module": 24,
+    "tags": [
+      "Communication"
+    ],
+    "references": [],
+    "slug": "telegram-action",
+    "title": "Telegram",
+    "description": "Telegram bot integration: send and manage messages, answer inline buttons, and react to incoming bot updates.",
+    "author": "code0-tech",
+    "version": "1.0.0",
+    "icon": "simple:telegram",
+    "brandColor1": null,
+    "brandColor2": null,
+    "functions": [
+      {
+        "id": "telegramSendMessage",
+        "kind": "functionDefinition",
+        "name": "Send message",
+        "aliases": [],
+        "version": "1.0.0",
+        "signature": "(botToken: string, chatId: string, text: string, parseMode?: \"MarkdownV2\"|\"HTML\", inlineKeyboard?: TELEGRAM_INLINE_KEYBOARD_BUTTON[][], replyToMessageId?: number): TELEGRAM_MESSAGE",
+        "identifier": "telegramSendMessage",
+        "parameters": [
+          {
+            "id": "botToken",
+            "name": "Bot token",
+            "identifier": "botToken",
+            "description": "The token of the Telegram bot, as issued by @BotFather."
+          },
+          {
+            "id": "chatId",
+            "name": "Chat ID",
+            "identifier": "chatId",
+            "description": "The ID of the target chat, or the username of a channel (in the format @channelusername)."
+          },
+          {
+            "id": "text",
+            "name": "Text",
+            "identifier": "text",
+            "description": "The text of the message, 1-4096 characters."
+          },
+          {
+            "id": "parseMode",
+            "name": "Parse mode",
+            "identifier": "parseMode",
+            "description": "How Telegram formats the text: MarkdownV2 or HTML. Empty sends plain text."
+          },
+          {
+            "id": "inlineKeyboard",
+            "name": "Inline keyboard",
+            "identifier": "inlineKeyboard",
+            "description": "Rows of buttons shown below the message. A button with callback data fires the Telegram callback query event when pressed."
+          },
+          {
+            "id": "replyToMessageId",
+            "name": "Reply to message ID",
+            "identifier": "replyToMessageId",
+            "description": "The ID of a message in the same chat to reply to."
+          }
+        ],
+        "description": "Send a text message to a chat.",
+        "displayIcon": "simple:telegram",
+        "displayMessage": "Send Telegram message to ${chatId}",
+        "linkedDataTypes": [],
+        "runtimeIdentifier": "telegramSendMessage"
+      },
+      {
+        "id": "telegramSendPhoto",
+        "kind": "functionDefinition",
+        "name": "Send photo",
+        "aliases": [],
+        "version": "1.0.0",
+        "signature": "(botToken: string, chatId: string, photo: string, caption?: string, parseMode?: \"MarkdownV2\"|\"HTML\", inlineKeyboard?: TELEGRAM_INLINE_KEYBOARD_BUTTON[][], replyToMessageId?: number): TELEGRAM_MESSAGE",
+        "identifier": "telegramSendPhoto",
+        "parameters": [
+          {
+            "id": "botToken",
+            "name": "Bot token",
+            "identifier": "botToken",
+            "description": "The token of the Telegram bot, as issued by @BotFather."
+          },
+          {
+            "id": "chatId",
+            "name": "Chat ID",
+            "identifier": "chatId",
+            "description": "The ID of the target chat, or the username of a channel (in the format @channelusername)."
+          },
+          {
+            "id": "photo",
+            "name": "Photo",
+            "identifier": "photo",
+            "description": "An HTTP URL of the photo, or the file id of a photo already on Telegram."
+          },
+          {
+            "id": "caption",
+            "name": "Caption",
+            "identifier": "caption",
+            "description": "The caption shown with the photo, 0-1024 characters."
+          },
+          {
+            "id": "parseMode",
+            "name": "Parse mode",
+            "identifier": "parseMode",
+            "description": "How Telegram formats the text: MarkdownV2 or HTML. Empty sends plain text."
+          },
+          {
+            "id": "inlineKeyboard",
+            "name": "Inline keyboard",
+            "identifier": "inlineKeyboard",
+            "description": "Rows of buttons shown below the message. A button with callback data fires the Telegram callback query event when pressed."
+          },
+          {
+            "id": "replyToMessageId",
+            "name": "Reply to message ID",
+            "identifier": "replyToMessageId",
+            "description": "The ID of a message in the same chat to reply to."
+          }
+        ],
+        "description": "Send a photo to a chat.",
+        "displayIcon": "simple:telegram",
+        "displayMessage": "Send Telegram photo to ${chatId}",
+        "linkedDataTypes": [],
+        "runtimeIdentifier": "telegramSendPhoto"
+      },
+      {
+        "id": "telegramSendDocument",
+        "kind": "functionDefinition",
+        "name": "Send document",
+        "aliases": [],
+        "version": "1.0.0",
+        "signature": "(botToken: string, chatId: string, document: string, caption?: string, parseMode?: \"MarkdownV2\"|\"HTML\", inlineKeyboard?: TELEGRAM_INLINE_KEYBOARD_BUTTON[][], replyToMessageId?: number): TELEGRAM_MESSAGE",
+        "identifier": "telegramSendDocument",
+        "parameters": [
+          {
+            "id": "botToken",
+            "name": "Bot token",
+            "identifier": "botToken",
+            "description": "The token of the Telegram bot, as issued by @BotFather."
+          },
+          {
+            "id": "chatId",
+            "name": "Chat ID",
+            "identifier": "chatId",
+            "description": "The ID of the target chat, or the username of a channel (in the format @channelusername)."
+          },
+          {
+            "id": "document",
+            "name": "Document",
+            "identifier": "document",
+            "description": "An HTTP URL of the file, or the file id of a file already on Telegram."
+          },
+          {
+            "id": "caption",
+            "name": "Caption",
+            "identifier": "caption",
+            "description": "The caption shown with the document, 0-1024 characters."
+          },
+          {
+            "id": "parseMode",
+            "name": "Parse mode",
+            "identifier": "parseMode",
+            "description": "How Telegram formats the text: MarkdownV2 or HTML. Empty sends plain text."
+          },
+          {
+            "id": "inlineKeyboard",
+            "name": "Inline keyboard",
+            "identifier": "inlineKeyboard",
+            "description": "Rows of buttons shown below the message. A button with callback data fires the Telegram callback query event when pressed."
+          },
+          {
+            "id": "replyToMessageId",
+            "name": "Reply to message ID",
+            "identifier": "replyToMessageId",
+            "description": "The ID of a message in the same chat to reply to."
+          }
+        ],
+        "description": "Send a document to a chat.",
+        "displayIcon": "simple:telegram",
+        "displayMessage": "Send Telegram document to ${chatId}",
+        "linkedDataTypes": [],
+        "runtimeIdentifier": "telegramSendDocument"
+      },
+      {
+        "id": "telegramEditMessageText",
+        "kind": "functionDefinition",
+        "name": "Edit message text",
+        "aliases": [],
+        "version": "1.0.0",
+        "signature": "(botToken: string, chatId: string, messageId: number, text: string, parseMode?: \"MarkdownV2\"|\"HTML\", inlineKeyboard?: TELEGRAM_INLINE_KEYBOARD_BUTTON[][]): TELEGRAM_MESSAGE",
+        "identifier": "telegramEditMessageText",
+        "parameters": [
+          {
+            "id": "botToken",
+            "name": "Bot token",
+            "identifier": "botToken",
+            "description": "The token of the Telegram bot, as issued by @BotFather."
+          },
+          {
+            "id": "chatId",
+            "name": "Chat ID",
+            "identifier": "chatId",
+            "description": "The ID of the target chat, or the username of a channel (in the format @channelusername)."
+          },
+          {
+            "id": "messageId",
+            "name": "Message ID",
+            "identifier": "messageId",
+            "description": "The ID of the message."
+          },
+          {
+            "id": "text",
+            "name": "Text",
+            "identifier": "text",
+            "description": "The new text of the message, 1-4096 characters."
+          },
+          {
+            "id": "parseMode",
+            "name": "Parse mode",
+            "identifier": "parseMode",
+            "description": "How Telegram formats the text: MarkdownV2 or HTML. Empty sends plain text."
+          },
+          {
+            "id": "inlineKeyboard",
+            "name": "Inline keyboard",
+            "identifier": "inlineKeyboard",
+            "description": "Rows of buttons shown below the message. A button with callback data fires the Telegram callback query event when pressed."
+          }
+        ],
+        "description": "Edit the text of a message.",
+        "displayIcon": "simple:telegram",
+        "displayMessage": "Edit Telegram message ${messageId}",
+        "linkedDataTypes": [],
+        "runtimeIdentifier": "telegramEditMessageText"
+      },
+      {
+        "id": "telegramDeleteMessage",
+        "kind": "functionDefinition",
+        "name": "Delete message",
+        "aliases": [],
+        "version": "1.0.0",
+        "signature": "(botToken: string, chatId: string, messageId: number): boolean",
+        "identifier": "telegramDeleteMessage",
+        "parameters": [
+          {
+            "id": "botToken",
+            "name": "Bot token",
+            "identifier": "botToken",
+            "description": "The token of the Telegram bot, as issued by @BotFather."
+          },
+          {
+            "id": "chatId",
+            "name": "Chat ID",
+            "identifier": "chatId",
+            "description": "The ID of the target chat, or the username of a channel (in the format @channelusername)."
+          },
+          {
+            "id": "messageId",
+            "name": "Message ID",
+            "identifier": "messageId",
+            "description": "The ID of the message."
+          }
+        ],
+        "description": "Delete a message.",
+        "displayIcon": "simple:telegram",
+        "displayMessage": "Delete Telegram message ${messageId}",
+        "linkedDataTypes": [],
+        "runtimeIdentifier": "telegramDeleteMessage"
+      },
+      {
+        "id": "telegramAnswerCallbackQuery",
+        "kind": "functionDefinition",
+        "name": "Answer callback query",
+        "aliases": [],
+        "version": "1.0.0",
+        "signature": "(botToken: string, callbackQueryId: string, text?: string, showAlert?: boolean): boolean",
+        "identifier": "telegramAnswerCallbackQuery",
+        "parameters": [
+          {
+            "id": "botToken",
+            "name": "Bot token",
+            "identifier": "botToken",
+            "description": "The token of the Telegram bot, as issued by @BotFather."
+          },
+          {
+            "id": "callbackQueryId",
+            "name": "Callback query ID",
+            "identifier": "callbackQueryId",
+            "description": "The id of the callback query, as the Telegram callback query event delivers it."
+          },
+          {
+            "id": "text",
+            "name": "Text",
+            "identifier": "text",
+            "description": "A notification shown to the user, 0-200 characters. Empty shows nothing."
+          },
+          {
+            "id": "showAlert",
+            "name": "Show alert",
+            "identifier": "showAlert",
+            "description": "Show the text as an alert the user has to dismiss instead of a notification at the top."
+          }
+        ],
+        "description": "Answer an inline keyboard button press.",
+        "displayIcon": "simple:telegram",
+        "displayMessage": "Answer Telegram callback query",
+        "linkedDataTypes": [],
+        "runtimeIdentifier": "telegramAnswerCallbackQuery"
+      },
+      {
+        "id": "telegramGetChat",
+        "kind": "functionDefinition",
+        "name": "Get chat",
+        "aliases": [],
+        "version": "1.0.0",
+        "signature": "(botToken: string, chatId: string): TELEGRAM_CHAT",
+        "identifier": "telegramGetChat",
+        "parameters": [
+          {
+            "id": "botToken",
+            "name": "Bot token",
+            "identifier": "botToken",
+            "description": "The token of the Telegram bot, as issued by @BotFather."
+          },
+          {
+            "id": "chatId",
+            "name": "Chat ID",
+            "identifier": "chatId",
+            "description": "The ID of the target chat, or the username of a channel (in the format @channelusername)."
+          }
+        ],
+        "description": "Read a chat.",
+        "displayIcon": "simple:telegram",
+        "displayMessage": "Get Telegram chat ${chatId}",
+        "linkedDataTypes": [],
+        "runtimeIdentifier": "telegramGetChat"
+      },
+      {
+        "id": "telegramGetMe",
+        "kind": "functionDefinition",
+        "name": "Get bot",
+        "aliases": [],
+        "version": "1.0.0",
+        "signature": "(botToken: string): TELEGRAM_USER",
+        "identifier": "telegramGetMe",
+        "parameters": [
+          {
+            "id": "botToken",
+            "name": "Bot token",
+            "identifier": "botToken",
+            "description": "The token of the Telegram bot, as issued by @BotFather."
+          }
+        ],
+        "description": "Read the bot behind a token.",
+        "displayIcon": "simple:telegram",
+        "displayMessage": "Get Telegram bot",
+        "linkedDataTypes": [],
+        "runtimeIdentifier": "telegramGetMe"
+      }
+    ],
+    "events": [
+      {
+        "id": "TelegramMessageReceived",
+        "kind": "flowType",
+        "name": "Telegram message received",
+        "aliases": [],
+        "version": "1.0.0",
+        "settings": [],
+        "signature": "(botToken: string, webhookSecret?: string, chatId?: string): TELEGRAM_MESSAGE",
+        "identifier": "TelegramMessageReceived",
+        "description": "Triggered when the bot receives a new message - in a private chat, or in a group the bot can read.",
+        "displayIcon": "simple:telegram",
+        "displayMessage": "Telegram message received",
+        "runtimeIdentifier": "TelegramMessageReceived"
+      },
+      {
+        "id": "TelegramCallbackQuery",
+        "kind": "flowType",
+        "name": "Telegram button pressed",
+        "aliases": [],
+        "version": "1.0.0",
+        "settings": [],
+        "signature": "(botToken: string, webhookSecret?: string, chatId?: string, data?: string): TELEGRAM_CALLBACK_QUERY",
+        "identifier": "TelegramCallbackQuery",
+        "description": "Triggered when a user presses an inline keyboard button with callback data. Answer it with telegramAnswerCallbackQuery.",
+        "displayIcon": "simple:telegram",
+        "displayMessage": "Telegram button pressed",
+        "runtimeIdentifier": "TelegramCallbackQuery"
+      }
+    ],
+    "searchText": "Telegram Telegram bot integration: send and manage messages, answer inline buttons, and react to incoming bot updates. Communication telegram telegram-action code0-tech 1.0.0",
+    "updatedAt": "2026-12-12T19:38:06.259Z",
+    "createdAt": "2026-12-12T19:38:06.259Z"
+  }
+}

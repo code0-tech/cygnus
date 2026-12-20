@@ -1,0 +1,72 @@
+{
+  "en": {
+    "id": 206,
+    "title": "Jobs",
+    "customPage": false,
+    "slug": "jobs",
+    "customSlug": null,
+    "layout": [
+      {
+        "id": "6990a95041fa90fc8d755daf",
+        "heading": "Join Our Team",
+        "searchPlaceholder": "Search jobs",
+        "allLocationsLabel": "All locations",
+        "allJobTypesLabel": "All job types",
+        "allCategoriesLabel": "All categories",
+        "noJobsFoundLabel": "No jobs found for your filter.",
+        "applicationHeading": "Apply now",
+        "applicationNameLabel": "Name",
+        "applicationNamePlaceholder": "Your name",
+        "applicationEmailLabel": "Email",
+        "applicationEmailPlaceholder": "you@example.com",
+        "applicationMessageLabel": "Message",
+        "applicationMessagePlaceholder": "Tell us a bit about yourself...",
+        "applicationSubmitLabel": "Send application",
+        "blockName": null,
+        "blockType": "jobs"
+      }
+    ],
+    "meta": {
+      "title": "Jobs",
+      "description": null,
+      "image": null
+    },
+    "updatedAt": "2026-07-28T05:33:55.699Z",
+    "createdAt": "2026-07-26T18:39:14.259Z"
+  },
+  "de": {
+    "id": 206,
+    "title": "Jobs",
+    "customPage": false,
+    "slug": "jobs",
+    "customSlug": null,
+    "layout": [
+      {
+        "id": "6990a91c41fa90fc8d755dad",
+        "heading": "Trete unserem Team bei",
+        "searchPlaceholder": "Suche Jobs",
+        "allLocationsLabel": "Alle Orte",
+        "allJobTypesLabel": "Alle Typen",
+        "allCategoriesLabel": "Alle Kategorien",
+        "noJobsFoundLabel": "Keine Jobs für diesen Filter gefunden.",
+        "applicationHeading": "Apply now",
+        "applicationNameLabel": "Name",
+        "applicationNamePlaceholder": "Your name",
+        "applicationEmailLabel": "Email",
+        "applicationEmailPlaceholder": "you@example.com",
+        "applicationMessageLabel": "Message",
+        "applicationMessagePlaceholder": "Tell us a bit about yourself...",
+        "applicationSubmitLabel": "Send application",
+        "blockName": null,
+        "blockType": "jobs"
+      }
+    ],
+    "meta": {
+      "title": "Jobs",
+      "description": null,
+      "image": null
+    },
+    "updatedAt": "2026-07-28T05:33:55.699Z",
+    "createdAt": "2026-07-26T18:39:14.259Z"
+  }
+}

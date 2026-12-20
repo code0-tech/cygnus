@@ -1,0 +1,18 @@
+{
+  "en": {
+    "id": 2,
+    "alt": "Import placeholder",
+    "href": null,
+    "updatedAt": "2026-07-27T14:31:28.795Z",
+    "createdAt": "2026-07-27T14:31:28.795Z",
+    "url": "http://localhost:3000/api/media/file/payload-portable-video-placeholder-v2.mp4",
+    "thumbnailURL": null,
+    "filename": "payload-portable-video-placeholder-v2.mp4",
+    "mimeType": "video/mp4",
+    "filesize": 1494,
+    "width": null,
+    "height": null,
+    "focalX": null,
+    "focalY": null
+  }
+}

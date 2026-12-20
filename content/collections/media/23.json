@@ -1,0 +1,18 @@
+{
+  "en": {
+    "id": 23,
+    "alt": "icon",
+    "href": null,
+    "updatedAt": "2026-12-10T19:09:44.561Z",
+    "createdAt": "2026-12-10T19:09:44.560Z",
+    "url": "http://localhost:3000/api/media/file/android-chrome-192x192.png",
+    "thumbnailURL": null,
+    "filename": "android-chrome-192x192.png",
+    "mimeType": "image/png",
+    "filesize": 5973,
+    "width": 192,
+    "height": 192,
+    "focalX": 50,
+    "focalY": 50
+  }
+}

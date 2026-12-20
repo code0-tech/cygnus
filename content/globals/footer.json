@@ -1,0 +1,226 @@
+{
+  "en": {
+    "id": 1,
+    "company_name": "Code0 UG (haftungsbeschränkt)",
+    "description": "The automation world gets to the next era with the CodeZero's no-code platform. From end-to-end automation to scalable backend endpoints in no-time.",
+    "image": null,
+    "contactEmail": "nsammito@code0.tech",
+    "legalLinks": {
+      "privacy": {
+        "label": "Privacy Policy",
+        "url": "/privacy"
+      },
+      "legalNotice": {
+        "label": "Legal Notice",
+        "url": "/legal-notice"
+      },
+      "terms": {
+        "label": "Terms & Conditions",
+        "url": "/terms"
+      }
+    },
+    "socialLinks": [
+      {
+        "id": "69ed383c175c7f0a1f815f12",
+        "platform": "instagram",
+        "url": "https://instagram.com/codezero.tech/"
+      },
+      {
+        "id": "69ed3845175c7f0a1f815f13",
+        "platform": "github",
+        "url": "https://github.com/code0-tech/codezero"
+      },
+      {
+        "id": "69ed3855175c7f0a1f815f14",
+        "platform": "discord",
+        "url": "https://discord.com/invite/AyMB7DtA7P"
+      }
+    ],
+    "groups": [
+      {
+        "id": "698ec580b893c93524e025f1",
+        "items": [
+          {
+            "id": "698ec59fb893c93524e025f3",
+            "url": "/about-us",
+            "label": "About Us"
+          },
+          {
+            "id": "698edf2efee39446daeca23a",
+            "url": "/jobs",
+            "label": "Jobs"
+          },
+          {
+            "id": "6995ddab09329cbf85efcb2f",
+            "url": "/contact",
+            "label": "Contact"
+          }
+        ],
+        "heading": "Company"
+      },
+      {
+        "id": "698ec5b1b893c93524e025f7",
+        "items": [
+          {
+            "id": "69ce71c6fa51a3543d6d81eb",
+            "url": "/community-edition",
+            "label": "Community Edition"
+          },
+          {
+            "id": "69ce71c8fa51a3543d6d81ed",
+            "url": "/enterprise-edition",
+            "label": "Enterprise Edition"
+          }
+        ],
+        "heading": "Product"
+      },
+      {
+        "id": "6a575bb571869fb10ad62abc",
+        "items": [
+          {
+            "id": "6a575bd271869fb10ad62abd",
+            "url": "https://codezero.build/en/blog/codezero-faster-than-n8n",
+            "label": "CodeZero vs. n8n"
+          },
+          {
+            "id": "6a575bf371869fb10ad62abe",
+            "url": "https://codezero.build/en/blog/codezero-vs-kestra-performance-benchmark",
+            "label": "CodeZero vs. Kestra"
+          }
+        ],
+        "heading": "CodeZero alternatives"
+      },
+      {
+        "id": "6a575c0871869fb10ad62abf",
+        "items": [
+          {
+            "id": "6a575c0d71869fb10ad62ac0",
+            "url": "https://codezero.build/en/blog/codezero-x-gls",
+            "label": "Logistic automation partner GLS"
+          },
+          {
+            "id": "6a575c2271869fb10ad62ac1",
+            "url": "https://codezero.build/en/blog/codezero-x-cnap",
+            "label": "Deployment partner Akua"
+          }
+        ],
+        "heading": "Partners"
+      }
+    ],
+    "updatedAt": "2026-07-28T05:34:17.955Z",
+    "createdAt": "2026-07-26T18:22:52.620Z",
+    "globalType": "footer"
+  },
+  "de": {
+    "id": 1,
+    "company_name": "Code0 UG (haftungsbeschränkt)",
+    "description": "The automation world gets to the next era with the CodeZero's no-code platform. From end-to-end automation to scalable backend endpoints in no-time.",
+    "image": null,
+    "contactEmail": "nsammito@code0.tech",
+    "legalLinks": {
+      "privacy": {
+        "label": "Privacy Policy",
+        "url": "/privacy"
+      },
+      "legalNotice": {
+        "label": "Legal Notice",
+        "url": "/legal-notice"
+      },
+      "terms": {
+        "label": "Terms & Conditions",
+        "url": "/terms"
+      }
+    },
+    "socialLinks": [
+      {
+        "id": "69ed383c175c7f0a1f815f12",
+        "platform": "instagram",
+        "url": "https://instagram.com/codezero.tech/"
+      },
+      {
+        "id": "69ed3845175c7f0a1f815f13",
+        "platform": "github",
+        "url": "https://github.com/code0-tech/codezero"
+      },
+      {
+        "id": "69ed3855175c7f0a1f815f14",
+        "platform": "discord",
+        "url": "https://discord.com/invite/AyMB7DtA7P"
+      }
+    ],
+    "groups": [
+      {
+        "id": "698ec580b893c93524e025f1",
+        "items": [
+          {
+            "id": "698ec59fb893c93524e025f3",
+            "url": "/about-us",
+            "label": "About Us"
+          },
+          {
+            "id": "698edf2efee39446daeca23a",
+            "url": "/jobs",
+            "label": "Jobs"
+          },
+          {
+            "id": "6995ddab09329cbf85efcb2f",
+            "url": "/contact",
+            "label": "Contact"
+          }
+        ],
+        "heading": "Company"
+      },
+      {
+        "id": "698ec5b1b893c93524e025f7",
+        "items": [
+          {
+            "id": "69ce71c6fa51a3543d6d81eb",
+            "url": "/community-edition",
+            "label": "Community Edition"
+          },
+          {
+            "id": "69ce71c8fa51a3543d6d81ed",
+            "url": "/enterprise-edition",
+            "label": "Enterprise Edition"
+          }
+        ],
+        "heading": "Product"
+      },
+      {
+        "id": "6a575bb571869fb10ad62abc",
+        "items": [
+          {
+            "id": "6a575bd271869fb10ad62abd",
+            "url": "https://codezero.build/en/blog/codezero-faster-than-n8n",
+            "label": "CodeZero vs. n8n"
+          },
+          {
+            "id": "6a575bf371869fb10ad62abe",
+            "url": "https://codezero.build/en/blog/codezero-vs-kestra-performance-benchmark",
+            "label": "CodeZero vs. Kestra"
+          }
+        ],
+        "heading": "CodeZero alternatives"
+      },
+      {
+        "id": "6a575c0871869fb10ad62abf",
+        "items": [
+          {
+            "id": "6a575c0d71869fb10ad62ac0",
+            "url": "https://codezero.build/en/blog/codezero-x-gls",
+            "label": "Logistic automation partner GLS"
+          },
+          {
+            "id": "6a575c2271869fb10ad62ac1",
+            "url": "https://codezero.build/en/blog/codezero-x-cnap",
+            "label": "Deployment partner Akua"
+          }
+        ],
+        "heading": "Partners"
+      }
+    ],
+    "updatedAt": "2026-07-28T05:34:17.955Z",
+    "createdAt": "2026-07-26T18:22:52.620Z",
+    "globalType": "footer"
+  }
+}

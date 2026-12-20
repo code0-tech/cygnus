@@ -1,0 +1,164 @@
+{
+  "en": {
+    "id": 7,
+    "logo": 23,
+    "items": {
+      "items": [
+        {
+          "id": "1",
+          "href": "",
+          "order": 0,
+          "subMenuGroups": [],
+          "shortLinkGroups": [],
+          "title": "Product"
+        },
+        {
+          "id": "6a628361a461a1f0f9e1496b",
+          "href": "/actions",
+          "order": 1,
+          "subMenuGroups": [],
+          "shortLinkGroups": [],
+          "title": "Integrations"
+        },
+        {
+          "id": "5",
+          "href": "",
+          "order": 2,
+          "subMenuGroups": [],
+          "shortLinkGroups": [],
+          "title": "Use Cases"
+        },
+        {
+          "id": "3",
+          "href": "https://docs.code0.tech",
+          "order": 3,
+          "subMenuGroups": [],
+          "shortLinkGroups": [],
+          "title": "Docs"
+        },
+        {
+          "id": "4",
+          "href": "/blog",
+          "order": 4,
+          "subMenuGroups": [],
+          "shortLinkGroups": [],
+          "title": "Blog"
+        },
+        {
+          "id": "2",
+          "href": "/contact",
+          "order": 5,
+          "subMenuGroups": [],
+          "shortLinkGroups": [],
+          "title": "Contact"
+        }
+      ]
+    },
+    "buttons": {
+      "buttons": [
+        {
+          "id": "6a21c153446a82b5de12fc6c",
+          "href": "https://github.com/code0-tech",
+          "order": 0,
+          "icon": "tabler:IconBuildingWarehouse",
+          "newTab": true,
+          "variant": "normal",
+          "title": "Github"
+        },
+        {
+          "id": "6a21c20c446a82b5de12fc6e",
+          "href": "https://discord.com/invite/AyMB7DtA7P",
+          "order": 1,
+          "icon": "si:SiDiscord",
+          "newTab": true,
+          "variant": "filled",
+          "title": "Discord"
+        }
+      ]
+    },
+    "updatedAt": "2026-12-12T21:56:43.150Z",
+    "createdAt": "2026-07-27T05:15:04.113Z",
+    "globalType": "navigation"
+  },
+  "de": {
+    "id": 7,
+    "logo": 23,
+    "items": {
+      "items": [
+        {
+          "id": "1",
+          "href": "",
+          "order": 0,
+          "subMenuGroups": [],
+          "shortLinkGroups": [],
+          "title": "Product"
+        },
+        {
+          "id": "6a628361a461a1f0f9e1496b",
+          "href": "/actions",
+          "order": 1,
+          "subMenuGroups": [],
+          "shortLinkGroups": [],
+          "title": "Integrations"
+        },
+        {
+          "id": "5",
+          "href": "",
+          "order": 2,
+          "subMenuGroups": [],
+          "shortLinkGroups": [],
+          "title": "Use Cases"
+        },
+        {
+          "id": "3",
+          "href": "https://docs.code0.tech",
+          "order": 3,
+          "subMenuGroups": [],
+          "shortLinkGroups": [],
+          "title": "Docs"
+        },
+        {
+          "id": "4",
+          "href": "/blog",
+          "order": 4,
+          "subMenuGroups": [],
+          "shortLinkGroups": [],
+          "title": "Blog"
+        },
+        {
+          "id": "2",
+          "href": "/contact",
+          "order": 5,
+          "subMenuGroups": [],
+          "shortLinkGroups": [],
+          "title": "Kontakt"
+        }
+      ]
+    },
+    "buttons": {
+      "buttons": [
+        {
+          "id": "6a21c153446a82b5de12fc6c",
+          "href": "https://github.com/code0-tech",
+          "order": 0,
+          "icon": "tabler:IconBuildingWarehouse",
+          "newTab": true,
+          "variant": "normal",
+          "title": "Github"
+        },
+        {
+          "id": "6a21c20c446a82b5de12fc6e",
+          "href": "https://discord.com/invite/AyMB7DtA7P",
+          "order": 1,
+          "icon": "si:SiDiscord",
+          "newTab": true,
+          "variant": "filled",
+          "title": "Discord"
+        }
+      ]
+    },
+    "updatedAt": "2026-12-12T21:56:43.150Z",
+    "createdAt": "2026-07-27T05:15:04.113Z",
+    "globalType": "navigation"
+  }
+}

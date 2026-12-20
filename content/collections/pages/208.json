@@ -1,0 +1,109 @@
+{
+  "en": {
+    "id": 208,
+    "title": "Integrations",
+    "customPage": false,
+    "slug": "actions",
+    "customSlug": null,
+    "layout": [
+      {
+        "id": "6a6281eaa461a1f0f9e14963",
+        "badge": null,
+        "badge_link": null,
+        "heading": "All available integrations within CodeZero platform",
+        "centered": true,
+        "image": null,
+        "imageBackground": "#070514",
+        "blockName": null,
+        "texts": [],
+        "buttons": [],
+        "blockType": "hero",
+        "grainientColors": {
+          "color1": "#7AF69A",
+          "color2": "#72C9F8",
+          "color3": "#070514",
+          "backgroundColor": "#070514"
+        }
+      },
+      {
+        "id": "6a6277caa461a1f0f9e14954",
+        "sectionHeading": "Find the actions that connect your \\n tools into one automated workflow",
+        "sectionLayout": "left",
+        "sectionDescription": "",
+        "searchPlaceholder": "Search actions",
+        "sortNewestLabel": "Newest",
+        "sortOldestLabel": "Oldest",
+        "loadMoreLabel": "Load more",
+        "noActionsFoundLabel": "No actions found for your search.",
+        "allCategoriesLabel": "All Categories",
+        "blockName": null,
+        "blockType": "actionList",
+        "sectionLinkButton": {
+          "label": null,
+          "url": null
+        },
+        "categoryLabels": {
+          "ai": "AI",
+          "analytics": "Analytics",
+          "communication": "Communication",
+          "cybersecurity": "Cybersecurity",
+          "dataStorage": "Data & Storage",
+          "developerTools": "Developer Tools",
+          "development": "Development",
+          "financeAccounting": "Finance & Accounting",
+          "hitl": "HITL",
+          "marketing": "Marketing",
+          "miscellaneous": "Miscellaneous",
+          "productivity": "Productivity",
+          "sales": "Sales",
+          "utility": "Utility"
+        }
+      },
+      {
+        "id": "6a6282eca461a1f0f9e14965",
+        "sectionHeading": null,
+        "sectionDescription": null,
+        "blockName": null,
+        "items": [
+          {
+            "id": "6a6282fda461a1f0f9e14966",
+            "question": "  Is CodeZero free to use?",
+            "answer": "Yes. The Community Edition is open source and self-hosted at no cost, including all integrations. The Enterprise Edition adds features like SSO, audit logs, and dedicated support."
+          },
+          {
+            "id": "6a62830aa461a1f0f9e14967",
+            "question": "Do I need to write code to use the integration?",
+            "answer": "No. Every function is available as a drag-and-drop node in the visual workflow builder. If you want more control, you can still drop into code anywhere in a flow."
+          },
+          {
+            "id": "6a628319a461a1f0f9e14968",
+            "question": "Where does my data go?",
+            "answer": "Nowhere but your own infrastructure. CodeZero is self-hosted, so credentials and payloads stay on your servers — we never see or store them."
+          },
+          {
+            "id": "6a628324a461a1f0f9e14969",
+            "question": "Can I combine this integration with other services in one workflow?",
+            "answer": "Yes. Any action can be chained with any other integration, plus HTTP requests, database queries, conditionals and loops."
+          },
+          {
+            "id": "6a62832da461a1f0f9e1496a",
+            "question": "Can I build my own integration if one is missing?",
+            "answer": "Yes. Integrations are open source and can be built with our SDK, then run in your own instance or contributed back to the public directory."
+          }
+        ],
+        "blockType": "faq",
+        "sectionLinkButton": {
+          "label": null,
+          "url": null
+        }
+      }
+    ],
+    "meta": {
+      "title": "Integrations",
+      "description": null,
+      "image": null
+    },
+    "updatedAt": "2026-07-28T05:33:51.312Z",
+    "createdAt": "2026-07-26T18:39:14.540Z"
+  }
+}

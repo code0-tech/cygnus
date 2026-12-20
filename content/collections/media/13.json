@@ -1,0 +1,18 @@
+{
+  "en": {
+    "id": 13,
+    "alt": "ai_integrate",
+    "href": null,
+    "updatedAt": "2026-11-25T17:44:34.858Z",
+    "createdAt": "2026-11-25T17:44:34.858Z",
+    "url": "http://localhost:3000/api/media/file/Integrate_AI-1.png",
+    "thumbnailURL": null,
+    "filename": "Integrate_AI-1.png",
+    "mimeType": "image/png",
+    "filesize": 74648,
+    "width": 1920,
+    "height": 1080,
+    "focalX": 50,
+    "focalY": 50
+  }
+}

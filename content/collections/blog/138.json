@@ -1,0 +1,646 @@
+{
+  "en": {
+    "id": 138,
+    "title": "Mastering member management in CodeZero organisations",
+    "slug": "member-management-feature",
+    "isPinned": false,
+    "category": null,
+    "author": 7,
+    "content": {
+      "root": {
+        "type": "root",
+        "format": "",
+        "indent": 0,
+        "version": 1,
+        "children": [
+          {
+            "type": "paragraph",
+            "format": "",
+            "indent": 0,
+            "version": 1,
+            "children": [
+              {
+                "mode": "normal",
+                "text": "Automation is rarely a solo endeavor. As processes become more integrated into a company’s core operations, the need for secure, structured, and fine-grained user management becomes paramount. At CodeZero, we provide a comprehensive Member Management system designed to facilitate seamless collaboration while maintaining strict security standards.",
+                "type": "text",
+                "style": "",
+                "detail": 0,
+                "format": 0,
+                "version": 1
+              }
+            ],
+            "direction": null,
+            "textStyle": "",
+            "textFormat": 0
+          },
+          {
+            "tag": "h2",
+            "type": "heading",
+            "format": "",
+            "indent": 0,
+            "version": 1,
+            "children": [
+              {
+                "mode": "normal",
+                "text": "The Foundation of Collaborative Workspaces",
+                "type": "text",
+                "style": "",
+                "detail": 0,
+                "format": 0,
+                "version": 1
+              }
+            ],
+            "direction": null
+          },
+          {
+            "type": "paragraph",
+            "format": "",
+            "indent": 0,
+            "version": 1,
+            "children": [
+              {
+                "mode": "normal",
+                "text": "In CodeZero, collaboration happens within the context of Organizations and Projects. The \"Members\" section is your central command for seeing exactly who has access to your automation ecosystem. Whether you are working with internal developers or external stakeholders, the interface provides a clear overview of every participant in your workspace.",
+                "type": "text",
+                "style": "",
+                "detail": 0,
+                "format": 0,
+                "version": 1
+              }
+            ],
+            "direction": null,
+            "textStyle": "",
+            "textFormat": 0
+          },
+          {
+            "id": "69e00dc8d0a8d142deb44099",
+            "type": "upload",
+            "value": 32,
+            "fields": null,
+            "format": "",
+            "version": 3,
+            "relationTo": "media"
+          },
+          {
+            "type": "paragraph",
+            "format": "",
+            "indent": 0,
+            "version": 1,
+            "children": [],
+            "direction": null,
+            "textStyle": "",
+            "textFormat": 0
+          },
+          {
+            "tag": "h2",
+            "type": "heading",
+            "format": "",
+            "indent": 0,
+            "version": 1,
+            "children": [
+              {
+                "mode": "normal",
+                "text": "Seamless Onboarding: Adding New Talent",
+                "type": "text",
+                "style": "",
+                "detail": 0,
+                "format": 0,
+                "version": 1
+              }
+            ],
+            "direction": null
+          },
+          {
+            "type": "paragraph",
+            "format": "",
+            "indent": 0,
+            "version": 1,
+            "children": [
+              {
+                "mode": "normal",
+                "text": "Bringing new members into your project should be frictionless. CodeZero allows administrators to quickly add users to a project or organization. This streamlined onboarding process ensures that team members can get to work immediately without navigating complex setup hurdles.",
+                "type": "text",
+                "style": "",
+                "detail": 0,
+                "format": 0,
+                "version": 1
+              }
+            ],
+            "direction": null,
+            "textStyle": "",
+            "textFormat": 0
+          },
+          {
+            "id": "69e00dd2d0a8d142deb4409a",
+            "type": "upload",
+            "value": 35,
+            "fields": null,
+            "format": "",
+            "version": 3,
+            "relationTo": "media"
+          },
+          {
+            "type": "paragraph",
+            "format": "",
+            "indent": 0,
+            "version": 1,
+            "children": [],
+            "direction": null,
+            "textStyle": "",
+            "textFormat": 0
+          },
+          {
+            "tag": "h2",
+            "type": "heading",
+            "format": "",
+            "indent": 0,
+            "version": 1,
+            "children": [
+              {
+                "mode": "normal",
+                "text": "Fine-Grained Permissions: Defining Roles",
+                "type": "text",
+                "style": "",
+                "detail": 0,
+                "format": 0,
+                "version": 1
+              }
+            ],
+            "direction": null
+          },
+          {
+            "type": "paragraph",
+            "format": "",
+            "indent": 0,
+            "version": 1,
+            "children": [
+              {
+                "mode": "normal",
+                "text": "Security in automation means ensuring that users only have the permissions they truly need. CodeZero utilizes a robust Role-Based Access Control (RBAC) system. Administrators can assign specific roles—such as Owner, Maintainer, or Member—to define exactly what an individual can do, from managing high-level organizational settings to simply editing specific flows.",
+                "type": "text",
+                "style": "",
+                "detail": 0,
+                "format": 0,
+                "version": 1
+              }
+            ],
+            "direction": null,
+            "textStyle": "",
+            "textFormat": 0
+          },
+          {
+            "id": "69e00ddad0a8d142deb4409b",
+            "type": "upload",
+            "value": 34,
+            "fields": null,
+            "format": "",
+            "version": 3,
+            "relationTo": "media"
+          },
+          {
+            "type": "paragraph",
+            "format": "",
+            "indent": 0,
+            "version": 1,
+            "children": [],
+            "direction": null,
+            "textStyle": "",
+            "textFormat": 0
+          },
+          {
+            "tag": "h2",
+            "type": "heading",
+            "format": "",
+            "indent": 0,
+            "version": 1,
+            "children": [
+              {
+                "mode": "normal",
+                "text": "Maintaining a Clean Workspace",
+                "type": "text",
+                "style": "",
+                "detail": 0,
+                "format": 0,
+                "version": 1
+              }
+            ],
+            "direction": null
+          },
+          {
+            "type": "paragraph",
+            "format": "",
+            "indent": 0,
+            "version": 1,
+            "children": [
+              {
+                "mode": "normal",
+                "text": "As teams evolve, so do their access requirements. CodeZero makes it easy to audit and adjust your member list. If a team member changes roles or leaves a project, administrators can revoke access or remove members instantly, ensuring that your automation infrastructure remains secure and up-to-date.",
+                "type": "text",
+                "style": "",
+                "detail": 0,
+                "format": 0,
+                "version": 1
+              }
+            ],
+            "direction": null,
+            "textStyle": "",
+            "textFormat": 0
+          },
+          {
+            "id": "69e00de7d0a8d142deb4409c",
+            "type": "upload",
+            "value": 33,
+            "fields": null,
+            "format": "",
+            "version": 3,
+            "relationTo": "media"
+          },
+          {
+            "type": "paragraph",
+            "format": "",
+            "indent": 0,
+            "version": 1,
+            "children": [],
+            "direction": null,
+            "textStyle": "",
+            "textFormat": 0
+          },
+          {
+            "tag": "h2",
+            "type": "heading",
+            "format": "",
+            "indent": 0,
+            "version": 1,
+            "children": [
+              {
+                "mode": "normal",
+                "text": "Conclusion: Secure Teamwork for Complex Workflows",
+                "type": "text",
+                "style": "",
+                "detail": 0,
+                "format": 0,
+                "version": 1
+              }
+            ],
+            "direction": null
+          },
+          {
+            "type": "paragraph",
+            "format": "",
+            "indent": 0,
+            "version": 1,
+            "children": [
+              {
+                "mode": "normal",
+                "text": "CodeZero’s Member Management is built for teams that value both speed and security. By providing clear visibility into user roles and making access control intuitive, we empower organizations to build complex automated systems together. True scalability is not just about the number of flows you run—it is about how effectively your team can manage them together.",
+                "type": "text",
+                "style": "",
+                "detail": 0,
+                "format": 0,
+                "version": 1
+              }
+            ],
+            "direction": null,
+            "textStyle": "",
+            "textFormat": 0
+          }
+        ],
+        "direction": null
+      }
+    },
+    "readingTimeMinutes": 2,
+    "shortDescription": "Empower your team with CodeZero’s robust Member Management. Learn how to onboard users, assign fine-grained roles, and secure your automation workflows through intuitive, enterprise-grade access control.",
+    "heroImage": null,
+    "heroMediaType": "image",
+    "heroPlaygroundUrl": null,
+    "meta": {
+      "title": "Mastering member management in CodeZero organisations",
+      "description": "Empower your team with CodeZero’s robust Member Management. Learn how to onboard users, assign fine-grained roles, and secure your automation workflows through intuitive, enterprise-grade access control.",
+      "image": null
+    },
+    "updatedAt": "2026-07-28T05:34:13.557Z",
+    "createdAt": "2026-07-27T05:14:59.574Z"
+  },
+  "de": {
+    "id": 138,
+    "title": "Mastering member management in CodeZero organisations",
+    "slug": "member-management-feature",
+    "isPinned": false,
+    "category": null,
+    "author": 7,
+    "content": {
+      "root": {
+        "type": "root",
+        "format": "",
+        "indent": 0,
+        "version": 1,
+        "children": [
+          {
+            "type": "paragraph",
+            "format": "",
+            "indent": 0,
+            "version": 1,
+            "children": [
+              {
+                "mode": "normal",
+                "text": "Automation is rarely a solo endeavor. As processes become more integrated into a company’s core operations, the need for secure, structured, and fine-grained user management becomes paramount. At CodeZero, we provide a comprehensive Member Management system designed to facilitate seamless collaboration while maintaining strict security standards.",
+                "type": "text",
+                "style": "",
+                "detail": 0,
+                "format": 0,
+                "version": 1
+              }
+            ],
+            "direction": null,
+            "textStyle": "",
+            "textFormat": 0
+          },
+          {
+            "tag": "h2",
+            "type": "heading",
+            "format": "",
+            "indent": 0,
+            "version": 1,
+            "children": [
+              {
+                "mode": "normal",
+                "text": "The Foundation of Collaborative Workspaces",
+                "type": "text",
+                "style": "",
+                "detail": 0,
+                "format": 0,
+                "version": 1
+              }
+            ],
+            "direction": null
+          },
+          {
+            "type": "paragraph",
+            "format": "",
+            "indent": 0,
+            "version": 1,
+            "children": [
+              {
+                "mode": "normal",
+                "text": "In CodeZero, collaboration happens within the context of Organizations and Projects. The \"Members\" section is your central command for seeing exactly who has access to your automation ecosystem. Whether you are working with internal developers or external stakeholders, the interface provides a clear overview of every participant in your workspace.",
+                "type": "text",
+                "style": "",
+                "detail": 0,
+                "format": 0,
+                "version": 1
+              }
+            ],
+            "direction": null,
+            "textStyle": "",
+            "textFormat": 0
+          },
+          {
+            "id": "69e00dc8d0a8d142deb44099",
+            "type": "upload",
+            "value": 32,
+            "fields": null,
+            "format": "",
+            "version": 3,
+            "relationTo": "media"
+          },
+          {
+            "type": "paragraph",
+            "format": "",
+            "indent": 0,
+            "version": 1,
+            "children": [],
+            "direction": null,
+            "textStyle": "",
+            "textFormat": 0
+          },
+          {
+            "tag": "h2",
+            "type": "heading",
+            "format": "",
+            "indent": 0,
+            "version": 1,
+            "children": [
+              {
+                "mode": "normal",
+                "text": "Seamless Onboarding: Adding New Talent",
+                "type": "text",
+                "style": "",
+                "detail": 0,
+                "format": 0,
+                "version": 1
+              }
+            ],
+            "direction": null
+          },
+          {
+            "type": "paragraph",
+            "format": "",
+            "indent": 0,
+            "version": 1,
+            "children": [
+              {
+                "mode": "normal",
+                "text": "Bringing new members into your project should be frictionless. CodeZero allows administrators to quickly add users to a project or organization. This streamlined onboarding process ensures that team members can get to work immediately without navigating complex setup hurdles.",
+                "type": "text",
+                "style": "",
+                "detail": 0,
+                "format": 0,
+                "version": 1
+              }
+            ],
+            "direction": null,
+            "textStyle": "",
+            "textFormat": 0
+          },
+          {
+            "id": "69e00dd2d0a8d142deb4409a",
+            "type": "upload",
+            "value": 35,
+            "fields": null,
+            "format": "",
+            "version": 3,
+            "relationTo": "media"
+          },
+          {
+            "type": "paragraph",
+            "format": "",
+            "indent": 0,
+            "version": 1,
+            "children": [],
+            "direction": null,
+            "textStyle": "",
+            "textFormat": 0
+          },
+          {
+            "tag": "h2",
+            "type": "heading",
+            "format": "",
+            "indent": 0,
+            "version": 1,
+            "children": [
+              {
+                "mode": "normal",
+                "text": "Fine-Grained Permissions: Defining Roles",
+                "type": "text",
+                "style": "",
+                "detail": 0,
+                "format": 0,
+                "version": 1
+              }
+            ],
+            "direction": null
+          },
+          {
+            "type": "paragraph",
+            "format": "",
+            "indent": 0,
+            "version": 1,
+            "children": [
+              {
+                "mode": "normal",
+                "text": "Security in automation means ensuring that users only have the permissions they truly need. CodeZero utilizes a robust Role-Based Access Control (RBAC) system. Administrators can assign specific roles—such as Owner, Maintainer, or Member—to define exactly what an individual can do, from managing high-level organizational settings to simply editing specific flows.",
+                "type": "text",
+                "style": "",
+                "detail": 0,
+                "format": 0,
+                "version": 1
+              }
+            ],
+            "direction": null,
+            "textStyle": "",
+            "textFormat": 0
+          },
+          {
+            "id": "69e00ddad0a8d142deb4409b",
+            "type": "upload",
+            "value": 34,
+            "fields": null,
+            "format": "",
+            "version": 3,
+            "relationTo": "media"
+          },
+          {
+            "type": "paragraph",
+            "format": "",
+            "indent": 0,
+            "version": 1,
+            "children": [],
+            "direction": null,
+            "textStyle": "",
+            "textFormat": 0
+          },
+          {
+            "tag": "h2",
+            "type": "heading",
+            "format": "",
+            "indent": 0,
+            "version": 1,
+            "children": [
+              {
+                "mode": "normal",
+                "text": "Maintaining a Clean Workspace",
+                "type": "text",
+                "style": "",
+                "detail": 0,
+                "format": 0,
+                "version": 1
+              }
+            ],
+            "direction": null
+          },
+          {
+            "type": "paragraph",
+            "format": "",
+            "indent": 0,
+            "version": 1,
+            "children": [
+              {
+                "mode": "normal",
+                "text": "As teams evolve, so do their access requirements. CodeZero makes it easy to audit and adjust your member list. If a team member changes roles or leaves a project, administrators can revoke access or remove members instantly, ensuring that your automation infrastructure remains secure and up-to-date.",
+                "type": "text",
+                "style": "",
+                "detail": 0,
+                "format": 0,
+                "version": 1
+              }
+            ],
+            "direction": null,
+            "textStyle": "",
+            "textFormat": 0
+          },
+          {
+            "id": "69e00de7d0a8d142deb4409c",
+            "type": "upload",
+            "value": 33,
+            "fields": null,
+            "format": "",
+            "version": 3,
+            "relationTo": "media"
+          },
+          {
+            "type": "paragraph",
+            "format": "",
+            "indent": 0,
+            "version": 1,
+            "children": [],
+            "direction": null,
+            "textStyle": "",
+            "textFormat": 0
+          },
+          {
+            "tag": "h2",
+            "type": "heading",
+            "format": "",
+            "indent": 0,
+            "version": 1,
+            "children": [
+              {
+                "mode": "normal",
+                "text": "Conclusion: Secure Teamwork for Complex Workflows",
+                "type": "text",
+                "style": "",
+                "detail": 0,
+                "format": 0,
+                "version": 1
+              }
+            ],
+            "direction": null
+          },
+          {
+            "type": "paragraph",
+            "format": "",
+            "indent": 0,
+            "version": 1,
+            "children": [
+              {
+                "mode": "normal",
+                "text": "CodeZero’s Member Management is built for teams that value both speed and security. By providing clear visibility into user roles and making access control intuitive, we empower organizations to build complex automated systems together. True scalability is not just about the number of flows you run—it is about how effectively your team can manage them together.",
+                "type": "text",
+                "style": "",
+                "detail": 0,
+                "format": 0,
+                "version": 1
+              }
+            ],
+            "direction": null,
+            "textStyle": "",
+            "textFormat": 0
+          }
+        ],
+        "direction": null
+      }
+    },
+    "readingTimeMinutes": 2,
+    "shortDescription": "Empower your team with CodeZero’s robust Member Management. Learn how to onboard users, assign fine-grained roles, and secure your automation workflows through intuitive, enterprise-grade access control.",
+    "heroImage": null,
+    "heroMediaType": "image",
+    "heroPlaygroundUrl": null,
+    "meta": {
+      "title": "Mastering member management in CodeZero organisations",
+      "description": "Empower your team with CodeZero’s robust Member Management. Learn how to onboard users, assign fine-grained roles, and secure your automation workflows through intuitive, enterprise-grade access control.",
+      "image": null
+    },
+    "updatedAt": "2026-07-28T05:34:13.557Z",
+    "createdAt": "2026-07-27T05:14:59.574Z"
+  }
+}

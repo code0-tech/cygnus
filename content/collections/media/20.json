@@ -1,0 +1,18 @@
+{
+  "en": {
+    "id": 20,
+    "alt": "Shopware test module",
+    "href": null,
+    "updatedAt": "2026-12-07T08:16:41.348Z",
+    "createdAt": "2026-12-07T08:16:41.348Z",
+    "url": "http://localhost:3000/api/media/file/shopware-test-module.json",
+    "thumbnailURL": null,
+    "filename": "shopware-test-module.json",
+    "mimeType": "application/json",
+    "filesize": 493,
+    "width": null,
+    "height": null,
+    "focalX": null,
+    "focalY": null
+  }
+}

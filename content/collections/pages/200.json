@@ -1,0 +1,349 @@
+{
+  "en": {
+    "id": 200,
+    "title": "Realise your private project for free without coding",
+    "customPage": false,
+    "slug": "community-edition",
+    "customSlug": null,
+    "layout": [
+      {
+        "id": "69fa395bfd6e97f210f22b96",
+        "badge": null,
+        "badge_link": null,
+        "heading": "Realise your private project for free without coding",
+        "centered": true,
+        "image": null,
+        "imageBackground": null,
+        "blockName": null,
+        "texts": [
+          {
+            "id": "69fa397efd6e97f210f22b98",
+            "text": "Automate your smart home, build chatbots or just play around. Every great idea starts at zero. Start with CodeZero."
+          }
+        ],
+        "buttons": [
+          {
+            "id": "69fa3985fd6e97f210f22b9a",
+            "label": "Self-host our first beta release",
+            "url": "https://github.com/code0-tech/codezero/releases/tag/0.0.0-canary-2356067148-c06e576791513b10dbcb10aa3b0420b87178a205",
+            "variant": "normal"
+          }
+        ],
+        "blockType": "hero",
+        "grainientColors": {
+          "color1": "#10213a",
+          "color2": "#f872e2",
+          "color3": "#f8f172",
+          "backgroundColor": "#0b1324"
+        }
+      },
+      {
+        "id": "69fa39bafd6e97f210f22ba0",
+        "sectionHeading": null,
+        "sectionLayout": "center",
+        "cardPlacement": "alternate",
+        "sectionDescription": null,
+        "blockName": null,
+        "cards": [
+          {
+            "id": "69fa39befd6e97f210f22ba2",
+            "label": "Manage your workflows within projects",
+            "title": "Manage your workflows within projects",
+            "description": "Streamline your automation management with CodeZero Projects. Learn how to organize workflows, manage team roles, and scale your business logic within a secure, modular workspace designed for enterprise-grade orchestration.",
+            "mediaType": "image",
+            "image": null,
+            "playgroundUrl": null,
+            "showImageBorder": true,
+            "mask": [],
+            "bulletPoints": [
+              "Projects"
+            ],
+            "link": {
+              "label": "Learn more about projects",
+              "url": "/blog/project-feature"
+            }
+          },
+          {
+            "id": "69fa39dbfd6e97f210f22ba4",
+            "label": "Manage your employees and grant permissions",
+            "title": "Manage your employees and grant permissions",
+            "description": "Empower your team with CodeZero’s robust Member Management. Learn how to onboard users, assign fine-grained roles, and secure your automation workflows through intuitive, enterprise-grade access control.",
+            "mediaType": "image",
+            "image": null,
+            "playgroundUrl": null,
+            "showImageBorder": true,
+            "mask": [],
+            "bulletPoints": [
+              "team",
+              "permission management"
+            ],
+            "link": {
+              "label": "Learn more about teams",
+              "url": "/blog/member-management-feature"
+            }
+          },
+          {
+            "id": "69fa39fffd6e97f210f22ba6",
+            "label": "Your data stays your data",
+            "title": "Your data stays your data",
+            "description": "With our different available deployment options you can choose weither your workflows are executed within your infrastructure or our cloud solution.",
+            "mediaType": "image",
+            "image": null,
+            "playgroundUrl": null,
+            "showImageBorder": true,
+            "mask": [],
+            "bulletPoints": [
+              "Deployment",
+              "Your data",
+              "Infrastructure"
+            ],
+            "link": {
+              "label": "Learn more about deployment",
+              "url": "/blog/runtime-type-feature"
+            }
+          },
+          {
+            "id": "69fa3a21fd6e97f210f22ba8",
+            "label": "No need to hire costly developers any more.",
+            "title": "No need to hire costly developers any more.",
+            "description": "With CodeZero everyone is able to build complex workflows and integrate them into your already existing infrastructure. Integrate AI or complex end-to-end automations into your business processes.",
+            "mediaType": "image",
+            "image": null,
+            "playgroundUrl": null,
+            "showImageBorder": true,
+            "mask": [],
+            "bulletPoints": [
+              "Automations",
+              "End-to-End automations",
+              "AI Integration",
+              "Reduce costs"
+            ],
+            "link": {
+              "label": "Learn more about our workflow builder",
+              "url": "/blog/flow-builder-node-feature"
+            }
+          }
+        ],
+        "blockType": "offsetCards",
+        "sectionLinkButton": {
+          "label": null,
+          "url": null
+        }
+      },
+      {
+        "id": "69fa3a52fd6e97f210f22baa",
+        "heading": "How to install",
+        "subheading": "Simply clone the latest release from our GitHub repository and adjust your initial credentials and select the Community Edition. For more information visit our documentation page under docs.code0.tech.",
+        "label": "Install",
+        "language": null,
+        "code": "git clone --branch 0.0.0-canary-2651542634-50d3520bc2ff01a6c1d022ed69a48417bbd4259d https://github.com/code0-tech/codezero.git\ncd codezero/docker-compose/\nnano .env //adjust your INITIAL_ROOT_PASSWORD and INITIAL_ROOT_MAIL and select IMAGE_EDITION as ce\ndocker compose up -d",
+        "blockName": null,
+        "blockType": "install"
+      },
+      {
+        "id": "69cea8fdd0cd360346d128fa",
+        "heading": "Realise your private project for free without coding",
+        "subheading": "Automate your smart home, build chatbots or just play around. Every great idea starts at zero. Start with CodeZero.",
+        "blockName": null,
+        "glowColors": [],
+        "blockType": "cta",
+        "ctaLink": {
+          "label": "Self-host our first beta release",
+          "url": "https://github.com/code0-tech/codezero/releases/tag/0.0.0-canary-2651542634-50d3520bc2ff01a6c1d022ed69a48417bbd4259d"
+        }
+      },
+      {
+        "id": "6b0fbcded32410a9d44e7889",
+        "badge": null,
+        "badge_link": null,
+        "heading": "Tes wide hero",
+        "image": 16,
+        "showImageBorder": true,
+        "blockName": null,
+        "mask": [],
+        "texts": [
+          {
+            "id": "6b0fbce4d32410a9d44e788b",
+            "text": "test"
+          }
+        ],
+        "buttons": [],
+        "blockType": "widehero",
+        "colors": {
+          "color1": null,
+          "color2": null,
+          "color3": null
+        }
+      }
+    ],
+    "meta": {
+      "title": "Realise your private project for free without coding",
+      "description": "Build free automations without coding. Use CodeZero Community Edition for smart homes, chatbots, and more. Self-host our first beta release today.",
+      "image": null
+    },
+    "updatedAt": "2026-12-02T06:39:27.406Z",
+    "createdAt": "2026-07-27T05:14:49.237Z"
+  },
+  "de": {
+    "id": 200,
+    "title": "Realise your private project for free without coding",
+    "customPage": false,
+    "slug": "community-edition",
+    "customSlug": null,
+    "layout": [
+      {
+        "id": "6a48f650a483840032272f9f",
+        "badge": null,
+        "badge_link": null,
+        "heading": "Realise your private project for free without coding",
+        "centered": true,
+        "image": null,
+        "imageBackground": null,
+        "blockName": null,
+        "texts": [
+          {
+            "id": "6a48f650a483840032272f9d",
+            "text": "Automate your smart home, build chatbots or just play around. Every great idea starts at zero. Start with CodeZero."
+          }
+        ],
+        "buttons": [
+          {
+            "id": "6a48f650a483840032272f9e",
+            "label": "Self-host our first beta release",
+            "url": "https://github.com/code0-tech/codezero/releases/tag/0.0.0-canary-2356067148-c06e576791513b10dbcb10aa3b0420b87178a205",
+            "variant": "normal"
+          }
+        ],
+        "blockType": "hero",
+        "grainientColors": {
+          "color1": "#10213a",
+          "color2": "#f872e2",
+          "color3": "#f8f172",
+          "backgroundColor": "#0b1324"
+        }
+      },
+      {
+        "id": "6a48f650a483840032272fa4",
+        "sectionHeading": null,
+        "sectionLayout": "center",
+        "cardPlacement": "alternate",
+        "sectionDescription": null,
+        "blockName": null,
+        "cards": [
+          {
+            "id": "6a48f650a483840032272fa0",
+            "label": "Manage your workflows within projects",
+            "title": "Manage your workflows within projects",
+            "description": "Streamline your automation management with CodeZero Projects. Learn how to organize workflows, manage team roles, and scale your business logic within a secure, modular workspace designed for enterprise-grade orchestration.",
+            "mediaType": "image",
+            "image": null,
+            "playgroundUrl": null,
+            "showImageBorder": true,
+            "mask": [],
+            "bulletPoints": [
+              "Projects"
+            ],
+            "link": {
+              "label": "Learn more about projects",
+              "url": "/blog/project-feature"
+            }
+          },
+          {
+            "id": "6a48f650a483840032272fa1",
+            "label": "Manage your employees and grant permissions",
+            "title": "Manage your employees and grant permissions",
+            "description": "Empower your team with CodeZero’s robust Member Management. Learn how to onboard users, assign fine-grained roles, and secure your automation workflows through intuitive, enterprise-grade access control.",
+            "mediaType": "image",
+            "image": null,
+            "playgroundUrl": null,
+            "showImageBorder": true,
+            "mask": [],
+            "bulletPoints": [
+              "team",
+              "permission management"
+            ],
+            "link": {
+              "label": "Learn more about teams",
+              "url": "/blog/member-management-feature"
+            }
+          },
+          {
+            "id": "6a48f650a483840032272fa2",
+            "label": "Your data stays your data",
+            "title": "Your data stays your data",
+            "description": "With our different available deployment options you can choose weither your workflows are executed within your infrastructure or our cloud solution.",
+            "mediaType": "image",
+            "image": null,
+            "playgroundUrl": null,
+            "showImageBorder": true,
+            "mask": [],
+            "bulletPoints": [
+              "Deployment",
+              "Your data",
+              "Infrastructure"
+            ],
+            "link": {
+              "label": "Learn more about deployment",
+              "url": "/blog/runtime-type-feature"
+            }
+          },
+          {
+            "id": "6a48f650a483840032272fa3",
+            "label": "No need to hire costly developers any more.",
+            "title": "No need to hire costly developers any more.",
+            "description": "With CodeZero everyone is able to build complex workflows and integrate them into your already existing infrastructure. Integrate AI or complex end-to-end automations into your business processes.",
+            "mediaType": "image",
+            "image": null,
+            "playgroundUrl": null,
+            "showImageBorder": true,
+            "mask": [],
+            "bulletPoints": [
+              "Automations",
+              "End-to-End automations",
+              "AI Integration",
+              "Reduce costs"
+            ],
+            "link": {
+              "label": "Learn more about our workflow builder",
+              "url": "/blog/flow-builder-node-feature"
+            }
+          }
+        ],
+        "blockType": "offsetCards",
+        "sectionLinkButton": {
+          "label": null,
+          "url": null
+        }
+      },
+      {
+        "id": "6a48f650a483840032272fa5",
+        "heading": "How to install",
+        "subheading": "Simply clone the latest release from our GitHub repository and adjust your initial credentials and select the Community Edition. For more information visit our documentation page under docs.code0.tech.",
+        "label": "Install",
+        "language": null,
+        "code": "git clone --branch 0.0.0-canary-2651542634-50d3520bc2ff01a6c1d022ed69a48417bbd4259d https://github.com/code0-tech/codezero.git\ncd codezero/docker-compose/\nnano .env //adjust your INITIAL_ROOT_PASSWORD and INITIAL_ROOT_MAIL and select IMAGE_EDITION as ce\ndocker compose up -d",
+        "blockName": null,
+        "blockType": "install"
+      },
+      {
+        "id": "6a48f650a483840032272fa6",
+        "heading": "Realise your private project for free without coding",
+        "subheading": "Automate your smart home, build chatbots or just play around. Every great idea starts at zero. Start with CodeZero.",
+        "blockName": null,
+        "glowColors": [],
+        "blockType": "cta",
+        "ctaLink": {
+          "label": "Self-host our first beta release",
+          "url": "https://github.com/code0-tech/codezero/releases/tag/0.0.0-canary-2651542634-50d3520bc2ff01a6c1d022ed69a48417bbd4259d"
+        }
+      }
+    ],
+    "meta": {
+      "title": "Realise your private project for free without coding",
+      "description": "Build free automations without coding. Use CodeZero Community Edition for smart homes, chatbots, and more. Self-host our first beta release today.",
+      "image": null
+    },
+    "updatedAt": "2026-12-02T06:39:27.406Z",
+    "createdAt": "2026-07-27T05:14:49.237Z"
+  }
+}

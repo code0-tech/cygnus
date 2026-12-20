@@ -1,0 +1,18 @@
+{
+  "en": {
+    "id": 15,
+    "alt": "zrwehe",
+    "href": null,
+    "updatedAt": "2026-12-02T06:24:52.838Z",
+    "createdAt": "2026-12-02T06:24:52.838Z",
+    "url": "http://localhost:3000/api/media/file/Aspect-ratio-16x9.svg.webp",
+    "thumbnailURL": null,
+    "filename": "Aspect-ratio-16x9.svg.webp",
+    "mimeType": "image/webp",
+    "filesize": 10444,
+    "width": 1280,
+    "height": 738,
+    "focalX": 50,
+    "focalY": 50
+  }
+}

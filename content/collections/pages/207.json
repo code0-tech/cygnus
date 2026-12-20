@@ -1,0 +1,836 @@
+{
+  "en": {
+    "id": 207,
+    "title": "Open-Source No-Code Automation & AI Orchestration",
+    "customPage": false,
+    "slug": "main",
+    "customSlug": null,
+    "layout": [
+      {
+        "id": "6a4e4e78189b670033304114",
+        "badge": "v0.0.0-canary-2651542634",
+        "badge_link": "https://github.com/code0-tech/codezero/releases/tag/0.0.0-canary-2651542634-50d3520bc2ff01a6c1d022ed69a48417bbd4259d",
+        "heading": "Every great idea starts at zero. Start with CodeZero.",
+        "centered": false,
+        "image": null,
+        "imageBackground": null,
+        "blockName": null,
+        "texts": [
+          {
+            "id": "6a4e4e78189b670033304110",
+            "text": "The automation world gets to the next era with the CodeZero's no-code platform."
+          },
+          {
+            "id": "6a4e4e78189b670033304111",
+            "text": "From end-to-end automation to scalable backend endpoints in no-time."
+          }
+        ],
+        "buttons": [
+          {
+            "id": "6a4e4e78189b670033304112",
+            "label": "Read the docs",
+            "url": "https://docs.codezero.build",
+            "variant": "normal"
+          },
+          {
+            "id": "6a4e4e78189b670033304113",
+            "label": "Start building",
+            "url": "https://docs.codezero.build",
+            "variant": "filled"
+          }
+        ],
+        "blockType": "hero",
+        "grainientColors": {
+          "color1": null,
+          "color2": null,
+          "color3": null,
+          "backgroundColor": null
+        }
+      },
+      {
+        "id": "6a4e4e78189b670033304119",
+        "description": "Our partners and developed extensions",
+        "blockName": null,
+        "logos": [
+          {
+            "id": "6a4e4e78189b670033304115",
+            "logo": 386
+          },
+          {
+            "id": "6a4e4e78189b670033304116",
+            "logo": 387
+          },
+          {
+            "id": "6a4e4e78189b670033304117",
+            "logo": 388
+          }
+        ],
+        "blockType": "brand"
+      },
+      {
+        "id": "6a4e4e78189b67003330411a",
+        "sectionHeading": null,
+        "sectionLayout": "imageRight",
+        "sectionDescription": null,
+        "blog": 19,
+        "showBorder": false,
+        "blockName": null,
+        "blockType": "blogPreview"
+      },
+      {
+        "id": "6a4e4e78189b67003330411b",
+        "sectionHeading": null,
+        "sectionLayout": "imageLeft",
+        "sectionDescription": null,
+        "blog": 129,
+        "showBorder": false,
+        "blockName": null,
+        "blockType": "blogPreview"
+      },
+      {
+        "id": "6a4e4e78189b67003330411f",
+        "sectionHeading": "**Scale your business with AI-powered**, \\n end-to-end workflows in minutes.",
+        "sectionLayout": "center",
+        "cardPlacement": "alternate",
+        "sectionDescription": "",
+        "blockName": null,
+        "cards": [
+          {
+            "id": "6a4e4e78189b67003330411c",
+            "label": "Logistic automation",
+            "title": "Bridge the gap between your systems and GLS with AI-driven automation.",
+            "description": "Automate your shipping operations end-to-end to eliminate manual work and scale your fulfillment instantly.",
+            "mediaType": "playground",
+            "image": null,
+            "playgroundUrl": "https://playground.codezero.build/playground/1?readonly=1",
+            "showImageBorder": true,
+            "mask": [],
+            "bulletPoints": [],
+            "link": {
+              "label": "Learn more",
+              "url": "/blog/smart-logistic-use-case"
+            }
+          },
+          {
+            "id": "6a4e4e78189b67003330411d",
+            "label": "Chatbot building",
+            "title": "Chatbot building",
+            "description": "Turn your Discord server into a powerful automated hub. Build custom bots without writing a single line of code, enabling you to manage your community, automate moderation, and integrate third-party data seamlessly.",
+            "mediaType": "image",
+            "image": null,
+            "playgroundUrl": null,
+            "showImageBorder": true,
+            "mask": [],
+            "bulletPoints": [],
+            "link": {
+              "label": "Learn more",
+              "url": "/blog/smart-chatbots-use-case"
+            }
+          },
+          {
+            "id": "6a4e4e78189b67003330411e",
+            "label": "AI automation and integration",
+            "title": "AI automation and integration",
+            "description": "Build sophisticated AI agents without being locked into a single ecosystem. Select your preferred LLM, define your system prompts, and extend its capabilities by attaching any MCP-compatible tools to create a seamless, automated workflow.",
+            "mediaType": "image",
+            "image": null,
+            "playgroundUrl": null,
+            "showImageBorder": true,
+            "mask": [],
+            "bulletPoints": [],
+            "link": {
+              "label": "Learn more",
+              "url": "/blog/smart-ai-agents-use-case"
+            }
+          }
+        ],
+        "blockType": "offsetCards",
+        "sectionLinkButton": {
+          "label": null,
+          "url": null
+        }
+      },
+      {
+        "id": "6a4e4e78189b670033304122",
+        "sectionHeading": "Test heading",
+        "sectionDescription": "w ww wj j wohwjhowjwojhwjhw w whw",
+        "blockName": null,
+        "items": [
+          {
+            "id": "6a4e4e78189b670033304120",
+            "title": "Use AI to create workflows and automate your environment",
+            "description": "Transform the way you work by leveraging intelligent AI to design, build, and optimize custom workflows tailored to your specific needs.",
+            "showImageBorder": false,
+            "mediaType": "image",
+            "image": 14,
+            "playgroundUrl": null,
+            "imageFit": "contain",
+            "bulletPoints": [],
+            "link": {
+              "label": null,
+              "url": null
+            }
+          },
+          {
+            "id": "6a4e4e78189b670033304121",
+            "title": "Use AI to optimize workflows and improve your environment",
+            "description": "Empower your daily operations by utilizing advanced AI to analyze, streamline, and optimize your existing processes for maximum efficiency.",
+            "showImageBorder": false,
+            "mediaType": "image",
+            "image": null,
+            "playgroundUrl": null,
+            "imageFit": "cover",
+            "bulletPoints": [],
+            "link": {
+              "label": null,
+              "url": null
+            }
+          }
+        ],
+        "blockType": "scrollCards",
+        "sectionLinkButton": {
+          "label": "Link",
+          "url": "http://localhost:3000/admin/collections/pages/207"
+        }
+      },
+      {
+        "id": "6a56d9989fc0ede6bf23ba1b",
+        "sectionHeading": "Introducing CodeZero",
+        "sectionDescription": "Introducing CodeZero: the world's first intuitive, AI-based, and lightning-fast open-source automation platform.",
+        "sourceType": "url",
+        "videoUrl": "https://www.youtube.com/watch?v=aWEgk0b1xQM",
+        "video": 2,
+        "poster": null,
+        "controls": true,
+        "autoPlay": true,
+        "muted": true,
+        "loop": true,
+        "playsInline": false,
+        "blockName": null,
+        "blockType": "video",
+        "sectionLinkButton": {
+          "label": null,
+          "url": null
+        }
+      },
+      {
+        "id": "6a4e4e78189b670033304125",
+        "sectionHeading": "**CodeZero in comparison with** \\n competitors like n8n",
+        "sectionLayout": "center",
+        "cardPlacement": "alternate",
+        "sectionDescription": "",
+        "blockName": null,
+        "cards": [
+          {
+            "id": "6a4e4e78189b670033304123",
+            "label": "30 times more throughput compared to n8n.",
+            "title": "30 times more throughput compared to n8n.",
+            "description": "Engineered for high-volume data streams. Process complex workflows instantly without the CPU overhead or performance bottlenecks of traditional node-based tools.",
+            "mediaType": "image",
+            "image": null,
+            "playgroundUrl": null,
+            "showImageBorder": true,
+            "mask": [],
+            "bulletPoints": [],
+            "link": {
+              "label": null,
+              "url": null
+            }
+          },
+          {
+            "id": "6a4e4e78189b670033304124",
+            "label": "12 times faster response times compared to n8n.",
+            "title": "12 times faster response times compared to n8n.",
+            "description": "Built for instant, real-time execution. Deliver lightning-fast interactions across your AI agents and custom bots without the lagging latency of standard tools.",
+            "mediaType": "image",
+            "image": null,
+            "playgroundUrl": null,
+            "showImageBorder": true,
+            "mask": [],
+            "bulletPoints": [],
+            "link": {
+              "label": null,
+              "url": null
+            }
+          }
+        ],
+        "blockType": "offsetCards",
+        "sectionLinkButton": {
+          "label": null,
+          "url": null
+        }
+      },
+      {
+        "id": "6a4e4e78189b670033304129",
+        "sectionHeading": "**We offer different options to** \\n host your CodeZero application.",
+        "sectionLayout": "left",
+        "sectionDescription": "",
+        "blockName": null,
+        "cards": [
+          {
+            "id": "6a4e4e78189b670033304126",
+            "title": "Cloud Hosting",
+            "description": "Get started in minutes with our managed cloud setup. Updates, scaling, and monitoring are built in.",
+            "mediaType": "image",
+            "image": null,
+            "playgroundUrl": null,
+            "link": {
+              "label": null,
+              "url": null
+            }
+          },
+          {
+            "id": "6a4e4e78189b670033304127",
+            "title": "Self-Hosting",
+            "description": "Run CodeZero on your own infrastructure with full control over data, security, and deployment workflows.",
+            "mediaType": "image",
+            "image": null,
+            "playgroundUrl": null,
+            "link": {
+              "label": null,
+              "url": null
+            }
+          },
+          {
+            "id": "6a4e4e78189b670033304128",
+            "title": "Dynamic-Hosting",
+            "description": "Run CodeZero's workflow execution on your own infrastructure with full control over data, security, and deployment workflows and use our cloud as the editor.",
+            "mediaType": "image",
+            "image": null,
+            "playgroundUrl": null,
+            "link": {
+              "label": null,
+              "url": null
+            }
+          }
+        ],
+        "blockType": "cardRow",
+        "sectionLinkButton": {
+          "label": null,
+          "url": null
+        }
+      },
+      {
+        "id": "6a4e4e78189b67003330412d",
+        "sectionHeading": "**Answers to common questions** \\n about CodeZero and its features.",
+        "sectionDescription": "",
+        "blockName": null,
+        "items": [
+          {
+            "id": "6a4e4e78189b67003330412a",
+            "question": "How does CodeZero work?",
+            "answer": "CodeZero allows you to build complex automations and backend logic through a visual interface without writing code."
+          },
+          {
+            "id": "6a4e4e78189b67003330412b",
+            "question": "Can i deploy my project anywhere?",
+            "answer": "Yes, CodeZero projects can be deployed on various environments including cloud providers."
+          },
+          {
+            "id": "6a4e4e78189b67003330412c",
+            "question": "Is there a free version?",
+            "answer": "Yes, we offer a free plan and also a community edition license to explore the core features."
+          }
+        ],
+        "blockType": "faq",
+        "sectionLinkButton": {
+          "label": null,
+          "url": null
+        }
+      },
+      {
+        "id": "6a4e4e78189b670033304130",
+        "title": "Build better automations with CodeZero",
+        "mediaType": "image",
+        "image": null,
+        "playgroundUrl": null,
+        "showCard": false,
+        "showImageBorder": false,
+        "blockName": null,
+        "texts": [
+          {
+            "id": "6a4e4e78189b67003330412e",
+            "text": "The automation world gets to the next era with the CodeZero's no-code platform. From end-to-end automation to scalable backend endpoints in no-time."
+          }
+        ],
+        "buttons": [
+          {
+            "id": "6a4e4e78189b67003330412f",
+            "label": "Start building",
+            "url": "https://docs.codezero.build",
+            "variant": "filled"
+          }
+        ],
+        "imageMask": [
+          "bottom"
+        ],
+        "blockType": "ctaImage"
+      },
+      {
+        "id": "6a4e4e78189b670033304134",
+        "sectionHeading": "Test wigowih gawgm wwbgjwwjb gwgwjb ",
+        "sectionDescription": null,
+        "blockName": null,
+        "features": [
+          {
+            "id": "6a4e4e78189b670033304131",
+            "icon": "binary-tree",
+            "title": "Turn manual processes into automation, instantly",
+            "description": "Every manual process you automate frees up your team's time for higher-value work. Move faster than competitors still relying on slow, manual operations."
+          },
+          {
+            "id": "6a4e4e78189b670033304132",
+            "icon": "code",
+            "title": "Get automation without growing your headcount",
+            "description": "Avoid the cost, time, and risk of hiring developers. Your existing team can deliver what used to require a technical hire."
+          },
+          {
+            "id": "6a4e4e78189b670033304133",
+            "icon": "discount",
+            "title": "Lower operating costs, higher margins",
+            "description": "Every process you automate reduces operating costs and improves your margins, so your business runs leaner and more profitable, without added overhead."
+          }
+        ],
+        "blockType": "listFeature",
+        "sectionLinkButton": {
+          "label": "Talk to our team",
+          "url": "http://localhost:3000/admin/collections/pages/207"
+        }
+      },
+      {
+        "id": "6b1011ff9867580732fcd2fc",
+        "title": "Standalone test",
+        "description": "loreipsum standalone blah kw ij chbs hgiwb eekembwe ge",
+        "showImageBorder": true,
+        "mediaType": "image",
+        "image": 17,
+        "playgroundUrl": null,
+        "imageFit": "cover",
+        "blockName": null,
+        "blockType": "standaloneCard",
+        "bulletPoints": [
+          "uno dos tres",
+          "lore isp uw hgwo jwg jmog wo gowgw"
+        ],
+        "link": {
+          "label": "Link",
+          "url": "http://localhost:3000/admin/collections/pages/207"
+        }
+      }
+    ],
+    "meta": {
+      "title": "Open-Source No-Code Automation & AI Orchestration",
+      "description": "Start with CodeZero to build scalable no-code automations. From logistics to custom chatbots, manage complex workflows with total data sovereignty.",
+      "image": null
+    },
+    "updatedAt": "2026-12-02T12:43:17.901Z",
+    "createdAt": "2026-07-27T14:31:28.951Z"
+  },
+  "de": {
+    "id": 207,
+    "title": "Open-Source No-Code Automation & AI Orchestration",
+    "customPage": false,
+    "slug": "main",
+    "customSlug": null,
+    "layout": [
+      {
+        "id": "6a56daa148589c0033fa1371",
+        "badge": "v0.0.0-canary-2651542634",
+        "badge_link": "https://github.com/code0-tech/codezero/releases/tag/0.0.0-canary-2651542634-50d3520bc2ff01a6c1d022ed69a48417bbd4259d",
+        "heading": "Every great idea starts at zero. Start with CodeZero.",
+        "centered": false,
+        "image": null,
+        "imageBackground": null,
+        "blockName": null,
+        "texts": [
+          {
+            "id": "6a56daa148589c0033fa136d",
+            "text": "The automation world gets to the next era with the CodeZero's no-code platform."
+          },
+          {
+            "id": "6a56daa148589c0033fa136e",
+            "text": "From end-to-end automation to scalable backend endpoints in no-time."
+          }
+        ],
+        "buttons": [
+          {
+            "id": "6a56daa148589c0033fa136f",
+            "label": "Read the docs",
+            "url": "https://docs.codezero.build",
+            "variant": "normal"
+          },
+          {
+            "id": "6a56daa148589c0033fa1370",
+            "label": "Start building",
+            "url": "https://docs.codezero.build",
+            "variant": "filled"
+          }
+        ],
+        "blockType": "hero",
+        "grainientColors": {
+          "color1": null,
+          "color2": null,
+          "color3": null,
+          "backgroundColor": null
+        }
+      },
+      {
+        "id": "6a56daa148589c0033fa1376",
+        "description": "Our partners and developed extensions",
+        "blockName": null,
+        "logos": [
+          {
+            "id": "6a56daa148589c0033fa1372",
+            "logo": 386
+          },
+          {
+            "id": "6a56daa148589c0033fa1373",
+            "logo": 387
+          },
+          {
+            "id": "6a56daa148589c0033fa1374",
+            "logo": 388
+          }
+        ],
+        "blockType": "brand"
+      },
+      {
+        "id": "6a56daa148589c0033fa1377",
+        "sectionHeading": null,
+        "sectionLayout": "imageRight",
+        "sectionDescription": null,
+        "blog": 19,
+        "showBorder": false,
+        "blockName": null,
+        "blockType": "blogPreview"
+      },
+      {
+        "id": "6a56daa148589c0033fa1378",
+        "sectionHeading": null,
+        "sectionLayout": "imageLeft",
+        "sectionDescription": null,
+        "blog": 129,
+        "showBorder": false,
+        "blockName": null,
+        "blockType": "blogPreview"
+      },
+      {
+        "id": "6a56daa148589c0033fa137c",
+        "sectionHeading": "**Scale your business with AI-powered**, \\n end-to-end workflows in minutes.",
+        "sectionLayout": "center",
+        "cardPlacement": "alternate",
+        "sectionDescription": "",
+        "blockName": null,
+        "cards": [
+          {
+            "id": "6a56daa148589c0033fa1379",
+            "label": "Logistic automation",
+            "title": "Bridge the gap between your systems and GLS with AI-driven automation.",
+            "description": "Automate your shipping operations end-to-end to eliminate manual work and scale your fulfillment instantly.",
+            "mediaType": "image",
+            "image": null,
+            "playgroundUrl": null,
+            "showImageBorder": true,
+            "mask": [],
+            "bulletPoints": [],
+            "link": {
+              "label": "Learn more",
+              "url": "/blog/smart-logistic-use-case"
+            }
+          },
+          {
+            "id": "6a56daa148589c0033fa137a",
+            "label": "Chatbot building",
+            "title": "Chatbot building",
+            "description": "Turn your Discord server into a powerful automated hub. Build custom bots without writing a single line of code, enabling you to manage your community, automate moderation, and integrate third-party data seamlessly.",
+            "mediaType": "image",
+            "image": null,
+            "playgroundUrl": null,
+            "showImageBorder": true,
+            "mask": [],
+            "bulletPoints": [],
+            "link": {
+              "label": "Learn more",
+              "url": "/blog/smart-chatbots-use-case"
+            }
+          },
+          {
+            "id": "6a56daa148589c0033fa137b",
+            "label": "AI automation and integration",
+            "title": "AI automation and integration",
+            "description": "Build sophisticated AI agents without being locked into a single ecosystem. Select your preferred LLM, define your system prompts, and extend its capabilities by attaching any MCP-compatible tools to create a seamless, automated workflow.",
+            "mediaType": "image",
+            "image": null,
+            "playgroundUrl": null,
+            "showImageBorder": true,
+            "mask": [],
+            "bulletPoints": [],
+            "link": {
+              "label": "Learn more",
+              "url": "/blog/smart-ai-agents-use-case"
+            }
+          }
+        ],
+        "blockType": "offsetCards",
+        "sectionLinkButton": {
+          "label": null,
+          "url": null
+        }
+      },
+      {
+        "id": "6a56daa148589c0033fa137f",
+        "sectionHeading": null,
+        "sectionDescription": null,
+        "blockName": null,
+        "items": [
+          {
+            "id": "6a56daa148589c0033fa137d",
+            "title": "Use AI to create workflows and automate your environment",
+            "description": "Transform the way you work by leveraging intelligent AI to design, build, and optimize custom workflows tailored to your specific needs.",
+            "showImageBorder": false,
+            "mediaType": "image",
+            "image": null,
+            "playgroundUrl": null,
+            "imageFit": "cover",
+            "bulletPoints": [],
+            "link": {
+              "label": null,
+              "url": null
+            }
+          },
+          {
+            "id": "6a56daa148589c0033fa137e",
+            "title": "Use AI to optimize workflows and improve your environment",
+            "description": "Empower your daily operations by utilizing advanced AI to analyze, streamline, and optimize your existing processes for maximum efficiency.",
+            "showImageBorder": false,
+            "mediaType": "image",
+            "image": null,
+            "playgroundUrl": null,
+            "imageFit": "cover",
+            "bulletPoints": [],
+            "link": {
+              "label": null,
+              "url": null
+            }
+          }
+        ],
+        "blockType": "scrollCards",
+        "sectionLinkButton": {
+          "label": null,
+          "url": null
+        }
+      },
+      {
+        "id": "6a56daa148589c0033fa1380",
+        "sectionHeading": "Introducing CodeZero",
+        "sectionDescription": "Introducing CodeZero: the world's first intuitive, AI-based, and lightning-fast open-source automation platform.",
+        "sourceType": "url",
+        "videoUrl": "https://www.youtube.com/watch?v=aWEgk0b1xQM",
+        "video": 2,
+        "poster": null,
+        "controls": true,
+        "autoPlay": true,
+        "muted": true,
+        "loop": true,
+        "playsInline": false,
+        "blockName": null,
+        "blockType": "video",
+        "sectionLinkButton": {
+          "label": null,
+          "url": null
+        }
+      },
+      {
+        "id": "6a56daa148589c0033fa1383",
+        "sectionHeading": "**CodeZero in comparison with** \\n competitors like n8n",
+        "sectionLayout": "center",
+        "cardPlacement": "alternate",
+        "sectionDescription": "",
+        "blockName": null,
+        "cards": [
+          {
+            "id": "6a56daa148589c0033fa1381",
+            "label": "30 times more throughput compared to n8n.",
+            "title": "30 times more throughput compared to n8n.",
+            "description": "Engineered for high-volume data streams. Process complex workflows instantly without the CPU overhead or performance bottlenecks of traditional node-based tools.",
+            "mediaType": "image",
+            "image": null,
+            "playgroundUrl": null,
+            "showImageBorder": true,
+            "mask": [],
+            "bulletPoints": [],
+            "link": {
+              "label": null,
+              "url": null
+            }
+          },
+          {
+            "id": "6a56daa148589c0033fa1382",
+            "label": "12 times faster response times compared to n8n.",
+            "title": "12 times faster response times compared to n8n.",
+            "description": "Built for instant, real-time execution. Deliver lightning-fast interactions across your AI agents and custom bots without the lagging latency of standard tools.",
+            "mediaType": "image",
+            "image": null,
+            "playgroundUrl": null,
+            "showImageBorder": true,
+            "mask": [],
+            "bulletPoints": [],
+            "link": {
+              "label": null,
+              "url": null
+            }
+          }
+        ],
+        "blockType": "offsetCards",
+        "sectionLinkButton": {
+          "label": null,
+          "url": null
+        }
+      },
+      {
+        "id": "6a56daa148589c0033fa1387",
+        "sectionHeading": "**We offer different options to** \\n host your CodeZero application.",
+        "sectionLayout": "left",
+        "sectionDescription": "",
+        "blockName": null,
+        "cards": [
+          {
+            "id": "6a56daa148589c0033fa1384",
+            "title": "Cloud Hosting",
+            "description": "Get started in minutes with our managed cloud setup. Updates, scaling, and monitoring are built in.",
+            "mediaType": "image",
+            "image": null,
+            "playgroundUrl": null,
+            "link": {
+              "label": null,
+              "url": null
+            }
+          },
+          {
+            "id": "6a56daa148589c0033fa1385",
+            "title": "Self-Hosting",
+            "description": "Run CodeZero on your own infrastructure with full control over data, security, and deployment workflows.",
+            "mediaType": "image",
+            "image": null,
+            "playgroundUrl": null,
+            "link": {
+              "label": null,
+              "url": null
+            }
+          },
+          {
+            "id": "6a56daa148589c0033fa1386",
+            "title": "Dynamic-Hosting",
+            "description": "Run CodeZero's workflow execution on your own infrastructure with full control over data, security, and deployment workflows and use our cloud as the editor.",
+            "mediaType": "image",
+            "image": null,
+            "playgroundUrl": null,
+            "link": {
+              "label": null,
+              "url": null
+            }
+          }
+        ],
+        "blockType": "cardRow",
+        "sectionLinkButton": {
+          "label": null,
+          "url": null
+        }
+      },
+      {
+        "id": "6a56daa148589c0033fa138b",
+        "sectionHeading": "**Answers to common questions** \\n about CodeZero and its features.",
+        "sectionDescription": "",
+        "blockName": null,
+        "items": [
+          {
+            "id": "6a56daa148589c0033fa1388",
+            "question": "How does CodeZero work?",
+            "answer": "CodeZero allows you to build complex automations and backend logic through a visual interface without writing code."
+          },
+          {
+            "id": "6a56daa148589c0033fa1389",
+            "question": "Can i deploy my project anywhere?",
+            "answer": "Yes, CodeZero projects can be deployed on various environments including cloud providers."
+          },
+          {
+            "id": "6a56daa148589c0033fa138a",
+            "question": "Is there a free version?",
+            "answer": "Yes, we offer a free plan and also a community edition license to explore the core features."
+          }
+        ],
+        "blockType": "faq",
+        "sectionLinkButton": {
+          "label": null,
+          "url": null
+        }
+      },
+      {
+        "id": "6a56daa148589c0033fa138e",
+        "title": "Build better automations with CodeZero",
+        "mediaType": "image",
+        "image": null,
+        "playgroundUrl": null,
+        "showCard": false,
+        "showImageBorder": false,
+        "blockName": null,
+        "texts": [
+          {
+            "id": "6a56daa148589c0033fa138c",
+            "text": "The automation world gets to the next era with the CodeZero's no-code platform. From end-to-end automation to scalable backend endpoints in no-time."
+          }
+        ],
+        "buttons": [
+          {
+            "id": "6a56daa148589c0033fa138d",
+            "label": "Start building",
+            "url": "https://docs.codezero.build",
+            "variant": "filled"
+          }
+        ],
+        "imageMask": [
+          "bottom"
+        ],
+        "blockType": "ctaImage"
+      },
+      {
+        "id": "6a56daa148589c0033fa1392",
+        "sectionHeading": null,
+        "sectionDescription": null,
+        "blockName": null,
+        "features": [
+          {
+            "id": "6a56daa148589c0033fa138f",
+            "icon": "binary-tree",
+            "title": "Turn manual processes into automation, instantly",
+            "description": "Every manual process you automate frees up your team's time for higher-value work. Move faster than competitors still relying on slow, manual operations."
+          },
+          {
+            "id": "6a56daa148589c0033fa1390",
+            "icon": "code",
+            "title": "Get automation without growing your headcount",
+            "description": "Avoid the cost, time, and risk of hiring developers. Your existing team can deliver what used to require a technical hire."
+          },
+          {
+            "id": "6a56daa148589c0033fa1391",
+            "icon": "discount",
+            "title": "Lower operating costs, higher margins",
+            "description": "Every process you automate reduces operating costs and improves your margins, so your business runs leaner and more profitable, without added overhead."
+          }
+        ],
+        "blockType": "listFeature",
+        "sectionLinkButton": {
+          "label": null,
+          "url": null
+        }
+      }
+    ],
+    "meta": {
+      "title": "Open-Source No-Code Automation & AI Orchestration",
+      "description": "Start with CodeZero to build scalable no-code automations. From logistics to custom chatbots, manage complex workflows with total data sovereignty.",
+      "image": null
+    },
+    "updatedAt": "2026-12-02T12:43:17.901Z",
+    "createdAt": "2026-07-27T14:31:28.951Z"
+  }
+}

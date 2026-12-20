@@ -1,0 +1,222 @@
+{
+  "en": {
+    "sidebar": {
+      "logout": "Log out",
+      "loggingOut": "Logging out…",
+      "backToCustomerLabel": "Back to customer",
+      "backToCustomersLabel": "All customers",
+      "downloadLicenseLabel": "Download license",
+      "homeLabel": "Home",
+      "userMenuLabel": "User menu",
+      "profileLabel": "Profile",
+      "settingsLabel": "Settings",
+      "workspacesLabel": "Workspaces"
+    },
+    "dashboard": {
+      "customersLabel": "Customers",
+      "customersDescription": "Select a customer to see its licenses.",
+      "emptyCustomers": "No customers yet",
+      "recentLicensesLabel": "Recent licenses",
+      "recentLicensesDescription": "The five licenses changed most recently across all customers.",
+      "activeLicensesLabel": "Active licenses",
+      "typeLabel": "Type",
+      "customerLabel": "Customer",
+      "nameLabel": "Name",
+      "emailLabel": "Email",
+      "lastEditedLabel": "Last edited",
+      "statusLabel": "Status",
+      "paymentPeriodLabel": "Payment period",
+      "workflowExecutionsLabel": "Workflow executions",
+      "aiTokensLabel": "AI tokens",
+      "editionLabel": "Edition",
+      "nextBillingDateLabel": "Next billing date",
+      "usageLabel": "Usage",
+      "usageDescription": "Consumption in the current usage period. The figures can lag a few minutes behind.",
+      "usageOfLabel": "of {allowance}",
+      "usageRemainingLabel": "{remaining} remaining",
+      "usageUnlimitedLabel": "Unlimited",
+      "usageExceededLabel": "Allowance exceeded",
+      "usageResetsAtLabel": "Resets on {date}",
+      "usageUpdatedAtLabel": "Updated {time}",
+      "usageUnavailableDescription": "Usage can't be loaded right now. Please try again later."
+    },
+    "values": {
+      "customerTypes": {
+        "personal": "Personal",
+        "business": "Business"
+      },
+      "deploymentTypes": {
+        "cloud": "Cloud",
+        "selfHosted": "Self-hosted"
+      },
+      "paymentPeriods": {
+        "monthly": "Monthly",
+        "quarterly": "Quarterly",
+        "yearly": "Yearly"
+      },
+      "statuses": {
+        "active": "Active",
+        "pending": "Pending",
+        "incomplete": "Incomplete",
+        "paused": "Paused",
+        "trialing": "Trial",
+        "unpaid": "Unpaid",
+        "pastDue": "Past due",
+        "canceled": "Canceled",
+        "incompleteExpired": "Incomplete expired"
+      },
+      "invoiceStatuses": {
+        "paid": "Paid",
+        "draft": "Draft",
+        "open": "Open",
+        "uncollectible": "Uncollectible",
+        "void": "Void"
+      },
+      "plans": {
+        "pro": "Pro",
+        "max": "Max",
+        "custom": "Custom"
+      },
+      "editions": {
+        "cloud": "Cloud Edition",
+        "selfHosted": "Enterprise Edition"
+      },
+      "unknown": "Unknown"
+    },
+    "invoices": {
+      "title": "Invoices",
+      "description": "View and download every invoice issued for this license, or open any of them as a PDF.",
+      "empty": "No invoices yet",
+      "numberLabel": "Invoice",
+      "numberPendingLabel": "Not yet available",
+      "billingDateLabel": "Billing date",
+      "amountLabel": "Total",
+      "statusLabel": "Payment status",
+      "downloadLabel": "Download",
+      "viewLabel": "View",
+      "unavailableLabel": "Not available",
+      "payLabel": "Pay now",
+      "pendingPaymentDescription": "An invoice for this license is still waiting for payment. Changes that depend on it, such as an upgrade, apply once it is paid."
+    },
+    "pagination": {
+      "loadMoreLabel": "Load more",
+      "loadingLabel": "Loading…",
+      "previousPageLabel": "Previous page",
+      "nextPageLabel": "Next page"
+    },
+    "licenses": "Licenses",
+    "license": "License",
+    "licenseDescription": "View the license configuration and current access status.",
+    "emptyLicenses": "No licenses yet"
+  },
+  "de": {
+    "sidebar": {
+      "logout": "Abmelden",
+      "loggingOut": "Wird abgemeldet …",
+      "backToCustomerLabel": "Zurück zum Kunden",
+      "backToCustomersLabel": "Alle Kunden",
+      "downloadLicenseLabel": "Lizenz herunterladen",
+      "homeLabel": "Startseite",
+      "userMenuLabel": "Benutzermenü",
+      "profileLabel": "Profil",
+      "settingsLabel": "Einstellungen",
+      "workspacesLabel": "Workspaces"
+    },
+    "dashboard": {
+      "customersLabel": "Kunden",
+      "customersDescription": "Wähle einen Kunden, um seine Lizenzen zu sehen.",
+      "emptyCustomers": "Noch keine Kunden",
+      "recentLicensesLabel": "Bearbeitete Lizenzen",
+      "recentLicensesDescription": "Die fünf zuletzt geänderten Lizenzen aller Kunden.",
+      "activeLicensesLabel": "Aktive Lizenzen",
+      "typeLabel": "Typ",
+      "customerLabel": "Kunde",
+      "nameLabel": "Name",
+      "emailLabel": "E-Mail",
+      "lastEditedLabel": "Zuletzt bearbeitet",
+      "statusLabel": "Status",
+      "paymentPeriodLabel": "Zahlungsintervall",
+      "workflowExecutionsLabel": "Workflow-Ausführungen",
+      "aiTokensLabel": "KI-Tokens",
+      "editionLabel": "Edition",
+      "nextBillingDateLabel": "Nächste Abrechnung",
+      "usageLabel": "Nutzung",
+      "usageDescription": "Verbrauch im aktuellen Nutzungszeitraum. Die Zahlen können einige Minuten verzögert sein.",
+      "usageOfLabel": "von {allowance}",
+      "usageRemainingLabel": "{remaining} übrig",
+      "usageUnlimitedLabel": "Unbegrenzt",
+      "usageExceededLabel": "Kontingent überschritten",
+      "usageResetsAtLabel": "Wird am {date} zurückgesetzt",
+      "usageUpdatedAtLabel": "Stand: {time}",
+      "usageUnavailableDescription": "Die Nutzung kann gerade nicht abgerufen werden. Bitte versuche es später erneut."
+    },
+    "values": {
+      "customerTypes": {
+        "personal": "Privat",
+        "business": "Geschäftlich"
+      },
+      "deploymentTypes": {
+        "cloud": "Cloud",
+        "selfHosted": "Self-hosted"
+      },
+      "paymentPeriods": {
+        "monthly": "Monatlich",
+        "quarterly": "Vierteljährlich",
+        "yearly": "Jährlich"
+      },
+      "statuses": {
+        "active": "Aktiv",
+        "pending": "Ausstehend",
+        "incomplete": "Unvollst?ndig",
+        "paused": "Pausiert",
+        "trialing": "Testphase",
+        "unpaid": "Unbezahlt",
+        "pastDue": "Überfällig",
+        "canceled": "Gekündigt",
+        "incompleteExpired": "Unvollständig abgelaufen"
+      },
+      "invoiceStatuses": {
+        "paid": "Bezahlt",
+        "draft": "Entwurf",
+        "open": "Offen",
+        "uncollectible": "Uneinbringlich",
+        "void": "Storniert"
+      },
+      "plans": {
+        "pro": "Pro",
+        "max": "Max",
+        "custom": "Individuell"
+      },
+      "editions": {
+        "cloud": "Cloud Edition",
+        "selfHosted": "Enterprise Edition"
+      },
+      "unknown": "Unbekannt"
+    },
+    "invoices": {
+      "title": "Rechnungen",
+      "description": "Sieh dir alle für diese Lizenz ausgestellten Rechnungen an und lade jede davon als PDF herunter.",
+      "empty": "Noch keine Rechnungen",
+      "numberLabel": "Rechnung",
+      "numberPendingLabel": "Noch nicht verfügbar",
+      "billingDateLabel": "Rechnungsdatum",
+      "amountLabel": "Gesamt",
+      "statusLabel": "Zahlungsstatus",
+      "downloadLabel": "Herunterladen",
+      "viewLabel": "Ansehen",
+      "unavailableLabel": "Nicht verfügbar",
+      "payLabel": "Jetzt bezahlen",
+      "pendingPaymentDescription": "Eine Rechnung dieser Lizenz wartet noch auf die Zahlung. Davon abhängige Änderungen wie ein Upgrade gelten, sobald sie bezahlt ist."
+    },
+    "pagination": {
+      "loadMoreLabel": "Mehr laden",
+      "loadingLabel": "Wird geladen …",
+      "previousPageLabel": "Vorherige Seite",
+      "nextPageLabel": "Nächste Seite"
+    },
+    "licenses": "Lizenzen",
+    "license": "Lizenz",
+    "licenseDescription": "Sieh dir die Lizenzkonfiguration und den aktuellen Zugriffsstatus an.",
+    "emptyLicenses": "Noch keine Lizenzen"
+  }
+}

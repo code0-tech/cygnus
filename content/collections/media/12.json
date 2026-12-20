@@ -1,0 +1,18 @@
+{
+  "en": {
+    "id": 12,
+    "alt": "slakc",
+    "href": null,
+    "updatedAt": "2026-11-25T16:46:15.314Z",
+    "createdAt": "2026-11-25T16:46:15.313Z",
+    "url": "http://localhost:3000/api/media/file/slack-action.json",
+    "thumbnailURL": null,
+    "filename": "slack-action.json",
+    "mimeType": "application/json",
+    "filesize": 88000,
+    "width": null,
+    "height": null,
+    "focalX": null,
+    "focalY": null
+  }
+}

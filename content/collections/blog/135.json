@@ -1,0 +1,532 @@
+{
+  "en": {
+    "id": 135,
+    "title": "The building blocks of automation: Nodes in CodeZero",
+    "slug": "flow-builder-node-feature",
+    "isPinned": false,
+    "category": null,
+    "author": 7,
+    "content": {
+      "root": {
+        "type": "root",
+        "format": "",
+        "indent": 0,
+        "version": 1,
+        "children": [
+          {
+            "type": "paragraph",
+            "format": "",
+            "indent": 0,
+            "version": 1,
+            "children": [
+              {
+                "mode": "normal",
+                "text": "At the heart of every automated process within CodeZero lies the \"Flow,\" a directed graph that transforms complex business logic into a visual and manageable sequence. The fundamental unit of these flows is the Node. Each node represents a distinct, individual step in a process, acting as the essential building block for everything from simple data transfers to sophisticated AI-driven operations.",
+                "type": "text",
+                "style": "",
+                "detail": 0,
+                "format": 0,
+                "version": 1
+              }
+            ],
+            "direction": null,
+            "textStyle": "",
+            "textFormat": 0
+          },
+          {
+            "tag": "h2",
+            "type": "heading",
+            "format": "",
+            "indent": 0,
+            "version": 1,
+            "children": [
+              {
+                "mode": "normal",
+                "text": "What is a Node?",
+                "type": "text",
+                "style": "",
+                "detail": 0,
+                "format": 0,
+                "version": 1
+              }
+            ],
+            "direction": null
+          },
+          {
+            "type": "paragraph",
+            "format": "",
+            "indent": 0,
+            "version": 1,
+            "children": [
+              {
+                "mode": "normal",
+                "text": "In the CodeZero ecosystem, a node is more than just a visual element. It is a functional container that holds specific parameters and logic. By connecting these nodes, users define the path that data takes and the actions that occur at every stage of a workflow. This modular approach ensures that even the most intricate systems remain understandable and easy to maintain.",
+                "type": "text",
+                "style": "",
+                "detail": 0,
+                "format": 0,
+                "version": 1
+              }
+            ],
+            "direction": null,
+            "textStyle": "",
+            "textFormat": 0
+          },
+          {
+            "id": "69e00e6ad0a8d142deb440a0",
+            "type": "upload",
+            "value": 26,
+            "fields": null,
+            "format": "",
+            "version": 3,
+            "relationTo": "media"
+          },
+          {
+            "type": "paragraph",
+            "format": "",
+            "indent": 0,
+            "version": 1,
+            "children": [],
+            "direction": null,
+            "textStyle": "",
+            "textFormat": 0
+          },
+          {
+            "tag": "h2",
+            "type": "heading",
+            "format": "",
+            "indent": 0,
+            "version": 1,
+            "children": [
+              {
+                "mode": "normal",
+                "text": "Logic and Parameters",
+                "type": "text",
+                "style": "",
+                "detail": 0,
+                "format": 0,
+                "version": 1
+              }
+            ],
+            "direction": null
+          },
+          {
+            "type": "paragraph",
+            "format": "",
+            "indent": 0,
+            "version": 1,
+            "children": [
+              {
+                "mode": "normal",
+                "text": "Every node is defined by its parameters, which dictate its input and configuration. For example, a \"Trigger\" node might wait for an incoming HTTP request, while a \"Function\" node processes that data before passing it to the next step. This granular configuration allows for \"Complex Flow Logic,\" enabling the system to handle loops, conditional branches, and error handling without requiring traditional coding.",
+                "type": "text",
+                "style": "",
+                "detail": 0,
+                "format": 0,
+                "version": 1
+              }
+            ],
+            "direction": null,
+            "textStyle": "",
+            "textFormat": 0
+          },
+          {
+            "tag": "h2",
+            "type": "heading",
+            "format": "",
+            "indent": 0,
+            "version": 1,
+            "children": [
+              {
+                "mode": "normal",
+                "text": "Extensibility through the Action SDK",
+                "type": "text",
+                "style": "",
+                "detail": 0,
+                "format": 0,
+                "version": 1
+              }
+            ],
+            "direction": null
+          },
+          {
+            "type": "paragraph",
+            "format": "",
+            "indent": 0,
+            "version": 1,
+            "children": [
+              {
+                "mode": "normal",
+                "text": "One of the most powerful aspects of CodeZero is that the variety of available nodes is not fixed. Through our Action SDK, developers can create custom \"Actions\" that extend the runtime with entirely new node types. This plugin system allows organizations to build specialized nodes for their unique needs, whether that involves connecting to legacy hardware via MQTT or deploying custom AI agents.",
+                "type": "text",
+                "style": "",
+                "detail": 0,
+                "format": 0,
+                "version": 1
+              }
+            ],
+            "direction": null,
+            "textStyle": "",
+            "textFormat": 0
+          },
+          {
+            "tag": "h2",
+            "type": "heading",
+            "format": "",
+            "indent": 0,
+            "version": 1,
+            "children": [
+              {
+                "mode": "normal",
+                "text": "Scalable Execution",
+                "type": "text",
+                "style": "",
+                "detail": 0,
+                "format": 0,
+                "version": 1
+              }
+            ],
+            "direction": null
+          },
+          {
+            "type": "paragraph",
+            "format": "",
+            "indent": 0,
+            "version": 1,
+            "children": [
+              {
+                "mode": "normal",
+                "text": "While nodes are designed and organized within the \"Sculptor\" frontend, their actual execution is handled by the \"Taurus\" runtime. This separation of concerns ensures that your logic remains platform-agnostic. Whether a node is performing a simple calculation or a deep integration with an enterprise ERP like SAP, the underlying infrastructure scales automatically to meet the demand.",
+                "type": "text",
+                "style": "",
+                "detail": 0,
+                "format": 0,
+                "version": 1
+              }
+            ],
+            "direction": null,
+            "textStyle": "",
+            "textFormat": 0
+          },
+          {
+            "tag": "h2",
+            "type": "heading",
+            "format": "",
+            "indent": 0,
+            "version": 1,
+            "children": [
+              {
+                "mode": "normal",
+                "text": "Conclusion: Designing with Precision",
+                "type": "text",
+                "style": "",
+                "detail": 0,
+                "format": 0,
+                "version": 1
+              }
+            ],
+            "direction": null
+          },
+          {
+            "type": "paragraph",
+            "format": "",
+            "indent": 0,
+            "version": 1,
+            "children": [
+              {
+                "mode": "normal",
+                "text": "By mastering the use of nodes, you gain the ability to map any business process into a high-performance automated hub. CodeZero provides the canvas and the tools, but the nodes provide the power. Start building your sequences today and see how modular logic can transform your organizational management.",
+                "type": "text",
+                "style": "",
+                "detail": 0,
+                "format": 0,
+                "version": 1
+              }
+            ],
+            "direction": null,
+            "textStyle": "",
+            "textFormat": 0
+          }
+        ],
+        "direction": null
+      }
+    },
+    "readingTimeMinutes": 2,
+    "shortDescription": "Unlock the power of modular automation with CodeZero Nodes. Learn how to use individual logic blocks to build complex flows, integrate third-party data, and scale your business processes with ease.",
+    "heroImage": null,
+    "heroMediaType": "image",
+    "heroPlaygroundUrl": null,
+    "meta": {
+      "title": "The building blocks of automation: Nodes in CodeZero",
+      "description": "Unlock the power of modular automation with CodeZero Nodes. Learn how to use individual logic blocks to build complex flows, integrate third-party data, and scale your business processes with ease.",
+      "image": null
+    },
+    "updatedAt": "2026-07-28T05:34:12.884Z",
+    "createdAt": "2026-07-27T05:14:59.123Z"
+  },
+  "de": {
+    "id": 135,
+    "title": "The building blocks of automation: Nodes in CodeZero",
+    "slug": "flow-builder-node-feature",
+    "isPinned": false,
+    "category": null,
+    "author": 7,
+    "content": {
+      "root": {
+        "type": "root",
+        "format": "",
+        "indent": 0,
+        "version": 1,
+        "children": [
+          {
+            "type": "paragraph",
+            "format": "",
+            "indent": 0,
+            "version": 1,
+            "children": [
+              {
+                "mode": "normal",
+                "text": "At the heart of every automated process within CodeZero lies the \"Flow,\" a directed graph that transforms complex business logic into a visual and manageable sequence. The fundamental unit of these flows is the Node. Each node represents a distinct, individual step in a process, acting as the essential building block for everything from simple data transfers to sophisticated AI-driven operations.",
+                "type": "text",
+                "style": "",
+                "detail": 0,
+                "format": 0,
+                "version": 1
+              }
+            ],
+            "direction": null,
+            "textStyle": "",
+            "textFormat": 0
+          },
+          {
+            "tag": "h2",
+            "type": "heading",
+            "format": "",
+            "indent": 0,
+            "version": 1,
+            "children": [
+              {
+                "mode": "normal",
+                "text": "What is a Node?",
+                "type": "text",
+                "style": "",
+                "detail": 0,
+                "format": 0,
+                "version": 1
+              }
+            ],
+            "direction": null
+          },
+          {
+            "type": "paragraph",
+            "format": "",
+            "indent": 0,
+            "version": 1,
+            "children": [
+              {
+                "mode": "normal",
+                "text": "In the CodeZero ecosystem, a node is more than just a visual element. It is a functional container that holds specific parameters and logic. By connecting these nodes, users define the path that data takes and the actions that occur at every stage of a workflow. This modular approach ensures that even the most intricate systems remain understandable and easy to maintain.",
+                "type": "text",
+                "style": "",
+                "detail": 0,
+                "format": 0,
+                "version": 1
+              }
+            ],
+            "direction": null,
+            "textStyle": "",
+            "textFormat": 0
+          },
+          {
+            "id": "69e00e6ad0a8d142deb440a0",
+            "type": "upload",
+            "value": 26,
+            "fields": null,
+            "format": "",
+            "version": 3,
+            "relationTo": "media"
+          },
+          {
+            "type": "paragraph",
+            "format": "",
+            "indent": 0,
+            "version": 1,
+            "children": [],
+            "direction": null,
+            "textStyle": "",
+            "textFormat": 0
+          },
+          {
+            "tag": "h2",
+            "type": "heading",
+            "format": "",
+            "indent": 0,
+            "version": 1,
+            "children": [
+              {
+                "mode": "normal",
+                "text": "Logic and Parameters",
+                "type": "text",
+                "style": "",
+                "detail": 0,
+                "format": 0,
+                "version": 1
+              }
+            ],
+            "direction": null
+          },
+          {
+            "type": "paragraph",
+            "format": "",
+            "indent": 0,
+            "version": 1,
+            "children": [
+              {
+                "mode": "normal",
+                "text": "Every node is defined by its parameters, which dictate its input and configuration. For example, a \"Trigger\" node might wait for an incoming HTTP request, while a \"Function\" node processes that data before passing it to the next step. This granular configuration allows for \"Complex Flow Logic,\" enabling the system to handle loops, conditional branches, and error handling without requiring traditional coding.",
+                "type": "text",
+                "style": "",
+                "detail": 0,
+                "format": 0,
+                "version": 1
+              }
+            ],
+            "direction": null,
+            "textStyle": "",
+            "textFormat": 0
+          },
+          {
+            "tag": "h2",
+            "type": "heading",
+            "format": "",
+            "indent": 0,
+            "version": 1,
+            "children": [
+              {
+                "mode": "normal",
+                "text": "Extensibility through the Action SDK",
+                "type": "text",
+                "style": "",
+                "detail": 0,
+                "format": 0,
+                "version": 1
+              }
+            ],
+            "direction": null
+          },
+          {
+            "type": "paragraph",
+            "format": "",
+            "indent": 0,
+            "version": 1,
+            "children": [
+              {
+                "mode": "normal",
+                "text": "One of the most powerful aspects of CodeZero is that the variety of available nodes is not fixed. Through our Action SDK, developers can create custom \"Actions\" that extend the runtime with entirely new node types. This plugin system allows organizations to build specialized nodes for their unique needs, whether that involves connecting to legacy hardware via MQTT or deploying custom AI agents.",
+                "type": "text",
+                "style": "",
+                "detail": 0,
+                "format": 0,
+                "version": 1
+              }
+            ],
+            "direction": null,
+            "textStyle": "",
+            "textFormat": 0
+          },
+          {
+            "tag": "h2",
+            "type": "heading",
+            "format": "",
+            "indent": 0,
+            "version": 1,
+            "children": [
+              {
+                "mode": "normal",
+                "text": "Scalable Execution",
+                "type": "text",
+                "style": "",
+                "detail": 0,
+                "format": 0,
+                "version": 1
+              }
+            ],
+            "direction": null
+          },
+          {
+            "type": "paragraph",
+            "format": "",
+            "indent": 0,
+            "version": 1,
+            "children": [
+              {
+                "mode": "normal",
+                "text": "While nodes are designed and organized within the \"Sculptor\" frontend, their actual execution is handled by the \"Taurus\" runtime. This separation of concerns ensures that your logic remains platform-agnostic. Whether a node is performing a simple calculation or a deep integration with an enterprise ERP like SAP, the underlying infrastructure scales automatically to meet the demand.",
+                "type": "text",
+                "style": "",
+                "detail": 0,
+                "format": 0,
+                "version": 1
+              }
+            ],
+            "direction": null,
+            "textStyle": "",
+            "textFormat": 0
+          },
+          {
+            "tag": "h2",
+            "type": "heading",
+            "format": "",
+            "indent": 0,
+            "version": 1,
+            "children": [
+              {
+                "mode": "normal",
+                "text": "Conclusion: Designing with Precision",
+                "type": "text",
+                "style": "",
+                "detail": 0,
+                "format": 0,
+                "version": 1
+              }
+            ],
+            "direction": null
+          },
+          {
+            "type": "paragraph",
+            "format": "",
+            "indent": 0,
+            "version": 1,
+            "children": [
+              {
+                "mode": "normal",
+                "text": "By mastering the use of nodes, you gain the ability to map any business process into a high-performance automated hub. CodeZero provides the canvas and the tools, but the nodes provide the power. Start building your sequences today and see how modular logic can transform your organizational management.",
+                "type": "text",
+                "style": "",
+                "detail": 0,
+                "format": 0,
+                "version": 1
+              }
+            ],
+            "direction": null,
+            "textStyle": "",
+            "textFormat": 0
+          }
+        ],
+        "direction": null
+      }
+    },
+    "readingTimeMinutes": 2,
+    "shortDescription": "Unlock the power of modular automation with CodeZero Nodes. Learn how to use individual logic blocks to build complex flows, integrate third-party data, and scale your business processes with ease.",
+    "heroImage": null,
+    "heroMediaType": "image",
+    "heroPlaygroundUrl": null,
+    "meta": {
+      "title": "The building blocks of automation: Nodes in CodeZero",
+      "description": "Unlock the power of modular automation with CodeZero Nodes. Learn how to use individual logic blocks to build complex flows, integrate third-party data, and scale your business processes with ease.",
+      "image": null
+    },
+    "updatedAt": "2026-07-28T05:34:12.884Z",
+    "createdAt": "2026-07-27T05:14:59.123Z"
+  }
+}

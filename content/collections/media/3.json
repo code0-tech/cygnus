@@ -1,0 +1,18 @@
+{
+  "en": {
+    "id": 3,
+    "alt": "software",
+    "href": null,
+    "updatedAt": "2026-08-02T06:22:29.549Z",
+    "createdAt": "2026-08-02T06:22:29.549Z",
+    "url": "http://localhost:3000/api/media/file/code0_software.png",
+    "thumbnailURL": null,
+    "filename": "code0_software.png",
+    "mimeType": "image/png",
+    "filesize": 589848,
+    "width": 2940,
+    "height": 1666,
+    "focalX": 50,
+    "focalY": 50
+  }
+}

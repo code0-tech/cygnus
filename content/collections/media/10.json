@@ -1,0 +1,18 @@
+{
+  "en": {
+    "id": 10,
+    "alt": "violet",
+    "href": null,
+    "updatedAt": "2026-11-13T15:56:27.238Z",
+    "createdAt": "2026-11-13T15:56:27.238Z",
+    "url": "http://localhost:3000/api/media/file/48134b76b971e6f3aa226dbb29ef06a4868ebb3b-1440x810.avif",
+    "thumbnailURL": null,
+    "filename": "48134b76b971e6f3aa226dbb29ef06a4868ebb3b-1440x810.avif",
+    "mimeType": "image/avif",
+    "filesize": 3831,
+    "width": 1440,
+    "height": 810,
+    "focalX": 50,
+    "focalY": 50
+  }
+}

@@ -1,0 +1,481 @@
+{
+  "en": {
+    "id": 2,
+    "title": "Pricing",
+    "customPage": false,
+    "slug": "pricing",
+    "customSlug": null,
+    "layout": [
+      {
+        "id": "6b0734c70544d4e3a28a3cb2",
+        "pricingCustomerType": "b2c",
+        "sectionHeading": "Your pricing your Enterprise",
+        "sectionLayout": "center",
+        "sectionDescription": null,
+        "comparisonHeading": "Compare plans",
+        "comparisonIntro": "Quotas reset monthly from your order date.",
+        "popularLabel": "Popular",
+        "customPricePrefix": "from",
+        "customPriceFrom": 49.9,
+        "discountPrefix": "-",
+        "includedAriaLabel": "Included",
+        "emptyValue": "—",
+        "blockName": null,
+        "comparisonCategories": [
+          {
+            "id": "6b0734c7e51c1263840ea09b",
+            "title": "Usage",
+            "rows": [
+              {
+                "id": "6b0734c7e51c1263840ea099",
+                "label": "Workflow executions per month",
+                "pro": "2,000",
+                "max": "25,000",
+                "custom": "Configurable"
+              },
+              {
+                "id": "6b0734c7e51c1263840ea09a",
+                "label": "AI tokens per month",
+                "pro": "500k",
+                "max": "4M",
+                "custom": "Configurable"
+              }
+            ]
+          },
+          {
+            "id": "6b0734c7e51c1263840ea09f",
+            "title": "Build",
+            "rows": [
+              {
+                "id": "6b0734c7e51c1263840ea09c",
+                "label": "Visual flow builder",
+                "pro": "✓",
+                "max": "✓",
+                "custom": "✓"
+              },
+              {
+                "id": "6b0734c7e51c1263840ea09d",
+                "label": "AI agents with MCP & multi-agent",
+                "pro": "✓",
+                "max": "✓",
+                "custom": "✓"
+              },
+              {
+                "id": "6b0734c7e51c1263840ea09e",
+                "label": "Files in flows",
+                "pro": "✓",
+                "max": "✓",
+                "custom": "✓"
+              }
+            ]
+          },
+          {
+            "id": "6b0734c7e51c1263840ea0a2",
+            "title": "Run & debug",
+            "rows": [
+              {
+                "id": "6b0734c7e51c1263840ea0a0",
+                "label": "Deterministic replay",
+                "pro": "✓",
+                "max": "✓",
+                "custom": "✓"
+              },
+              {
+                "id": "6b0734c7e51c1263840ea0a1",
+                "label": "Eject as binary / WASM",
+                "pro": "✓",
+                "max": "✓",
+                "custom": "✓"
+              }
+            ]
+          },
+          {
+            "id": "6b0734c7e51c1263840ea0a4",
+            "title": "Support",
+            "rows": [
+              {
+                "id": "6b0734c7e51c1263840ea0a3",
+                "label": "[SUPPORT LEVEL]",
+                "pro": "—",
+                "max": "—",
+                "custom": "—"
+              }
+            ]
+          }
+        ],
+        "blockType": "pricing",
+        "sectionLinkButton": {
+          "label": null,
+          "url": null
+        },
+        "pro": {
+          "button": {
+            "label": null,
+            "url": null,
+            "variant": "normal"
+          }
+        },
+        "max": {
+          "button": {
+            "label": "test",
+            "url": "https://www.instagram.com/",
+            "variant": "normal"
+          }
+        },
+        "custom": {
+          "button": {
+            "label": "Customize",
+            "url": "https://www.instagram.com/",
+            "variant": "brand"
+          }
+        }
+      },
+      {
+        "id": "6b073941dec41327c2f3086c",
+        "pricingCustomerType": "b2c",
+        "sectionHeading": null,
+        "sectionLayout": "center",
+        "sectionDescription": null,
+        "pricingPeriod": "monthly",
+        "gradient": "blue",
+        "gradientDirection": "topLeft",
+        "blockName": null,
+        "blockType": "smallPricing",
+        "sectionLinkButton": {
+          "label": null,
+          "url": null
+        },
+        "copy": {
+          "popularLabel": "Popular",
+          "customPricePrefix": "from",
+          "customPriceFrom": 49.9,
+          "discountPrefix": "-",
+          "workflowUnitLabel": "executions",
+          "aiTokensUnitLabel": "AI tokens",
+          "usageSeparator": "•",
+          "customUsageText": "Usage you configure yourself",
+          "notSureTitle": "Not sure yet?",
+          "notSureDescription": "Compare all plans and features side by side.",
+          "detailsButtonLabel": "See all plan details",
+          "detailsUrl": "/pricing",
+          "periodSavingsText": "Save {quarterly} quarterly or {yearly} yearly."
+        },
+        "pro": {
+          "button": {
+            "label": null,
+            "url": null,
+            "variant": "normal"
+          }
+        },
+        "max": {
+          "button": {
+            "label": null,
+            "url": null,
+            "variant": "normal"
+          }
+        },
+        "custom": {
+          "button": {
+            "label": null,
+            "url": null,
+            "variant": "normal"
+          }
+        }
+      },
+      {
+        "id": "6b073facd3243c2c5358fb49",
+        "sectionHeading": "**CodeZero in comparison with**\\nother automation tools",
+        "sectionLayout": "center",
+        "sectionDescription": null,
+        "featureColumnLabel": "Feature",
+        "partialLabel": "Partial",
+        "detailedComparisonsLabel": "Detailed comparisons",
+        "footnote": "As of [DATE], based on publicly available information.",
+        "showIcon": true,
+        "blockName": null,
+        "apps": [
+          {
+            "id": "6b073fadd976eb1bb4e4c1bc",
+            "logo": null,
+            "logoFallback": "C0",
+            "name": "CodeZero",
+            "comparisonUrl": "/compare/codezero",
+            "comparisonLinkLabel": "Automate a process",
+            "highlighted": true,
+            "features": [
+              {
+                "id": "6b073fadd976eb1bb4e4c1b3",
+                "category": "Build",
+                "title": "Visual flow builder",
+                "status": "included"
+              },
+              {
+                "id": "6b073fadd976eb1bb4e4c1b4",
+                "category": "Build",
+                "title": "AI agents with MCP & multi-agent",
+                "status": "included"
+              },
+              {
+                "id": "6b073fadd976eb1bb4e4c1b5",
+                "category": "Build",
+                "title": "Plugin support",
+                "status": "included"
+              },
+              {
+                "id": "6b073fadd976eb1bb4e4c1b6",
+                "category": "Runtime",
+                "title": "Rust runtime",
+                "status": "included"
+              },
+              {
+                "id": "6b073fadd976eb1bb4e4c1b7",
+                "category": "Runtime",
+                "title": "Flow compiler with optimization passes",
+                "status": "included"
+              },
+              {
+                "id": "6b073fadd976eb1bb4e4c1b8",
+                "category": "Debugging",
+                "title": "Deterministic replay / time-travel",
+                "status": "included"
+              },
+              {
+                "id": "6b073fadd976eb1bb4e4c1b9",
+                "category": "Deployment",
+                "title": "Eject as standalone binary / WASM",
+                "status": "included"
+              },
+              {
+                "id": "6b073fadd976eb1bb4e4c1ba",
+                "category": "Deployment",
+                "title": "Self-hosting",
+                "status": "included"
+              },
+              {
+                "id": "6b073fadd976eb1bb4e4c1bb",
+                "category": "Deployment",
+                "title": "Open source code",
+                "status": "included"
+              }
+            ]
+          },
+          {
+            "id": "6b073fadd976eb1bb4e4c1c6",
+            "logo": null,
+            "logoFallback": "Logo",
+            "name": "n8n",
+            "comparisonUrl": "/compare/n8n",
+            "comparisonLinkLabel": "vs. n8n",
+            "highlighted": false,
+            "features": [
+              {
+                "id": "6b073fadd976eb1bb4e4c1bd",
+                "category": "Build",
+                "title": "Visual flow builder",
+                "status": "included"
+              },
+              {
+                "id": "6b073fadd976eb1bb4e4c1be",
+                "category": "Build",
+                "title": "AI agents with MCP & multi-agent",
+                "status": "partial"
+              },
+              {
+                "id": "6b073fadd976eb1bb4e4c1bf",
+                "category": "Build",
+                "title": "Plugin support",
+                "status": "included"
+              },
+              {
+                "id": "6b073fadd976eb1bb4e4c1c0",
+                "category": "Runtime",
+                "title": "Rust runtime",
+                "status": "unavailable"
+              },
+              {
+                "id": "6b073fadd976eb1bb4e4c1c1",
+                "category": "Runtime",
+                "title": "Flow compiler with optimization passes",
+                "status": "unavailable"
+              },
+              {
+                "id": "6b073fadd976eb1bb4e4c1c2",
+                "category": "Debugging",
+                "title": "Deterministic replay / time-travel",
+                "status": "partial"
+              },
+              {
+                "id": "6b073fadd976eb1bb4e4c1c3",
+                "category": "Deployment",
+                "title": "Eject as standalone binary / WASM",
+                "status": "unavailable"
+              },
+              {
+                "id": "6b073fadd976eb1bb4e4c1c4",
+                "category": "Deployment",
+                "title": "Self-hosting",
+                "status": "included"
+              },
+              {
+                "id": "6b073fadd976eb1bb4e4c1c5",
+                "category": "Deployment",
+                "title": "Open source code",
+                "status": "partial"
+              }
+            ]
+          },
+          {
+            "id": "6b073fadd976eb1bb4e4c1d0",
+            "logo": null,
+            "logoFallback": "Logo",
+            "name": "Kestra",
+            "comparisonUrl": "/compare/kestra",
+            "comparisonLinkLabel": "vs. Kestra",
+            "highlighted": false,
+            "features": [
+              {
+                "id": "6b073fadd976eb1bb4e4c1c7",
+                "category": "Build",
+                "title": "Visual flow builder",
+                "status": "included"
+              },
+              {
+                "id": "6b073fadd976eb1bb4e4c1c8",
+                "category": "Build",
+                "title": "AI agents with MCP & multi-agent",
+                "status": "partial"
+              },
+              {
+                "id": "6b073fadd976eb1bb4e4c1c9",
+                "category": "Build",
+                "title": "Plugin support",
+                "status": "partial"
+              },
+              {
+                "id": "6b073fadd976eb1bb4e4c1ca",
+                "category": "Runtime",
+                "title": "Rust runtime",
+                "status": "unavailable"
+              },
+              {
+                "id": "6b073fadd976eb1bb4e4c1cb",
+                "category": "Runtime",
+                "title": "Flow compiler with optimization passes",
+                "status": "unavailable"
+              },
+              {
+                "id": "6b073fadd976eb1bb4e4c1cc",
+                "category": "Debugging",
+                "title": "Deterministic replay / time-travel",
+                "status": "unavailable"
+              },
+              {
+                "id": "6b073fadd976eb1bb4e4c1cd",
+                "category": "Deployment",
+                "title": "Eject as standalone binary / WASM",
+                "status": "unavailable"
+              },
+              {
+                "id": "6b073fadd976eb1bb4e4c1ce",
+                "category": "Deployment",
+                "title": "Self-hosting",
+                "status": "unavailable"
+              },
+              {
+                "id": "6b073fadd976eb1bb4e4c1cf",
+                "category": "Deployment",
+                "title": "Open source code",
+                "status": "unavailable"
+              }
+            ]
+          },
+          {
+            "id": "6b073fadd976eb1bb4e4c1da",
+            "logo": null,
+            "logoFallback": "Logo",
+            "name": "Zapier",
+            "comparisonUrl": "/compare/zapier",
+            "comparisonLinkLabel": "vs. Zapier",
+            "highlighted": false,
+            "features": [
+              {
+                "id": "6b073fadd976eb1bb4e4c1d1",
+                "category": "Build",
+                "title": "Visual flow builder",
+                "status": "included"
+              },
+              {
+                "id": "6b073fadd976eb1bb4e4c1d2",
+                "category": "Build",
+                "title": "AI agents with MCP & multi-agent",
+                "status": "partial"
+              },
+              {
+                "id": "6b073fadd976eb1bb4e4c1d3",
+                "category": "Build",
+                "title": "Plugin support",
+                "status": "partial"
+              },
+              {
+                "id": "6b073fadd976eb1bb4e4c1d4",
+                "category": "Runtime",
+                "title": "Rust runtime",
+                "status": "unavailable"
+              },
+              {
+                "id": "6b073fadd976eb1bb4e4c1d5",
+                "category": "Runtime",
+                "title": "Flow compiler with optimization passes",
+                "status": "unavailable"
+              },
+              {
+                "id": "6b073fadd976eb1bb4e4c1d6",
+                "category": "Debugging",
+                "title": "Deterministic replay / time-travel",
+                "status": "partial"
+              },
+              {
+                "id": "6b073fadd976eb1bb4e4c1d7",
+                "category": "Deployment",
+                "title": "Eject as standalone binary / WASM",
+                "status": "unavailable"
+              },
+              {
+                "id": "6b073fadd976eb1bb4e4c1d8",
+                "category": "Deployment",
+                "title": "Self-hosting",
+                "status": "unavailable"
+              },
+              {
+                "id": "6b073fadd976eb1bb4e4c1d9",
+                "category": "Deployment",
+                "title": "Open source code",
+                "status": "unavailable"
+              }
+            ]
+          }
+        ],
+        "buttons": [
+          {
+            "id": "6b073fadd976eb1bb4e4c1db",
+            "label": "Automate a process",
+            "url": "/actions",
+            "variant": "filled"
+          }
+        ],
+        "blockType": "compareApplication",
+        "sectionLinkButton": {
+          "label": null,
+          "url": null
+        }
+      }
+    ],
+    "meta": {
+      "title": null,
+      "description": null,
+      "image": null
+    },
+    "updatedAt": "2026-12-10T05:27:14.953Z",
+    "createdAt": "2026-07-27T17:44:15.549Z"
+  }
+}

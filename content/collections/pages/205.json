@@ -1,0 +1,47 @@
+{
+  "en": {
+    "id": 205,
+    "title": "Get in touch with us for workflow automation solutions",
+    "customPage": false,
+    "slug": "contact",
+    "customSlug": null,
+    "layout": [
+      {
+        "id": "6a6889736ac1324005cbd667",
+        "heading": "Contact us",
+        "description": "Have questions about CodeZero? Contact our team for a demo, partnerships or support. Let’s discuss how to scale your business with automation.",
+        "nameLabel": "Name",
+        "namePlaceholder": "Your name",
+        "emailLabel": "Email",
+        "emailPlaceholder": "you@example.com",
+        "messageLabel": "Message",
+        "messagePlaceholder": "How can we help you?",
+        "submitLabel": "Send message",
+        "blockName": null,
+        "blockType": "contact"
+      }
+    ],
+    "meta": {
+      "title": "Get in touch with us for workflow automation solutions",
+      "description": "Have questions about CodeZero? Contact our team for a demo, partnerships or support. Let’s discuss how to scale your business with automation.",
+      "image": null
+    },
+    "updatedAt": "2026-07-28T10:51:12.216Z",
+    "createdAt": "2026-07-26T18:39:14.079Z"
+  },
+  "de": {
+    "id": 205,
+    "title": "Get in touch with us for workflow automation solutions",
+    "customPage": false,
+    "slug": "contact",
+    "customSlug": null,
+    "layout": null,
+    "meta": {
+      "title": "Get in touch with us for workflow automation solutions",
+      "description": "Have questions about CodeZero? Contact our team for a demo, partnerships or support. Let’s discuss how to scale your business with automation.",
+      "image": null
+    },
+    "updatedAt": "2026-07-28T10:51:12.216Z",
+    "createdAt": "2026-07-26T18:39:14.079Z"
+  }
+}

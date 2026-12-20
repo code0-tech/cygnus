@@ -1,0 +1,18 @@
+{
+  "en": {
+    "id": 419,
+    "alt": "gls module",
+    "href": null,
+    "updatedAt": "2026-07-26T18:40:35.142Z",
+    "createdAt": "2026-07-26T18:39:09.595Z",
+    "url": "http://localhost:3000/api/media/file/glsmodule.json",
+    "thumbnailURL": null,
+    "filename": "glsmodule.json",
+    "mimeType": "application/json",
+    "filesize": 120324,
+    "width": null,
+    "height": null,
+    "focalX": null,
+    "focalY": null
+  }
+}

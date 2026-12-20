@@ -1,0 +1,18 @@
+{
+  "en": {
+    "id": 418,
+    "alt": "Example Action module",
+    "href": null,
+    "updatedAt": "2026-07-26T18:40:34.996Z",
+    "createdAt": "2026-07-26T18:39:09.507Z",
+    "url": "http://localhost:3000/api/media/file/example-action.json",
+    "thumbnailURL": null,
+    "filename": "example-action.json",
+    "mimeType": "application/json",
+    "filesize": 4116,
+    "width": null,
+    "height": null,
+    "focalX": null,
+    "focalY": null
+  }
+}

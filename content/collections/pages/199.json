@@ -1,0 +1,495 @@
+{
+  "en": {
+    "id": 199,
+    "title": "Enterprise Edition for every business and use case",
+    "customPage": false,
+    "slug": "enterprise-edition",
+    "customSlug": null,
+    "layout": [
+      {
+        "id": "69fa3d88f234df3c2ca8cdd0",
+        "badge": null,
+        "badge_link": null,
+        "heading": "Scale up your business with our Enterprise Edition",
+        "centered": true,
+        "image": null,
+        "imageBackground": null,
+        "blockName": null,
+        "texts": [
+          {
+            "id": "69fa3d88f234df3c2ca8cdce",
+            "text": "Automate your business, save costs and scale to your needs. All within one tool. Everything within CodeZero."
+          }
+        ],
+        "buttons": [
+          {
+            "id": "69fa3d88f234df3c2ca8cdcf",
+            "label": "Coming soon. Contact us for a demo.",
+            "url": "/contact",
+            "variant": "normal"
+          }
+        ],
+        "blockType": "hero",
+        "grainientColors": {
+          "color1": "#13102d",
+          "color2": "#7472f8",
+          "color3": "#72c9f8",
+          "backgroundColor": "#140c22"
+        }
+      },
+      {
+        "id": "69fa3d88f234df3c2ca8cdd5",
+        "sectionHeading": null,
+        "sectionLayout": "center",
+        "cardPlacement": "alternate",
+        "sectionDescription": null,
+        "blockName": null,
+        "cards": [
+          {
+            "id": "69fa3d88f234df3c2ca8cdd1",
+            "label": "Manage your workflows within projects",
+            "title": "Manage your workflows within projects",
+            "description": "Streamline your automation management with CodeZero Projects. Learn how to organize workflows, manage team roles, and scale your business logic within a secure, modular workspace designed for enterprise-grade orchestration.",
+            "mediaType": "image",
+            "image": 13,
+            "playgroundUrl": null,
+            "showImageBorder": true,
+            "mask": [],
+            "bulletPoints": [
+              "Projects"
+            ],
+            "link": {
+              "label": "Learn more about projects",
+              "url": "/blog/project-feature"
+            }
+          },
+          {
+            "id": "69fa3d88f234df3c2ca8cdd2",
+            "label": "Manage your employees and grant permissions",
+            "title": "Manage your employees and grant permissions",
+            "description": "Empower your team with CodeZero’s robust Member Management. Learn how to onboard users, assign fine-grained roles, and secure your automation workflows through intuitive, enterprise-grade access control.",
+            "mediaType": "image",
+            "image": null,
+            "playgroundUrl": null,
+            "showImageBorder": true,
+            "mask": [],
+            "bulletPoints": [
+              "permission management",
+              "team"
+            ],
+            "link": {
+              "label": "Learn more about teams",
+              "url": "/blog/member-management-feature"
+            }
+          },
+          {
+            "id": "69fa3d88f234df3c2ca8cdd3",
+            "label": "Your data stays your data",
+            "title": "Your data stays your data",
+            "description": "With our different available deployment options you can choose weither your workflows are executed within your infrastructure or our cloud solution.",
+            "mediaType": "image",
+            "image": null,
+            "playgroundUrl": null,
+            "showImageBorder": true,
+            "mask": [],
+            "bulletPoints": [
+              "Deployment",
+              "Your data",
+              "Infrastructure"
+            ],
+            "link": {
+              "label": "Learn more about deployment",
+              "url": "/blog/runtime-type-feature"
+            }
+          },
+          {
+            "id": "69fa3d88f234df3c2ca8cdd4",
+            "label": "No need to hire costly developers any more.",
+            "title": "No need to hire costly developers any more.",
+            "description": "With CodeZero everyone is able to build complex workflows and integrate them into your already existing infrastructure. Integrate AI or complex end-to-end automations into your business processes.",
+            "mediaType": "image",
+            "image": null,
+            "playgroundUrl": null,
+            "showImageBorder": true,
+            "mask": [],
+            "bulletPoints": [
+              "Automations",
+              "Ent-to-End automations",
+              "AI integration",
+              "Reduce costs"
+            ],
+            "link": {
+              "label": "Learn more about our workflow builder",
+              "url": "/blog/flow-builder-node-feature"
+            }
+          }
+        ],
+        "blockType": "offsetCards",
+        "sectionLinkButton": {
+          "label": null,
+          "url": null
+        }
+      },
+      {
+        "id": "69fa3d88f234df3c2ca8cdd8",
+        "heading": "Example use cases for your business",
+        "subheading": "Automate your business, save costs and scale to your needs. All within one tool. Everything within CodeZero.",
+        "blockName": null,
+        "cards": [
+          {
+            "id": "69fa3d88f234df3c2ca8cdd6",
+            "title": "Smart logistic with CodeZero and GLS",
+            "description": "Maximize your shipping efficiency by automating the link between Shopify, SAP, and GLS. Learn how CodeZero eliminates manual data entry, reduces errors, and scales your logistics from checkout to delivery with seamless no-code integrations.",
+            "mediaType": "image",
+            "image": null,
+            "playgroundUrl": null,
+            "link": {
+              "label": "Learn more about smart logistic",
+              "url": "/blog/smart-ai-agents-use-case"
+            }
+          },
+          {
+            "id": "69fa3d88f234df3c2ca8cdd7",
+            "title": "Smart AI agents with CodeZero",
+            "description": "Build sovereign, model-agnostic AI agents with CodeZero. Leverage the Model Context Protocol (MCP) to integrate custom tools, define complex flow logic, and create automated agentic workflows that scale without vendor lock-in.",
+            "mediaType": "image",
+            "image": null,
+            "playgroundUrl": null,
+            "link": {
+              "label": "Learn more about AI agents",
+              "url": "/blog/smart-ai-agents-use-case"
+            }
+          }
+        ],
+        "blockType": "swipeCards"
+      },
+      {
+        "id": "69fa3d88f234df3c2ca8cddb",
+        "sectionHeading": null,
+        "sectionLayout": "center",
+        "cardPlacement": "alternate",
+        "sectionDescription": null,
+        "blockName": null,
+        "cards": [
+          {
+            "id": "69fa3d88f234df3c2ca8cdd9",
+            "label": "Integrate AI in your business processes",
+            "title": "Integrate AI in your business processes",
+            "description": "No matter what infrastructure or tools you are using within your company. Simply extend your processes with CodeZero and integrate and automate with custom AI agents.",
+            "mediaType": "image",
+            "image": null,
+            "playgroundUrl": null,
+            "showImageBorder": true,
+            "mask": [],
+            "bulletPoints": [
+              "AI integration"
+            ],
+            "link": {
+              "label": "Learn more about ",
+              "url": null
+            }
+          },
+          {
+            "id": "69fa3d88f234df3c2ca8cdda",
+            "label": "Easily connect your tools to one another",
+            "title": "Easily connect your tools to one another",
+            "description": "Weither you are using standardized software or custom made applications. Simply connect them with our workflow builder and save costs and increase efficiency.",
+            "mediaType": "image",
+            "image": null,
+            "playgroundUrl": null,
+            "showImageBorder": true,
+            "mask": [],
+            "bulletPoints": [
+              "Connect everything"
+            ],
+            "link": {
+              "label": null,
+              "url": null
+            }
+          }
+        ],
+        "blockType": "offsetCards",
+        "sectionLinkButton": {
+          "label": null,
+          "url": null
+        }
+      },
+      {
+        "id": "69fa3d88f234df3c2ca8cddc",
+        "heading": "Scale up your business with our Enterprise Edition",
+        "subheading": "Automate your business, save costs and scale to your needs. All within one tool. Everything within CodeZero.",
+        "blockName": null,
+        "glowColors": [],
+        "blockType": "cta",
+        "ctaLink": {
+          "label": "Coming soon. Contact us for a demo.",
+          "url": "/contact"
+        }
+      },
+      {
+        "id": "6a63634d69772163908ce670",
+        "sectionHeading": null,
+        "sectionLayout": "center",
+        "sectionDescription": null,
+        "blockName": null,
+        "items": [
+          {
+            "id": "6a63639069772163908ce674",
+            "number": 12,
+            "description": "s",
+            "enableNumberFlow": true,
+            "suffix": null
+          }
+        ],
+        "blockType": "stats",
+        "sectionLinkButton": {
+          "label": null,
+          "url": null
+        }
+      }
+    ],
+    "meta": {
+      "title": "Enterprise Edition for every business and use case",
+      "description": "Automate and scale your business with CodeZero Enterprise. Secure workflows, AI integration, and team management. Coming soon, contact us for a demo.",
+      "image": null
+    },
+    "updatedAt": "2026-11-25T17:45:29.379Z",
+    "createdAt": "2026-07-27T05:14:48.725Z"
+  },
+  "de": {
+    "id": 199,
+    "title": "Enterprise Edition for every business and use case",
+    "customPage": false,
+    "slug": "enterprise-edition",
+    "customSlug": null,
+    "layout": [
+      {
+        "id": "69fa3d40f234df3c2ca8cdb7",
+        "badge": null,
+        "badge_link": null,
+        "heading": "Scale up your business with our Enterprise Edition",
+        "centered": true,
+        "image": null,
+        "imageBackground": null,
+        "blockName": null,
+        "texts": [
+          {
+            "id": "69fa3d40f234df3c2ca8cdb5",
+            "text": "Automate your business, save costs and scale to your needs. All within one tool. Everything within CodeZero."
+          }
+        ],
+        "buttons": [
+          {
+            "id": "69fa3d40f234df3c2ca8cdb6",
+            "label": "Coming soon. Contact us for a demo.",
+            "url": "/contact",
+            "variant": "normal"
+          }
+        ],
+        "blockType": "hero",
+        "grainientColors": {
+          "color1": "#13102d",
+          "color2": "#7472f8",
+          "color3": "#72c9f8",
+          "backgroundColor": "#140c22"
+        }
+      },
+      {
+        "id": "69fa3d40f234df3c2ca8cdbc",
+        "sectionHeading": null,
+        "sectionLayout": "center",
+        "cardPlacement": "alternate",
+        "sectionDescription": null,
+        "blockName": null,
+        "cards": [
+          {
+            "id": "69fa3d40f234df3c2ca8cdb8",
+            "label": "Manage your workflows within projects",
+            "title": "Manage your workflows within projects",
+            "description": "Streamline your automation management with CodeZero Projects. Learn how to organize workflows, manage team roles, and scale your business logic within a secure, modular workspace designed for enterprise-grade orchestration.",
+            "mediaType": "image",
+            "image": null,
+            "playgroundUrl": null,
+            "showImageBorder": true,
+            "mask": [],
+            "bulletPoints": [
+              "Projects"
+            ],
+            "link": {
+              "label": "Learn more about projects",
+              "url": "/blog/project-feature"
+            }
+          },
+          {
+            "id": "69fa3d40f234df3c2ca8cdb9",
+            "label": "Manage your employees and grant permissions",
+            "title": "Manage your employees and grant permissions",
+            "description": "Empower your team with CodeZero’s robust Member Management. Learn how to onboard users, assign fine-grained roles, and secure your automation workflows through intuitive, enterprise-grade access control.",
+            "mediaType": "image",
+            "image": null,
+            "playgroundUrl": null,
+            "showImageBorder": true,
+            "mask": [],
+            "bulletPoints": [
+              "permission management",
+              "team"
+            ],
+            "link": {
+              "label": "Learn more about teams",
+              "url": "/blog/member-management-feature"
+            }
+          },
+          {
+            "id": "69fa3d40f234df3c2ca8cdba",
+            "label": "Your data stays your data",
+            "title": "Your data stays your data",
+            "description": "With our different available deployment options you can choose weither your workflows are executed within your infrastructure or our cloud solution.",
+            "mediaType": "image",
+            "image": null,
+            "playgroundUrl": null,
+            "showImageBorder": true,
+            "mask": [],
+            "bulletPoints": [
+              "Deployment",
+              "Your data",
+              "Infrastructure"
+            ],
+            "link": {
+              "label": "Learn more about deployment",
+              "url": "/blog/runtime-type-feature"
+            }
+          },
+          {
+            "id": "69fa3d40f234df3c2ca8cdbb",
+            "label": "No need to hire costly developers any more.",
+            "title": "No need to hire costly developers any more.",
+            "description": "With CodeZero everyone is able to build complex workflows and integrate them into your already existing infrastructure. Integrate AI or complex end-to-end automations into your business processes.",
+            "mediaType": "image",
+            "image": null,
+            "playgroundUrl": null,
+            "showImageBorder": true,
+            "mask": [],
+            "bulletPoints": [
+              "Automations",
+              "Ent-to-End automations",
+              "AI integration",
+              "Reduce costs"
+            ],
+            "link": {
+              "label": "Learn more about our workflow builder",
+              "url": "/blog/flow-builder-node-feature"
+            }
+          }
+        ],
+        "blockType": "offsetCards",
+        "sectionLinkButton": {
+          "label": null,
+          "url": null
+        }
+      },
+      {
+        "id": "69fa3d40f234df3c2ca8cdbf",
+        "heading": "Example use cases for your business",
+        "subheading": "Automate your business, save costs and scale to your needs. All within one tool. Everything within CodeZero.",
+        "blockName": null,
+        "cards": [
+          {
+            "id": "69fa3d40f234df3c2ca8cdbd",
+            "title": "Smart logistic with CodeZero and GLS",
+            "description": "Maximize your shipping efficiency by automating the link between Shopify, SAP, and GLS. Learn how CodeZero eliminates manual data entry, reduces errors, and scales your logistics from checkout to delivery with seamless no-code integrations.",
+            "mediaType": "image",
+            "image": null,
+            "playgroundUrl": null,
+            "link": {
+              "label": "Learn more about smart logistic",
+              "url": "/blog/smart-ai-agents-use-case"
+            }
+          },
+          {
+            "id": "69fa3d40f234df3c2ca8cdbe",
+            "title": "Smart AI agents with CodeZero",
+            "description": "Build sovereign, model-agnostic AI agents with CodeZero. Leverage the Model Context Protocol (MCP) to integrate custom tools, define complex flow logic, and create automated agentic workflows that scale without vendor lock-in.",
+            "mediaType": "image",
+            "image": null,
+            "playgroundUrl": null,
+            "link": {
+              "label": "Learn more about AI agents",
+              "url": "/blog/smart-ai-agents-use-case"
+            }
+          }
+        ],
+        "blockType": "swipeCards"
+      },
+      {
+        "id": "69fa3d41f234df3c2ca8cdc2",
+        "sectionHeading": null,
+        "sectionLayout": "center",
+        "cardPlacement": "alternate",
+        "sectionDescription": null,
+        "blockName": null,
+        "cards": [
+          {
+            "id": "69fa3d40f234df3c2ca8cdc0",
+            "label": "Integrate AI in your business processes",
+            "title": "Integrate AI in your business processes",
+            "description": "No matter what infrastructure or tools you are using within your company. Simply extend your processes with CodeZero and integrate and automate with custom AI agents.",
+            "mediaType": "image",
+            "image": null,
+            "playgroundUrl": null,
+            "showImageBorder": true,
+            "mask": [],
+            "bulletPoints": [
+              "AI integration"
+            ],
+            "link": {
+              "label": "Learn more about ",
+              "url": null
+            }
+          },
+          {
+            "id": "69fa3d41f234df3c2ca8cdc1",
+            "label": "Easily connect your tools to one another",
+            "title": "Easily connect your tools to one another",
+            "description": "Weither you are using standardized software or custom made applications. Simply connect them with our workflow builder and save costs and increase efficiency.",
+            "mediaType": "image",
+            "image": null,
+            "playgroundUrl": null,
+            "showImageBorder": true,
+            "mask": [],
+            "bulletPoints": [
+              "Connect everything"
+            ],
+            "link": {
+              "label": null,
+              "url": null
+            }
+          }
+        ],
+        "blockType": "offsetCards",
+        "sectionLinkButton": {
+          "label": null,
+          "url": null
+        }
+      },
+      {
+        "id": "69fa3d41f234df3c2ca8cdc3",
+        "heading": "Scale up your business with our Enterprise Edition",
+        "subheading": "Automate your business, save costs and scale to your needs. All within one tool. Everything within CodeZero.",
+        "blockName": null,
+        "glowColors": [],
+        "blockType": "cta",
+        "ctaLink": {
+          "label": "Coming soon. Contact us for a demo.",
+          "url": "/contact"
+        }
+      }
+    ],
+    "meta": {
+      "title": "Enterprise Edition for every business and use case",
+      "description": "Automate and scale your business with CodeZero Enterprise. Secure workflows, AI integration, and team management. Coming soon, contact us for a demo.",
+      "image": null
+    },
+    "updatedAt": "2026-11-25T17:45:29.379Z",
+    "createdAt": "2026-07-27T05:14:48.725Z"
+  }
+}

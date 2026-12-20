@@ -1,0 +1,106 @@
+{
+  "en": {
+    "id": 202,
+    "title": "Terms",
+    "customPage": false,
+    "slug": "terms",
+    "customSlug": null,
+    "layout": [
+      {
+        "id": "6995de5f09329cbf85efcb37",
+        "content": {
+          "root": {
+            "type": "root",
+            "format": "",
+            "indent": 0,
+            "version": 1,
+            "children": [
+              {
+                "type": "paragraph",
+                "format": "",
+                "indent": 0,
+                "version": 1,
+                "children": [
+                  {
+                    "mode": "normal",
+                    "text": "Test",
+                    "type": "text",
+                    "style": "",
+                    "detail": 0,
+                    "format": 0,
+                    "version": 1
+                  }
+                ],
+                "direction": null,
+                "textStyle": "",
+                "textFormat": 0
+              }
+            ],
+            "direction": null
+          }
+        },
+        "blockName": null,
+        "blockType": "markdown"
+      }
+    ],
+    "meta": {
+      "title": "Terms",
+      "description": null,
+      "image": null
+    },
+    "updatedAt": "2026-07-28T05:33:53.644Z",
+    "createdAt": "2026-07-26T18:39:13.601Z"
+  },
+  "de": {
+    "id": 202,
+    "title": "Terms",
+    "customPage": false,
+    "slug": "terms",
+    "customSlug": null,
+    "layout": [
+      {
+        "id": "69d66bd312a3ce145f9eccd7",
+        "content": {
+          "root": {
+            "type": "root",
+            "format": "",
+            "indent": 0,
+            "version": 1,
+            "children": [
+              {
+                "type": "paragraph",
+                "format": "",
+                "indent": 0,
+                "version": 1,
+                "children": [
+                  {
+                    "mode": "normal",
+                    "text": "Test",
+                    "type": "text",
+                    "style": "",
+                    "detail": 0,
+                    "format": 0,
+                    "version": 1
+                  }
+                ],
+                "direction": null,
+                "textStyle": "",
+                "textFormat": 0
+              }
+            ],
+            "direction": null
+          }
+        },
+        "blockName": null,
+        "blockType": "markdown"
+      }
+    ],
+    "meta": {
+      "title": "Terms",
+      "description": null,
+      "image": null
+    },
+    "updatedAt": "2026-07-28T05:33:53.644Z",
+    "createdAt": "2026-07-26T18:39:13.601Z"
+  }
+}

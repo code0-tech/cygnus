@@ -1,0 +1,30 @@
+{
+  "en": {
+    "id": 3,
+    "title": "Blog Details",
+    "customPage": false,
+    "slug": "blog-details",
+    "customSlug": null,
+    "layout": [
+      {
+        "id": "6b0fe7c3c05634efbbdd4875",
+        "heading": "test cta",
+        "subheading": "wg ojojw gjowgpkw pkgwpgkw pkwp kgwpk gw kgwp gwkp gwkpgw",
+        "blockName": null,
+        "glowColors": [],
+        "blockType": "blogCta",
+        "ctaLink": {
+          "label": "Link",
+          "url": "http://localhost:3000/admin/collections/pages/create"
+        }
+      }
+    ],
+    "meta": {
+      "title": null,
+      "description": null,
+      "image": null
+    },
+    "updatedAt": "2026-12-02T09:41:47.006Z",
+    "createdAt": "2026-12-02T09:41:47.005Z"
+  }
+}

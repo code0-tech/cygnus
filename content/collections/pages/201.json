@@ -1,0 +1,456 @@
+{
+  "en": {
+    "id": 201,
+    "title": "Get to know the team behind CodeZero",
+    "customPage": false,
+    "slug": "about-us",
+    "customSlug": null,
+    "layout": [
+      {
+        "id": "69b25d3a2b47cb300d5a3116",
+        "content": {
+          "root": {
+            "type": "root",
+            "format": "",
+            "indent": 0,
+            "version": 1,
+            "children": [
+              {
+                "tag": "h1",
+                "type": "heading",
+                "format": "",
+                "indent": 0,
+                "version": 1,
+                "children": [
+                  {
+                    "mode": "normal",
+                    "text": "About us",
+                    "type": "text",
+                    "style": "",
+                    "detail": 0,
+                    "format": 0,
+                    "version": 1
+                  }
+                ],
+                "direction": null
+              },
+              {
+                "type": "paragraph",
+                "format": "",
+                "indent": 0,
+                "version": 1,
+                "children": [
+                  {
+                    "mode": "normal",
+                    "text": "At CodeZero, we are reimagining the way organizations build, manage, and scale process automation. Founded in October 2023, our mission is to provide an open-source framework that bridges the gap between high-level orchestration and sovereign technical execution. We believe that automation should be modular, extensible, and above all, owned by the people who build it.",
+                    "type": "text",
+                    "style": "",
+                    "detail": 0,
+                    "format": 0,
+                    "version": 1
+                  }
+                ],
+                "direction": null,
+                "textStyle": "",
+                "textFormat": 0
+              },
+              {
+                "tag": "h2",
+                "type": "heading",
+                "format": "",
+                "indent": 0,
+                "version": 1,
+                "children": [
+                  {
+                    "mode": "normal",
+                    "text": "Our Story",
+                    "type": "text",
+                    "style": "",
+                    "detail": 0,
+                    "format": 0,
+                    "version": 1
+                  }
+                ],
+                "direction": null
+              },
+              {
+                "type": "paragraph",
+                "format": "",
+                "indent": 0,
+                "version": 1,
+                "children": [
+                  {
+                    "mode": "normal",
+                    "text": "Our journey began in late 2023 with a vision to move beyond the limitations of closed-source automation tools. We recognized a growing need for a platform that allows businesses to maintain total data sovereignty while benefiting from a modern, cloud-native user interface. From our headquarters in Solingen, Germany, we have developed a hybrid architecture that empowers teams to keep their sensitive logic on-premise while leveraging powerful global management tools.",
+                    "type": "text",
+                    "style": "",
+                    "detail": 0,
+                    "format": 0,
+                    "version": 1
+                  }
+                ],
+                "direction": null,
+                "textStyle": "",
+                "textFormat": 0
+              },
+              {
+                "tag": "h2",
+                "type": "heading",
+                "format": "",
+                "indent": 0,
+                "version": 1,
+                "children": [
+                  {
+                    "mode": "normal",
+                    "text": "The Team Behind the Vision",
+                    "type": "text",
+                    "style": "",
+                    "detail": 0,
+                    "format": 0,
+                    "version": 1
+                  }
+                ],
+                "direction": null
+              },
+              {
+                "type": "paragraph",
+                "format": "",
+                "indent": 0,
+                "version": 1,
+                "children": [
+                  {
+                    "mode": "normal",
+                    "text": "We are a dedicated team of eight specialists distributed across Germany. Our diverse backgrounds in software engineering, system architecture, and product design allow us to approach automation from multiple angles. While our physical roots are in Solingen, our collaborative spirit spans the entire country, reflecting the same decentralized and flexible nature of the CodeZero platform itself.",
+                    "type": "text",
+                    "style": "",
+                    "detail": 0,
+                    "format": 0,
+                    "version": 1
+                  }
+                ],
+                "direction": null,
+                "textStyle": "",
+                "textFormat": 0
+              },
+              {
+                "tag": "h2",
+                "type": "heading",
+                "format": "",
+                "indent": 0,
+                "version": 1,
+                "children": [
+                  {
+                    "mode": "normal",
+                    "text": "Our Philosophy",
+                    "type": "text",
+                    "style": "",
+                    "detail": 0,
+                    "format": 0,
+                    "version": 1
+                  }
+                ],
+                "direction": null
+              },
+              {
+                "type": "paragraph",
+                "format": "",
+                "indent": 0,
+                "version": 1,
+                "children": [
+                  {
+                    "mode": "normal",
+                    "text": "The core of our philosophy is modularity. We designed CodeZero to be a \"living\" system where every component, from the Sagittarius backend to the Taurus execution engine, can be scaled independently. By providing a robust Action SDK, we invite our community to extend the platform beyond its original scope, ensuring that CodeZero remains at the cutting edge of technological innovation.",
+                    "type": "text",
+                    "style": "",
+                    "detail": 0,
+                    "format": 0,
+                    "version": 1
+                  }
+                ],
+                "direction": null,
+                "textStyle": "",
+                "textFormat": 0
+              },
+              {
+                "tag": "h2",
+                "type": "heading",
+                "format": "",
+                "indent": 0,
+                "version": 1,
+                "children": [
+                  {
+                    "mode": "normal",
+                    "text": "Built with Passion",
+                    "type": "text",
+                    "style": "",
+                    "detail": 0,
+                    "format": 0,
+                    "version": 1
+                  }
+                ],
+                "direction": null
+              },
+              {
+                "type": "paragraph",
+                "format": "",
+                "indent": 0,
+                "version": 1,
+                "children": [
+                  {
+                    "mode": "normal",
+                    "text": "CodeZero is more than just a software project for us. It is a commitment to the open-source community and a testament to what a small, focused team can achieve when driven by a shared goal. We are constantly evolving our system to help organizations of all sizes turn complex business logic into seamless, automated reality.",
+                    "type": "text",
+                    "style": "",
+                    "detail": 0,
+                    "format": 0,
+                    "version": 1
+                  }
+                ],
+                "direction": null,
+                "textStyle": "",
+                "textFormat": 0
+              }
+            ],
+            "direction": null
+          }
+        },
+        "blockName": null,
+        "blockType": "markdown"
+      }
+    ],
+    "meta": {
+      "title": "Get to know the team behind CodeZero",
+      "description": "Meet the team behind CodeZero. We provide an open-source framework for sovereign, modular, and scalable workflow and process automation from Germany.",
+      "image": null
+    },
+    "updatedAt": "2026-07-28T05:33:58.632Z",
+    "createdAt": "2026-07-27T05:14:49.631Z"
+  },
+  "de": {
+    "id": 201,
+    "title": "Get to know the team behind CodeZero",
+    "customPage": false,
+    "slug": "about-us",
+    "customSlug": null,
+    "layout": [
+      {
+        "id": "69d66bb912a3ce145f9eccd6",
+        "content": {
+          "root": {
+            "type": "root",
+            "format": "",
+            "indent": 0,
+            "version": 1,
+            "children": [
+              {
+                "tag": "h1",
+                "type": "heading",
+                "format": "",
+                "indent": 0,
+                "version": 1,
+                "children": [
+                  {
+                    "mode": "normal",
+                    "text": "About us",
+                    "type": "text",
+                    "style": "",
+                    "detail": 0,
+                    "format": 0,
+                    "version": 1
+                  }
+                ],
+                "direction": null
+              },
+              {
+                "type": "paragraph",
+                "format": "",
+                "indent": 0,
+                "version": 1,
+                "children": [
+                  {
+                    "mode": "normal",
+                    "text": "At CodeZero, we are reimagining the way organizations build, manage, and scale process automation. Founded in October 2023, our mission is to provide an open-source framework that bridges the gap between high-level orchestration and sovereign technical execution. We believe that automation should be modular, extensible, and above all, owned by the people who build it.",
+                    "type": "text",
+                    "style": "",
+                    "detail": 0,
+                    "format": 0,
+                    "version": 1
+                  }
+                ],
+                "direction": null,
+                "textStyle": "",
+                "textFormat": 0
+              },
+              {
+                "tag": "h2",
+                "type": "heading",
+                "format": "",
+                "indent": 0,
+                "version": 1,
+                "children": [
+                  {
+                    "mode": "normal",
+                    "text": "Our Story",
+                    "type": "text",
+                    "style": "",
+                    "detail": 0,
+                    "format": 0,
+                    "version": 1
+                  }
+                ],
+                "direction": null
+              },
+              {
+                "type": "paragraph",
+                "format": "",
+                "indent": 0,
+                "version": 1,
+                "children": [
+                  {
+                    "mode": "normal",
+                    "text": "Our journey began in late 2023 with a vision to move beyond the limitations of closed-source automation tools. We recognized a growing need for a platform that allows businesses to maintain total data sovereignty while benefiting from a modern, cloud-native user interface. From our headquarters in Solingen, Germany, we have developed a hybrid architecture that empowers teams to keep their sensitive logic on-premise while leveraging powerful global management tools.",
+                    "type": "text",
+                    "style": "",
+                    "detail": 0,
+                    "format": 0,
+                    "version": 1
+                  }
+                ],
+                "direction": null,
+                "textStyle": "",
+                "textFormat": 0
+              },
+              {
+                "tag": "h2",
+                "type": "heading",
+                "format": "",
+                "indent": 0,
+                "version": 1,
+                "children": [
+                  {
+                    "mode": "normal",
+                    "text": "The Team Behind the Vision",
+                    "type": "text",
+                    "style": "",
+                    "detail": 0,
+                    "format": 0,
+                    "version": 1
+                  }
+                ],
+                "direction": null
+              },
+              {
+                "type": "paragraph",
+                "format": "",
+                "indent": 0,
+                "version": 1,
+                "children": [
+                  {
+                    "mode": "normal",
+                    "text": "We are a dedicated team of eight specialists distributed across Germany. Our diverse backgrounds in software engineering, system architecture, and product design allow us to approach automation from multiple angles. While our physical roots are in Solingen, our collaborative spirit spans the entire country, reflecting the same decentralized and flexible nature of the CodeZero platform itself.",
+                    "type": "text",
+                    "style": "",
+                    "detail": 0,
+                    "format": 0,
+                    "version": 1
+                  }
+                ],
+                "direction": null,
+                "textStyle": "",
+                "textFormat": 0
+              },
+              {
+                "tag": "h2",
+                "type": "heading",
+                "format": "",
+                "indent": 0,
+                "version": 1,
+                "children": [
+                  {
+                    "mode": "normal",
+                    "text": "Our Philosophy",
+                    "type": "text",
+                    "style": "",
+                    "detail": 0,
+                    "format": 0,
+                    "version": 1
+                  }
+                ],
+                "direction": null
+              },
+              {
+                "type": "paragraph",
+                "format": "",
+                "indent": 0,
+                "version": 1,
+                "children": [
+                  {
+                    "mode": "normal",
+                    "text": "The core of our philosophy is modularity. We designed CodeZero to be a \"living\" system where every component, from the Sagittarius backend to the Taurus execution engine, can be scaled independently. By providing a robust Action SDK, we invite our community to extend the platform beyond its original scope, ensuring that CodeZero remains at the cutting edge of technological innovation.",
+                    "type": "text",
+                    "style": "",
+                    "detail": 0,
+                    "format": 0,
+                    "version": 1
+                  }
+                ],
+                "direction": null,
+                "textStyle": "",
+                "textFormat": 0
+              },
+              {
+                "tag": "h2",
+                "type": "heading",
+                "format": "",
+                "indent": 0,
+                "version": 1,
+                "children": [
+                  {
+                    "mode": "normal",
+                    "text": "Built with Passion",
+                    "type": "text",
+                    "style": "",
+                    "detail": 0,
+                    "format": 0,
+                    "version": 1
+                  }
+                ],
+                "direction": null
+              },
+              {
+                "type": "paragraph",
+                "format": "",
+                "indent": 0,
+                "version": 1,
+                "children": [
+                  {
+                    "mode": "normal",
+                    "text": "CodeZero is more than just a software project for us. It is a commitment to the open-source community and a testament to what a small, focused team can achieve when driven by a shared goal. We are constantly evolving our system to help organizations of all sizes turn complex business logic into seamless, automated reality.",
+                    "type": "text",
+                    "style": "",
+                    "detail": 0,
+                    "format": 0,
+                    "version": 1
+                  }
+                ],
+                "direction": null,
+                "textStyle": "",
+                "textFormat": 0
+              }
+            ],
+            "direction": null
+          }
+        },
+        "blockName": null,
+        "blockType": "markdown"
+      }
+    ],
+    "meta": {
+      "title": "Get to know the team behind CodeZero",
+      "description": "Meet the team behind CodeZero. We provide an open-source framework for sovereign, modular, and scalable workflow and process automation from Germany.",
+      "image": null
+    },
+    "updatedAt": "2026-07-28T05:33:58.632Z",
+    "createdAt": "2026-07-27T05:14:49.631Z"
+  }
+}

@@ -1,0 +1,82 @@
+{
+  "en": {
+    "id": 1,
+    "title": "Subscription",
+    "customPage": false,
+    "slug": "subscription",
+    "customSlug": null,
+    "layout": [
+      {
+        "id": "6a6790b23a8b3c839408b4ba",
+        "blockName": null,
+        "blockType": "subscriptionConfigurator",
+        "selectionDefaults": {
+          "customerType": "b2c",
+          "plan": "pro",
+          "deployment": "self_hosted",
+          "paymentPeriodB2C": "monthly",
+          "paymentPeriodB2B": "monthly",
+          "usageB2C": {
+            "workflowExecutions": null,
+            "aiTokens": null
+          },
+          "usageB2B": {
+            "workflowExecutions": null,
+            "aiTokens": null
+          }
+        },
+        "pageIntro": {
+          "heading": "Configure your setup before you talk pricing.",
+          "description": "Pick your operating model, customer shape, and usage pattern. The right-hand side updates into a purchase-ready configuration flow instead of a generic pricing table."
+        }
+      }
+    ],
+    "meta": {
+      "title": null,
+      "description": null,
+      "image": null
+    },
+    "updatedAt": "2026-11-25T20:55:04.893Z",
+    "createdAt": "2026-07-27T17:07:33.112Z"
+  },
+  "de": {
+    "id": 1,
+    "title": "Subscription",
+    "customPage": false,
+    "slug": "subscription",
+    "customSlug": null,
+    "layout": [
+      {
+        "id": "6a6790503a8b3c839408b4b6",
+        "blockName": null,
+        "blockType": "subscriptionConfigurator",
+        "selectionDefaults": {
+          "customerType": "b2c",
+          "plan": "custom",
+          "deployment": "self_hosted",
+          "paymentPeriodB2C": "monthly",
+          "paymentPeriodB2B": "monthly",
+          "usageB2C": {
+            "workflowExecutions": null,
+            "aiTokens": null
+          },
+          "usageB2B": {
+            "workflowExecutions": null,
+            "aiTokens": null
+          }
+        },
+        "pageIntro": {
+          "heading": "Configure your setup before you talk pricing.",
+          "description": "Pick your operating model, customer shape, and usage pattern. The right-hand side updates into a purchase-ready configuration flow instead of a generic pricing table."
+        }
+      }
+    ],
+    "meta": {
+      "title": null,
+      "description": null,
+      "image": null
+    },
+    "updatedAt": "2026-11-25T20:55:04.893Z",
+    "createdAt": "2026-07-27T17:07:33.112Z"
+  }
+}

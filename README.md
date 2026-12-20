@@ -4,11 +4,11 @@ Run npm ci, npm run cms:access and npm run cms:dev. Open http://127.0.0.1:3212/a
 
 ## Content
 
-The website reads content/site.json and public/cygnus. The source is the portable export from 2026-12-18. English is the fallback for absent German variants. Keep the original export separate. For a fresh import into an empty destination run npm run cms:ingest -- EXPORT MEDIA_DIRECTORY followed by npm run cms:match -- MEDIA_DIRECTORY. Check the source before importing.
+Each record lives in `content/collections/<collection>/<id>.json` with its available language variants. Each global lives in `content/globals/<slug>.json`. The CMS maintains locale-specific record order and the list of globals in `content/manifest.json`. Media files live in `public/cygnus`. The source is the portable export from 2026-12-18. English is the fallback for absent German variants. Keep the original export separate. For a fresh import into an empty destination run npm run cms:ingest -- EXPORT MEDIA_DIRECTORY followed by npm run cms:match -- MEDIA_DIRECTORY. Check the source before importing.
 
 Run npm run cms:audit to list unresolved references and files. Production publishing and Action imports require a clean audit. During local development only, existing issues can remain while editing. A new blocker prevents publication. Missing images use public/missing-media.png. Do not substitute similarly named assets without checking them.
 
-The editor stores drafts, history and private previews under .orbit. Publish replaces the live JSON after checking its revision. It never pushes to Git. The frontend uses the site document interfaces in src/lib/contentTypes.ts and the CMS React renderer for Lexical documents. The legacy database schema and migrations remain in Git history. Neither the website nor the editor needs a database.
+The editor stores drafts, history and private previews under .orbit. Publish updates changed files after checking its revision. It never pushes to Git. The frontend uses the site document interfaces in src/lib/contentTypes.ts and the CMS React renderer for Lexical documents. The legacy database schema and migrations remain in Git history. Neither the website nor the editor needs a database.
 
 ## Caching
 
