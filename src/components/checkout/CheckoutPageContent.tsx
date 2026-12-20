@@ -16,7 +16,7 @@ import type { SubscriptionPriceCatalog } from "@/lib/subscription/prices"
 import type { CheckoutPackages } from "@/lib/subscription/usagePackages"
 import { formatCurrency } from "@/lib/formatters"
 import { cn } from "@/lib/utils"
-import type { Footer } from "@/payload-types"
+import type { Footer } from "@/lib/contentTypes"
 import { IconArrowLeft, IconArrowRight } from "@tabler/icons-react"
 import { useEffect, useRef, type ReactNode } from "react"
 

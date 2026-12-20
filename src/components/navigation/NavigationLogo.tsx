@@ -5,7 +5,7 @@ import Image from "next/image"
 /**
  * Logo from the navigation global, or the bundled Code0 logo when none is set.
  *
- * The CMS URL goes through getMediaUrl like every other media file (Payload may store absolute URLs, which next/image
+ * The CMS URL goes through getMediaUrl like every other media file (older exports may store absolute URLs, which next/image
  * would reject for unconfigured hosts). `unoptimized`: logos are usually SVGs, which the image optimizer refuses to
  * serve, and at 32px there is nothing to gain from resizing.
  */

@@ -3,7 +3,7 @@
 import { getLogoDisplayHeight } from "@/lib/logoSize"
 import { getMediaUrl } from "@/lib/media"
 import { cn } from "@/lib/utils"
-import type { Media } from "@/payload-types"
+import type { Media } from "@/lib/contentTypes"
 import Image from "next/image"
 import { useInView } from "motion/react"
 import { useEffect, useRef, useState } from "react"

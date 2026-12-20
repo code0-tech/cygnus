@@ -4,16 +4,13 @@ import type { ExtractedFlowType, ExtractedFunctionDefinition } from "@/lib/actio
 import { DEFAULT_LOCALE, type AppLocale } from "@/lib/i18n"
 import type { NavigationData } from "@/lib/navigation"
 import type { SubscriptionSelectionDefaults } from "@/lib/subscription/types"
-import { getPayloadClient } from "@/lib/payloadClient"
+import { getCmsClient } from "@/lib/cms.config"
 import { getReadingTimeMinutes } from "@/lib/readingTime"
-import { cacheCmsQuery, globalDependencies, withCollectionRelations, type CmsDependencies } from "@/lib/cmsCache"
 import { getActionIconSvg } from "@/lib/icons/actionIcons"
-import type { Action, Blog, BlogCategory, Checkout, Config, CookieBanner, Footer, Job, Media, Navigation, Page, SubscriptionConfig, TeamMember } from "@/payload-types"
+import type { Action, Blog, BlogCategory, Checkout, Config, CookieBanner, Footer, Job, Media, Navigation, Page, SubscriptionConfig, TeamMember } from "@/lib/contentTypes"
 import { cache } from "react"
 
-const isBuildPhase = process.env.NEXT_PHASE === "phase-production-build" || process.env.npm_lifecycle_event === "build"
-const hasDatabaseUrl = Boolean(process.env.DATABASE_URL?.trim())
-
+// Preview data belongs to the current editor request. Never share it via the Next data cache.
 type PageLayoutBlock = NonNullable<Page["layout"]>[number]
 
 export type HeroLayoutBlock = Extract<PageLayoutBlock, { blockType: "hero" }>
@@ -152,7 +149,6 @@ export interface SubscriptionConfiguratorBlockData {
 
 export type SubscriptionConfiguratorContent = SubscriptionConfigData & SubscriptionConfiguratorBlockData
 
-// The CMS content types come straight from the generated Payload types (run `npm run generate` after changing a global).
 type GlobalSlug = keyof Config["globals"]
 type GlobalContent<S extends GlobalSlug> = Omit<Config["globals"][S], "id" | "updatedAt" | "createdAt">
 
@@ -162,39 +158,8 @@ export type LicenseToastsContent = GlobalContent<"license-toasts">
 type LicenseDialogsContent = GlobalContent<"license-dialogs">
 export type LicenseContent = GlobalContent<"licenses"> & LicenseDialogsContent
 
-function isMissingPayloadTablesError(error: unknown): boolean {
-    if (!error || typeof error !== "object") {
-        return false
-    }
-
-    const pgCode = "code" in error ? error.code : undefined
-    const message = "message" in error && typeof error.message === "string" ? error.message.toLowerCase() : ""
-    const cause = "cause" in error ? error.cause : undefined
-
-    return (
-        pgCode === "42P01" ||
-        pgCode === "3F000" ||
-        (message.includes("relation") && message.includes("does not exist")) ||
-        (message.includes("schema") && message.includes("does not exist")) ||
-        isMissingPayloadTablesError(cause)
-    )
-}
-
-async function withCmsFallback<T>(operation: string, fallback: T, run: () => Promise<T>): Promise<T> {
-    if (isBuildPhase && !hasDatabaseUrl) {
-        return fallback
-    }
-
-    try {
-        return await run()
-    } catch (error) {
-        if (isBuildPhase && isMissingPayloadTablesError(error)) {
-            console.warn(`[cms] ${operation} skipped during build because the Payload schema is unavailable.`)
-            return fallback
-        }
-
-        throw error
-    }
+async function withCmsFallback<T>(_operation: string, fallback: T, run: () => Promise<T>): Promise<T> {
+    return (await run()) ?? fallback
 }
 
 type CmsFindArgs = {
@@ -210,15 +175,15 @@ type CmsGlobalArgs = {
 } & Record<string, unknown>
 
 async function cmsFind<T>(args: CmsFindArgs): Promise<T[]> {
-    const payload = await getPayloadClient()
-    const result = await payload.find(args as never)
+    const cms = await getCmsClient()
+    const result = await cms.find(args)
     return (result.docs as T[]) ?? []
 }
 
 async function cmsFindGlobal<T>(operation: string, fallback: T | null, args: CmsGlobalArgs): Promise<T | null> {
     return withCmsFallback(operation, fallback, async () => {
-        const payload = await getPayloadClient()
-        return (await payload.findGlobal(args as never)) as T
+        const cms = await getCmsClient()
+        return (await cms.findGlobal(args)) as T
     })
 }
 
@@ -265,114 +230,95 @@ const landingPagePopulate = {
     actions: { slug: true },
 } as const
 
-/** Pages embed media, blog post teasers (with author, category and hero image) and action tiles. */
-const PAGE_DEPENDENCIES: CmsDependencies = { collections: withCollectionRelations("pages") }
-/** Posts embed their hero image, author (with portrait), category and uploads inside the article. */
-const BLOG_POST_DEPENDENCIES: CmsDependencies = { collections: withCollectionRelations("blog") }
-
-const getLandingPageCached = cache(
-    cacheCmsQuery("getLandingPage", PAGE_DEPENDENCIES, async (cachedSlug: string, cachedLocale: AppLocale): Promise<Page | null> => {
-        return cmsFindOne(`getLandingPage(${cachedSlug}, ${cachedLocale})`, null, {
-            collection: "pages",
-            locale: cachedLocale,
-            fallbackLocale: DEFAULT_LOCALE,
-            where: { slug: { equals: cachedSlug } },
-            limit: 1,
-            depth: 2,
-            pagination: false,
-            populate: landingPagePopulate,
-        })
+const getLandingPageCached = cache(async (cachedSlug: string, cachedLocale: AppLocale): Promise<Page | null> => {
+    return cmsFindOne(`getLandingPage(${cachedSlug}, ${cachedLocale})`, null, {
+        collection: "pages",
+        locale: cachedLocale,
+        fallbackLocale: DEFAULT_LOCALE,
+        where: { slug: { equals: cachedSlug } },
+        limit: 1,
+        depth: 2,
+        pagination: false,
+        populate: landingPagePopulate,
     })
-)
+})
 
-const getCustomLandingPageCached = cache(
-    cacheCmsQuery("getCustomLandingPage", PAGE_DEPENDENCIES, async (customSlug: string, locale: AppLocale): Promise<Page | null> => {
-        return cmsFindOne(`getCustomLandingPage(${customSlug}, ${locale})`, null, {
-            collection: "pages",
-            locale,
-            fallbackLocale: DEFAULT_LOCALE,
-            where: {
-                and: [{ customPage: { equals: true } }, { customSlug: { equals: customSlug } }],
-            },
-            limit: 1,
-            depth: 2,
-            pagination: false,
-            populate: landingPagePopulate,
-        })
+const getCustomLandingPageCached = cache(async (customSlug: string, locale: AppLocale): Promise<Page | null> => {
+    return cmsFindOne(`getCustomLandingPage(${customSlug}, ${locale})`, null, {
+        collection: "pages",
+        locale,
+        fallbackLocale: DEFAULT_LOCALE,
+        where: {
+            and: [{ customPage: { equals: true } }, { customSlug: { equals: customSlug } }],
+        },
+        limit: 1,
+        depth: 2,
+        pagination: false,
+        populate: landingPagePopulate,
     })
-)
+})
 
-const getCustomLandingPageSlugsCached = cache(
-    cacheCmsQuery("getCustomLandingPageSlugs", { collections: ["pages"] }, async (locale: AppLocale): Promise<string[]> => {
-        const pages = await cmsFindMany<Pick<Page, "customSlug">>(`getCustomLandingPageSlugs(${locale})`, [], {
-            collection: "pages",
-            locale,
-            fallbackLocale: DEFAULT_LOCALE,
-            where: { customPage: { equals: true } },
-            pagination: false,
-            limit: 1000,
-            depth: 0,
-            select: { customSlug: true },
-        })
-
-        return pages.flatMap((page) => (page.customSlug ? [page.customSlug] : []))
+const getCustomLandingPageSlugsCached = cache(async (locale: AppLocale): Promise<string[]> => {
+    const pages = await cmsFindMany<Pick<Page, "customSlug">>(`getCustomLandingPageSlugs(${locale})`, [], {
+        collection: "pages",
+        locale,
+        fallbackLocale: DEFAULT_LOCALE,
+        where: { customPage: { equals: true } },
+        pagination: false,
+        limit: 1000,
+        depth: 0,
+        select: { customSlug: true },
     })
-)
 
-const getNavigationCached = cache(
-    cacheCmsQuery("getNavigation", globalDependencies("navigation"), async (locale: AppLocale): Promise<NavigationData | null> => {
-        return cmsFindGlobal<Navigation>(`getNavigation(${locale})`, null, {
-            slug: "navigation",
-            locale,
-            fallbackLocale: DEFAULT_LOCALE,
-            depth: 2,
-        })
-    })
-)
+    return pages.flatMap((page) => (page.customSlug ? [page.customSlug] : []))
+})
 
-const getFooterCached = cache(
-    cacheCmsQuery("getFooter", globalDependencies("footer"), async (locale: AppLocale): Promise<Footer | null> => {
-        return cmsFindGlobal(`getFooter(${locale})`, null, {
-            slug: "footer",
-            locale,
-            fallbackLocale: DEFAULT_LOCALE,
-            depth: 1,
-        })
+const getNavigationCached = cache(async (locale: AppLocale): Promise<NavigationData | null> => {
+    return cmsFindGlobal<Navigation>(`getNavigation(${locale})`, null, {
+        slug: "navigation",
+        locale,
+        fallbackLocale: DEFAULT_LOCALE,
+        depth: 2,
     })
-)
+})
 
-const getCookieBannerCached = cache(
-    cacheCmsQuery("getCookieBanner", globalDependencies("cookie-banner"), async (locale: AppLocale): Promise<CookieBanner | null> => {
-        return cmsFindGlobal(`getCookieBanner(${locale})`, null, {
-            slug: "cookie-banner",
-            locale,
-            fallbackLocale: DEFAULT_LOCALE,
-            depth: 0,
-        })
+const getFooterCached = cache(async (locale: AppLocale): Promise<Footer | null> => {
+    return cmsFindGlobal(`getFooter(${locale})`, null, {
+        slug: "footer",
+        locale,
+        fallbackLocale: DEFAULT_LOCALE,
+        depth: 1,
     })
-)
+})
 
-const getJobsCached = cache(
-    cacheCmsQuery("getJobs", { collections: ["jobs"] }, async (locale: AppLocale): Promise<JobItem[]> => {
-        return cmsFindMany(`getJobs(${locale})`, [], {
-            collection: "jobs",
-            locale,
-            fallbackLocale: DEFAULT_LOCALE,
-            sort: "order",
-            pagination: false,
-            depth: 0,
-            select: {
-                title: true,
-                slug: true,
-                category: true,
-                type: true,
-                location: true,
-                description: true,
-                order: true,
-            },
-        })
+const getCookieBannerCached = cache(async (locale: AppLocale): Promise<CookieBanner | null> => {
+    return cmsFindGlobal(`getCookieBanner(${locale})`, null, {
+        slug: "cookie-banner",
+        locale,
+        fallbackLocale: DEFAULT_LOCALE,
+        depth: 0,
     })
-)
+})
+
+const getJobsCached = cache(async (locale: AppLocale): Promise<JobItem[]> => {
+    return cmsFindMany(`getJobs(${locale})`, [], {
+        collection: "jobs",
+        locale,
+        fallbackLocale: DEFAULT_LOCALE,
+        sort: "order",
+        pagination: false,
+        depth: 0,
+        select: {
+            title: true,
+            slug: true,
+            category: true,
+            type: true,
+            location: true,
+            description: true,
+            order: true,
+        },
+    })
+})
 
 const actionCardSelect = {
     slug: true,
@@ -426,25 +372,23 @@ async function toActionPreviewItem(action: ActionPreviewRow): Promise<ActionPrev
     }
 }
 
-const getActionsCached = cache(
-    cacheCmsQuery("getActions", { collections: ["actions"] }, async (locale: AppLocale): Promise<ActionPreviewItem[]> => {
-        const actions = await cmsFindMany<ActionPreviewRow>(`getActions(${locale})`, [], {
-            collection: "actions",
-            locale,
-            sort: ["title", "id"],
-            pagination: false,
-            depth: 0,
-            select: actionPreviewSelect,
-        })
-
-        return Promise.all(actions.map(toActionPreviewItem))
+const getActionsCached = cache(async (locale: AppLocale): Promise<ActionPreviewItem[]> => {
+    const actions = await cmsFindMany<ActionPreviewRow>(`getActions(${locale})`, [], {
+        collection: "actions",
+        locale,
+        sort: ["title", "id"],
+        pagination: false,
+        depth: 0,
+        select: actionPreviewSelect,
     })
-)
+
+    return Promise.all(actions.map(toActionPreviewItem))
+})
 
 async function queryActionPage(locale: AppLocale, page: number, limit: number, tag: ActionTag | null, sortOrder: ActionSortOrder, search = ""): Promise<PaginatedActionsResult> {
     return withCmsFallback(`getPaginatedActions(${locale}, ${page}, ${limit})`, { actions: [], hasNextPage: false, nextPage: null, totalDocs: 0 }, async () => {
-        const payload = await getPayloadClient()
-        const result = await payload.find({
+        const cms = await getCmsClient()
+        const result = await cms.find({
             collection: "actions",
             locale,
             sort: sortOrder === "newest" ? ["-createdAt", "-id"] : ["createdAt", "id"],
@@ -459,7 +403,7 @@ async function queryActionPage(locale: AppLocale, page: number, limit: number, t
         })
 
         return {
-            actions: await Promise.all(result.docs.map(toActionCardItem)),
+            actions: await Promise.all((result.docs as ActionCardRow[]).map(toActionCardItem)),
             hasNextPage: result.hasNextPage,
             nextPage: result.nextPage ?? null,
             totalDocs: result.totalDocs,
@@ -467,28 +411,24 @@ async function queryActionPage(locale: AppLocale, page: number, limit: number, t
     })
 }
 
-const getPaginatedActionsPage = cacheCmsQuery("getPaginatedActionsPage", { collections: ["actions"] }, queryActionPage)
+const getPaginatedActionsPage = cache(queryActionPage)
 
 const getPaginatedActionsCached = cache((locale: AppLocale, page: number, limit: number, search: string, tag: ActionTag | null, sortOrder: ActionSortOrder) => {
     const normalizedSearch = search.trim()
-    return normalizedSearch
-        ? queryActionPage(locale, page, limit, tag, sortOrder, normalizedSearch)
-        : getPaginatedActionsPage(locale, page, limit, tag, sortOrder)
+    return normalizedSearch ? queryActionPage(locale, page, limit, tag, sortOrder, normalizedSearch) : getPaginatedActionsPage(locale, page, limit, tag, sortOrder)
 })
 
-const getJobBySlugCached = cache(
-    cacheCmsQuery("getJobBySlug", { collections: ["jobs"] }, async (slug: string, locale: AppLocale): Promise<JobDetailItem | null> => {
-        return cmsFindOne(`getJobBySlug(${slug}, ${locale})`, null, {
-            collection: "jobs",
-            locale,
-            fallbackLocale: DEFAULT_LOCALE,
-            where: { slug: { equals: slug } },
-            limit: 1,
-            pagination: false,
-            depth: 0,
-        })
+const getJobBySlugCached = cache(async (slug: string, locale: AppLocale): Promise<JobDetailItem | null> => {
+    return cmsFindOne(`getJobBySlug(${slug}, ${locale})`, null, {
+        collection: "jobs",
+        locale,
+        fallbackLocale: DEFAULT_LOCALE,
+        where: { slug: { equals: slug } },
+        limit: 1,
+        pagination: false,
+        depth: 0,
     })
-)
+})
 
 const getActionBySlugCached = cache(async (slug: string, locale: AppLocale): Promise<ActionDetailItem | null> => {
     const action = await cmsFindOne<Action>(`getActionBySlug(${locale})`, null, {
@@ -520,62 +460,54 @@ const getActionBySlugCached = cache(async (slug: string, locale: AppLocale): Pro
     }
 })
 
-const getTeamMembersCached = cache(
-    cacheCmsQuery("getTeamMembers", { collections: withCollectionRelations("team-members") }, async (locale: AppLocale): Promise<TeamMemberItem[]> => {
-        return cmsFindMany(`getTeamMembers(${locale})`, [], {
-            collection: "team-members",
-            locale,
-            fallbackLocale: DEFAULT_LOCALE,
-            pagination: false,
-            sort: "name",
-            depth: 1,
-            select: {
-                name: true,
-                image: true,
-                shortDescription: true,
-                about: true,
-                role: true,
-                joinedAt: true,
-            },
-        })
+const getTeamMembersCached = cache(async (locale: AppLocale): Promise<TeamMemberItem[]> => {
+    return cmsFindMany(`getTeamMembers(${locale})`, [], {
+        collection: "team-members",
+        locale,
+        fallbackLocale: DEFAULT_LOCALE,
+        pagination: false,
+        sort: "name",
+        depth: 1,
+        select: {
+            name: true,
+            image: true,
+            shortDescription: true,
+            about: true,
+            role: true,
+            joinedAt: true,
+        },
     })
-)
+})
 
-const getJobSlugsCached = cache(
-    cacheCmsQuery("getJobSlugs", { collections: ["jobs"] }, async (locale: AppLocale): Promise<string[]> => {
-        return cmsFindSlugs(`getJobSlugs(${locale})`, locale, "jobs")
+const getJobSlugsCached = cache(async (locale: AppLocale): Promise<string[]> => {
+    return cmsFindSlugs(`getJobSlugs(${locale})`, locale, "jobs")
+})
+
+const getActionSlugsCached = cache(async (): Promise<string[]> => {
+    const actions = await cmsFindMany<Pick<Action, "slug">>("getActionSlugs", [], {
+        collection: "actions",
+        locale: DEFAULT_LOCALE,
+        pagination: false,
+        depth: 0,
+        select: { slug: true },
     })
-)
+    return actions.map(({ slug }) => slug)
+})
 
-const getActionSlugsCached = cache(
-    cacheCmsQuery("getActionSlugs", { collections: ["actions"] }, async (): Promise<string[]> => {
-        const actions = await cmsFindMany<Pick<Action, "slug">>("getActionSlugs", [], {
-            collection: "actions",
-            locale: DEFAULT_LOCALE,
-            pagination: false,
-            depth: 0,
-            select: { slug: true },
-        })
-        return actions.map(({ slug }) => slug)
+const getBlogPostBySlugCached = cache(async (slug: string, locale: AppLocale): Promise<BlogPostItem | null> => {
+    const post = await cmsFindOne<Omit<BlogPostItem, "readingTimeMinutes"> & { readingTimeMinutes?: number | null }>(`getBlogPostBySlug(${slug}, ${locale})`, null, {
+        collection: "blog",
+        locale,
+        fallbackLocale: DEFAULT_LOCALE,
+        depth: 2,
+        where: { slug: { equals: slug } },
+        limit: 1,
+        pagination: false,
     })
-)
 
-const getBlogPostBySlugCached = cache(
-    cacheCmsQuery("getBlogPostBySlug", BLOG_POST_DEPENDENCIES, async (slug: string, locale: AppLocale): Promise<BlogPostItem | null> => {
-        const post = await cmsFindOne<Omit<BlogPostItem, "readingTimeMinutes"> & { readingTimeMinutes?: number | null }>(`getBlogPostBySlug(${slug}, ${locale})`, null, {
-            collection: "blog",
-            locale,
-            fallbackLocale: DEFAULT_LOCALE,
-            depth: 2,
-            where: { slug: { equals: slug } },
-            limit: 1,
-            pagination: false,
-        })
-
-        // Posts saved before the reading time was stored fall back to calculating it from the content that is loaded anyway.
-        return post ? { ...post, readingTimeMinutes: post.readingTimeMinutes ?? getReadingTimeMinutes(post.content) } : null
-    })
-)
+    // Posts saved before the reading time was stored fall back to calculating it from the content that is loaded anyway.
+    return post ? { ...post, readingTimeMinutes: post.readingTimeMinutes ?? getReadingTimeMinutes(post.content) } : null
+})
 
 /**
  * Posts without a stored reading time (not yet backfilled) get it calculated from their content; only those posts'
@@ -585,8 +517,8 @@ async function withMissingReadingTimes(posts: BlogPostSummary[], locale: AppLoca
     const missingIds = posts.flatMap((post) => (post.readingTimeMinutes == null ? [post.id] : []))
     if (missingIds.length === 0) return posts
 
-    const payload = await getPayloadClient()
-    const { docs } = await payload.find({
+    const cms = await getCmsClient()
+    const { docs } = await cms.find({
         collection: "blog",
         locale,
         fallbackLocale: DEFAULT_LOCALE,
@@ -600,81 +532,73 @@ async function withMissingReadingTimes(posts: BlogPostSummary[], locale: AppLoca
     return posts.map((post) => (post.readingTimeMinutes == null ? { ...post, readingTimeMinutes: minutesById.get(post.id) ?? null } : post))
 }
 
-const getBlogPostSummaryBySlugCached = cache(
-    cacheCmsQuery("getBlogPostSummaryBySlug", BLOG_POST_DEPENDENCIES, async (slug: string, locale: AppLocale): Promise<BlogPostSummary | null> => {
-        const post = await cmsFindOne<BlogPostSummary>(`getBlogPostSummaryBySlug(${slug}, ${locale})`, null, {
-            collection: "blog",
-            locale,
-            fallbackLocale: DEFAULT_LOCALE,
-            depth: 1,
-            where: { slug: { equals: slug } },
-            limit: 1,
-            pagination: false,
-            select: blogPostSummarySelect,
-            populate: blogPostSummaryPopulate,
-        })
-
-        return post ? ((await withMissingReadingTimes([post], locale))[0] ?? post) : null
+const getBlogPostSummaryBySlugCached = cache(async (slug: string, locale: AppLocale): Promise<BlogPostSummary | null> => {
+    const post = await cmsFindOne<BlogPostSummary>(`getBlogPostSummaryBySlug(${slug}, ${locale})`, null, {
+        collection: "blog",
+        locale,
+        fallbackLocale: DEFAULT_LOCALE,
+        depth: 1,
+        where: { slug: { equals: slug } },
+        limit: 1,
+        pagination: false,
+        select: blogPostSummarySelect,
+        populate: blogPostSummaryPopulate,
     })
-)
 
-const getBlogPostsCached = cache(
-    cacheCmsQuery("getBlogPosts", BLOG_POST_DEPENDENCIES, async (locale: AppLocale, page: number, limit: number, category: string | null): Promise<PaginatedBlogPostsResult> => {
-        return withCmsFallback(
-            `getBlogPosts(${locale}, ${page}, ${limit}, ${category ?? "all"})`,
-            {
-                posts: [],
-                hasNextPage: false,
-                nextPage: null,
-                totalDocs: 0,
-            },
-            async () => {
-                const payload = await getPayloadClient()
-                const result = await payload.find({
-                    collection: "blog",
-                    locale,
-                    fallbackLocale: DEFAULT_LOCALE,
-                    depth: 1,
-                    sort: "-isPinned,-createdAt",
-                    ...(category ? { where: { "category.slug": { equals: category } } } : {}),
-                    page,
-                    limit,
-                    pagination: true,
-                    select: blogPostSummarySelect,
-                    populate: blogPostSummaryPopulate,
-                })
+    return post ? ((await withMissingReadingTimes([post], locale))[0] ?? post) : null
+})
 
-                return {
-                    posts: sortBlogPosts(await withMissingReadingTimes((result.docs as BlogPostSummary[]) ?? [], locale)),
-                    hasNextPage: result.hasNextPage,
-                    nextPage: result.nextPage ?? null,
-                    totalDocs: result.totalDocs,
-                }
+const getBlogPostsCached = cache(async (locale: AppLocale, page: number, limit: number, category: string | null): Promise<PaginatedBlogPostsResult> => {
+    return withCmsFallback(
+        `getBlogPosts(${locale}, ${page}, ${limit}, ${category ?? "all"})`,
+        {
+            posts: [],
+            hasNextPage: false,
+            nextPage: null,
+            totalDocs: 0,
+        },
+        async () => {
+            const cms = await getCmsClient()
+            const result = await cms.find({
+                collection: "blog",
+                locale,
+                fallbackLocale: DEFAULT_LOCALE,
+                depth: 1,
+                sort: "-isPinned,-createdAt",
+                ...(category ? { where: { "category.slug": { equals: category } } } : {}),
+                page,
+                limit,
+                pagination: true,
+                select: blogPostSummarySelect,
+                populate: blogPostSummaryPopulate,
+            })
+
+            return {
+                posts: sortBlogPosts(await withMissingReadingTimes((result.docs as BlogPostSummary[]) ?? [], locale)),
+                hasNextPage: result.hasNextPage,
+                nextPage: result.nextPage ?? null,
+                totalDocs: result.totalDocs,
             }
-        )
-    })
-)
+        }
+    )
+})
 
-const getBlogCategoriesCached = cache(
-    cacheCmsQuery("getBlogCategories", { collections: ["blog-categories"] }, async (locale: AppLocale): Promise<BlogCategoryItem[]> => {
-        return cmsFindMany<BlogCategoryItem>(`getBlogCategories(${locale})`, [], {
-            collection: "blog-categories",
-            locale,
-            fallbackLocale: DEFAULT_LOCALE,
-            sort: ["order", "createdAt"],
-            pagination: false,
-            limit: 100,
-            depth: 0,
-            select: { title: true, slug: true },
-        })
+const getBlogCategoriesCached = cache(async (locale: AppLocale): Promise<BlogCategoryItem[]> => {
+    return cmsFindMany<BlogCategoryItem>(`getBlogCategories(${locale})`, [], {
+        collection: "blog-categories",
+        locale,
+        fallbackLocale: DEFAULT_LOCALE,
+        sort: ["order", "createdAt"],
+        pagination: false,
+        limit: 100,
+        depth: 0,
+        select: { title: true, slug: true },
     })
-)
+})
 
-const getBlogSlugsCached = cache(
-    cacheCmsQuery("getBlogSlugs", { collections: ["blog"] }, async (locale: AppLocale): Promise<string[]> => {
-        return cmsFindSlugs(`getBlogSlugs(${locale})`, locale, "blog")
-    })
-)
+const getBlogSlugsCached = cache(async (locale: AppLocale): Promise<string[]> => {
+    return cmsFindSlugs(`getBlogSlugs(${locale})`, locale, "blog")
+})
 
 const GLOBAL_DEPTH: Partial<Record<GlobalSlug, number>> = { subscriptionConfig: 1 }
 
@@ -686,9 +610,7 @@ function getGlobalQuery(slug: GlobalSlug): GlobalQuery {
     let query = globalQueries.get(slug)
     if (!query) {
         const depth = GLOBAL_DEPTH[slug] ?? 0
-        // At depth 0 relations stay IDs, so related collections cannot change the result.
-        const dependencies: CmsDependencies = depth > 0 ? globalDependencies(slug) : { globals: [slug] }
-        query = cacheCmsQuery(`getGlobal(${slug})`, dependencies, async (locale: AppLocale) => {
+        query = cache(async (locale: AppLocale) => {
             return cmsFindGlobal<Config["globals"][GlobalSlug]>(`getGlobal(${slug}, ${locale})`, null, {
                 slug,
                 locale,

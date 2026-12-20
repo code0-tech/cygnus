@@ -1,7 +1,7 @@
 import { HapticLink } from "@/components/ui/HapticLink"
 import { localizeHref, type AppLocale } from "@/lib/i18n"
 import { cn } from "@/lib/utils"
-import type { Footer } from "@/payload-types"
+import type { Footer } from "@/lib/contentTypes"
 
 interface CheckoutLegalFooterProps {
     className?: string

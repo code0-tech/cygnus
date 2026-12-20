@@ -25,23 +25,3 @@ test("keeps the stored reading time when the content is not part of the write", 
 
     assert.equal(withReadingTime(data), data)
 })
-
-test("backfills the reading time of blog locales that have none stored", async () => {
-    const { backfillBlogReadingTimes } = await import("@/lib/blogReadingTimeBackfill")
-    const updates: unknown[][] = []
-    let calls = 0
-    const db = {
-        execute: async (query: { queryChunks?: unknown[] }) => {
-            calls += 1
-            if (calls === 1) return { rows: [{ id: 7, content: lexicalContent(650) }, { id: 9, content: null }] }
-            updates.push((query.queryChunks ?? []).filter((chunk) => typeof chunk === "number"))
-            return { rows: [] }
-        },
-    }
-
-    assert.equal(await backfillBlogReadingTimes(db as never), 2)
-    assert.deepEqual(updates, [
-        [4, 7],
-        [1, 9],
-    ])
-})

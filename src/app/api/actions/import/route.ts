@@ -1,6 +1,5 @@
-import { actionSearchText, extractActionModuleInfo } from "@/lib/actionExtraction"
-import { getPayloadClient } from "@/lib/payloadClient"
-import type { Action } from "@/payload-types"
+import { extractActionMetadata, extractActionModuleInfo } from "@/lib/actionExtraction"
+import { getCmsClient } from "@/lib/cms.config"
 import { createHmac, timingSafeEqual } from "node:crypto"
 import { NextResponse } from "next/server"
 
@@ -30,16 +29,6 @@ function verifyJwt(token: string | null, secret: string) {
     }
 }
 
-function createJsonUploadFile(identifier: string, module: unknown) {
-    const json = JSON.stringify(module, null, 2)
-    return {
-        data: Buffer.from(json),
-        mimetype: "application/json",
-        name: `${identifier}.json`,
-        size: Buffer.byteLength(json),
-    }
-}
-
 export async function POST(request: Request) {
     const expectedToken = process.env.ACTIONS_IMPORT_SECRET?.trim()
     const receivedToken = getBearerToken(request)
@@ -65,56 +54,8 @@ export async function POST(request: Request) {
         return NextResponse.json({ error: "Module name is required." }, { status: 400 })
     }
 
-    const payload = await getPayloadClient()
-    const existingActions = await payload.find({
-        collection: "actions",
-        depth: 0,
-        limit: 1,
-        overrideAccess: true,
-        pagination: false,
-        where: {
-            identifier: {
-                equals: moduleInfo.identifier,
-            },
-        },
-    })
-    const existingAction = existingActions.docs[0] as Action | undefined
-
-    const media = await payload.create({
-        collection: "media",
-        data: {
-            alt: `${moduleInfo.title} module`,
-        },
-        file: createJsonUploadFile(moduleInfo.identifier, module),
-        overrideAccess: true,
-    })
-
-    const actionData = {
-        identifier: moduleInfo.identifier,
-        module: media.id,
-    }
-    const action = existingAction
-        ? await payload.update({
-              id: existingAction.id,
-              collection: "actions",
-              data: actionData,
-              overrideAccess: true,
-          })
-        : await payload.create({
-              collection: "actions",
-              data: {
-                  ...actionData,
-                  slug: moduleInfo.identifier,
-                  title: moduleInfo.title,
-                  searchText: actionSearchText({ ...moduleInfo, slug: moduleInfo.identifier }, moduleInfo.identifier),
-              },
-              overrideAccess: true,
-          })
-
-    return NextResponse.json({
-        id: action.id,
-        identifier: moduleInfo.identifier,
-        mediaId: media.id,
-        status: existingAction ? "updated" : "created",
-    })
+    const cms = await getCmsClient()
+    const { identifier } = moduleInfo
+    const metadata = extractActionMetadata(module, identifier)
+    return NextResponse.json(cms.importModule(identifier, metadata, Buffer.from(JSON.stringify(module, null, 2))))
 }

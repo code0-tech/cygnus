@@ -5,7 +5,7 @@ module.exports = {
     siteUrl,
     generateRobotsTxt: true,
     generateIndexSitemap: false,
-    exclude: ["/admin/*", "/api/*", "/*/checkout", "/*/checkout/*", "/*/licenses", "/*/licenses/*"],
+    exclude: ["/admin", "/admin/*", "/api/*", "/*/checkout", "/*/checkout/*", "/*/licenses", "/*/licenses/*"],
     alternateRefs: [
         { href: `${siteUrl}/en`, hreflang: "en" },
         { href: `${siteUrl}/de`, hreflang: "de" },

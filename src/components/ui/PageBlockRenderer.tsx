@@ -1,3 +1,5 @@
+import { PreviewSection } from "@code0-tech/cygnus-cms/preview"
+import { previewing } from "@/lib/cms.config"
 import { BrandSection } from "@/components/sections/BrandSection"
 import { BlogCtaSection } from "@/components/sections/BlogCtaSection"
 import { BlogPreviewSection } from "@/components/sections/BlogPreviewSection"
@@ -15,7 +17,7 @@ import { RoadmapSection } from "@/components/sections/RoadmapSection"
 import { ScrollCardSection } from "@/components/sections/ScrollCardSection"
 import { SwipeCardSection } from "@/components/sections/SwipeCardSection"
 import type { AppLocale } from "@/lib/i18n"
-import type { Page } from "@/payload-types"
+import type { Page } from "@/lib/contentTypes"
 import React, { type ReactNode } from "react"
 import { StandaloneCardSection } from "../sections/StandaloneCardSection"
 import { VideoSection } from "../sections/VideoSection"
@@ -34,7 +36,14 @@ import { ContactSection } from "../sections/ContactSection"
 import { CompareApplicationSection } from "../sections/CompareApplicationSection"
 import { UseCaseSection } from "../sections/UseCaseSection"
 import { ActionPreviewSection } from "../sections/ActionPreviewSection"
-import { getGlobal, type ActionCardItem, type ActionDetailItem, type PaginatedActionsResult, type SubscriptionConfigData, type SubscriptionConfiguratorBlockData } from "@/lib/cms"
+import {
+    getGlobal,
+    type ActionCardItem,
+    type ActionDetailItem,
+    type PaginatedActionsResult,
+    type SubscriptionConfigData,
+    type SubscriptionConfiguratorBlockData,
+} from "@/lib/cms"
 import { DEFAULT_LOCALE } from "@/lib/i18n"
 import { getCraterCheckoutPackages } from "@/lib/subscription/checkoutPackages.server"
 import type { SubscriptionPriceCatalog } from "@/lib/subscription/prices"
@@ -67,13 +76,19 @@ type BlockRenderer = (block: PageBlock, options: PageBlockRenderOptions) => Reac
 const pageBlockRenderers: Partial<Record<PageBlock["blockType"], BlockRenderer>> = {
     hero: (block) => <HeroSection content={block as Extract<PageBlock, { blockType: "hero" }>} />,
     blogPreview: (block, options) => (
-        <BlogPreviewSection content={block as Extract<PageBlock, { blockType: "blogPreview" }>} locale={options.locale} imageTransition={options.blogPreviewImageTransition} />
+        <BlogPreviewSection
+            content={block as Extract<PageBlock, { blockType: "blogPreview" }>}
+            locale={options.locale}
+            imageTransition={options.blogPreviewImageTransition}
+        />
     ),
     blogCta: (block, options) => <BlogCtaSection content={block as Extract<PageBlock, { blockType: "blogCta" }>} locale={options.locale ?? "en"} />,
     border: (block) => <BorderSection content={block as Extract<PageBlock, { blockType: "border" }>} />,
     brand: (block) => <BrandSection content={block as Extract<PageBlock, { blockType: "brand" }>} />,
     offsetCards: (block) => <OffsetCardsSection content={block as Extract<PageBlock, { blockType: "offsetCards" }>} />,
-    cardRow: (block, options) => <CardRowSection content={block as Extract<PageBlock, { blockType: "cardRow" }>}>{options.cardRowChildren}</CardRowSection>,
+    cardRow: (block, options) => (
+        <CardRowSection content={block as Extract<PageBlock, { blockType: "cardRow" }>}>{options.cardRowChildren}</CardRowSection>
+    ),
     faq: (block) => <FaqSection content={block as Extract<PageBlock, { blockType: "faq" }>} />,
     cta: (block, options) => <CtaSection content={block as Extract<PageBlock, { blockType: "cta" }>} floatingCta={options.ctaFloating} />,
     ctaImage: (block) => <CTAImageSection content={block as Extract<PageBlock, { blockType: "ctaImage" }>} />,
@@ -86,12 +101,23 @@ const pageBlockRenderers: Partial<Record<PageBlock["blockType"], BlockRenderer>>
     widehero: (block) => <WideHeroSection content={block as Extract<PageBlock, { blockType: "widehero" }>} />,
     listFeature: (block) => {
         const content = block as Extract<PageBlock, { blockType: "listFeature" }>
-        return <ListFeatureSection content={content} icons={content.features?.map((feature, index) => getIcon(feature.icon, 16, feature.id ?? index)) ?? []} />
+        return (
+            <ListFeatureSection
+                content={content}
+                icons={content.features?.map((feature, index) => getIcon(feature.icon, 16, feature.id ?? index)) ?? []}
+            />
+        )
     },
     stats: (block) => <StatsSection content={block as Extract<PageBlock, { blockType: "stats" }>} />,
     flowExample: (block) => <FlowExampleSection content={block as Extract<PageBlock, { blockType: "flowExample" }>} />,
     actionHero: (block, options) =>
-        options.action ? <ActionHeroSection action={options.action} locale={options.locale ?? "en"} content={block as Extract<PageBlock, { blockType: "actionHero" }>} /> : null,
+        options.action ? (
+            <ActionHeroSection
+                action={options.action}
+                locale={options.locale ?? "en"}
+                content={block as Extract<PageBlock, { blockType: "actionHero" }>}
+            />
+        ) : null,
     actionFunctions: (block, options) => {
         if (!options.action) return null
         const content = block as Extract<PageBlock, { blockType: "actionFunctions" }>
@@ -142,7 +168,9 @@ const pageBlockRenderers: Partial<Record<PageBlock["blockType"], BlockRenderer>>
     },
     actionList: (block, options) => (
         <ActionListSection
-            initialResult={options.paginatedActions ?? { actions: options.actions ?? [], hasNextPage: false, nextPage: null, totalDocs: options.actions?.length ?? 0 }}
+            initialResult={
+                options.paginatedActions ?? { actions: options.actions ?? [], hasNextPage: false, nextPage: null, totalDocs: options.actions?.length ?? 0 }
+            }
             locale={options.locale ?? "en"}
             content={block as Extract<PageBlock, { blockType: "actionList" }>}
         />
@@ -162,7 +190,14 @@ const pageBlockRenderers: Partial<Record<PageBlock["blockType"], BlockRenderer>>
         }
         const checkoutPackages = options.checkoutPackages
         if (!checkoutPackages) return null
-        return <SubscriptionConfiguratorSection locale={options.locale ?? "en"} content={{ ...config, ...blockContent }} subscriptionPrices={subscriptionPrices} checkoutPackages={checkoutPackages} />
+        return (
+            <SubscriptionConfiguratorSection
+                locale={options.locale ?? "en"}
+                content={{ ...config, ...blockContent }}
+                subscriptionPrices={subscriptionPrices}
+                checkoutPackages={checkoutPackages}
+            />
+        )
     },
     pricing: (block, options) => {
         const config = options.subscriptionConfig
@@ -170,7 +205,15 @@ const pageBlockRenderers: Partial<Record<PageBlock["blockType"], BlockRenderer>>
         const checkoutPackages = options.checkoutPackages
         if (!config || !subscriptionPrices || !checkoutPackages) return null
 
-        return <PricingSection content={block as Extract<PageBlock, { blockType: "pricing" }>} locale={options.locale ?? "en"} subscriptionConfig={config} subscriptionPrices={subscriptionPrices} checkoutPackages={checkoutPackages} />
+        return (
+            <PricingSection
+                content={block as Extract<PageBlock, { blockType: "pricing" }>}
+                locale={options.locale ?? "en"}
+                subscriptionConfig={config}
+                subscriptionPrices={subscriptionPrices}
+                checkoutPackages={checkoutPackages}
+            />
+        )
     },
     smallPricing: (block, options) => {
         const config = options.subscriptionConfig
@@ -191,7 +234,9 @@ const pageBlockRenderers: Partial<Record<PageBlock["blockType"], BlockRenderer>>
     contact: (block, options) => <ContactSection content={block as Extract<PageBlock, { blockType: "contact" }>} locale={options.locale ?? "en"} />,
     compareApplication: (block) => <CompareApplicationSection content={block as Extract<PageBlock, { blockType: "compareApplication" }>} />,
     useCase: (block) => <UseCaseSection content={block as Extract<PageBlock, { blockType: "useCase" }>} />,
-    actionPreview: (block, options) => <ActionPreviewSection content={block as Extract<PageBlock, { blockType: "actionPreview" }>} locale={options.locale ?? DEFAULT_LOCALE} />,
+    actionPreview: (block, options) => (
+        <ActionPreviewSection content={block as Extract<PageBlock, { blockType: "actionPreview" }>} locale={options.locale ?? DEFAULT_LOCALE} />
+    ),
 }
 
 function renderPageBlock(block: PageBlock, options: PageBlockRenderOptions) {
@@ -205,7 +250,11 @@ const SUBSCRIPTION_BLOCK_TYPES = new Set<PageBlock["blockType"]>(["subscriptionC
 async function loadSubscriptionBlockData(blocks: PageBlock[] | null | undefined, locale: AppLocale): Promise<SubscriptionBlockData> {
     if (!blocks?.some((block) => SUBSCRIPTION_BLOCK_TYPES.has(block.blockType))) return {}
 
-    const [subscriptionConfig, subscriptionPrices, checkoutPackages] = await Promise.all([getGlobal("subscriptionConfig", locale), getCraterSubscriptionPrices(), getCraterCheckoutPackages()])
+    const [subscriptionConfig, subscriptionPrices, checkoutPackages] = await Promise.all([
+        getGlobal("subscriptionConfig", locale),
+        getCraterSubscriptionPrices(),
+        getCraterCheckoutPackages(),
+    ])
     return { subscriptionConfig, subscriptionPrices, checkoutPackages }
 }
 
@@ -230,6 +279,7 @@ export async function PageBlocks({
     const { subscriptionConfig, subscriptionPrices, checkoutPackages } = await loadSubscriptionBlockData(blocks, locale ?? DEFAULT_LOCALE)
     // Only the first preview of a post that is not already named on this page gets the shared image transition.
     const namedBlogPostIds = new Set(blogPostImageTransitionIds)
+    const preview = await previewing()
     const renderableBlocks =
         blocks?.flatMap((block) => {
             const blogPreviewPostId = getBlogPreviewPostId(block)
@@ -256,7 +306,7 @@ export async function PageBlocks({
             {renderableBlocks.map(({ block, element }, index) => (
                 <React.Fragment key={block.id ?? index}>
                     {index > 0 && <div className={TIGHT_SPACING_BLOCK_TYPES.has(block.blockType) ? "h-16" : "h-32"} aria-hidden="true" />}
-                    {element}
+                    {preview ? <PreviewSection index={blocks?.indexOf(block)}>{element}</PreviewSection> : element}
                 </React.Fragment>
             ))}
         </>

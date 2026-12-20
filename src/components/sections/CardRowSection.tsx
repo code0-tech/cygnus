@@ -5,7 +5,7 @@ import { PlaygroundFrame } from "@/components/ui/PlaygroundFrame"
 import { Section } from "@/components/ui/Section"
 import type { CardRowLayoutBlock } from "@/lib/cms"
 import { getMediaObject, getMediaUrl } from "@/lib/media"
-import type { Media } from "@/payload-types"
+import type { Media } from "@/lib/contentTypes"
 import Image from "next/image"
 import { Children, type ReactNode } from "react"
 

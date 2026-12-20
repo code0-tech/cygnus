@@ -14,6 +14,7 @@ mock.module("@stripe/stripe-js/pure", {
         },
     },
 })
+mock.module("@/lib/cms.config", { namedExports: { previewing: async () => false } })
 mock.module("@/lib/cms", { namedExports: { getCookieBanner: async () => null } })
 mock.module("@/components/providers/ConsentManagerClient", { namedExports: { ConsentManagerClient: () => null } })
 

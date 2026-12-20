@@ -1,5 +1,5 @@
 /**
- * Contract between the admin icon picker (client) and its Payload endpoints. Paths are relative to `routes.api`.
+ * Contract between the admin icon picker (client) and its endpoints.
  * Client-safe: contains no icon library or server code.
  */
 export const ICON_PICKER_SEARCH_PATH = "/icon-picker/search"

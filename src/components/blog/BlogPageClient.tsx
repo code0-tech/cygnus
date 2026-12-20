@@ -85,7 +85,7 @@ export function BlogPageClient({ heading, initialPosts, initialHasNextPage, init
             const params = new URLSearchParams({ locale, page: String(page) })
             if (category !== ALL_CATEGORIES) params.set("category", category)
 
-            const response = await fetch(`/api/payload_blog?${params.toString()}`)
+            const response = await fetch(`/api/blog?${params.toString()}`)
 
             if (!response.ok) {
                 setError(locale === "de" ? "Blogbeiträge konnten nicht geladen werden." : "Failed to load blog posts.")

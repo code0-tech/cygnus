@@ -92,7 +92,7 @@ async function fetchActionPage({
     if (search.trim()) searchParams.set("search", search.trim())
     if (tag) searchParams.set("tag", tag)
 
-    const response = await fetch(`/api/payload_actions?${searchParams}`, { signal })
+    const response = await fetch(`/api/actions?${searchParams}`, { signal })
     if (!response.ok) throw new Error("Could not load actions.")
     return response.json() as Promise<PaginatedActionsResult>
 }

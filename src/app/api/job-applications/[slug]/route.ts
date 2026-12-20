@@ -1,4 +1,4 @@
-import { getPayloadClient } from "@/lib/payloadClient"
+import { getCmsClient } from "@/lib/cms.config"
 import { validateJobApplicationSubmission } from "@/lib/formSubmissions"
 import { enforceRateLimit } from "@/lib/security/rateLimiter"
 import { escapeHtml } from "@/lib/smtp"
@@ -19,7 +19,7 @@ export async function POST(req: Request, { params }: { params: Promise<{ slug: s
 
     try {
         const payload = validation.data
-        const cms = await getPayloadClient()
+        const cms = await getCmsClient()
         const jobResult = await cms.find({
             collection: "jobs",
             where: {

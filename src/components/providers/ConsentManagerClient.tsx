@@ -42,6 +42,7 @@ const consentTheme = {
 
 interface ConsentManagerClientProps {
     children: ReactNode
+    preview?: boolean
     gaMeasurementId?: string
     legalLinks: NonNullable<ConsentManagerOptions["legalLinks"]>
     i18n: NonNullable<ConsentManagerOptions["i18n"]>
@@ -54,26 +55,29 @@ function ConsentDialogSlot() {
     return <LazyConsentDialog legalLinks={["privacyPolicy", "termsOfService"]} />
 }
 
-export function ConsentManagerClient({ children, gaMeasurementId, legalLinks, i18n }: ConsentManagerClientProps) {
+export function ConsentManagerClient({ preview, children, gaMeasurementId, legalLinks, i18n }: ConsentManagerClientProps) {
     return (
         <ConsentManagerProvider
             options={{
                 mode: "offline",
                 theme: consentTheme,
-                scripts: gaMeasurementId
-                    ? [
-                          gtag({
-                              id: gaMeasurementId,
-                              category: "measurement",
-                          }),
-                      ]
-                    : [],
+                scripts:
+                    !preview && gaMeasurementId
+                        ? [
+                              gtag({
+                                  id: gaMeasurementId,
+                                  category: "measurement",
+                              }),
+                          ]
+                        : [],
                 consentCategories: ["necessary", "measurement", "marketing"],
                 legalLinks,
                 i18n,
             }}
         >
-            <ConsentBanner legalLinks={["privacyPolicy", "termsOfService"]} layout={[["reject", "customize"], "accept"]} primaryButton="accept" />
+            {!preview && (
+                <ConsentBanner legalLinks={["privacyPolicy", "termsOfService"]} layout={[["reject", "customize"], "accept"]} primaryButton="accept" />
+            )}
             <ConsentDialogSlot />
             {children}
         </ConsentManagerProvider>

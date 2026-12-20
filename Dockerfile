@@ -1,13 +1,12 @@
-FROM node:26.13.1-alpine
+FROM node:26.13.1-slim
 
 WORKDIR /cygnus
-COPY package.json package-lock.json ./
-RUN npm ci
-COPY .next .next
-COPY scripts/ scripts/
-COPY src/ src/
-COPY tsconfig.json tsconfig.json
-RUN PAYLOAD_SECRET=migration-schema-check npm run migration:check
+COPY .next/standalone/server.js .next/standalone/package.json ./
+COPY .next/standalone/.next/ .next/
+COPY .next/standalone/node_modules/ node_modules/
+COPY .next/standalone/content/ content/
+COPY .next/standalone/public/ public/
+COPY scripts/docker-entrypoint.sh scripts/
 
 EXPOSE 3000
 

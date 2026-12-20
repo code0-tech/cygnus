@@ -7,7 +7,7 @@ import { Section } from "@/components/ui/Section"
 import type { StandaloneCardLayoutBlock } from "@/lib/cms"
 import { getMediaObject, getMediaUrl } from "@/lib/media"
 import { cn } from "@/lib/utils"
-import type { Media } from "@/payload-types"
+import type { Media } from "@/lib/contentTypes"
 import Image from "next/image"
 import { PictorCard } from "@/components/ui/PictorCard"
 

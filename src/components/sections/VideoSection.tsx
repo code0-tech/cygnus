@@ -1,7 +1,7 @@
 import { Section } from "@/components/ui/Section"
 import type { VideoLayoutBlock } from "@/lib/cms"
 import { getMediaObject, getMediaUrl } from "@/lib/media"
-import type { Media } from "@/payload-types"
+import type { Media } from "@/lib/contentTypes"
 import { VideoPlayer } from "./client/VideoPlayer"
 
 interface VideoSectionProps {

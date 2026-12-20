@@ -2,7 +2,7 @@
 //
 // generateStaticParams() returns [] because no database is available at build time, so every page is rendered on the
 // first request after a deploy. This script requests each URL from the sitemaps once, so that first request comes from
-// here instead of a visitor waiting on Payload and Postgres.
+// here instead of a visitor waiting on the initial render.
 //
 // It runs in the background next to the server (see docker-entrypoint.sh) and never fails the container: every error is
 // logged and skipped. Requests go to the local server, not the public domain from the sitemap, so they work before

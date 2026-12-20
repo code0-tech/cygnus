@@ -1,3 +1,4 @@
+import { MarkdownContent } from "@/components/blog/MarkdownContent"
 import { JobDetailContent } from "@/components/jobs/JobDetailContent"
 import { LandingContainer } from "@/components/ui/LandingContainer"
 import { getPageLocaleAndSlug, type LocaleSlugPageParams } from "@/lib/appRoute"
@@ -5,7 +6,6 @@ import { createMetadata } from "@/lib/siteConfig"
 import { getLandingPage } from "@/lib/cms"
 import { getJobBySlug } from "@/lib/cms"
 import { findPageBlock } from "@/lib/pageBlocks"
-import { convertLexicalToHTML } from "@payloadcms/richtext-lexical/html"
 import type { Metadata } from "next"
 import { notFound } from "next/navigation"
 
@@ -22,15 +22,11 @@ export default async function JobDetailPage({ params }: { params: LocaleSlugPage
     const jobsPage = await getLandingPage("jobs", locale)
     const jobsBlock = findPageBlock(jobsPage, "jobs")
 
-    const contentHtml = convertLexicalToHTML({
-        data: job.content,
-        disableContainer: true,
-    })
 
     return (
         <LandingContainer className="pt-32">
             <div className="mx-auto w-full max-w-5xl">
-                <JobDetailContent contentHtml={contentHtml} jobSlug={job.slug} jobsBlock={jobsBlock} locale={locale} />
+                <JobDetailContent jobSlug={job.slug} jobsBlock={jobsBlock} locale={locale}><MarkdownContent locale={locale} content={job.content} /></JobDetailContent>
             </div>
         </LandingContainer>
     )

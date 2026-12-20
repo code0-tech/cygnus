@@ -1,9 +1,10 @@
-import { getCookieBanner } from '@/lib/cms'
-import { getClientConfig } from '@/lib/clientConfig.server'
-import type { AppLocale } from '@/lib/i18n'
-import type { CookieBanner as CookieBannerContent } from '@/payload-types'
-import type { ReactNode } from 'react'
-import { ConsentManagerClient } from './ConsentManagerClient'
+import { previewing } from "@/lib/cms.config"
+import { getCookieBanner } from "@/lib/cms"
+import { getClientConfig } from "@/lib/clientConfig.server"
+import type { AppLocale } from "@/lib/i18n"
+import type { CookieBanner as CookieBannerContent } from "@/lib/contentTypes"
+import type { ReactNode } from "react"
+import { ConsentManagerClient } from "./ConsentManagerClient"
 
 interface ConsentManagerProps {
     children: ReactNode
@@ -49,11 +50,7 @@ function mapCookieBannerTranslations(content: CookieBannerContent | null) {
 }
 
 export default async function ConsentManager({ children, locale }: ConsentManagerProps) {
-    const [englishContent, germanContent, activeContent] = await Promise.all([
-        getCookieBanner("en"),
-        getCookieBanner("de"),
-        getCookieBanner(locale),
-    ])
+    const [englishContent, germanContent, activeContent] = await Promise.all([getCookieBanner("en"), getCookieBanner("de"), getCookieBanner(locale)])
     const { gaMeasurementId } = getClientConfig()
     const legalLinks = {
         privacyPolicy: {
@@ -63,22 +60,18 @@ export default async function ConsentManager({ children, locale }: ConsentManage
         termsOfService: {
             href: activeContent?.legalLinks?.termsOfService?.href ?? "",
             label: getOptionalValue(activeContent?.legalLinks?.termsOfService?.label),
-        }
+        },
     }
     const i18n = {
         locale,
         messages: {
             en: mapCookieBannerTranslations(englishContent),
             de: mapCookieBannerTranslations(germanContent),
-        }
+        },
     }
 
     return (
-        <ConsentManagerClient
-            gaMeasurementId={gaMeasurementId}
-            legalLinks={legalLinks}
-            i18n={i18n}
-        >
+        <ConsentManagerClient preview={await previewing()} gaMeasurementId={gaMeasurementId} legalLinks={legalLinks} i18n={i18n}>
             {children}
         </ConsentManagerClient>
     )

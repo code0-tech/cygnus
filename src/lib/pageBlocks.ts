@@ -1,4 +1,4 @@
-import type { Page } from "@/payload-types"
+import type { Page } from "@/lib/contentTypes"
 
 type PageLayoutBlock = NonNullable<Page["layout"]>[number]
 type PageBlockType = PageLayoutBlock["blockType"]

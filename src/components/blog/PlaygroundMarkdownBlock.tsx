@@ -1,5 +1,5 @@
 import { PlaygroundFrame } from "@/components/ui/PlaygroundFrame"
-import { validatePlaygroundUrl } from "@/fields/playgroundMediaFields"
+import { validatePlaygroundUrl } from "@/lib/playgroundUrl"
 
 interface PlaygroundMarkdownBlockProps {
     source: string

@@ -1,59 +1,25 @@
-# Next.js Standalone Start
+# Cygnus
 
-`npm run build` automatically prepares standalone assets via `postbuild` (`.next/static` and `public` are copied into `.next/standalone`).
+Run npm ci, npm run cms:access and npm run cms:dev. Open http://127.0.0.1:3212/admin and use the username and CYGNUS_ACCESS_KEY in the private file printed by the access command. npm run dev uses the default Next port. The vendored CMS package was built from packages/cms in the sibling CMS project.
 
-## Database migrations
+## Content
 
-If you connect the project to a fresh or different Postgres database, run the Payload migrations before building or starting the standalone server.
+The website reads content/site.json and public/cygnus. The source is the portable export from 2026-12-18. English is the fallback for absent German variants. Keep the original export separate. For a fresh import into an empty destination run npm run cms:ingest -- EXPORT MEDIA_DIRECTORY followed by npm run cms:match -- MEDIA_DIRECTORY. Check the source before importing.
 
-Check migration status:
+Run npm run cms:audit to list unresolved references and files. Production publishing and Action imports require a clean audit. During local development only, existing issues can remain while editing. A new blocker prevents publication. Missing images use public/missing-media.png. Do not substitute similarly named assets without checking them.
 
-```powershell
-npm run migrate:status
-```
+The editor stores drafts, history and private previews under .orbit. Publish replaces the live JSON after checking its revision. It never pushes to Git. The frontend uses the site document interfaces in src/lib/contentTypes.ts and the CMS React renderer for Lexical documents. The legacy database schema and migrations remain in Git history. Neither the website nor the editor needs a database.
 
-Apply all pending migrations:
+## Caching
 
-```powershell
-npm run migrate
-```
+The CMS keeps one published index per workspace and checks the file stamp on reads. Import and publish perform the full audit. Draft frames use an independent index. Public pages use on-demand ISR with a five-minute fallback. Tags follow the collections, globals and related content each route reads. Editor publication and Action imports expire affected tags immediately. External file replacements may take an ISR interval and a regeneration to appear on cached pages.
 
-Create a new migration after schema/config changes:
+Authenticated iframe previews enable Next Draft Mode. The preview also requires a valid CMS session. Sign out to clear the bypass cookie. Keep checkout, licenses and editor routes dynamic.
 
-```powershell
-npm run migrate:create your-migration-name
-```
+## Deployment
 
-Notes:
+Run npm run build followed by npm run standalone. The build copies the current snapshot into .next/standalone. Provide SERVER_URL as the public HTTPS origin, CYGNUS_USERNAME, CYGNUS_ACCESS_KEY (at least 24 characters) and CYGNUS_SECRET (at least 32 characters) through the deployment environment. Use independent random secrets. The existing SMTP_HOST, SMTP_PORT, SMTP_USER, SMTP_PASS, CONTACT_FROM_EMAIL and CONTACT_TO_EMAIL settings control contact and application mail. ACTIONS_IMPORT_SECRET protects the module import endpoint.
 
-- `npm run dev` can be more forgiving during development, but `npm run standalone` expects the Payload tables to exist.
-- `/admin` requires the Payload auth tables such as `users` to exist.
-- Run migrations against the same database that is configured in `DATABASE_URL`.
-- The action metadata migration reads existing module uploads from `media`, with `.next/standalone/media` as a fallback for Docker.
-- Restore any missing module uploads and resolve duplicate module identifiers before retrying a failed action metadata migration.
+Retain PAYLOAD_SECRET for the existing guest checkout session logic. It is independent of CMS authentication.
 
-## 1) Build
-
-After the database schema exists, build the app:
-
-```powershell
-npm run build
-```
-
-## 2) Start the standalone server
-
-```powershell
-npm run standalone
-```
-
-Recommended order for a fresh database:
-
-```powershell
-npm run migrate
-npm run build
-npm run standalone
-```
-
-## Data source
-
-Content is loaded directly from the configured Postgres database via Payload queries.
+Use a single writer. Persist content, public/cygnus, .orbit and the user registry under the service account's home directory in .cygnus. In Docker the application root is /cygnus. Seed volumes before first startup and back up live files before rebuilding or replacing containers. Standalone changes do not flow back into the source checkout. Keep private state outside Git and images. Check the audit before release.

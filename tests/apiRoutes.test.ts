@@ -20,10 +20,9 @@ function setEnv(t: TestContext, key: string, value: string) {
 }
 const sendEmail = mock.fn(async (_message: { to?: string; replyTo?: string }) => {})
 const find = mock.fn(async () => ({ docs: [{ id: 1, title: "Engineer" }] }))
-const create = mock.fn(async () => ({ id: 2 }))
-const update = mock.fn(async () => ({ id: 1 }))
-const getPayloadClient = mock.fn(async () => ({ sendEmail, find, create, update }))
-mock.module("@/lib/payloadClient", { namedExports: { getPayloadClient } })
+const importModule = mock.fn((identifier: string, metadata: unknown, bytes: Buffer) => ({ id: 1, identifier, mediaId: 2, status: "updated" }))
+const getCmsClient = mock.fn(async () => ({ sendEmail, find, importModule }))
+mock.module("@/lib/cms.config", { namedExports: { getCmsClient } })
 const getPaginatedActions = mock.fn(async (..._args: unknown[]) => ({ docs: [] }))
 const getBlogPosts = mock.fn(async (..._args: unknown[]) => ({ docs: [] }))
 mock.module("@/lib/cms", { namedExports: { getPaginatedActions, getBlogPosts, BLOG_PAGE_SIZE: 12 } })
@@ -31,8 +30,8 @@ mock.module("@/lib/cms", { namedExports: { getPaginatedActions, getBlogPosts, BL
 const { POST: contact } = await import("@/app/api/contact/route")
 const { POST: application } = await import("@/app/api/job-applications/[slug]/route")
 const { POST: importAction } = await import("@/app/api/actions/import/route")
-const { GET: actions } = await import("@/app/api/payload_actions/route")
-const { GET: blog } = await import("@/app/api/payload_blog/route")
+const { GET: actions } = await import("@/app/api/actions/route")
+const { GET: blog } = await import("@/app/api/blog/route")
 
 function request(body: unknown, address: string, prefix = "192.0.2.1") {
     return new Request("https://example.com/api", {
@@ -64,14 +63,14 @@ for (const [index, route] of forms.entries()) {
     })
 
     test(`${route.name} rejects invalid submissions before accessing Payload`, async () => {
-        const before = getPayloadClient.mock.callCount()
+        const before = getCmsClient.mock.callCount()
         const withoutTerms = { name: validForm.name, email: validForm.email, message: validForm.message, text: validForm.text }
         // Only a real `true` counts as consent; anything else is rejected before Payload or email is touched.
         const invalidBodies = [null, {}, { ...validForm, email: "invalid" }, withoutTerms, { ...validForm, acceptTerms: false }, { ...validForm, acceptTerms: "true" }, { ...validForm, acceptTerms: 1 }]
         for (const [offset, body] of invalidBodies.entries()) {
             assert.equal((await route.handler(request(body, `203.0.113.${index * 10 + offset + 1}`))).status, 400)
         }
-        assert.equal(getPayloadClient.mock.callCount(), before)
+        assert.equal(getCmsClient.mock.callCount(), before)
     })
 }
 
@@ -88,11 +87,11 @@ test("applications are sent to the contact inbox with the applicant as reply-to"
 })
 
 test("application rejects invalid slugs before accessing Payload", async () => {
-    const before = getPayloadClient.mock.callCount()
+    const before = getCmsClient.mock.callCount()
     for (const slug of ["", "bad\r\nslug", "x".repeat(201)]) {
         assert.equal((await application(request(validForm, "203.0.113.50"), { params: Promise.resolve({ slug }) })).status, 400)
     }
-    assert.equal(getPayloadClient.mock.callCount(), before)
+    assert.equal(getCmsClient.mock.callCount(), before)
 })
 
 const secret = "test-import-secret"
@@ -107,22 +106,22 @@ function importRequest(token?: string, body = "{}") {
     })
 }
 
-test("import refuses missing, malformed, forged, expired and premature credentials before Payload access", async (t) => {
+test("import refuses missing, malformed, forged, expired and premature credentials before CMS access", async (t) => {
     setEnv(t, "ACTIONS_IMPORT_SECRET", secret)
     setEnv(t, "NODE_ENV", "production")
-    const before = getPayloadClient.mock.callCount()
+    const before = getCmsClient.mock.callCount()
     const now = Math.floor(Date.now() / 1000)
     for (const token of [undefined, secret, "invalid", jwt({}, "none"), jwt({}, "HS256", "wrong-secret"), jwt({ exp: now - 60 }), jwt({ nbf: now + 3600 })]) {
         assert.equal((await importAction(importRequest(token))).status, 401)
     }
     setEnv(t, "ACTIONS_IMPORT_SECRET", "")
     assert.equal((await importAction(importRequest(jwt()))).status, 401)
-    assert.equal(getPayloadClient.mock.callCount(), before)
+    assert.equal(getCmsClient.mock.callCount(), before)
 })
 
-test("authenticated import validates JSON, identifier and name before Payload access", async (t) => {
+test("authenticated import validates JSON, identifier and name before CMS access", async (t) => {
     setEnv(t, "ACTIONS_IMPORT_SECRET", secret)
-    const before = getPayloadClient.mock.callCount()
+    const before = getCmsClient.mock.callCount()
     for (const [body, error] of [
         ["{", "Missing module JSON."],
         ["null", "Missing module JSON."],
@@ -135,7 +134,7 @@ test("authenticated import validates JSON, identifier and name before Payload ac
         assert.equal(response.status, 400)
         assert.deepEqual(await response.json(), { error })
     }
-    assert.equal(getPayloadClient.mock.callCount(), before)
+    assert.equal(getCmsClient.mock.callCount(), before)
 })
 
 test("authenticated import updates an existing action using its uploaded module", async (t) => {
@@ -144,7 +143,10 @@ test("authenticated import updates an existing action using its uploaded module"
     const response = await importAction(importRequest(jwt(), JSON.stringify(module)))
     assert.equal(response.status, 200)
     assert.deepEqual(await response.json(), { id: 1, identifier: "test", mediaId: 2, status: "updated" })
-    assert.deepEqual(update.mock.calls.at(-1)?.arguments, [{ id: 1, collection: "actions", data: { identifier: "test", module: 2 }, overrideAccess: true }])
+    const [identifier, metadata, bytes] = importModule.mock.calls.at(-1)!.arguments
+    assert.equal(identifier, "test")
+    assert.equal((metadata as { title: string }).title, "Test")
+    assert.deepEqual(JSON.parse(bytes.toString()), module)
 })
 
 for (const route of [{ name: "actions", handler: actions, query: getPaginatedActions }, { name: "blog", handler: blog, query: getBlogPosts }]) {

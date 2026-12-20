@@ -91,7 +91,7 @@ test("proxy generates a fresh nonce and sends the same policy to Next.js and the
     assert.match(firstResponse.headers.get("x-middleware-request-x-nonce") ?? "", /^[A-Za-z0-9+/]+=*$/)
 })
 
-test("proxy keeps locale redirects and secures Payload admin pages", () => {
+test("proxy keeps locale redirects and secures CMS admin pages", () => {
     const redirectResponse = proxy(new NextRequest("https://code0.example/pricing"))
     const adminResponse = proxy(new NextRequest("https://code0.example/admin"))
 

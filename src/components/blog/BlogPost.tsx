@@ -5,11 +5,9 @@ import { createBlogPostingJsonLd, serializeJsonLd } from "@/lib/blogStructuredDa
 import { resolveSiteUrl } from "@/lib/siteConfig"
 import { getBlogPostImageTransitionName } from "@/lib/blogTransitions"
 import { getMediaUrl } from "@/lib/media"
-import { customLexicalHTMLConverters } from "@/lib/richText/customHTMLConverters"
 import type { AppLocale } from "@/lib/i18n"
-import type { Blog, Media, TeamMember } from "@/payload-types"
+import type { Blog, Media, TeamMember } from "@/lib/contentTypes"
 import { IconArrowLeft, IconClock } from "@tabler/icons-react"
-import { convertLexicalToHTMLAsync } from "@payloadcms/richtext-lexical/html-async"
 import Image from "next/image"
 import { notFound } from "next/navigation"
 import { ViewTransition } from "react"
@@ -74,23 +72,6 @@ const getTocHeadings = (content: Blog["content"]): TocHeading[] => {
     return headings
 }
 
-const injectHeadingIds = (html: string, headings: TocHeading[]): string => {
-    let index = 0
-
-    return html.replace(/<h([1-6])([^>]*)>/g, (match, level, attributes) => {
-        const heading = headings[index]
-        index += 1
-        if (!heading) return match
-
-        const nextAttributes = /\sclass=/.test(attributes)
-            ? attributes.replace(/\sclass=(['"])(.*?)\1/, (_classMatch: string, quote: string, className: string) => ` class=${quote}${className} scroll-mt-32${quote}`)
-            : `${attributes} class="scroll-mt-32"`
-
-        if (/\sid=/.test(nextAttributes)) return `<h${level}${nextAttributes}>`
-        return `<h${level}${nextAttributes} id="${heading.id}">`
-    })
-}
-
 export async function BlogPost({ slug, locale }: BlogPostProps) {
     // The reading time label lives on the blog overview page's blog block, shared with the blog cards.
     const [post, blogPage] = await Promise.all([getBlogPostBySlug(slug, locale), getLandingPage("blog", locale)])
@@ -105,13 +86,6 @@ export async function BlogPost({ slug, locale }: BlogPostProps) {
     const category = post.category && typeof post.category === "object" ? post.category.title : null
 
     const headings = getTocHeadings(post.content)
-    const contentHtml = await convertLexicalToHTMLAsync({
-        converters: customLexicalHTMLConverters,
-        data: post.content,
-        disableContainer: true,
-    })
-    const contentHtmlWithIds = injectHeadingIds(contentHtml, headings)
-
     const siteUrl = resolveSiteUrl()
     const jsonLd = createBlogPostingJsonLd({
         url: new URL(`/${locale}/blog/${post.slug}`, siteUrl).toString(),
@@ -188,7 +162,7 @@ export async function BlogPost({ slug, locale }: BlogPostProps) {
                         )}
                     </ViewTransition>
                     <article>
-                        <MarkdownContent content={contentHtmlWithIds} />
+                        <MarkdownContent locale={locale} content={post.content} headings={headings} />
                     </article>
                 </div>
             </div>

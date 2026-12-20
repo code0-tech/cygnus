@@ -2,7 +2,7 @@
 
 import { getMediaUrl } from "@/lib/media"
 import { cn } from "@/lib/utils"
-import type { Media } from "@/payload-types"
+import type { Media } from "@/lib/contentTypes"
 import { Avatar } from "@code0-tech/pictor"
 import Image from "next/image"
 

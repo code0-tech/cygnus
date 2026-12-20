@@ -1,8 +1,9 @@
-import { USE_CASE_MAX_ITEMS } from "@/blocks/UseCaseBlock"
 import { Section } from "@/components/ui/Section"
 import type { UseCaseLayoutBlock } from "@/lib/cms"
 import { getMediaUrl } from "@/lib/media"
 import { UseCaseTabs, type UseCaseTabItem } from "./client/UseCaseTabs"
+
+const USE_CASE_MAX_ITEMS = 3
 
 interface UseCaseSectionProps {
     content?: UseCaseLayoutBlock | null

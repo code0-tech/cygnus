@@ -1,4 +1,5 @@
-import type { GlowColor } from "@/fields/glowColorsField"
+const GLOW_COLORS = ["pink", "brand", "aqua", "blue", "magenta", "lime", "yellow", "neutral"] as const
+type GlowColor = (typeof GLOW_COLORS)[number]
 
 function toCssColor(glowColor: GlowColor) {
     return glowColor === "neutral" ? "white" : `var(--bg-${glowColor})`

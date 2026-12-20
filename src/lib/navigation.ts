@@ -1,6 +1,6 @@
 import "server-only"
 
-import type { Navigation } from "@/payload-types"
+import type { Navigation } from "@/lib/contentTypes"
 import { localizeHref, type AppLocale } from "@/lib/i18n"
 import { getIcon } from "@/components/ui/IconRenderer"
 import type { ReactNode } from "react"

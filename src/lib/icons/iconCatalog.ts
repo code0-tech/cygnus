@@ -49,7 +49,7 @@ async function buildCatalogIndex(): Promise<IndexedSearchIcon<CatalogIcon>[]> {
 
 /**
  * Search index over every selectable icon (labels and values only, no markup). Built on the first picker search, so
- * neither the Payload config nor frontend requests ever evaluate the icon libraries for it.
+ * frontend requests never evaluate the icon libraries for it.
  */
 function getCatalogIndex(): Promise<IndexedSearchIcon<CatalogIcon>[]> {
     if (!catalogIndex) {

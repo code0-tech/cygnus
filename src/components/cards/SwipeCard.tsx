@@ -2,7 +2,7 @@
 
 import { cn } from "@/lib/utils"
 import { getMediaUrl } from "@/lib/media"
-import { Media } from "@/payload-types"
+import type { Media } from "@/lib/contentTypes"
 import Image from "next/image"
 import { LinkButton } from "../ui/LinkButton"
 import { PlaygroundFrame } from "../ui/PlaygroundFrame"

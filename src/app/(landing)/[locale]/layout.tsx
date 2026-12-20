@@ -16,16 +16,13 @@ interface LocaleLayoutProps {
     params: Promise<{ locale: string }>
 }
 
-// Public pages are rendered on first request and then served from the ISR cache. Nothing is prerendered at build time
-// because builds may run without a database, which would bake CMS fallbacks into the cached pages.
+// On-demand ISR for public pages. Next Draft Mode bypasses it for editor previews.
 export const revalidate = 300
 
 export function generateStaticParams() {
     return []
 }
 
-// Root layout of the landing site: `<html lang>` comes from the route instead of a request header, so pages stay static.
-// Routes that need per-request rendering (checkout, licenses) opt in within their own layouts.
 export default async function LocaleLayout({ children, params }: LocaleLayoutProps) {
     const { locale: requestedLocale } = await params
     const locale = isSupportedLocale(requestedLocale) ? requestedLocale : DEFAULT_LOCALE

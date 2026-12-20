@@ -1,6 +1,16 @@
-import type { Endpoint, PayloadRequest } from "payload"
 import { ICON_LIBRARY_PREFIXES, type IconLibraryPrefix } from "@/lib/icons/iconValue"
 import { ICON_PICKER_ICON_PATH, ICON_PICKER_MAX_PAGE, ICON_PICKER_MAX_QUERY_LENGTH, ICON_PICKER_SEARCH_PATH } from "@/lib/icons/iconPickerRoutes"
+
+interface IconRequest {
+    user: unknown
+    searchParams: URLSearchParams
+}
+
+interface Endpoint {
+    path: string
+    method: "get"
+    handler: (request: IconRequest) => Promise<Response>
+}
 
 const CACHE_HEADERS = { "Cache-Control": "private, max-age=3600" }
 
@@ -16,13 +26,12 @@ function isLibrary(value: string): value is IconLibraryPrefix {
     return (ICON_LIBRARY_PREFIXES as readonly string[]).includes(value)
 }
 
-// The catalog module is imported lazily so the icon libraries stay out of the Payload config's module graph.
 const loadIconCatalog = () => import("@/lib/icons/iconCatalog")
 
 const searchEndpoint: Endpoint = {
     path: ICON_PICKER_SEARCH_PATH,
     method: "get",
-    handler: async (req: PayloadRequest) => {
+    handler: async (req: IconRequest) => {
         if (!req.user) return unauthorized()
 
         const query = req.searchParams.get("q") ?? ""
@@ -41,7 +50,7 @@ const searchEndpoint: Endpoint = {
 const iconEndpoint: Endpoint = {
     path: ICON_PICKER_ICON_PATH,
     method: "get",
-    handler: async (req: PayloadRequest) => {
+    handler: async (req: IconRequest) => {
         if (!req.user) return unauthorized()
 
         const value = req.searchParams.get("value") ?? ""

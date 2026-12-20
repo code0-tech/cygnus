@@ -2,7 +2,7 @@ import { StaggerContainer, StaggerItem } from "@/components/animations/Stagger"
 import { LogoMarquee } from "@/components/ui/LogoMarquee"
 import { Section } from "@/components/ui/Section"
 import type { BrandLayoutBlock } from "@/lib/cms"
-import type { Media } from "@/payload-types"
+import type { Media } from "@/lib/contentTypes"
 
 interface BrandSectionProps {
     content?: BrandLayoutBlock | null

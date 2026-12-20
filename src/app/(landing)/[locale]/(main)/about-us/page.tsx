@@ -4,7 +4,6 @@ import { LandingContainer } from "@/components/ui/LandingContainer"
 import { createLandingMetadata, getPageLocale, type LocalePageParams } from "@/lib/appRoute"
 import { getLandingPage, getTeamMembers } from "@/lib/cms"
 import { findPageBlock } from "@/lib/pageBlocks"
-import { convertLexicalToHTML } from "@payloadcms/richtext-lexical/html"
 
 export const generateMetadata = createLandingMetadata("about-us")
 
@@ -12,13 +11,12 @@ export default async function AboutPage({ params }: { params: LocalePageParams }
     const locale = await getPageLocale(params)
     const [aboutUsPage, teamMembers] = await Promise.all([getLandingPage("about-us", locale), getTeamMembers(locale)])
     const markdownBlock = findPageBlock(aboutUsPage, "markdown")
-    const contentHtml = markdownBlock ? convertLexicalToHTML({ data: markdownBlock.content, disableContainer: true }) : ""
 
     return (
         <LandingContainer className="pt-32">
                 <div className="max-w-5xl mx-auto">
                     <div className={"w-full md:w-[50vw] mx-auto flex flex-col gap-8"}>
-                        <MarkdownContent content={contentHtml} />
+                        <MarkdownContent locale={locale} content={markdownBlock?.content} />
                         <h2 className="typo-title -mb-4">Team</h2>
                         <div className="grid grid-cols-1 gap-4 mt-2">
                             {teamMembers.map((member) => (

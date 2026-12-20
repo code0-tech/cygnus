@@ -15,8 +15,6 @@ jobs:
       packages: write
 
     env:
-      PAYLOAD_SECRET: build-secret
-      DATABASE_URL: postgresql://postgres:postgres@localhost:5432/payload
       SERVER_URL: https://codezero.build
 
     steps:
@@ -26,10 +24,6 @@ jobs:
           node-version: '26.13.1'
           registry-url: 'https://registry.npmjs.org'
       - run: npm ci
-      - run: docker compose up -d --wait
-      - run: docker compose logs
-        if: always()
-      - run: npm run migrate
       - run: npm test
       - run: npm run build
       - run: >-

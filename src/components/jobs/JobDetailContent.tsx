@@ -1,26 +1,26 @@
 "use client"
 
-import { MarkdownContent } from "@/components/blog/MarkdownContent"
+import type { ReactNode } from "react"
 import { JobApplicationForm } from "@/components/forms/JobApplicationForm"
 import type { JobsLayoutBlock } from "@/lib/cms"
 import type { AppLocale } from "@/lib/i18n"
 import { useDesktopPinnedPosition } from "@/hooks/useDesktopPinnedPosition"
 
 interface JobDetailContentProps {
-    contentHtml: string
+    children: ReactNode
     jobSlug: string
     locale: AppLocale
     jobsBlock: JobsLayoutBlock | null
 }
 
-export function JobDetailContent({ contentHtml, jobSlug, locale, jobsBlock }: JobDetailContentProps) {
+export function JobDetailContent({ children, jobSlug, locale, jobsBlock }: JobDetailContentProps) {
     const desktopTopOffset = 128
     const { wrapperRef: desktopWrapperRef, containerRef: desktopContainerRef } = useDesktopPinnedPosition<HTMLElement, HTMLDivElement>(desktopTopOffset)
 
     return (
         <div className="grid gap-8 lg:grid-cols-5">
             <section className="min-w-0 lg:col-span-3">
-                <MarkdownContent content={contentHtml} />
+                {children}
             </section>
 
             <section ref={desktopWrapperRef} className="relative min-w-0 lg:col-span-2">

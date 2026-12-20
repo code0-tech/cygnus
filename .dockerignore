@@ -1,0 +1,11 @@
+**
+!.next/
+.next/*
+!.next/standalone/
+!.next/standalone/**
+!scripts/
+scripts/*
+!scripts/docker-entrypoint.sh
+**/.env*
+**/.orbit
+**/.cygnus

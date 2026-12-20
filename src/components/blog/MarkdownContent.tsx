@@ -1,99 +1,18 @@
 import { GraphMarkdownBlock } from "@/components/blog/GraphMarkdownBlock"
 import { PlaygroundMarkdownBlock } from "@/components/blog/PlaygroundMarkdownBlock"
 import { TriggerMarkdownBlock } from "@/components/blog/TriggerMarkdownBlock"
-import sanitizeHtml, { type IOptions } from "sanitize-html"
+import { resolveRichTextMedia, RichText, type Renderers } from "@code0-tech/cygnus-cms/render"
+import { createElement } from "react"
+import { getCmsClient } from "@/lib/cms.config"
+import type { Media } from "@/lib/contentTypes"
+import type { AppLocale } from "@/lib/i18n"
+import type { TocHeading } from "./TableOfContents"
 
+type Document = Record<string, unknown>
 interface MarkdownContentProps {
-    content: string
-}
-
-interface HtmlSegment {
-    type: "html"
-    html: string
-}
-
-interface TagSegment {
-    type: "tag"
-    language: string
-    value: string
-}
-
-interface CustomBlockSegment {
-    type: "custom-block"
-    blockType: string
-    title: string
-    value: string
-}
-
-type MarkdownSegment = HtmlSegment | TagSegment | CustomBlockSegment
-
-const CUSTOM_TAG_COMPONENTS = {
-    graph: GraphMarkdownBlock,
-    trigger: TriggerMarkdownBlock,
-    playground: PlaygroundMarkdownBlock,
-} as const
-
-const SANITIZE_OPTIONS: IOptions = {
-    allowedTags: [
-        "a",
-        "abbr",
-        "b",
-        "blockquote",
-        "br",
-        "code",
-        "del",
-        "div",
-        "em",
-        "figcaption",
-        "figure",
-        "h1",
-        "h2",
-        "h3",
-        "h4",
-        "h5",
-        "h6",
-        "hr",
-        "i",
-        "img",
-        "li",
-        "mark",
-        "ol",
-        "p",
-        "pre",
-        "s",
-        "span",
-        "strong",
-        "sub",
-        "sup",
-        "table",
-        "tbody",
-        "td",
-        "tfoot",
-        "th",
-        "thead",
-        "tr",
-        "u",
-        "ul",
-    ],
-    allowedAttributes: {
-        "*": ["aria-*", "class", "dir", "id", "title"],
-        a: ["href", "rel", "target"],
-        img: ["alt", "height", "loading", "src", "width"],
-        li: ["value"],
-        ol: ["start", "type"],
-        td: ["colspan", "rowspan"],
-        th: ["colspan", "rowspan", "scope"],
-    },
-    allowedSchemes: ["http", "https", "mailto", "tel"],
-    allowedSchemesByTag: {
-        img: ["http", "https"],
-    },
-    transformTags: {
-        a: (tagName, attributes) => ({
-            tagName,
-            attribs: attributes.target === "_blank" ? { ...attributes, rel: "noopener noreferrer" } : attributes,
-        }),
-    },
+    content?: Document | null
+    locale: AppLocale
+    headings?: TocHeading[]
 }
 
 const htmlClassName = [
@@ -113,84 +32,48 @@ const htmlClassName = [
     "[&_a]:relative [&_a]:inline-block [&_a]:text-brand! [&_a]:no-underline [&_a]:transition-colors [&_a]:after:pointer-events-none [&_a]:after:absolute [&_a]:after:bottom-0 [&_a]:after:left-0 [&_a]:after:h-px [&_a]:after:w-full [&_a]:after:origin-left [&_a]:after:scale-x-0 [&_a]:after:bg-current [&_a]:after:transition-transform [&_a]:after:duration-(--dur-fast) [&_a]:after:ease-out-expo [&_a:hover]:after:scale-x-100",
 ].join(" ")
 
-const decodeHtmlEntities = (value: string) =>
-    value
-        .replace(/&lt;/g, "<")
-        .replace(/&gt;/g, ">")
-        .replace(/&quot;/g, '"')
-        .replace(/&#39;/g, "'")
-        .replace(/&amp;/g, "&")
+const customBlocks = { graph: GraphMarkdownBlock, trigger: TriggerMarkdownBlock, playground: PlaygroundMarkdownBlock }
 
-const getCodeLanguage = (className: string) => {
-    const match = className.match(/(?:^|\s)(?:language|lang)-([a-z0-9_-]+)(?:\s|$)/i)
-    return match?.[1]?.toLowerCase() ?? null
+function customBlock(kind: string, value: unknown, title?: unknown) {
+    if (!Object.hasOwn(customBlocks, kind) || typeof value !== "string") return null
+    const Component = customBlocks[kind as keyof typeof customBlocks]
+    return <Component source={value} title={typeof title === "string" ? title : undefined} />
 }
 
-const splitMarkdownContent = (content: string): MarkdownSegment[] => {
-    const segments: MarkdownSegment[] = []
-    const pattern = /<div\s+data-lexical-custom-block="([^"]+)"\s+data-source="([^"]*)"\s+data-title="([^"]*)"\s*><\/div>|<pre>\s*<code(?:\s+class="([^"]*)")?>([\s\S]*?)<\/code>\s*<\/pre>/gi
-    let lastIndex = 0
-    let match = pattern.exec(content)
+const renderBlock: Renderers[string] = (node) => customBlock(node.fields?.blockType, node.fields?.source, node.fields?.blockName)
 
-    while (match) {
-        const [fullMatch, customBlockType = "", customSource = "", customTitle = "", className = "", rawValue = ""] = match
-        const startIndex = match.index
-
-        if (startIndex > lastIndex) {
-            segments.push({ type: "html", html: content.slice(lastIndex, startIndex) })
-        }
-
-        if (customBlockType && customBlockType in CUSTOM_TAG_COMPONENTS) {
-            segments.push({
-                type: "custom-block",
-                blockType: customBlockType,
-                title: decodeURIComponent(customTitle),
-                value: decodeURIComponent(customSource),
-            })
-        } else {
-            const language = getCodeLanguage(className)
-
-            if (language && language in CUSTOM_TAG_COMPONENTS) {
-                segments.push({
-                    type: "tag",
-                    language,
-                    value: decodeHtmlEntities(rawValue).trim(),
-                })
-            } else {
-                segments.push({ type: "html", html: fullMatch })
-            }
-        }
-
-        lastIndex = startIndex + fullMatch.length
-        match = pattern.exec(content)
+export async function MarkdownContent({ content, locale, headings = [] }: MarkdownContentProps) {
+    if (!content) return null
+    const media = await resolveRichTextMedia<Media>(content, locale, async (query) => (await getCmsClient()).find(query))
+    let headingIndex = 0
+    const renderers: Renderers = {
+        graph: renderBlock,
+        trigger: renderBlock,
+        playground: renderBlock,
+        heading: (node, children) => {
+            const tag = typeof node.tag === "string" && /^h[1-6]$/.test(node.tag) ? node.tag : "h2"
+            const heading = headings[headingIndex++]
+            return createElement(tag, heading ? { id: heading.id, className: "scroll-mt-32" } : {}, children)
+        },
+        code: (node, children) => {
+            const language = node.fields?.language ?? node.language
+            const source = node.fields?.code ?? node.code
+            if (typeof language === "string" && Object.hasOwn(customBlocks, language) && typeof source === "string") return customBlock(language, source)
+            return (
+                <pre>
+                    <code>{typeof source === "string" ? source : children}</code>
+                </pre>
+            )
+        },
+        upload: (node) => {
+            const item = media.get(node.value?.id ?? node.value)
+            if (!item?.mimeType?.startsWith("image/") || !item.url?.startsWith("/cygnus/")) return null
+            return <img loading="lazy" src={item.url} alt={item.alt} width={item.width ?? undefined} height={item.height ?? undefined} />
+        },
     }
-
-    if (lastIndex < content.length) {
-        segments.push({ type: "html", html: content.slice(lastIndex) })
-    }
-
-    return segments
-}
-
-export function MarkdownContent({ content }: MarkdownContentProps) {
-    const segments = splitMarkdownContent(content)
-
     return (
         <div className={htmlClassName}>
-            {segments.map((segment, index) => {
-                if (segment.type === "html") {
-                    const sanitizedHtml = sanitizeHtml(segment.html, SANITIZE_OPTIONS)
-                    return <div key={`html-${index}`} className={index === segments.length - 1 ? "[&>*:last-child]:mb-0" : undefined} dangerouslySetInnerHTML={{ __html: sanitizedHtml }} />
-                }
-
-                if (segment.type === "custom-block") {
-                    const Component = CUSTOM_TAG_COMPONENTS[segment.blockType as keyof typeof CUSTOM_TAG_COMPONENTS]
-                    return <Component key={`${segment.blockType}-${index}`} source={segment.value} title={segment.title} />
-                }
-
-                const Component = CUSTOM_TAG_COMPONENTS[segment.language as keyof typeof CUSTOM_TAG_COMPONENTS]
-                return <Component key={`${segment.language}-${index}`} source={segment.value} />
-            })}
+            <RichText value={content} renderers={renderers} />
         </div>
     )
 }

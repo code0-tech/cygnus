@@ -1,6 +1,6 @@
 import { escapeHtml } from "@/lib/smtp"
 import { validateContactSubmission } from "@/lib/formSubmissions"
-import { getPayloadClient } from "@/lib/payloadClient"
+import { getCmsClient } from "@/lib/cms.config"
 import { enforceRateLimit } from "@/lib/security/rateLimiter"
 import { NextResponse } from "next/server"
 
@@ -15,9 +15,9 @@ export async function POST(req: Request) {
 
     try {
         const payload = validation.data
-        const payloadClient = await getPayloadClient()
+        const cmsClient = await getCmsClient()
 
-        await payloadClient.sendEmail({
+        await cmsClient.sendEmail({
             to: process.env.CONTACT_TO_EMAIL,
             subject: `New contact request from ${payload.name}`,
             replyTo: payload.email,
