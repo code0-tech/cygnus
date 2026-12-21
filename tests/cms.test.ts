@@ -10,7 +10,7 @@ const find = async () => ({
     ],
 })
 mock.module("@/components/animations/NodesAnimation", { namedExports: { NodesAnimation: () => null } })
-mock.module("@/lib/cms.config", { namedExports: { getCmsClient: async () => ({ find }) } })
+mock.module("@/lib/cms.config", { namedExports: { cms: { collection: () => ({ find }) } } })
 const { MarkdownContent } = await import("@/components/blog/MarkdownContent")
 
 const text = (value: string) => ({ type: "text", text: value })
@@ -60,3 +60,28 @@ for (const locale of ["en", "de"] as const) {
         assert.ok(reader.list("actions").docs.some((action) => action.slug))
     })
 }
+
+test("typed SDK queries match the published index in both languages", async () => {
+    const { createQueries, createQuerySource } = await import("@code0-tech/cygnus-cms/queries")
+    const readers = site.readers()
+    const source = createQuerySource(readers, async () => {})
+    const cms = createQueries(async () => source)
+    for (const locale of ["en", "de"] as const) {
+        const reader = readers[locale]
+        assert.deepEqual(await cms.pages.bySlug("main", locale), reader.bySlug("pages", "main"))
+        for (const slug of ["navigation", "footer", "cookie-banner", "subscriptionConfig", "checkout", "licenses", "license-dialogs", "license-toasts", "errors"] as const) {
+            assert.deepEqual(await cms.global(slug, locale), reader.get(slug) ?? null)
+        }
+        for (const kind of ["pages", "blog", "actions", "jobs", "media", "team-members", "blog-categories"] as const) {
+            assert.deepEqual(await cms.collection(kind).all({ locale }), reader.list(kind, { limit: Number.MAX_SAFE_INTEGER }).docs)
+        }
+        assert.deepEqual(await cms.jobs.slugs(locale), reader.list("jobs").docs.map((job) => job.slug))
+        const posts = reader.list("blog", { limit: 11 })
+        const cards = await cms.blog.summaries({ locale, limit: 11 })
+        assert.equal(cards.totalDocs, posts.totalDocs)
+        assert.deepEqual(cards.docs.map((post) => post.id), posts.docs.map((post) => post.id))
+        assert.ok(cards.docs.every((post) => !("content" in post) && Number(post.readingTimeMinutes) >= 1))
+        const actions = await cms.actions.search("", { locale, limit: 18, sort: ["-createdAt", "-id"] })
+        assert.deepEqual(actions.docs.map((action) => action.id), reader.list("actions", { limit: 18 }).docs.map((action) => action.id))
+    }
+})

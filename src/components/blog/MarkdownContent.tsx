@@ -1,10 +1,8 @@
 import { GraphMarkdownBlock } from "@/components/blog/GraphMarkdownBlock"
 import { PlaygroundMarkdownBlock } from "@/components/blog/PlaygroundMarkdownBlock"
 import { TriggerMarkdownBlock } from "@/components/blog/TriggerMarkdownBlock"
-import { resolveRichTextMedia, RichText, type Renderers } from "@code0-tech/cygnus-cms/render"
-import { createElement } from "react"
-import { getCmsClient } from "@/lib/cms.config"
-import type { Media } from "@/lib/contentTypes"
+import { Article } from "@code0-tech/cygnus-cms/render"
+import { cms } from "@/lib/cms.config"
 import type { AppLocale } from "@/lib/i18n"
 import type { TocHeading } from "./TableOfContents"
 
@@ -34,46 +32,15 @@ const htmlClassName = [
 
 const customBlocks = { graph: GraphMarkdownBlock, trigger: TriggerMarkdownBlock, playground: PlaygroundMarkdownBlock }
 
-function customBlock(kind: string, value: unknown, title?: unknown) {
-    if (!Object.hasOwn(customBlocks, kind) || typeof value !== "string") return null
-    const Component = customBlocks[kind as keyof typeof customBlocks]
-    return <Component source={value} title={typeof title === "string" ? title : undefined} />
-}
-
-const renderBlock: Renderers[string] = (node) => customBlock(node.fields?.blockType, node.fields?.source, node.fields?.blockName)
-
 export async function MarkdownContent({ content, locale, headings = [] }: MarkdownContentProps) {
     if (!content) return null
-    const media = await resolveRichTextMedia<Media>(content, locale, async (query) => (await getCmsClient()).find(query))
-    let headingIndex = 0
-    const renderers: Renderers = {
-        graph: renderBlock,
-        trigger: renderBlock,
-        playground: renderBlock,
-        heading: (node, children) => {
-            const tag = typeof node.tag === "string" && /^h[1-6]$/.test(node.tag) ? node.tag : "h2"
-            const heading = headings[headingIndex++]
-            return createElement(tag, heading ? { id: heading.id, className: "scroll-mt-32" } : {}, children)
-        },
-        code: (node, children) => {
-            const language = node.fields?.language ?? node.language
-            const source = node.fields?.code ?? node.code
-            if (typeof language === "string" && Object.hasOwn(customBlocks, language) && typeof source === "string") return customBlock(language, source)
-            return (
-                <pre>
-                    <code>{typeof source === "string" ? source : children}</code>
-                </pre>
-            )
-        },
-        upload: (node) => {
-            const item = media.get(node.value?.id ?? node.value)
-            if (!item?.mimeType?.startsWith("image/") || !item.url?.startsWith("/cygnus/")) return null
-            return <img loading="lazy" src={item.url} alt={item.alt} width={item.width ?? undefined} height={item.height ?? undefined} />
-        },
-    }
-    return (
-        <div className={htmlClassName}>
-            <RichText value={content} renderers={renderers} />
-        </div>
-    )
+    const article = await Article({
+        value: content,
+        locale,
+        headings,
+        headingClassName: "scroll-mt-32",
+        blocks: customBlocks,
+        load: ({ where }) => cms.collection("media").find({ locale, where }),
+    })
+    return <div className={htmlClassName}>{article}</div>
 }

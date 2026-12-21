@@ -1,6 +1,6 @@
 # Cygnus
 
-Run npm ci, npm run cms:access and npm run cms:dev. Open http://127.0.0.1:3212/admin and use the username and CYGNUS_ACCESS_KEY in the private file printed by the access command. npm run dev uses the default Next port. The vendored CMS package was built from packages/cms in the sibling CMS project.
+Use Node.js 24 or later. Run npm ci, npm run cms:access and npm run cms:dev. Open http://127.0.0.1:3212/admin and use the username and CYGNUS_ACCESS_KEY in the private file printed by the access command. npm run dev uses the default Next port. The vendored CMS package was built from packages/cms in the sibling CMS project.
 
 ## Content
 
@@ -8,7 +8,7 @@ Each record lives in `content/collections/<collection>/<id>.json` with its avail
 
 Run npm run cms:audit to list unresolved references and files. Production publishing and Action imports require a clean audit. During local development only, existing issues can remain while editing. A new blocker prevents publication. Missing images use public/missing-media.png. Do not substitute similarly named assets without checking them.
 
-The editor stores drafts, history and private previews under .orbit. Publish updates changed files after checking its revision. It never pushes to Git. The frontend uses the site document interfaces in src/lib/contentTypes.ts and the CMS React renderer for Lexical documents. The legacy database schema and migrations remain in Git history. Neither the website nor the editor needs a database.
+The editor stores drafts, history and private previews under .cygnus. Publish updates changed files after checking its revision. It never pushes to Git. The frontend uses the generated portable types from the CMS package and the CMS React renderer for Lexical documents. The legacy database schema and migrations remain in Git history. Neither the website nor the editor needs a database.
 
 ## Caching
 
@@ -22,4 +22,4 @@ Run npm run build followed by npm run standalone. The build copies the current s
 
 Retain PAYLOAD_SECRET for the existing guest checkout session logic. It is independent of CMS authentication.
 
-Use a single writer. Persist content, public/cygnus, .orbit and the user registry under the service account's home directory in .cygnus. In Docker the application root is /cygnus. Seed volumes before first startup and back up live files before rebuilding or replacing containers. Standalone changes do not flow back into the source checkout. Keep private state outside Git and images. Check the audit before release.
+Use a single writer. Persist content, public/cygnus, .cygnus and the user registry under the service account's home directory in .cygnus. In Docker the application root is /cygnus. Seed volumes before first startup and back up live files before rebuilding or replacing containers. Standalone changes do not flow back into the source checkout. Keep private state outside Git and images. Check the audit before release.

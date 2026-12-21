@@ -7,5 +7,4 @@
 scripts/*
 !scripts/docker-entrypoint.sh
 **/.env*
-**/.orbit
 **/.cygnus
