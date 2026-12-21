@@ -2,7 +2,7 @@
 
 import { cn } from "@/lib/utils"
 import { getMediaUrl } from "@/lib/media"
-import type { Media } from "@/lib/contentTypes"
+import type { Media } from "@code0-tech/cygnus-cms/types"
 import Image from "next/image"
 import { LinkButton } from "../ui/LinkButton"
 import { PlaygroundFrame } from "../ui/PlaygroundFrame"

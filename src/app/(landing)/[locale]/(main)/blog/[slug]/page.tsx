@@ -5,7 +5,7 @@ import { getPageLocaleAndSlug, type LocaleSlugPageParams } from "@/lib/appRoute"
 import { getBlogPostBySlug, getLandingPage } from "@/lib/cms"
 import { createMetadata, resolveSiteUrl } from "@/lib/siteConfig"
 import { getLocaleAlternates } from "@/lib/blogStructuredData"
-import { type Media } from "@/lib/contentTypes"
+import { type Media } from "@code0-tech/cygnus-cms/types"
 import type { Metadata } from "next"
 import { ViewTransition } from "react"
 

@@ -2,7 +2,7 @@ import { previewing } from "@/lib/cms.config"
 import { getCookieBanner } from "@/lib/cms"
 import { getClientConfig } from "@/lib/clientConfig.server"
 import type { AppLocale } from "@/lib/i18n"
-import type { CookieBanner as CookieBannerContent } from "@/lib/contentTypes"
+import type { CookieBanner as CookieBannerContent } from "@code0-tech/cygnus-cms/types"
 import type { ReactNode } from "react"
 import { ConsentManagerClient } from "./ConsentManagerClient"
 

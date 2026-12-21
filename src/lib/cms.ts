@@ -7,8 +7,7 @@ import { cms } from "@/lib/cms.config"
 import { blogSummary } from "@code0-tech/cygnus-cms/queries"
 import { getReadingTimeMinutes } from "@code0-tech/cygnus-cms/reading-time"
 import { getActionIconSvg } from "@/lib/icons/actionIcons"
-import type { Action, Blog, BlogCategory, Checkout, Config, Job, Media, SubscriptionConfig, TeamMember } from "@/lib/contentTypes"
-import type { Blocks } from "@code0-tech/cygnus-cms/portable-types"
+import type { Action, Blocks, Blog, BlogCategory, Checkout, Config, Job, Media, SubscriptionConfig, TeamMember } from "@code0-tech/cygnus-cms/types"
 import { cache } from "react"
 
 export type HeroLayoutBlock = Blocks["hero"]

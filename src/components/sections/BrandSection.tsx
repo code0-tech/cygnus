@@ -2,7 +2,7 @@ import { StaggerContainer, StaggerItem } from "@/components/animations/Stagger"
 import { LogoMarquee } from "@/components/ui/LogoMarquee"
 import { Section } from "@/components/ui/Section"
 import type { BrandLayoutBlock } from "@/lib/cms"
-import type { Media } from "@/lib/contentTypes"
+import type { Media } from "@code0-tech/cygnus-cms/types"
 
 interface BrandSectionProps {
     content?: BrandLayoutBlock | null

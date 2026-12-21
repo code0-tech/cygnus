@@ -1,4 +1,4 @@
-import { type Media, type Page } from "@/lib/contentTypes"
+import { type Media, type Page } from "@code0-tech/cygnus-cms/types"
 import { getCustomLandingPage, getLandingPage } from "@/lib/cms"
 import { isSupportedLocale, type AppLocale } from "@/lib/i18n"
 import { createMetadata, resolveSiteUrl } from "@/lib/siteConfig"

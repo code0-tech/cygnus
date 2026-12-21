@@ -4,7 +4,7 @@ import type { SubscriptionOptionImageKey } from "@/components/subscription/Subsc
 import { useDesktopPinnedPosition } from "@/hooks/useDesktopPinnedPosition"
 import type { SubscriptionConfiguratorContent } from "@/lib/cms"
 import { getMediaUrl } from "@/lib/media"
-import type { Media } from "@/lib/contentTypes"
+import type { Media } from "@code0-tech/cygnus-cms/types"
 import { AnimatePresence, m as motion } from "motion/react"
 import Image from "next/image"
 

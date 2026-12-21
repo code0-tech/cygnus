@@ -2,7 +2,7 @@
 
 import { getMediaUrl } from "@/lib/media"
 import { cn } from "@/lib/utils"
-import type { Media } from "@/lib/contentTypes"
+import type { Media } from "@code0-tech/cygnus-cms/types"
 import { Avatar } from "@code0-tech/pictor"
 import Image from "next/image"
 

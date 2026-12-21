@@ -1,6 +1,6 @@
 import "server-only"
 
-import type { Navigation } from "@/lib/contentTypes"
+import type { Navigation } from "@code0-tech/cygnus-cms/types"
 import { localizeHref, type AppLocale } from "@/lib/i18n"
 import { getIcon } from "@/components/ui/IconRenderer"
 import type { ReactNode } from "react"

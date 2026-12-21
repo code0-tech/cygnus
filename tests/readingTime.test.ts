@@ -2,7 +2,7 @@ import assert from "node:assert/strict"
 import test from "node:test"
 import { getReadingTimeMinutes } from "@code0-tech/cygnus-cms/reading-time"
 import { blogSummary } from "@code0-tech/cygnus-cms/queries"
-import type { Blog } from "@/lib/contentTypes"
+import type { Blog } from "@code0-tech/cygnus-cms/types"
 
 const post: Blog = {
     id: 1, title: "Test", slug: "test", author: 1, createdAt: "2026-01-01", updatedAt: "2026-01-01",

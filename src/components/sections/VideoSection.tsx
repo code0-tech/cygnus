@@ -1,7 +1,7 @@
 import { Section } from "@/components/ui/Section"
 import type { VideoLayoutBlock } from "@/lib/cms"
 import { getMediaObject, getMediaUrl } from "@/lib/media"
-import type { Media } from "@/lib/contentTypes"
+import type { Media } from "@code0-tech/cygnus-cms/types"
 import { VideoPlayer } from "./client/VideoPlayer"
 
 interface VideoSectionProps {

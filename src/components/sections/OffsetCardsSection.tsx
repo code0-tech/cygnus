@@ -9,7 +9,7 @@ import type { OffsetCardsLayoutBlock } from "@/lib/cms"
 import { getMediaObject, getMediaUrl } from "@/lib/media"
 import { stagger } from "@/lib/motion"
 import { cn } from "@/lib/utils"
-import type { Media } from "@/lib/contentTypes"
+import type { Media } from "@code0-tech/cygnus-cms/types"
 import Image from "next/image"
 
 interface OffsetCardsSectionProps {

@@ -1,4 +1,4 @@
-import type { Page } from "@/lib/contentTypes"
+import type { Page } from "@code0-tech/cygnus-cms/types"
 
 type PageLayoutBlock = NonNullable<Page["layout"]>[number]
 type PageBlockType = PageLayoutBlock["blockType"]
