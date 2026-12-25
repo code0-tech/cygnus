@@ -1,4 +1,4 @@
-FROM node:26.13.1-alpine
+FROM node:26.15.1-alpine
 
 WORKDIR /cygnus
 COPY package.json package-lock.json ./
